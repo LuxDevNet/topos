@@ -1,0 +1,67 @@
+import { useEffect, useState } from "react";
+import type { SearchResult } from "../lib/types";
+import { kvGet, kvSet } from "../lib/storage";
+import { webSearch } from "../lib/tools";
+
+const INSTANCES = [
+  "https://searx.be",
+  "https://baresearch.org",
+  "https://search.hbubli.cc",
+  "https://search.inetol.net",
+];
+
+export default function Search() {
+  const [q, setQ] = useState("");
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+  const [instance, setInstance] = useState(() => kvGet<string>("searx.instance", INSTANCES[0]));
+
+  useEffect(() => { kvSet("searx.instance", instance); }, [instance]);
+
+  async function run(e?: React.FormEvent) {
+    e?.preventDefault();
+    if (!q.trim()) return;
+    setLoading(true); setErr("");
+    try {
+      const r = await webSearch(q, 20);
+      setResults(r);
+      if (!r.length) setErr("No results. Try a different SearXNG instance below.");
+    } catch (e: any) {
+      setErr(e?.message || "search failed");
+      setResults([]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="module">
+      <form className="bar" onSubmit={run}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="search the internet..." autoFocus />
+        <button type="submit" disabled={loading}>{loading ? "Searching..." : "Search"}</button>
+      </form>
+      <div className="bar subbar">
+        <label>SearXNG</label>
+        <select value={instance} onChange={(e) => setInstance(e.target.value)}>
+          {[...new Set([instance, ...INSTANCES])].map((u) => <option key={u} value={u}>{u}</option>)}
+        </select>
+        <span className="hint">Results come from the Rust backend, with HTML fallback when JSON is disabled.</span>
+      </div>
+      {err && <div className="err">{err}</div>}
+      <div className="results">
+        {results.map((r, i) => (
+          <div className="result" key={i}>
+            <div className="result-head">
+              <span className="rank">{i + 1}</span>
+              <a href={r.url} target="_blank" rel="noreferrer">{r.title || r.url}</a>
+              <span className="engine">{r.engine}</span>
+            </div>
+            <div className="snippet">{r.content}</div>
+            <div className="url">{r.url}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
