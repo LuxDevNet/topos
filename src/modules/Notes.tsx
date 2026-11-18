@@ -52,6 +52,11 @@ export default function Notes() {
   }
 
   const hits = useMemo(() => searchNotes(query), [query, notes]);
+  const snippetById = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const h of hits) m.set(h.note.id, h.snippet);
+    return m;
+  }, [hits]);
   const shown = query.trim() ? hits.map((h) => h.note) : notes;
 
   return (
@@ -62,6 +67,9 @@ export default function Notes() {
         {shown.map((n) => (
           <div key={n.id} className={`note-item${selected === n.id ? " active" : ""}`} onClick={() => openNote(n)}>
             <div className="note-title">{query.trim() ? <span dangerouslySetInnerHTML={{ __html: highlight(n.title, query) }} /> : n.title}</div>
+            {query.trim() && snippetById.get(n.id) && (
+              <div className="note-snippet" dangerouslySetInnerHTML={{ __html: highlight(snippetById.get(n.id)!, query) }} />
+            )}
             <div className="note-meta">{new Date(n.updated).toLocaleString()} {n.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</div>
           </div>
         ))}
