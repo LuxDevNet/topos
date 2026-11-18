@@ -10,8 +10,8 @@ const INSTANCES = [
   "https://search.inetol.net",
 ];
 
-export default function Search() {
-  const [q, setQ] = useState("");
+export default function Search({ initialQuery }: { initialQuery?: string } = {}) {
+  const [q, setQ] = useState(initialQuery || "");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
@@ -34,6 +34,9 @@ export default function Search() {
       setLoading(false);
     }
   }
+
+  // When the shell sends a query from the omnibox, run it immediately.
+  useEffect(() => { if (initialQuery) void run(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="module">

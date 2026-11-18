@@ -1,0 +1,95 @@
+// Registry + theme spine helpers. Greek names are filesystem aliases only;
+// stable English ids are used everywhere in visible chrome.
+import registryJson from "../assets/design/registry.json";
+import washJson from "../assets/design/theme.wash.json";
+import deepJson from "../assets/design/theme.deep.json";
+import rosesJson from "../assets/design/theme.roses.json";
+
+export interface Surface {
+  label: string;
+  glyph: string;
+  group: string;
+  placement: "tab" | "sidepanel";
+  key?: string;
+  entry: string;
+  capabilities: string[];
+  permissions: string[];
+  panels: string[];
+  icon: string;
+}
+
+export interface Registry {
+  chrome: {
+    homepage: string;
+    newTabTitle: string;
+    omniboxPlaceholder: string;
+    searchPlaceholder: string;
+    bookmarks: Array<{ label: string; url: string }>;
+    frequent: Array<{ label: string; surface: string }>;
+  };
+  surfaces: Record<string, Surface>;
+  nodes: Record<string, { label: string; family: string; ports: { in: string[]; out: string[] } }>;
+  tools: Record<string, { label: string; default: boolean; capabilities: string[]; permissions: string[] }>;
+  commands: Record<string, { label: string; key: string; surface: string }>;
+  policy: any;
+  delight: any;
+}
+
+export const REG = registryJson as unknown as Registry;
+
+export type ThemeName = "wash" | "deep" | "roses";
+export const THEME_ORDER: ThemeName[] = ["wash", "deep", "roses"];
+
+const blobs: Record<ThemeName, any> = {
+  wash: washJson,
+  deep: deepJson,
+  roses: rosesJson,
+};
+
+const SLUGS: Record<string, string> = {
+  "browser.viewport": "newtab",
+  "browser.search": "search",
+  "browser.history": "history",
+  "browser.bookmarks": "bookmarks",
+  "browser.downloads": "downloads",
+  "workspace.notes": "notes",
+  "workspace.canvas": "canvas",
+  "workspace.code": "code",
+  "service.agent_host": "agent",
+  "service.memory": "memory",
+  "service.policy": "settings",
+  "registry.tools": "extensions",
+};
+
+export function urlFor(id: string): string {
+  return "topos://" + (SLUGS[id] || "page");
+}
+
+export function labelFor(id: string): string {
+  return REG.surfaces[id]?.label || id;
+}
+
+/** Walk a Ludvig theme blob and emit every `--` token as a CSS custom property. */
+export function walkTokens(obj: unknown, fn: (key: string, value: string) => void): void {
+  if (!obj || typeof obj !== "object") return;
+  for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      walkTokens(value, fn);
+    } else if (key.startsWith("--") && typeof value === "string" && value) {
+      fn(key, value);
+    }
+  }
+}
+
+export function applyTheme(name: ThemeName): void {
+  const root = document.documentElement;
+  walkTokens(blobs[name].theme, (k, v) => root.style.setProperty(k, v));
+  root.style.setProperty("--bg-image", "none");
+}
+
+export function surfaceOverride(id: string): void {
+  const s = REG.surfaces[id];
+  if (s && (s as any).theme) {
+    walkTokens((s as any).theme, (k, v) => document.documentElement.style.setProperty(k, v));
+  }
+}
