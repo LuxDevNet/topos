@@ -29,6 +29,8 @@ const PATHS: Record<string, string> = {
   theme: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M3 12h18"></path>',
   menu: '<line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line>',
   keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6" y2="14"></line><line x1="10" y1="10" x2="10" y2="14"></line><line x1="14" y1="10" x2="14" y2="14"></line>',
+  chevronDown: '<polyline points="6 9 12 15 18 9"></polyline>',
+  chevronUp: '<polyline points="18 15 12 9 6 15"></polyline>',
 };
 
 export type IconName = keyof typeof PATHS | string;

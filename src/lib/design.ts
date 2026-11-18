@@ -38,7 +38,8 @@ export interface Registry {
 export const REG = registryJson as unknown as Registry;
 
 export type ThemeName = "wash" | "deep" | "roses";
-export const THEME_ORDER: ThemeName[] = ["wash", "deep", "roses"];
+// Deep teal is the default so the app reads as teal on first launch.
+export const THEME_ORDER: ThemeName[] = ["deep", "wash", "roses"];
 
 const blobs: Record<ThemeName, any> = {
   wash: washJson,

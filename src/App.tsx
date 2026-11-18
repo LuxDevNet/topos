@@ -29,6 +29,7 @@ export default function App() {
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
   const [a11y, setA11y] = useState({ hc: false, motion: false, scale: 0 });
   const [bottombarPinned, setBottombarPinned] = useState(false);
+  const [bottombarCollapsed, setBottombarCollapsed] = useState(false);
   const [omnibox, setOmnibox] = useState(urlFor("browser.viewport"));
   const [bbFilter, setBbFilter] = useState("");
   const [findOpen, setFindOpen] = useState(false);
@@ -205,6 +206,11 @@ export default function App() {
   function focusOmni() { omniboxRef.current?.focus(); omniboxRef.current?.select(); }
   function toggleFind(force?: boolean) { setFindOpen((v) => (typeof force === "boolean" ? force : !v)); }
   function pinBottombar(force?: boolean) { setBottombarPinned((v) => (typeof force === "boolean" ? force : !v)); }
+  function collapseBottombar(v: boolean) {
+    setBottombarCollapsed(v);
+    if (v) setBottombarPinned(false);
+    announce(v ? "Bottom bar collapsed" : "Bottom bar restored");
+  }
   function toggleSidebar() { setSidebarOpen((v) => !v); }
   function togglePalette() { setPaletteOpen((v) => !v); }
   function toggleContrast() { setA11y((a) => ({ ...a, hc: !a.hc })); }
@@ -247,6 +253,7 @@ export default function App() {
 
   function palData(): PalItem[] {
     return [
+      { label: bottombarCollapsed ? "Show bottom bar" : "Collapse bottom bar", source: "command", action: () => collapseBottombar(!bottombarCollapsed) },
       ...Object.entries(REG.commands).map(([id, c]) => ({ label: c.label, source: "command", key: c.key, action: () => runCommand(id) })),
       ...Object.entries(REG.surfaces).map(([id, s]) => ({ label: "Open " + s.label, source: "page", key: s.key, action: () => openSurface(id) })),
       ...Object.keys(REG.nodes).map((id) => ({ label: "Add node " + REG.nodes[id].label, source: "node", action: () => navigate("workspace.canvas") })),
@@ -310,6 +317,7 @@ export default function App() {
     if (c && k === "f") { e.preventDefault(); toggleFind(true); return; }
     if (c && k === "l") { e.preventDefault(); focusOmni(); return; }
     if (c && k === "/") { e.preventDefault(); focusOmni(); return; }
+    if (c && e.altKey && k === "b") { e.preventDefault(); collapseBottombar(!bottombarCollapsed); return; }
     if (c && k === "b") { e.preventDefault(); pinBottombar(); return; }
     if (c && k === "n") { e.preventDefault(); openSurface("workspace.notes"); return; }
   };
@@ -516,7 +524,7 @@ export default function App() {
             </aside>
           )}
 
-          <div className={"bottombar" + (bottombarPinned ? " pinned" : "")} aria-label="Bottom tool and status bar">
+          <div className={"bottombar" + (bottombarPinned ? " pinned" : "") + (bottombarCollapsed ? " collapsed" : "")} aria-label="Bottom tool and status bar" aria-hidden={bottombarCollapsed}>
             <div className="bb-peek">
               <button className="icon-btn" aria-label="Focus address bar" title="Search (Ctrl+/)" onClick={focusOmni}><Icon name="search" /></button>
               <span className="cap bb-hint">Hover for tools · Ctrl+B pins · Ctrl+L searches</span>
@@ -527,6 +535,7 @@ export default function App() {
                 <span>TOKENS <b>12.4k</b></span>
                 <span>WALL <b>03:12 / 30:00</b></span>
               </div>
+              <button className="icon-btn" aria-label="Collapse bottom bar" title="Collapse bottom bar" onClick={() => collapseBottombar(true)}><Icon name="chevronDown" /></button>
             </div>
             <div className="bb-expand">
               <div className="bb-tools">
@@ -555,6 +564,11 @@ export default function App() {
               <div className="bb-filter"><input aria-label="Filter tools" placeholder="Filter tools" value={bbFilter} onChange={(e) => setBbFilter(e.target.value)} /></div>
             </div>
           </div>
+          {bottombarCollapsed && (
+            <button className="bb-restore" aria-label="Show bottom bar" title="Show bottom bar" onClick={() => collapseBottombar(false)}>
+              <Icon name="chevronUp" /><span>Tools</span>
+            </button>
+          )}
         </div>
       </div>
 

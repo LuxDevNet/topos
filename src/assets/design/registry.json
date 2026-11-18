@@ -3,7 +3,7 @@
   "id": "registry.topos",
   "label": "Topos spine",
   "apiVersion": "1",
-  "theme": "theme.ludvig.json",
+  "theme": "theme.deep.ludvig.json",
   "themeVariants": {
     "wash": "theme.ludvig.json",
     "deep": "theme.deep.ludvig.json",
