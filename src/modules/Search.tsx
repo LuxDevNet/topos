@@ -26,7 +26,7 @@ export default function Search() {
     try {
       const r = await webSearch(q, 20);
       setResults(r);
-      if (!r.length) setErr("No results. Try a different SearXNG instance below.");
+      if (!r.length) setErr("No results from any provider. Check your connection or try a different SearXNG instance.");
     } catch (e: any) {
       setErr(e?.message || "search failed");
       setResults([]);
@@ -46,7 +46,7 @@ export default function Search() {
         <select value={instance} onChange={(e) => setInstance(e.target.value)}>
           {[...new Set([instance, ...INSTANCES])].map((u) => <option key={u} value={u}>{u}</option>)}
         </select>
-        <span className="hint">Results come from the Rust backend, with HTML fallback when JSON is disabled.</span>
+        <span className="hint">Rust backend: SearXNG → DuckDuckGo → Bing fallback. Badge shows the provider that answered.</span>
       </div>
       {err && <div className="err">{err}</div>}
       <div className="results">

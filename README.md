@@ -5,7 +5,7 @@ Standalone plugin-ready agentic browser workbench. Rust (Tauri 2) host + React/T
 ## Surfaces
 
 - **Browser** — URL navigation with iframe webview and external-open fallback.
-- **Search** — SearXNG search through the Rust backend (JSON API with HTML scrape fallback).
+- **Search** — multi-provider search through the Rust backend: configured SearXNG (JSON API → HTML scrape), then DuckDuckGo HTML, then Bing HTML as a captcha-resistant backstop. Each result is tagged with the provider that answered. Public SearXNG instances often captcha-block or rate-limit, so the fallbacks keep default search working; point the instance selector at your own SearXNG for full SearXNG behavior.
 - **Canvas** — node-based workflow editor. Drag nodes, connect ports, edit code/query/prompt, run with per-node event log. Node kinds: input, search, code (JavaScript), note, llm, output.
 - **Notes** — browser `localStorage` storage with markdown preview, tags, search with highlights, import/export to files.
 - **Code** — open/edit/save text and code files via native dialogs.
@@ -38,11 +38,15 @@ Release copies are kept in `releases/`.
 
 - Notes and settings: browser `localStorage` (web-store sync is a later option).
 - Canvas graph: `localStorage` key `topos.graph`.
-- SearXNG instance: `localStorage` key `topos.searx.instance` (default `https://searx.be`).
+- SearXNG instance: `localStorage` key `topos.searx.instance` (default `https://searx.be`). If it is blocked, search automatically falls back to DuckDuckGo and Bing.
 - Agent settings: `localStorage` key `topos.agent`.
 
 Secrets (API keys) stay in the webview config; the Rust backend proxies LLM calls to avoid CORS. Never put keys in prompts.
 
 ## Tests
 
-12 unit tests cover canvas execution, browser-storage notes, and the tool registry.
+- `bun run test` — 12 TypeScript tests (canvas execution, browser-storage notes, tool registry).
+- `cd src-tauri && cargo test --lib` — 4 Rust tests for the search-result parsers and URL decoders.
+- Live search check (needs network): `cd src-tauri && cargo test --lib live_search -- --ignored --nocapture`
+
+When the network is rate-limited, SearXNG and DuckDuckGo return captcha/anomaly pages and the chain lands on Bing — this is expected; the test still passes because real results are returned.
