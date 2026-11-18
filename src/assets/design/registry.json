@@ -375,6 +375,30 @@
       ],
       "icon": "settings"
     },
+    "service.design": {
+      "label": "Design",
+      "glyph": "DS",
+      "group": "System",
+      "placement": "tab",
+      "key": "Ctrl+Shift+D",
+      "entry": "modules/design",
+      "capabilities": [
+        "design.read",
+        "design.write"
+      ],
+      "permissions": [
+        "design.write",
+        "localstorage.write"
+      ],
+      "panels": [
+        "theme",
+        "mood",
+        "typography",
+        "background",
+        "tokens"
+      ],
+      "icon": "palette"
+    },
     "registry.tools": {
       "label": "Extensions",
       "glyph": "EX",

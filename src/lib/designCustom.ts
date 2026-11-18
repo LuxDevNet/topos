@@ -1,0 +1,247 @@
+// User-facing design registry customization. All knobs are persisted locally and
+// applied as CSS custom properties, so no source rebuild is needed to restyle Topos.
+import { THEME_ORDER, applyTheme, themeBlob, walkTokens, type ThemeName } from "./design";
+
+export interface DesignSettings {
+  theme: ThemeName;
+  saturation: number; // 0 .. 2
+  opacity: number;    // 0.35 .. 1
+  radius: number;     // px, 0 .. 24
+  scale: number;      // 0.8 .. 1.5
+  font: string;       // key of FONT_PRESETS
+  background: string; // key of BG_PRESETS or "custom"
+  customBackground: string;
+  accent: string;     // hex override for --function, empty = theme value
+  tokens: Record<string, string>; // explicit per-token overrides
+}
+
+export const DEFAULT_DESIGN: DesignSettings = {
+  theme: THEME_ORDER[0],
+  saturation: 1,
+  opacity: 1,
+  radius: 12,
+  scale: 1,
+  font: "borders",
+  background: "none",
+  customBackground: "",
+  accent: "",
+  tokens: {},
+};
+
+const STORAGE_KEY = "topos.design";
+
+export function loadDesign(): DesignSettings {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_DESIGN, tokens: {} };
+    const parsed = JSON.parse(raw) as Partial<DesignSettings>;
+    return {
+      ...DEFAULT_DESIGN,
+      ...parsed,
+      theme: THEME_ORDER.includes(parsed.theme as ThemeName) ? parsed.theme as ThemeName : DEFAULT_DESIGN.theme,
+      tokens: { ...(parsed.tokens || {}) },
+    };
+  } catch {
+    return { ...DEFAULT_DESIGN, tokens: {} };
+  }
+}
+
+export function saveDesign(s: DesignSettings): void {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+}
+
+export const FONT_PRESETS: Record<string, { label: string; header: string; body: string; code: string }> = {
+  borders: {
+    label: "Borders (Schibsted + Instrument)",
+    header: '"Schibsted Grotesk", "Instrument Sans", sans-serif',
+    body: '"Instrument Sans", "Schibsted Grotesk", sans-serif',
+    code: '"Cascadia Code", "JetBrains Mono", Consolas, monospace',
+  },
+  bricolage: {
+    label: "Bricolage + Instrument",
+    header: '"Bricolage Grotesk", "Instrument Sans", sans-serif',
+    body: '"Instrument Sans", "Bricolage Grotesk", sans-serif',
+    code: '"JetBrains Mono", "Cascadia Code", monospace',
+  },
+  inter: {
+    label: "Inter",
+    header: '"Inter", "Instrument Sans", sans-serif',
+    body: '"Inter", system-ui, sans-serif',
+    code: '"JetBrains Mono", Consolas, monospace',
+  },
+  system: {
+    label: "System UI",
+    header: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+    body: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+    code: 'ui-monospace, Consolas, monospace',
+  },
+  serif: {
+    label: "Editorial serif",
+    header: 'Georgia, "Times New Roman", serif',
+    body: 'Georgia, "Times New Roman", serif',
+    code: '"Cascadia Code", Consolas, monospace',
+  },
+};
+
+export const BG_PRESETS: Record<string, { label: string; image: string; size: string }> = {
+  none: { label: "Solid", image: "none", size: "auto" },
+  grid: {
+    label: "Grid",
+    image: "linear-gradient(rgba(132,196,186,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(132,196,186,.10) 1px, transparent 1px)",
+    size: "26px 26px",
+  },
+  dots: {
+    label: "Dots",
+    image: "radial-gradient(rgba(132,196,186,.22) 1px, transparent 1px)",
+    size: "18px 18px",
+  },
+  aurora: {
+    label: "Aurora",
+    image: "radial-gradient(900px 520px at 8% -12%, rgba(132,196,186,.20), transparent 62%),radial-gradient(760px 420px at 100% 0%, rgba(198,178,196,.16), transparent 58%)",
+    size: "cover",
+  },
+  weave: {
+    label: "Weave",
+    image: "repeating-linear-gradient(45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px)",
+    size: "auto",
+  },
+};
+
+interface RGB { r: number; g: number; b: number; a: number }
+
+function parseColor(input: string): RGB | null {
+  const c = (input || "").trim();
+  if (c.startsWith("#")) {
+    let h = c.slice(1);
+    if (h.length === 3) h = h.split("").map((x) => x + x).join("");
+    if (/^[0-9a-f]{6}$/i.test(h)) {
+      const n = parseInt(h, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
+    }
+    return null;
+  }
+  const m = c.match(/^rgba?\(([^)]+)\)$/i);
+  if (m) {
+    const parts = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    if (parts.length >= 3 && parts.every((n) => !Number.isNaN(n))) {
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    }
+  }
+  return null;
+}
+
+export function isColor(v: string): boolean {
+  return !!parseColor(v);
+}
+
+export function toHex(v: string): string {
+  const p = parseColor(v);
+  if (!p) return "#84c4ba";
+  return "#" + [p.r, p.g, p.b].map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
+}
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  let h = 0, s = 0;
+  if (d) {
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (max === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  return [h, s, l];
+}
+
+function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+  const f = (n: number) => {
+    const k = (n + h * 12) % 12;
+    const a = s * Math.min(l, 1 - l);
+    return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  };
+  return [f(0), f(8), f(4)];
+}
+
+function saturate(v: string, factor: number): string {
+  const p = parseColor(v);
+  if (!p || factor === 1) return v;
+  const [h, s, l] = rgbToHsl(p.r, p.g, p.b);
+  const [r, g, b] = hslToRgb(h, Math.max(0, Math.min(1, s * factor)), l);
+  return p.a === 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${p.a})`;
+}
+
+const SKIP_TOKENS = new Set([
+  "--background-mode", "--density", "--contrast", "--intensity", "--edges",
+  "--pattern-style", "--pattern-one", "--pattern-two",
+]);
+
+export function themeTokens(name: ThemeName): Array<{ key: string; value: string; color: boolean }> {
+  const out: Array<{ key: string; value: string; color: boolean }> = [];
+  walkTokens(themeBlob(name).theme, (key, value) => {
+    if (!value || SKIP_TOKENS.has(key) || key.startsWith("--opacity-")) return;
+    out.push({ key, value, color: isColor(value) });
+  });
+  return out;
+}
+
+const SURFACE_TOKENS = [
+  "--frame-bg", "--frame-bg-subtle", "--card-bg", "--card-bg-elevated",
+  "--card-bg-hover", "--active-tab-bg", "--sidebar-active-bg", "--sidebar-hover-bg",
+  "--menu", "--surface",
+];
+
+/** Apply every customization knob to the document. Idempotent: always starts from the theme. */
+export function applyDesign(s: DesignSettings): void {
+  const root = document.documentElement;
+  applyTheme(s.theme);
+
+  // Keep a solid backdrop behind translucent surfaces.
+  const solidFrame = root.style.getPropertyValue("--frame-bg").trim() || "#0f2324";
+  root.style.backgroundColor = solidFrame;
+
+  if (s.saturation !== 1) {
+    themeTokens(s.theme).forEach(({ key, value }) => {
+      if (isColor(value)) root.style.setProperty(key, saturate(value, s.saturation));
+    });
+  }
+
+  if (s.opacity < 1) {
+    SURFACE_TOKENS.forEach((key) => {
+      const v = root.style.getPropertyValue(key).trim();
+      if (v) root.style.setProperty(key, `color-mix(in srgb, ${v} ${Math.round(s.opacity * 100)}%, transparent)`);
+    });
+  }
+
+  // Explicit per-token edits win over the derived values above.
+  Object.entries(s.tokens).forEach(([key, value]) => {
+    if (key.startsWith("--") && value) root.style.setProperty(key, value);
+  });
+
+  if (s.accent) {
+    root.style.setProperty("--function", s.accent);
+    root.style.setProperty("--accent-sage", s.accent);
+    root.style.setProperty("--accent-soft", `color-mix(in srgb, ${s.accent} 20%, transparent)`);
+    root.style.setProperty("--border-color", `color-mix(in srgb, ${s.accent} 24%, transparent)`);
+    root.style.setProperty("--border-subtle", `color-mix(in srgb, ${s.accent} 12%, transparent)`);
+  }
+
+  root.style.setProperty("--card-radius", `${s.radius}px`);
+  root.style.setProperty("--tile-radius", `${Math.max(2, Math.round(s.radius * 0.75))}px`);
+  root.style.setProperty("--control-radius", `${Math.max(2, Math.round(s.radius * 0.5))}px`);
+
+  const font = FONT_PRESETS[s.font] || FONT_PRESETS.borders;
+  root.style.setProperty("--header-font", font.header);
+  root.style.setProperty("--body-font", font.body);
+  root.style.setProperty("--code-font", font.code);
+
+  const bg = s.background === "custom"
+    ? { image: s.customBackground.trim() ? `url("${s.customBackground.trim().replace(/"/g, "")}")` : "none", size: "cover" }
+    : (BG_PRESETS[s.background] || BG_PRESETS.none);
+  root.style.setProperty("--bg-image", bg.image);
+  root.style.setProperty("--bg-size", bg.size);
+
+  const app = document.getElementById("root");
+  if (app) app.style.zoom = String(s.scale);
+}

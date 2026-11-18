@@ -31,6 +31,9 @@ const PATHS: Record<string, string> = {
   keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6" y2="14"></line><line x1="10" y1="10" x2="10" y2="14"></line><line x1="14" y1="10" x2="14" y2="14"></line>',
   chevronDown: '<polyline points="6 9 12 15 18 9"></polyline>',
   chevronUp: '<polyline points="18 15 12 9 6 15"></polyline>',
+  windowMin: '<line x1="5" y1="12" x2="19" y2="12"></line>',
+  windowMax: '<rect x="5" y="5" width="14" height="14" rx="1"></rect>',
+  windowRestore: '<rect x="4" y="8" width="11" height="11" rx="1"></rect><path d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3"></path>',
 };
 
 export type IconName = keyof typeof PATHS | string;

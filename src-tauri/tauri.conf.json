@@ -15,7 +15,11 @@
         "title": "Topos",
         "width": 1280,
         "height": 800,
-        "resizable": true
+        "minWidth": 800,
+        "minHeight": 520,
+        "resizable": true,
+        "decorations": false,
+        "transparent": false
       }
     ],
     "security": {

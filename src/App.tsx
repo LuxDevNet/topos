@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import Icon from "./Icon";
-import { REG, THEME_ORDER, applyTheme, surfaceOverride, urlFor, labelFor } from "./lib/design";
+import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
+import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import DesignView from "./DesignView";
 import {
   NewTabView, PageHead, MemoryView, SettingsView, ExtensionsView,
   SideHistoryView, SideBookmarksView, SideDownloadsView,
@@ -13,13 +16,10 @@ import Code from "./modules/Code";
 import Agent from "./modules/Agent";
 import "./App.css";
 
-const SCALES = [1, 1.125, 1.25, 1.5];
-const SCALE_CLASSES = ["", "scale-112", "scale-125", "scale-150"];
-
 type PalItem = { label: string; source: string; key?: string; action: () => void };
 
 export default function App() {
-  const [themeIdx, setThemeIdx] = useState(0);
+  const [design, setDesign] = useState<DesignSettings>(() => loadDesign());
   const [tabs, setTabs] = useState<string[]>(["browser.viewport", "workspace.notes", "workspace.canvas", "service.agent_host"]);
   const [activeTab, setActiveTab] = useState("browser.viewport");
   const [sidePanel, setSidePanel] = useState<string | null>(null);
@@ -27,7 +27,7 @@ export default function App() {
   const [history, setHistory] = useState<string[]>(["browser.viewport"]);
   const [histIdx, setHistIdx] = useState(0);
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
-  const [a11y, setA11y] = useState({ hc: false, motion: false, scale: 0 });
+  const [a11y, setA11y] = useState({ hc: false, motion: false });
   const [bottombarPinned, setBottombarPinned] = useState(false);
   const [bottombarCollapsed, setBottombarCollapsed] = useState(false);
   const [omnibox, setOmnibox] = useState(urlFor("browser.viewport"));
@@ -55,19 +55,19 @@ export default function App() {
 
   function announce(msg: string) { setLive(msg); }
 
-  // Theme (deeper teal -> deep -> rose) drives every `--` token on :root.
+  // The design registry drives every `--` token on :root, plus fonts, radius,
+  // scale and frame background. Persist on every change.
   useEffect(() => {
-    applyTheme(THEME_ORDER[themeIdx]);
+    applyDesign(design);
     surfaceOverride(activeTab);
-  }, [themeIdx, activeTab]);
+    saveDesign(design);
+  }, [design, activeTab]);
 
   // Accessibility body state.
   useEffect(() => {
     const b = document.body;
     b.classList.toggle("hc", a11y.hc);
     b.classList.toggle("reduce", a11y.motion);
-    SCALE_CLASSES.forEach((c) => { if (c) b.classList.remove(c); });
-    if (SCALE_CLASSES[a11y.scale]) b.classList.add(SCALE_CLASSES[a11y.scale]);
   }, [a11y]);
 
   // Find-in-page live match count.
@@ -199,8 +199,11 @@ export default function App() {
   }
 
   function cycleTheme() {
-    setThemeIdx((i) => (i + 1) % THEME_ORDER.length);
-    announce("Theme " + THEME_ORDER[(themeIdx + 1) % THEME_ORDER.length]);
+    setDesign((d) => {
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(d.theme) + 1) % THEME_ORDER.length];
+      announce("Theme " + next);
+      return { ...d, theme: next };
+    });
   }
 
   function focusOmni() { omniboxRef.current?.focus(); omniboxRef.current?.select(); }
@@ -216,7 +219,52 @@ export default function App() {
   function toggleContrast() { setA11y((a) => ({ ...a, hc: !a.hc })); }
   function toggleMotion() { setA11y((a) => ({ ...a, motion: !a.motion })); }
   function updateScale(delta: number) {
-    setA11y((a) => ({ ...a, scale: Math.max(0, Math.min(SCALES.length - 1, a.scale + delta)) }));
+    setDesign((d) => ({ ...d, scale: Math.round(Math.max(0.8, Math.min(1.5, d.scale + delta * 0.125)) * 1000) / 1000 }));
+  }
+
+  // Embedded Windows window management (native OS decorations are disabled).
+  // The titlebar is the drag region; interactive chrome opts out via data-no-drag.
+  // The safe wrapper keeps the app usable in a plain browser preview (no Tauri internals).
+  const win = useMemo(() => {
+    const noop = () => Promise.resolve();
+    try {
+      const w = getCurrentWindow();
+      return {
+        minimize: () => w.minimize(),
+        toggleMaximize: () => w.toggleMaximize(),
+        close: () => w.close(),
+        startDragging: () => w.startDragging(),
+        isMaximized: () => w.isMaximized(),
+        onResized: (cb: () => void) => { const u = w.onResized(cb); return typeof u === "function" ? u : () => {}; },
+      };
+    } catch {
+      return {
+        minimize: noop, toggleMaximize: noop, close: noop, startDragging: noop,
+        isMaximized: () => Promise.resolve(false),
+        onResized: (_cb: () => void) => () => {},
+      };
+    }
+  }, []);
+  const [maximized, setMaximized] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const sync = () => { win.isMaximized().then((v) => { if (alive) setMaximized(v); }).catch(() => {}); };
+    sync();
+    const unsub = win.onResized(sync);
+    return () => { alive = false; unsub(); };
+  }, [win]);
+  function winAction(action: "minimize" | "maximize" | "close") {
+    if (action === "minimize") win.minimize().catch(() => {});
+    else if (action === "close") win.close().catch(() => {});
+    else win.toggleMaximize().catch(() => {});
+  }
+  function titlebarDrag(e: ReactPointerEvent<HTMLElement>) {
+    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
+    if (e.button === 0 && !maximized) win.startDragging().catch(() => {});
+  }
+  function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
+    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
+    win.toggleMaximize().catch(() => {});
   }
 
   function runCommand(id: string) {
@@ -295,6 +343,7 @@ export default function App() {
     if (c && e.shiftKey && k === "h") { e.preventDefault(); toggleContrast(); return; }
     if (c && e.shiftKey && k === "m") { e.preventDefault(); toggleMotion(); return; }
     if (c && e.shiftKey && k === "a") { e.preventDefault(); openSurface("service.policy"); return; }
+    if (c && e.shiftKey && k === "d") { e.preventDefault(); openSurface("service.design"); return; }
     if (c && e.shiftKey && k === "b") { e.preventDefault(); toggleSidebar(); return; }
     if (c && /^[1-9]$/.test(e.key)) {
       const hit = Object.keys(REG.surfaces).find((id) => REG.surfaces[id].key === "Ctrl+" + e.key);
@@ -363,6 +412,8 @@ export default function App() {
         return <div className="page"><PageHead id={activeTab} /><MemoryView /></div>;
       case "service.policy":
         return <div className="page"><PageHead id={activeTab} /><SettingsView ethosMode={ethosMode} setEthosMode={setEthosMode} /></div>;
+      case "service.design":
+        return <div className="page"><PageHead id={activeTab} /><DesignView settings={design} onChange={setDesign} onReset={() => setDesign({ ...DEFAULT_DESIGN, tokens: {} })} /></div>;
       case "registry.tools":
         return <div className="page"><PageHead id={activeTab} /><ExtensionsView regTab={regTab} setRegTab={setRegTab} /></div>;
       default:
@@ -384,14 +435,14 @@ export default function App() {
   });
   const bbTools = Object.entries(REG.tools).filter(([, t]) => t.default && (!bbFilter || t.label.toLowerCase().includes(bbFilter.toLowerCase())));
 
-  const pct = Math.round(SCALES[a11y.scale] * 100);
+  const pct = Math.round(design.scale * 100);
   const starOn = !!bookmarked[activeTab];
 
   return (
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
       <div className="app-frame" id="shell">
-        <header className="titlebar">
+        <header className="titlebar" data-drag="true" onPointerDown={titlebarDrag} onDoubleClick={titlebarDoubleClick}>
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
@@ -402,7 +453,7 @@ export default function App() {
               const s = REG.surfaces[id];
               if (!s) return null;
               return (
-                <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0}
+                <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0} data-no-drag
                   aria-selected={id === activeTab && !externalUrl} onClick={() => navigate(id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
                   <Icon name={s.icon} />
@@ -413,10 +464,16 @@ export default function App() {
               );
             })}
           </nav>
-          <div className="titlebar-window-controls">
+          <div className="titlebar-window-controls" data-no-drag>
+            <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="palette" /></button>
             <button className="icon-btn" onClick={cycleTheme} aria-label="Cycle theme" title="Cycle theme (Ctrl+Shift+E)"><Icon name="theme" /></button>
             <button className="aa" onClick={() => setA11yOpen((o) => !o)} aria-expanded={a11yOpen} aria-controls="a11yBar" title="Accessibility">AA</button>
             <button className="icon-btn" onClick={() => pinBottombar()} aria-label="Pin or release bottom bar" aria-pressed={bottombarPinned} title="Pin or release bottom bar (Ctrl+B)"><Icon name="menu" /></button>
+          </div>
+          <div className="win-controls" data-no-drag role="group" aria-label="Window controls">
+            <button className="win-btn" onClick={() => winAction("minimize")} aria-label="Minimize window" title="Minimize"><Icon name="windowMin" /></button>
+            <button className="win-btn" onClick={() => winAction("maximize")} aria-label={maximized ? "Restore window" : "Maximize window"} title={maximized ? "Restore" : "Maximize"}><Icon name={maximized ? "windowRestore" : "windowMax"} /></button>
+            <button className="win-btn close" onClick={() => winAction("close")} aria-label="Close window" title="Close"><Icon name="close" /></button>
           </div>
         </header>
 

@@ -59,6 +59,7 @@ const SLUGS: Record<string, string> = {
   "service.agent_host": "agent",
   "service.memory": "memory",
   "service.policy": "settings",
+  "service.design": "design",
   "registry.tools": "extensions",
 };
 
@@ -80,6 +81,10 @@ export function walkTokens(obj: unknown, fn: (key: string, value: string) => voi
       fn(key, value);
     }
   }
+}
+
+export function themeBlob(name: ThemeName): any {
+  return blobs[name];
 }
 
 export function applyTheme(name: ThemeName): void {
