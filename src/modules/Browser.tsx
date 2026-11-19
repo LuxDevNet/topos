@@ -24,7 +24,7 @@ export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
         <button onClick={go}>Go</button>
         <button onClick={() => openUrl(frameUrl).catch(() => {})}>Open externally</button>
       </div>
-      <iframe src={frameUrl} title="browser" className="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
+      <iframe src={frameUrl} title="browser" className="frame" sandbox="allow-scripts allow-same-origin allow-forms" />
       <div className="hintbar">Some sites block embedding; use "Open externally" for those.</div>
     </div>
   );

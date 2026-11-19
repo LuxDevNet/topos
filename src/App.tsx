@@ -399,7 +399,7 @@ export default function App() {
           </div>
         );
       case "browser.search":
-        return <div className="page"><PageHead id={activeTab} /><Search key={"search-" + searchQuery} initialQuery={searchQuery} /></div>;
+        return <div className="page"><PageHead id={activeTab} /><Search key={"search-" + searchQuery} initialQuery={searchQuery} onOpenUrl={openExternal} /></div>;
       case "workspace.notes":
         return <div className="page"><PageHead id={activeTab} /><Notes /></div>;
       case "workspace.canvas":

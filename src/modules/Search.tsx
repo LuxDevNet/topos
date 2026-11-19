@@ -10,7 +10,7 @@ const INSTANCES = [
   "https://search.inetol.net",
 ];
 
-export default function Search({ initialQuery }: { initialQuery?: string } = {}) {
+export default function Search({ initialQuery, onOpenUrl }: { initialQuery?: string; onOpenUrl?: (url: string) => void } = {}) {
   const [q, setQ] = useState(initialQuery || "");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -57,7 +57,7 @@ export default function Search({ initialQuery }: { initialQuery?: string } = {})
           <div className="result" key={i}>
             <div className="result-head">
               <span className="rank">{i + 1}</span>
-              <a href={r.url} target="_blank" rel="noreferrer">{r.title || r.url}</a>
+              <a href={r.url} onClick={(e) => { e.preventDefault(); onOpenUrl ? onOpenUrl(r.url) : (window.location.href = r.url); }}>{r.title || r.url}</a>
               <span className="engine">{r.engine}</span>
             </div>
             <div className="snippet">{r.content}</div>

@@ -242,6 +242,7 @@ export function applyDesign(s: DesignSettings): void {
   root.style.setProperty("--bg-image", bg.image);
   root.style.setProperty("--bg-size", bg.size);
 
-  const app = document.getElementById("root");
-  if (app) app.style.zoom = String(s.scale);
+  // Scale the whole frame, not just #root: inverse-size in CSS so the frame
+  // still fills the window exactly at any scale (no gaps, no overflow).
+  root.style.setProperty("--ui-scale", String(s.scale));
 }

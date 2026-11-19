@@ -17,7 +17,7 @@
   --spring-pad-rest:8px;
   --spring-pad-open:13px;
   --card-radius:12px;--tile-radius:9px;--control-radius:6px;--duration:140ms;
-  --bg-image:none;--bg-size:auto;
+  --bg-image:none;--bg-size:auto;--ui-scale:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -35,7 +35,11 @@ label{color:var(--text-muted);font-size:11px;display:flex;flex-direction:column;
 .skip:focus{top:8px}
 
 /* Obsidian Border frame */
-.app-frame{display:flex;flex-direction:column;width:100vw;height:100vh;padding:0 8px 8px 0;background-color:var(--frame-bg);background-image:var(--bg-image);background-size:var(--bg-size);background-repeat:repeat}
+/* Inverse-size then zoom: the frame always fills the window at any UI scale. */
+.app-frame{display:flex;flex-direction:column;
+  width:calc(100vw / var(--ui-scale));height:calc(100vh / var(--ui-scale));
+  zoom:var(--ui-scale);
+  padding:0 8px 8px 0;background-color:var(--frame-bg);background-image:var(--bg-image);background-size:var(--bg-size);background-repeat:repeat}
 .titlebar{display:flex;align-items:center;gap:8px;height:40px;flex:0 0 40px;padding:4px 6px 4px 8px}
 .titlebar-left-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .title-brand{font:400 21px/1 var(--brand-font);letter-spacing:.01em;color:var(--function);border:0;background:transparent;padding:0 8px 0 2px;min-height:auto;transition:transform var(--spring-duration) var(--spring-ease)}
