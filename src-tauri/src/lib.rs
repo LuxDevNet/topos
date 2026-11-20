@@ -42,12 +42,14 @@ struct SearxJsonResult {
     engine: Option<String>,
 }
 
-/// Search the internet. Tries the configured SearXNG instance first (JSON API,
-/// then HTML scrape), then falls back to DuckDuckGo HTML and Bing HTML. The
-/// `engine` field on each result identifies which provider produced it.
+/// Search the internet. The chosen provider (Google by default) is tried first;
+/// the remaining providers are used as ordered fallbacks so a blocked or
+/// rate-limited engine never leaves the user with no results. The `engine`
+/// field on each result identifies which provider actually answered.
 #[tauri::command]
-async fn web_search(query: String, instance: String, limit: Option<usize>) -> Result<Vec<SearchResult>, String> {
+async fn web_search(query: String, instance: String, provider: Option<String>, limit: Option<usize>) -> Result<Vec<SearchResult>, String> {
     let limit = limit.unwrap_or(20).min(50);
+    let provider = provider.unwrap_or_else(|| "google".into()).trim().to_lowercase();
     let client = reqwest::Client::builder()
         .user_agent(BROWSER_UA)
         .timeout(std::time::Duration::from_secs(12))
@@ -55,9 +57,128 @@ async fn web_search(query: String, instance: String, limit: Option<usize>) -> Re
         .build()
         .map_err(|e| e.to_string())?;
 
-    // 1) Configured SearXNG instance — JSON API first.
+    let order: Vec<&str> = match provider.as_str() {
+        "duckduckgo" | "ddg" => vec!["ddg", "google", "bing", "searxng"],
+        "bing" => vec!["bing", "google", "ddg", "searxng"],
+        "searxng" | "searx" => vec!["searxng", "google", "ddg", "bing"],
+        // "google" and "auto" both start with Google.
+        _ => vec!["google", "ddg", "bing", "searxng"],
+    };
+
+    for name in &order {
+        let out = match *name {
+            "google" => search_google(&client, &query, limit).await,
+            "ddg" => search_ddg(&client, &query, limit).await,
+            "bing" => search_bing(&client, &query, limit).await,
+            "searxng" => search_searx(&client, &query, &instance, limit).await,
+            _ => None,
+        };
+        if let Some(out) = out {
+            if !out.is_empty() { return Ok(out); }
+        }
+    }
+
+    Err(format!("no search provider returned results (tried {} in order)", order.join(", ")))
+}
+
+/// Google web results. Uses the `udm=14` web-only filter (no AI overview) and a
+/// desktop UA. Google sometimes returns a consent/JS shell with no <h3>; in
+/// that case we return None so the fallback chain continues.
+async fn search_google(client: &reqwest::Client, query: &str, limit: usize) -> Option<Vec<SearchResult>> {
+    let url = format!("https://www.google.com/search?q={}&udm=14&num={}&hl=en", urlencode(query), limit.max(10));
+    let resp = client.get(&url)
+        .header("Accept-Language", "en-US,en;q=0.9")
+        .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+        .send().await.ok()?;
+    if !resp.status().is_success() { return None; }
+    let html = resp.text().await.ok()?;
+    let doc = Html::parse_document(&html);
+
+    let h3_sel = Selector::parse("h3").ok()?;
+    let snippet_sel = Selector::parse("div.VwiC3b, span.aCOpRe, div.IsZvec, div.TryZSa, div.yDYNvb").ok();
+    let snippets: Vec<String> = snippet_sel
+        .map(|s| doc.select(&s)
+            .map(|e| e.text().collect::<String>().trim().to_string())
+            .filter(|t| !t.is_empty())
+            .collect())
+        .unwrap_or_default();
+
+    let mut out = Vec::new();
+    for (i, h3) in doc.select(&h3_sel).enumerate() {
+        let title = h3.text().collect::<String>().trim().to_string();
+        if title.is_empty() { continue; }
+
+        // Walk up to the enclosing anchor and decode Google's /url?q= redirect.
+        let mut href = String::new();
+        let mut node = h3.parent();
+        while let Some(n) = node {
+            if let Some(el) = n.value().as_element() {
+                if let Some(h) = el.attr("href") {
+                    if h.starts_with("/url?") || h.starts_with("http") {
+                        href = h.to_string();
+                        break;
+                    }
+                }
+            }
+            node = n.parent();
+        }
+        let url = decode_google_url(&href);
+        if url.is_empty() { continue; }
+
+        let mut content = snippets.get(i).cloned().unwrap_or_default();
+        if content.is_empty() {
+            if let Some(container) = h3.parent().and_then(|n| n.parent()).and_then(scraper::ElementRef::wrap) {
+                content = container.text().collect::<String>().trim().to_string();
+                if let Some(pos) = content.find(&title) {
+                    content.replace_range(pos..pos + title.len(), "");
+                }
+                content = content.trim().to_string();
+            }
+        }
+        out.push(SearchResult { title, url, content, engine: "google".into() });
+        if out.len() >= limit { break; }
+    }
+
+    if out.is_empty() { None } else { Some(out) }
+}
+
+/// Extract the destination from Google's /url?q=<encoded> links, or pass
+/// through a direct http(s) href.
+fn decode_google_url(href: &str) -> String {
+    if href.is_empty() { return String::new(); }
+    let is_direct = href.starts_with("http");
+    let full = if is_direct { href.to_string() } else { format!("https://www.google.com{}", href) };
+    let Ok(parsed) = reqwest::Url::parse(&full) else { return String::new() };
+    if !is_direct {
+        if let Some((_, value)) = parsed.query_pairs().find(|(k, _)| k == "q" || k == "url") {
+            let value = value.into_owned();
+            if value.starts_with("http") { return value; }
+        }
+        return String::new();
+    }
+    if !full.contains("google.com/url") { return full; }
+    String::new()
+}
+
+async fn search_ddg(client: &reqwest::Client, query: &str, limit: usize) -> Option<Vec<SearchResult>> {
+    let url = format!("https://html.duckduckgo.com/html/?q={}", urlencode(query));
+    let html = client.get(&url).send().await.ok()?.text().await.ok()?;
+    let out = parse_ddg_html(&html, limit);
+    if out.is_empty() { None } else { Some(out) }
+}
+
+async fn search_bing(client: &reqwest::Client, query: &str, limit: usize) -> Option<Vec<SearchResult>> {
+    let url = format!("https://www.bing.com/search?q={}", urlencode(query));
+    let html = client.get(&url).send().await.ok()?.text().await.ok()?;
+    let out = parse_bing_html(&html, limit);
+    if out.is_empty() { None } else { Some(out) }
+}
+
+async fn search_searx(client: &reqwest::Client, query: &str, instance: &str, limit: usize) -> Option<Vec<SearchResult>> {
     let base = instance.trim_end_matches('/');
-    let json_url = format!("{}/search?q={}&format=json", base, urlencode(&query));
+
+    // JSON API first.
+    let json_url = format!("{}/search?q={}&format=json", base, urlencode(query));
     if let Ok(resp) = client.get(&json_url).send().await {
         if resp.status().is_success() {
             if let Some(ct) = resp.headers().get("content-type").and_then(|v| v.to_str().ok()) {
@@ -69,41 +190,22 @@ async fn web_search(query: String, instance: String, limit: Option<usize>) -> Re
                             content: r.content.unwrap_or_default(),
                             engine: r.engine.unwrap_or_else(|| "searxng".into()),
                         }).collect();
-                        if !out.is_empty() { return Ok(out); }
+                        if !out.is_empty() { return Some(out); }
                     }
                 }
             }
         }
     }
 
-    // 2) SearXNG HTML scrape (many public instances disable JSON).
-    let searx_url = format!("{}/search?q={}", base, urlencode(&query));
+    // HTML scrape (many public instances disable JSON).
+    let searx_url = format!("{}/search?q={}", base, urlencode(query));
     if let Ok(resp) = client.get(&searx_url).send().await {
         if let Ok(html) = resp.text().await {
             let out = parse_searx_html(&html, limit);
-            if !out.is_empty() { return Ok(out); }
+            if !out.is_empty() { return Some(out); }
         }
     }
-
-    // 3) DuckDuckGo HTML endpoint.
-    let ddg_url = format!("https://html.duckduckgo.com/html/?q={}", urlencode(&query));
-    if let Ok(resp) = client.get(&ddg_url).send().await {
-        if let Ok(html) = resp.text().await {
-            let out = parse_ddg_html(&html, limit);
-            if !out.is_empty() { return Ok(out); }
-        }
-    }
-
-    // 4) Bing HTML — captcha-resistant backstop with no API key.
-    let bing_url = format!("https://www.bing.com/search?q={}", urlencode(&query));
-    if let Ok(resp) = client.get(&bing_url).send().await {
-        if let Ok(html) = resp.text().await {
-            let out = parse_bing_html(&html, limit);
-            if !out.is_empty() { return Ok(out); }
-        }
-    }
-
-    Err("no search provider returned results (SearXNG, DuckDuckGo, and Bing were all unavailable or blocked)".into())
+    None
 }
 
 fn parse_searx_html(html: &str, limit: usize) -> Vec<SearchResult> {
@@ -383,13 +485,16 @@ mod tests {
         assert_eq!(decode_uddg("//duckduckgo.com/l/?uddg=https%3A%2F%2Fa.b%2Fx%3Fy%3D1&rut=z"), "https://a.b/x?y=1");
         assert_eq!(decode_bing_url("https://www.bing.com/ck/a?u=a1aHR0cHM6Ly9leGFtcGxlLmNvbS8&ntb=1"), "https://example.com/");
         assert_eq!(percent_decode("a%20b%2Bc"), "a b+c");
+        assert_eq!(decode_google_url("/url?q=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1&sa=U"), "https://example.com/a?b=1");
+        assert_eq!(decode_google_url("https://example.com/direct"), "https://example.com/direct");
+        assert_eq!(decode_google_url(""), "");
     }
 
     /// Live end-to-end verification. Run with: cargo test live_search -- --ignored --nocapture
     #[tokio::test]
     #[ignore]
     async fn live_search() {
-        let out = web_search("rust programming language".into(), "https://searx.be".into(), Some(5)).await.unwrap();
+        let out = web_search("rust programming language".into(), "https://searx.be".into(), Some("google".into()), Some(5)).await.unwrap();
         assert!(!out.is_empty(), "search returned no results");
         for r in &out { println!("[{}] {} -> {}", r.engine, r.title, r.url); }
     }

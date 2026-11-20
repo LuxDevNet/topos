@@ -13,11 +13,12 @@ export interface DesignSettings {
   customBackground: string;
   accent: string;     // hex override for --function, empty = theme value
   tokens: Record<string, string>; // explicit per-token overrides
+  schema?: number;    // settings-format version, used for migrations
 }
 
 export const DEFAULT_DESIGN: DesignSettings = {
   theme: THEME_ORDER[0],
-  saturation: 1,
+  saturation: 0.85,
   opacity: 1,
   radius: 12,
   scale: 1,
@@ -26,6 +27,7 @@ export const DEFAULT_DESIGN: DesignSettings = {
   customBackground: "",
   accent: "",
   tokens: {},
+  schema: 2,
 };
 
 const STORAGE_KEY = "topos.design";
@@ -35,12 +37,26 @@ export function loadDesign(): DesignSettings {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_DESIGN, tokens: {} };
     const parsed = JSON.parse(raw) as Partial<DesignSettings>;
-    return {
+    const migrated = parsed.schema !== 2;
+    // v1 allowed saturation up to 2.0 (neon). Scale old values into the new
+    // calmer 0..1.5 range so a saved 1.0 becomes 0.75, and a cranked 2.0
+    // becomes the new max 1.5 instead of staying blinding.
+    const oldSat = Number(parsed.saturation ?? DEFAULT_DESIGN.saturation);
+    const saturation = migrated ? oldSat * 0.75 : oldSat;
+    const next: DesignSettings = {
       ...DEFAULT_DESIGN,
       ...parsed,
       theme: THEME_ORDER.includes(parsed.theme as ThemeName) ? parsed.theme as ThemeName : DEFAULT_DESIGN.theme,
+      // Clamp persisted knobs so experimental values can't stay neon or break
+      // the frame after a default change.
+      saturation: Math.min(1.5, Math.max(0, saturation)),
+      opacity: Math.min(1, Math.max(0.35, Number(parsed.opacity ?? DEFAULT_DESIGN.opacity))),
+      scale: Math.min(1.5, Math.max(0.8, Number(parsed.scale ?? DEFAULT_DESIGN.scale))),
       tokens: { ...(parsed.tokens || {}) },
+      schema: 2,
     };
+    if (migrated) saveDesign(next);
+    return next;
   } catch {
     return { ...DEFAULT_DESIGN, tokens: {} };
   }

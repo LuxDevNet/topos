@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SearchResult } from "../lib/types";
 import { kvGet, kvSet } from "../lib/storage";
-import { webSearch } from "../lib/tools";
+import { webSearch, searchProvider, setSearchProvider, type SearchProvider } from "../lib/tools";
 
 const INSTANCES = [
   "https://searx.be",
@@ -16,6 +16,7 @@ export default function Search({ initialQuery, onOpenUrl }: { initialQuery?: str
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const [instance, setInstance] = useState(() => kvGet<string>("searx.instance", INSTANCES[0]));
+  const [provider, setProvider] = useState<SearchProvider>(() => searchProvider());
 
   useEffect(() => { kvSet("searx.instance", instance); }, [instance]);
 
@@ -26,7 +27,7 @@ export default function Search({ initialQuery, onOpenUrl }: { initialQuery?: str
     try {
       const r = await webSearch(q, 20);
       setResults(r);
-      if (!r.length) setErr("No results from any provider. Check your connection or try a different SearXNG instance.");
+      if (!r.length) setErr("No results from any provider. Check your connection or try a different search provider.");
     } catch (e: any) {
       setErr(e?.message || "search failed");
       setResults([]);
@@ -45,11 +46,23 @@ export default function Search({ initialQuery, onOpenUrl }: { initialQuery?: str
         <button type="submit" disabled={loading}>{loading ? "Searching..." : "Search"}</button>
       </form>
       <div className="bar subbar">
-        <label>SearXNG</label>
-        <select value={instance} onChange={(e) => setInstance(e.target.value)}>
-          {[...new Set([instance, ...INSTANCES])].map((u) => <option key={u} value={u}>{u}</option>)}
+        <label>Provider</label>
+        <select value={provider} onChange={(e) => { const p = e.target.value as SearchProvider; setProvider(p); setSearchProvider(p); }}>
+          <option value="google">Google (default)</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="searxng">SearXNG</option>
+          <option value="auto">Auto — try all</option>
         </select>
-        <span className="hint">Rust backend: SearXNG → DuckDuckGo → Bing fallback. Badge shows the provider that answered.</span>
+        {provider === "searxng" && (
+          <>
+            <label>Instance</label>
+            <select value={instance} onChange={(e) => setInstance(e.target.value)}>
+              {[...new Set([instance, ...INSTANCES])].map((u) => <option key={u} value={u}>{u}</option>)}
+            </select>
+          </>
+        )}
+        <span className="hint">The chosen provider is tried first, then the others as fallbacks. Badge shows who answered.</span>
       </div>
       {err && <div className="err">{err}</div>}
       <div className="results">

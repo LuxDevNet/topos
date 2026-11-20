@@ -71,7 +71,7 @@ export default function DesignView({ settings, onChange, onReset }: {
           <div className="design-title"><span className="cap">02 · Mood</span><span className="mut">signature motion preserved</span></div>
           <label className="slider-row">
             <span>Saturation <b>{Math.round(settings.saturation * 100)}%</b></span>
-            <input type="range" min="0" max="2" step="0.05" value={settings.saturation}
+            <input type="range" min="0" max="1.5" step="0.05" value={settings.saturation}
               onChange={(e) => set({ saturation: Number(e.target.value) })} />
           </label>
           <label className="slider-row">

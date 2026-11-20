@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
 
 export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
-  const start = initialUrl || "https://duckduckgo.com";
+  const start = initialUrl || "https://www.google.com";
   const [input, setInput] = useState(start);
   const [frameUrl, setFrameUrl] = useState(start);
 
@@ -10,6 +11,26 @@ export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
     let u = input.trim();
     if (!/^https?:\/\//i.test(u)) u = "https://" + u;
     setFrameUrl(u);
+  }
+
+  // The in-page view is an iframe, so sites that send X-Frame-Options or
+  // frame-ancestors 'none' legitimately refuse to render in it. A pop-out
+  // WebviewWindow has its own WebView and is not subject to those rules.
+  function openInWindow() {
+    try {
+      new WebviewWindow(`web_${Date.now()}`, {
+        url: frameUrl,
+        title: "Topos — Web",
+        width: 1120,
+        height: 760,
+        minWidth: 480,
+        minHeight: 360,
+        resizable: true,
+        decorations: true,
+      });
+    } catch {
+      void openUrl(frameUrl).catch(() => {});
+    }
   }
 
   return (
@@ -22,10 +43,11 @@ export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
           placeholder="enter a url..."
         />
         <button onClick={go}>Go</button>
-        <button onClick={() => openUrl(frameUrl).catch(() => {})}>Open externally</button>
+        <button onClick={openInWindow}>Open in new window</button>
+        <button onClick={() => openUrl(frameUrl).catch(() => {})}>System browser</button>
       </div>
       <iframe src={frameUrl} title="browser" className="frame" sandbox="allow-scripts allow-same-origin allow-forms" />
-      <div className="hintbar">Some sites block embedding; use "Open externally" for those.</div>
+      <div className="hintbar">This view is embedded, so some sites block it. Use “Open in new window” for a full Topos WebView.</div>
     </div>
   );
 }

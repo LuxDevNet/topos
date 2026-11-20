@@ -17,9 +17,20 @@ export interface Schedule {
 }
 
 const DEFAULT_INSTANCE = "https://searx.be";
+export const SEARCH_PROVIDERS = ["google", "duckduckgo", "bing", "searxng", "auto"] as const;
+export type SearchProvider = typeof SEARCH_PROVIDERS[number];
 
 export function searxInstance(): string {
   return kvGet<string>("searx.instance", DEFAULT_INSTANCE);
+}
+
+export function searchProvider(): SearchProvider {
+  const p = kvGet<string>("search.provider", "google");
+  return (SEARCH_PROVIDERS as readonly string[]).includes(p) ? p as SearchProvider : "google";
+}
+
+export function setSearchProvider(p: SearchProvider): void {
+  kvSet("search.provider", p);
 }
 
 export async function webSearch(query: string, limit = 10): Promise<SearchResult[]> {
@@ -27,6 +38,7 @@ export async function webSearch(query: string, limit = 10): Promise<SearchResult
     return await invoke<SearchResult[]>("web_search", {
       query,
       instance: searxInstance(),
+      provider: searchProvider(),
       limit,
     });
   } catch (e) {
@@ -38,7 +50,7 @@ export function createTools(ctx: ToolContext): ToolDef[] {
   return [
     {
       name: "web_search",
-      description: "Search the internet via SearXNG. Returns titles, urls, snippets.",
+      description: "Search the internet (Google by default, with DuckDuckGo/Bing/SearXNG fallbacks). Returns titles, urls, snippets.",
       parameters: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" } }, required: ["query"] },
       enabled: true,
       run: async (a) => {

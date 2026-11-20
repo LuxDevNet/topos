@@ -457,7 +457,7 @@ export default function App() {
                   aria-selected={id === activeTab && !externalUrl} onClick={() => navigate(id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
                   <Icon name={s.icon} />
-                  <span>{s.label}</span>
+                  <span className="tab-label">{s.label}</span>
                   <button className="tab-close" aria-label={"Close " + s.label}
                     onClick={(e) => { e.stopPropagation(); closeTab(id); }}><Icon name="close" /></button>
                 </div>
@@ -465,7 +465,7 @@ export default function App() {
             })}
           </nav>
           <div className="titlebar-window-controls" data-no-drag>
-            <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="palette" /></button>
+            <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="sliders" /></button>
             <button className="icon-btn" onClick={cycleTheme} aria-label="Cycle theme" title="Cycle theme (Ctrl+Shift+E)"><Icon name="theme" /></button>
             <button className="aa" onClick={() => setA11yOpen((o) => !o)} aria-expanded={a11yOpen} aria-controls="a11yBar" title="Accessibility">AA</button>
             <button className="icon-btn" onClick={() => pinBottombar()} aria-label="Pin or release bottom bar" aria-pressed={bottombarPinned} title="Pin or release bottom bar (Ctrl+B)"><Icon name="menu" /></button>
@@ -612,7 +612,7 @@ export default function App() {
                     <span className="cap">Tools</span>
                     {bbTools.map(([id, t]) => (
                       <button key={id} className="bb-item" data-tool={id} onClick={() => { navigate("service.agent_host"); announce("Tool ready: " + t.label); }}>
-                        <span className="glyph"><Icon name="box" /></span><span>{t.label}</span>
+                        <span className="glyph"><Icon name="wrench" /></span><span>{t.label}</span>
                       </button>
                     ))}
                   </div>
