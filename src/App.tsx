@@ -17,7 +17,7 @@ import Canvas from "./modules/Canvas";
 import Notes from "./modules/Notes";
 import Code from "./modules/Code";
 import Agent from "./modules/Agent";
-import { kvGet, kvSet, saveNote } from "./lib/storage";
+import { kvGet, kvSet, listNotes, saveNote } from "./lib/storage";
 import { themeTokens } from "./lib/designCustom";
 import { loadGrants, saveGrants, canUse, type Grant, type GrantMode } from "./lib/ethos";
 import {
@@ -55,6 +55,7 @@ export default function App() {
   const [live, setLive] = useState("");
   const [externalUrl, setExternalUrl] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => kvGet("recent.searches", []));
   const [reloadKey, setReloadKey] = useState(0);
   const [reloading, setReloading] = useState(false);
 
@@ -181,6 +182,19 @@ export default function App() {
 
   function goHome() { navigate("browser.viewport"); }
 
+  function runSearch(query: string) {
+    const q = query.trim();
+    if (!q) return;
+    setSearchQuery(q);
+    setRecentSearches((prev) => {
+      const next = [q, ...prev.filter((item) => item !== q)].slice(0, 6);
+      kvSet("recent.searches", next);
+      return next;
+    });
+    navigate("browser.search");
+    announce("Searching for " + q);
+  }
+
   function closeTab(id: string) {
     if (tabs.length === 1) return;
     const next = tabs.filter((t) => t !== id);
@@ -199,7 +213,14 @@ export default function App() {
     if (!s) return;
     // Search is a full page so the real search module has room to work.
     if (id === "browser.search") { setSearchQuery(""); navigate(id); return; }
-    if (s.placement === "sidepanel") { setSidePanel(id); announce(s.label + " panel opened"); return; }
+    if (s.placement === "sidepanel") {
+      // Only one expanded panel at a time: the left card is a different view,
+      // but it should not compete with a right-side detail panel.
+      setSidebarOpen(false);
+      setSidePanel(id);
+      announce(s.label + " panel opened");
+      return;
+    }
     navigate(id);
   }
 
@@ -416,7 +437,7 @@ export default function App() {
         runCommand(item.payload || ""); break;
       case "browser.copy": void copyText(sel.text); break;
       case "browser.copy-link": if (sel.url) void copyText(sel.url); break;
-      case "browser.search": setSearchQuery(sel.text); navigate("browser.search"); break;
+      case "browser.search": runSearch(sel.text); break;
       case "browser.link-tab": if (sel.url) openExternal(sel.url); break;
       case "browser.link-popout": if (sel.url) openPopout(sel.url); break;
       case "browser.link-system":
@@ -681,7 +702,7 @@ export default function App() {
               recent={history.slice(-4).reverse().filter((id, i, a) => a.indexOf(id) === i && id !== "browser.viewport")}
               onNavigate={openSurface}
               onOpenPalette={togglePalette}
-              onSearch={(q) => { setSearchQuery(q); navigate("browser.search"); }}
+              onSearch={runSearch}
             />
           </div>
         );
@@ -710,14 +731,14 @@ export default function App() {
       default:
         return (
           <div className="page">
-            <NewTabView recent={[]} onNavigate={openSurface} onOpenPalette={togglePalette} onSearch={(q) => { setSearchQuery(q); navigate("browser.search"); }} />
+            <NewTabView recent={[]} onNavigate={openSurface} onOpenPalette={togglePalette} onSearch={runSearch} />
           </div>
         );
     }
   }
 
-  const sidebarGroups: Record<string, Array<[string, any]>> = {};
-  Object.entries(REG.surfaces).forEach(([id, s]) => { (sidebarGroups[s.group] = sidebarGroups[s.group] || []).push([id, s]); });
+  // The expanded left card is a workspace index, not a second copy of the ribbon.
+  const sidebarNotes = listNotes().slice(0, 4);
 
   const bbGroups: Record<string, Array<[string, any]>> = {};
   Object.entries(REG.surfaces).forEach(([id, s]) => {
@@ -725,6 +746,7 @@ export default function App() {
     (bbGroups[s.group] = bbGroups[s.group] || []).push([id, s]);
   });
   const bbTools = Object.entries(REG.tools).filter(([, t]) => t.default && (!bbFilter || t.label.toLowerCase().includes(bbFilter.toLowerCase())));
+  const bbCount = Object.values(bbGroups).reduce((n, items) => n + items.length, 0) + bbTools.length;
 
   const pct = Math.round(design.scale * 100);
   const starOn = !!bookmarked[activeTab];
@@ -788,25 +810,52 @@ export default function App() {
             ))}
           </aside>
 
-          <aside className={"sidebar-card" + (sidebarOpen ? "" : " collapsed")} aria-label="Workspace tree">
+          <aside className={"sidebar-card" + (sidebarOpen ? "" : " collapsed")} aria-label="Workspace index">
             <div className="sidebar-toolbar">
-              <button className="icon-btn" onClick={() => navigate("browser.viewport")} aria-label="Open New Tab" title="New Tab"><Icon name="grid" /></button>
-              <button className="icon-btn" onClick={toggleSidebar} aria-label="Close sidebar card" title="Close sidebar"><Icon name="close" /></button>
+              <span className="cap">Workspace</span>
+              <button className="icon-btn" style={{ marginLeft: "auto" }} onClick={toggleSidebar} aria-label="Close sidebar card" title="Close sidebar"><Icon name="close" /></button>
             </div>
             <div className="sidebar-tree">
-              {Object.entries(sidebarGroups).map(([group, items]) => (
-                <div key={group}>
-                  <div className="tree-section-label">{group}</div>
-                  {items.map(([id, s]) => (
-                    <div key={id} className={"tree-item" + (id === activeTab ? " active" : "")} data-tree={id} role="button" tabIndex={0}
-                      onClick={() => openSurface(id)}
-                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSurface(id); } }}>
-                      <div className="tree-item-left"><Icon name={s.icon} /><span className="tree-item-name">{s.label}</span></div>
-                      <span className="tree-item-badge">{s.key || ""}</span>
-                    </div>
-                  ))}
+              <div className="tree-section-label">Tabs</div>
+              {tabs.map((id) => {
+                const s = REG.surfaces[id];
+                if (!s) return null;
+                return (
+                  <div key={id} className={"tree-item" + (id === activeTab && !externalUrl ? " active" : "")} data-tree={id} role="button" tabIndex={0}
+                    onClick={() => navigate(id)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
+                    <div className="tree-item-left"><Icon name={s.icon} /><span className="tree-item-name">{s.label}</span></div>
+                    <span className="tree-item-badge">{id === activeTab && !externalUrl ? "active" : (s.key || "")}</span>
+                  </div>
+                );
+              })}
+
+              <div className="tree-section-label">Files</div>
+              {sidebarNotes.length ? sidebarNotes.map((n) => (
+                <div key={n.id} className="tree-item" role="button" tabIndex={0}
+                  onClick={() => {
+                    openSurface("workspace.notes");
+                    requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("topos:notes-open", { detail: n.id })));
+                  }}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSurface("workspace.notes"); requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("topos:notes-open", { detail: n.id }))); } }}>
+                  <div className="tree-item-left"><Icon name="filetext" /><span className="tree-item-name">{n.title}</span></div>
+                  <span className="tree-item-badge">note</span>
                 </div>
-              ))}
+              )) : <div className="tree-empty">No notes yet — save a selection to start.</div>}
+
+              <div className="tree-section-label">Threads</div>
+              <div className="tree-item" role="button" tabIndex={0} onClick={() => openSurface("service.agent_host")}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSurface("service.agent_host"); } }}>
+                <div className="tree-item-left"><Icon name="bot" /><span className="tree-item-name">Agent thread</span></div>
+                <span className="tree-item-badge">new</span>
+              </div>
+              {recentSearches.length ? recentSearches.map((q) => (
+                <div key={q} className="tree-item" role="button" tabIndex={0} onClick={() => runSearch(q)}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); runSearch(q); } }}>
+                  <div className="tree-item-left"><Icon name="search" /><span className="tree-item-name">{q}</span></div>
+                  <span className="tree-item-badge">↗</span>
+                </div>
+              )) : <div className="tree-empty">No recent searches.</div>}
             </div>
             <div className="sidebar-footer"><span className="vault-name"><i></i> Topos / workspace</span><span className="cap">v5</span></div>
           </aside>
@@ -840,17 +889,18 @@ export default function App() {
             )}
 
             <div className="bookmarks-bar" role="toolbar" aria-label="Bookmarks">
-              <span className="bm-label">Bookmarks</span>
               {REG.chrome.bookmarks.map((b, i) => (
                 <button key={i} className="bm-chip" title={b.url} onClick={() => {
                   if (/^https?:\/\//i.test(b.url)) openExternal(b.url);
                   else announce("Would open " + b.url);
-                }}><i></i>{b.label}</button>
+                }}><Icon name={b.icon || "bookmark"} />{b.label}</button>
               ))}
               {Object.keys(bookmarked).filter((k) => bookmarked[k]).map((id) => (
-                <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}><i></i>{labelFor(id)}</button>
+                <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}>
+                  <Icon name={REG.surfaces[id]?.icon || "bookmark"} />{labelFor(id)}
+                </button>
               ))}
-              <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}>+</button>
+              <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}><Icon name="plus" /></button>
             </div>
 
             <div className="page-viewport" id="pageViewport" ref={pageViewportRef} tabIndex={-1}>
@@ -875,7 +925,7 @@ export default function App() {
           <div className={"bottombar" + (bottombarPinned ? " pinned" : "") + (bottombarCollapsed ? " collapsed" : "")} aria-label="Bottom tool and status bar" aria-hidden={bottombarCollapsed}>
             <div className="bb-peek">
               <button className="icon-btn" aria-label="Focus address bar" title="Search (Ctrl+/)" onClick={focusOmni}><Icon name="search" /></button>
-              <span className="cap bb-hint">Hover for tools · Ctrl+B pins · Ctrl+L searches</span>
+              <span className="cap bb-hint">Tools · Ctrl+B pins · Ctrl+L searches</span>
               <div className="bb-status">
                 <span id="runStatus">{recording ? "REC " + recording.length : "Ready"}</span>
                 <span>A11Y <b>{a11y.hc ? "AAA" : "AA"} / {pct}%</b></span>
@@ -886,13 +936,21 @@ export default function App() {
               <button className="icon-btn" aria-label="Collapse bottom bar" title="Collapse bottom bar" onClick={() => collapseBottombar(true)}><Icon name="chevronDown" /></button>
             </div>
             <div className="bb-expand">
+              <div className="bb-head">
+                <span className="bb-title"><Icon name="wrench" /> Tools &amp; surfaces <span className="bb-count">{bbCount}</span></span>
+                <div className="bb-head-actions">
+                  <label className="bb-filter"><Icon name="search" /><input aria-label="Filter tools" placeholder="Filter tools" value={bbFilter} onChange={(e) => setBbFilter(e.target.value)} /></label>
+                  <button className="bb-pin" aria-pressed={bottombarPinned} onClick={() => pinBottombar()}>{bottombarPinned ? "Unpin" : "Pin"}</button>
+                  <button className="icon-btn" aria-label="Collapse bottom bar" title="Collapse bottom bar" onClick={() => collapseBottombar(true)}><Icon name="chevronDown" /></button>
+                </div>
+              </div>
               <div className="bb-tools">
                 {Object.entries(bbGroups).map(([group, items]) => (
                   <div className="bb-group" key={group}>
-                    <span className="cap">{group}</span>
+                    <span className="cap" data-count={items.length}>{group}</span>
                     {items.map(([id, s]) => (
                       <button key={id} className={"bb-item" + (id === activeTab || id === sidePanel ? " active" : "")} onClick={() => openSurface(id)}>
-                        <span className="glyph"><Icon name={s.icon} /></span><span>{s.label}</span>
+                        <span className="glyph"><Icon name={s.icon} /></span><span className="bb-label">{s.label}</span>
                         {s.key && <span className="key">{s.key.replace("Ctrl+", "^")}</span>}
                       </button>
                     ))}
@@ -900,16 +958,15 @@ export default function App() {
                 ))}
                 {bbTools.length > 0 && (
                   <div className="bb-group">
-                    <span className="cap">Tools</span>
+                    <span className="cap" data-count={bbTools.length}>Tools</span>
                     {bbTools.map(([id, t]) => (
                       <button key={id} className="bb-item" data-tool={id} onClick={() => { navigate("service.agent_host"); announce("Tool ready: " + t.label); }}>
-                        <span className="glyph"><Icon name="wrench" /></span><span>{t.label}</span>
+                        <span className="glyph"><Icon name="wrench" /></span><span className="bb-label">{t.label}</span>
                       </button>
                     ))}
                   </div>
                 )}
               </div>
-              <div className="bb-filter"><input aria-label="Filter tools" placeholder="Filter tools" value={bbFilter} onChange={(e) => setBbFilter(e.target.value)} /></div>
             </div>
           </div>
           {bottombarCollapsed && (

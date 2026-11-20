@@ -24,7 +24,7 @@ export interface Registry {
     newTabTitle: string;
     omniboxPlaceholder: string;
     searchPlaceholder: string;
-    bookmarks: Array<{ label: string; url: string }>;
+    bookmarks: Array<{ label: string; url: string; icon?: string }>;
     frequent: Array<{ label: string; surface: string }>;
   };
   surfaces: Record<string, Surface>;

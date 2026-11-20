@@ -15,6 +15,15 @@ export default function Notes() {
 
   const refresh = () => setNotes(listNotes());
   useEffect(() => { refresh(); }, []);
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const note = listNotes().find((n) => n.id === id);
+      if (note) openNote(note);
+    };
+    window.addEventListener("topos:notes-open", onOpen);
+    return () => window.removeEventListener("topos:notes-open", onOpen);
+  }, []);
 
   function openNote(n: Note) {
     setSelected(n.id); setTitle(n.title); setBody(n.body); setTags(n.tags.join(", "));

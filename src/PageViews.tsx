@@ -33,8 +33,6 @@ export function NewTabView({ recent, onNavigate, onOpenPalette, onSearch }: {
   return (
     <div className="nt">
       <div className="nt-brand"><i></i> topos</div>
-      <div className="nt-hello">Good to see you, Gabe.</div>
-      <div className="nt-sub">A browser for your work. Search once, go anywhere.</div>
       <form className="nt-search" role="search" onSubmit={(e) => {
         e.preventDefault();
         const input = e.currentTarget.querySelector("input");

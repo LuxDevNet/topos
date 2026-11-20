@@ -28,19 +28,23 @@
     "bookmarks": [
       {
         "label": "Topos docs",
-        "url": "topos://docs"
+        "url": "topos://docs",
+        "icon": "filetext"
       },
       {
         "label": "SearXNG",
-        "url": "https://searx.be"
+        "url": "https://searx.be",
+        "icon": "search"
       },
       {
         "label": "Agent brain",
-        "url": "file:///Z:/Vaults/agent-brain"
+        "url": "file:///Z:/Vaults/agent-brain",
+        "icon": "brain"
       },
       {
         "label": "Model catalog",
-        "url": "https://codice.luxnet.cc/"
+        "url": "https://codice.luxnet.cc/",
+        "icon": "box"
       }
     ],
     "frequent": [
