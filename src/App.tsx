@@ -446,7 +446,7 @@ export default function App() {
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
-            <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="palette" /></button>
+            <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
           <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs">
             {tabs.map((id) => {
@@ -465,10 +465,10 @@ export default function App() {
             })}
           </nav>
           <div className="titlebar-window-controls" data-no-drag>
-            <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="sliders" /></button>
-            <button className="icon-btn" onClick={cycleTheme} aria-label="Cycle theme" title="Cycle theme (Ctrl+Shift+E)"><Icon name="theme" /></button>
+            <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="palette" /></button>
+            <button className="icon-btn" onClick={cycleTheme} aria-label="Cycle theme" title="Cycle theme (Ctrl+Shift+E)"><Icon name="sun-moon" /></button>
             <button className="aa" onClick={() => setA11yOpen((o) => !o)} aria-expanded={a11yOpen} aria-controls="a11yBar" title="Accessibility">AA</button>
-            <button className="icon-btn" onClick={() => pinBottombar()} aria-label="Pin or release bottom bar" aria-pressed={bottombarPinned} title="Pin or release bottom bar (Ctrl+B)"><Icon name="menu" /></button>
+            <button className="icon-btn" onClick={() => pinBottombar()} aria-label="Pin or release bottom bar" aria-pressed={bottombarPinned} title="Pin or release bottom bar (Ctrl+B)"><Icon name="panel-bottom" /></button>
           </div>
           <div className="win-controls" data-no-drag role="group" aria-label="Window controls">
             <button className="win-btn" onClick={() => winAction("minimize")} aria-label="Minimize window" title="Minimize"><Icon name="windowMin" /></button>
