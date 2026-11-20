@@ -2,6 +2,24 @@ import { useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
 
+/** Open a URL in a native Topos WebView (falls back to the system browser). */
+export function openPopout(url: string) {
+  try {
+    new WebviewWindow(`web_${Date.now()}`, {
+      url,
+      title: "Topos — Web",
+      width: 1120,
+      height: 760,
+      minWidth: 480,
+      minHeight: 360,
+      resizable: true,
+      decorations: true,
+    });
+  } catch {
+    void openUrl(url).catch(() => {});
+  }
+}
+
 export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
   const start = initialUrl || "https://www.google.com";
   const [input, setInput] = useState(start);
@@ -16,22 +34,7 @@ export default function Browser({ initialUrl }: { initialUrl?: string } = {}) {
   // The in-page view is an iframe, so sites that send X-Frame-Options or
   // frame-ancestors 'none' legitimately refuse to render in it. A pop-out
   // WebviewWindow has its own WebView and is not subject to those rules.
-  function openInWindow() {
-    try {
-      new WebviewWindow(`web_${Date.now()}`, {
-        url: frameUrl,
-        title: "Topos — Web",
-        width: 1120,
-        height: 760,
-        minWidth: 480,
-        minHeight: 360,
-        resizable: true,
-        decorations: true,
-      });
-    } catch {
-      void openUrl(frameUrl).catch(() => {});
-    }
-  }
+  function openInWindow() { openPopout(frameUrl); }
 
   return (
     <div className="module">

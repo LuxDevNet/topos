@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChatMsg } from "../lib/types";
 import { kvGet, kvSet } from "../lib/storage";
 import { createTools, loadSchedules, saveSchedules, type Schedule } from "../lib/tools";
@@ -37,9 +37,9 @@ export default function Agent() {
     setSettings(next); kvSet("agent", next);
   }
 
-  async function send() {
-    if (!input.trim()) return;
-    const q = input.trim();
+  async function send(override?: string) {
+    const q = (override ?? input).trim();
+    if (!q) return;
     setInput(""); setBusy(true); setErr(""); setResult(null);
     setHistory((h) => [...h, { role: "user", content: q }]);
     try {
@@ -52,6 +52,20 @@ export default function Agent() {
       setBusy(false);
     }
   }
+
+  // "Ask agent about selection" from the context menu.
+  const sendRef = useRef<(q: string) => void>(() => {});
+  sendRef.current = (q: string) => { void send(q); };
+  useEffect(() => {
+    function onPrompt(e: Event) {
+      const text = String((e as CustomEvent<{ text?: string }>).detail?.text || "").trim();
+      if (!text) return;
+      setInput(text);
+      sendRef.current(text);
+    }
+    window.addEventListener("topos:agent-prompt", onPrompt);
+    return () => window.removeEventListener("topos:agent-prompt", onPrompt);
+  }, []);
 
   return (
     <div className="module agent">
@@ -116,7 +130,7 @@ export default function Agent() {
       </div>
       <div className="bar">
         <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="ask anything — the agent will search and cite..." />
-        <button onClick={send} disabled={busy || !settings.key}>{busy ? "..." : "Ask"}</button>
+        <button onClick={() => void send()} disabled={busy || !settings.key}>{busy ? "..." : "Ask"}</button>
       </div>
     </div>
   );

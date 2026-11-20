@@ -3,17 +3,28 @@ import Icon from "./Icon";
 import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
 import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import DesignView from "./DesignView";
+import ContextMenu from "./ContextMenu";
+import ElementPicker, { type PickedElement } from "./ElementPicker";
 import {
   NewTabView, PageHead, MemoryView, SettingsView, ExtensionsView,
   SideHistoryView, SideBookmarksView, SideDownloadsView,
 } from "./PageViews";
-import Browser from "./modules/Browser";
+import Browser, { openPopout } from "./modules/Browser";
 import Search from "./modules/Search";
 import Canvas from "./modules/Canvas";
 import Notes from "./modules/Notes";
 import Code from "./modules/Code";
 import Agent from "./modules/Agent";
+import { kvGet, kvSet, saveNote } from "./lib/storage";
+import { themeTokens } from "./lib/designCustom";
+import { loadGrants, saveGrants, canUse, type Grant, type GrantMode } from "./lib/ethos";
+import {
+  buildMenuItems, rankItems, readSelection, loadMacros, addMacro,
+  loadManifests, saveManifests, parseManifest,
+  type MenuContext, type MenuItem, type Macro, type PluginManifest,
+} from "./lib/menu";
 import "./App.css";
 
 type PalItem = { label: string; source: string; key?: string; action: () => void };
@@ -47,13 +58,34 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0);
   const [reloading, setReloading] = useState(false);
 
+  // Tier-3 context menu, element picker, Ethos grants and macros.
+  const [menu, setMenu] = useState<{ x: number; y: number; ctx: MenuContext } | null>(null);
+  const [picked, setPicked] = useState<PickedElement | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [focusToken, setFocusToken] = useState<string | undefined>(undefined);
+  const [grants, setGrants] = useState<Grant[]>(() => loadGrants());
+  const [manifests, setManifests] = useState<PluginManifest[]>(() => loadManifests());
+  const [macros, setMacros] = useState<Macro[]>(() => loadMacros());
+  const [counts, setCounts] = useState<Record<string, number>>(() => kvGet("menu.counts", {}));
+  const [recording, setRecording] = useState<string[] | null>(null);
+  const [approval, setApproval] = useState<{ title: string; before: string; after: string; apply: () => void } | null>(null);
+
   const pageViewportRef = useRef<HTMLDivElement>(null);
   const pageContentRef = useRef<HTMLDivElement>(null);
   const omniboxRef = useRef<HTMLInputElement>(null);
   const findInputRef = useRef<HTMLInputElement>(null);
   const paletteInputRef = useRef<HTMLInputElement>(null);
+  const lastContextRef = useRef<MenuContext | null>(null);
 
   function announce(msg: string) { setLive(msg); }
+
+  const pluginItems = useMemo(() => manifests.flatMap((m) => m.items), [manifests]);
+  const pickerTokens = useMemo(() => themeTokens(design.theme), [design.theme]);
+  const menuItems = useMemo(() => {
+    if (!menu) return [];
+    const ctx = { ...menu.ctx, grants, macros, pluginItems };
+    return rankItems(buildMenuItems(ctx), ctx, "", grants);
+  }, [menu, grants, macros, pluginItems]);
 
   // The design registry drives every `--` token on :root, plus fonts, radius,
   // scale and frame background. Persist on every change.
@@ -222,6 +254,240 @@ export default function App() {
     setDesign((d) => ({ ...d, scale: Math.round(Math.max(0.8, Math.min(1.5, d.scale + delta * 0.125)) * 1000) / 1000 }));
   }
 
+  // ---- Tier-3 context menu plumbing ----
+
+  function bump(id: string) {
+    setCounts((c) => {
+      const next = { ...c, [id]: (c[id] || 0) + 1 };
+      kvSet("menu.counts", next);
+      return next;
+    });
+  }
+
+  async function copyText(text: string) {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      announce("Copied to clipboard");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      ta.remove();
+      announce(ok ? "Copied to clipboard" : "Clipboard unavailable");
+    }
+  }
+
+  function setGrantMode(subject: string, capability: string, mode: GrantMode) {
+    const next = grants.map((g) => {
+      if (g.capability !== capability) return g;
+      return { ...g, mode: g.subject === subject ? mode : ("denied" as GrantMode) };
+    });
+    setGrants(next);
+    saveGrants(next);
+    announce("Grant " + capability + " set to " + mode);
+  }
+
+  function grantCapability(subject: string, capability: string) {
+    if (!capability) return;
+    if (grants.some((g) => g.capability === capability && g.subject === subject)) {
+      setGrantMode(subject, capability, "granted");
+      return;
+    }
+    const next: Grant[] = [...grants, {
+      id: "grant." + Date.now().toString(36),
+      subject, capability, scope: "selection", mode: "granted",
+    }];
+    setGrants(next);
+    saveGrants(next);
+    announce("Granted " + capability + " to " + subject);
+  }
+
+  function addManifestFromRaw(raw: string): string {
+    const parsed = parseManifest(raw);
+    if (!parsed) return "Error: invalid manifest JSON or id";
+    if (manifests.some((m) => m.id === parsed.id)) return "Error: manifest id already registered";
+    const next = [...manifests, parsed];
+    setManifests(next);
+    saveManifests(next);
+    announce("Manifest " + parsed.name + " registered");
+    return `Registered ${parsed.name} (${parsed.items.length} item(s)). Grant a capability to enable them.`;
+  }
+
+  function removeManifest(id: string) {
+    const next = manifests.filter((m) => m.id !== id);
+    setManifests(next);
+    saveManifests(next);
+    announce("Manifest removed");
+  }
+
+  function removeMacro(id: string) {
+    const next = macros.filter((m) => m.id !== id);
+    setMacros(next);
+    kvSet("macros.v1", next);
+    announce("Macro removed");
+  }
+
+  function revertDesign() {
+    const prev = kvGet<DesignSettings | null>("design.previous", null);
+    if (!prev) { announce("No previous design edit to revert"); return; }
+    setDesign(prev);
+    announce("Last design edit reverted");
+  }
+
+  function requestDesignEdit(title: string, before: string, after: string, next: DesignSettings) {
+    const permission = canUse("design.write", ethosMode, grants, "Design");
+    if (permission === "deny") { announce("Design editing denied by Ethos"); return; }
+    const apply = () => {
+      kvSet("design.previous", design);
+      setDesign(next);
+      announce(title + " applied");
+    };
+    if (permission === "approval") { setApproval({ title, before, after, apply }); return; }
+    apply();
+  }
+
+  function buildContext(target: HTMLElement | null, pick: PickedElement | null = picked): MenuContext {
+    const closest = (attr: string) => (target?.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr];
+    return {
+      surface: activeTab,
+      externalUrl,
+      selection: readSelection(typeof window.getSelection === "function" ? window.getSelection() : null, externalUrl || urlFor(activeTab)),
+      target: target?.tagName.toLowerCase() || "body",
+      targetId: closest("tab") ? "tab:" + closest("tab")
+        : closest("tree") ? "surface:" + closest("tree")
+          : closest("ribbon") ? "surface:" + closest("ribbon")
+            : closest("tool") ? "tool:" + closest("tool") : undefined,
+      picked: pick ? { selector: pick.selector, token: pick.token } : null,
+      ethosMode,
+      recording: !!recording,
+      grants,
+      macros,
+      pluginItems,
+      counts,
+      surfaces: Object.entries(REG.surfaces).map(([id, s]) => ({ id, label: s.label })),
+    };
+  }
+
+  function openMenuAt(x: number, y: number, target: HTMLElement | null, pick: PickedElement | null = picked) {
+    const ctx = buildContext(target, pick);
+    lastContextRef.current = ctx;
+    setMenu({ x, y, ctx });
+  }
+
+  function openContextMenu(e: ReactMouseEvent<HTMLElement>) {
+    e.preventDefault();
+    openMenuAt(e.clientX, e.clientY, e.target as HTMLElement);
+  }
+
+  function handlePick(p: PickedElement) {
+    setPicked(p);
+    setPickerOpen(false);
+    announce("Picked " + p.selector + (p.token ? " · " + p.token : ""));
+    openMenuAt(p.x, p.y, p.element, p);
+  }
+
+  function runMacro(m: Macro) {
+    const base = lastContextRef.current;
+    if (!base) { announce("Open a context menu before running a macro"); return; }
+    const all = buildMenuItems(base);
+    for (const step of m.steps) {
+      const found = all.find((i) => i.id === step);
+      if (found && !found.id.startsWith("macro.run")) dispatch(found);
+    }
+    announce("Ran macro " + m.label);
+  }
+
+  function dispatch(item: MenuItem) {
+    const sel = menu?.ctx.selection || { text: "", url: null };
+    bump(item.id);
+    if (recording && item.id !== "macro.record" && item.id !== "macro.stop") {
+      setRecording([...recording, item.id]);
+    }
+    setMenu(null);
+    switch (item.id) {
+      case "browser.back": case "browser.forward": case "browser.reload":
+      case "browser.bookmark": case "browser.find":
+        runCommand(item.payload || ""); break;
+      case "browser.copy": void copyText(sel.text); break;
+      case "browser.copy-link": if (sel.url) void copyText(sel.url); break;
+      case "browser.search": setSearchQuery(sel.text); navigate("browser.search"); break;
+      case "browser.link-tab": if (sel.url) openExternal(sel.url); break;
+      case "browser.link-popout": if (sel.url) openPopout(sel.url); break;
+      case "browser.link-system":
+        if (sel.url) void openUrl(sel.url).catch(() => announce("System browser unavailable"));
+        break;
+      case "topos.note":
+        saveNote({ id: "n" + Date.now().toString(36), title: sel.text.slice(0, 48) || "Selection", body: sel.text, tags: ["selection"] });
+        openSurface("workspace.notes"); announce("Note saved from selection"); break;
+      case "topos.canvas":
+        window.dispatchEvent(new CustomEvent("topos:canvas-add", { detail: { text: sel.text } }));
+        openSurface("workspace.canvas"); announce("Selection added to canvas"); break;
+      case "topos.agent":
+        window.dispatchEvent(new CustomEvent("topos:agent-prompt", { detail: { text: sel.text } }));
+        openSurface("service.agent_host"); announce("Selection sent to agent"); break;
+      case "topos.design": case "topos.theme": case "topos.bottombar": case "topos.sidebar":
+        runCommand(item.payload || ""); break;
+      case "topos.extensions": setRegTab("menus"); openSurface("registry.tools"); break;
+      case "design.pick": setPickerOpen(true); break;
+      case "design.selector": void copyText(picked?.selector || ""); break;
+      case "design.token": {
+        const tok = picked?.token;
+        if (!tok) break;
+        const value = picked?.color || "";
+        requestDesignEdit("Edit " + tok, design.tokens[tok] || "(theme default)", value || "(clear override)",
+          { ...design, tokens: { ...design.tokens, [tok]: value } });
+        setFocusToken(tok); openSurface("service.design"); break;
+      }
+      case "design.accent": {
+        const value = picked?.color;
+        if (!value) { announce("Pick an element first"); break; }
+        requestDesignEdit("Set accent from element", design.accent || "(theme default)", value,
+          { ...design, accent: value });
+        break;
+      }
+      case "design.revert": {
+        const prev = kvGet<DesignSettings | null>("design.previous", null);
+        if (!prev) { announce("No previous design edit to revert"); break; }
+        requestDesignEdit("Revert last design edit", "current design", "previous design", prev);
+        break;
+      }
+      case "macro.record": setRecording([]); announce("Macro recording started"); break;
+      case "macro.stop":
+        if (recording && recording.length) {
+          setMacros(addMacro(macros, `Macro ${macros.length + 1}`, recording));
+          announce("Macro saved");
+        }
+        setRecording(null);
+        break;
+      case "tab.close": if (item.payload) closeTab(item.payload); break;
+      case "tab.others": {
+        const keep = item.payload;
+        if (keep && tabs.includes(keep)) {
+          setTabs([keep]);
+          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(urlFor(keep)); setExternalUrl(null); }
+        }
+        announce("Other tabs closed"); break;
+      }
+      default:
+        if (item.id.startsWith("macro.run.")) {
+          const m = macros.find((x) => x.id === item.payload);
+          if (m) runMacro(m);
+        } else if (item.id.startsWith("open.")) {
+          openSurface(item.payload || "");
+        } else if (item.id.startsWith("plugin.")) {
+          window.dispatchEvent(new CustomEvent("topos:plugin-action", { detail: { id: item.id, payload: item.payload } }));
+          announce("Plugin action: " + item.label);
+        }
+        break;
+    }
+  }
+
   // Embedded Windows window management (native OS decorations are disabled).
   // The titlebar is the drag region; interactive chrome opts out via data-no-drag.
   // The safe wrapper keeps the app usable in a plain browser preview (no Tauri internals).
@@ -282,8 +548,11 @@ export default function App() {
       case "contrast.toggle": toggleContrast(); break;
       case "motion.toggle": toggleMotion(); break;
       case "settings.open": openSurface("service.policy"); break;
+      case "design.open": openSurface("service.design"); break;
+      case "extensions.open": setRegTab("menus"); openSurface("registry.tools"); break;
       case "note.new": openSurface("workspace.notes"); break;
       case "canvas.run": openSurface("workspace.canvas"); break;
+      case "palette.open": togglePalette(); break;
       case "overlay.close": setPaletteOpen(false); break;
       case "surface.next": { const i = tabs.indexOf(activeTab); navigate(tabs[(i + 1) % tabs.length]); break; }
       case "surface.previous": { const i = tabs.indexOf(activeTab); navigate(tabs[(i - 1 + tabs.length) % tabs.length]); break; }
@@ -329,6 +598,8 @@ export default function App() {
     if (c && k === "k") { e.preventDefault(); togglePalette(); return; }
     if (e.key === "Escape") {
       setPaletteOpen(false);
+      if (approval) setApproval(null);
+      if (menu) setMenu(null);
       if (findOpen) setFindOpen(false);
       if (sidePanel) setSidePanel(null);
       return;
@@ -345,6 +616,11 @@ export default function App() {
     if (c && e.shiftKey && k === "a") { e.preventDefault(); openSurface("service.policy"); return; }
     if (c && e.shiftKey && k === "d") { e.preventDefault(); openSurface("service.design"); return; }
     if (c && e.shiftKey && k === "b") { e.preventDefault(); toggleSidebar(); return; }
+    if (c && e.altKey && /^[1-9]$/.test(e.key)) {
+      const m = macros[Number(e.key) - 1];
+      if (m) { e.preventDefault(); runMacro(m); }
+      return;
+    }
     if (c && /^[1-9]$/.test(e.key)) {
       const hit = Object.keys(REG.surfaces).find((id) => REG.surfaces[id].key === "Ctrl+" + e.key);
       if (hit) { e.preventDefault(); openSurface(hit); }
@@ -375,6 +651,17 @@ export default function App() {
     const h = (e: KeyboardEvent) => keys.current(e);
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
+  }, []);
+
+  // Native Tauri app/tray menu items forward their ids into the same command
+  // runner the palette and context menu use.
+  useEffect(() => {
+    function onNative(e: Event) {
+      const id = String((e as CustomEvent<{ id?: string }>).detail?.id || "");
+      if (id) runCommand(id);
+    }
+    window.addEventListener("topos:native-menu", onNative);
+    return () => window.removeEventListener("topos:native-menu", onNative);
   }, []);
 
   function renderPage() {
@@ -413,9 +700,13 @@ export default function App() {
       case "service.policy":
         return <div className="page"><PageHead id={activeTab} /><SettingsView ethosMode={ethosMode} setEthosMode={setEthosMode} /></div>;
       case "service.design":
-        return <div className="page"><PageHead id={activeTab} /><DesignView settings={design} onChange={setDesign} onReset={() => setDesign({ ...DEFAULT_DESIGN, tokens: {} })} /></div>;
+        return <div className="page"><PageHead id={activeTab} /><DesignView settings={design} onChange={setDesign} onReset={() => setDesign({ ...DEFAULT_DESIGN, tokens: {} })} focusToken={focusToken} /></div>;
       case "registry.tools":
-        return <div className="page"><PageHead id={activeTab} /><ExtensionsView regTab={regTab} setRegTab={setRegTab} /></div>;
+        return <div className="page"><PageHead id={activeTab} />
+          <ExtensionsView regTab={regTab} setRegTab={setRegTab} grants={grants} onSetGrant={setGrantMode}
+            onGrantCapability={grantCapability}
+            manifests={manifests} onAddManifest={addManifestFromRaw} onRemoveManifest={removeManifest}
+            macros={macros} onRemoveMacro={removeMacro} /></div>;
       default:
         return (
           <div className="page">
@@ -441,7 +732,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
-      <div className="app-frame" id="shell">
+      <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
         <header className="titlebar" data-drag="true" onPointerDown={titlebarDrag} onDoubleClick={titlebarDoubleClick}>
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
@@ -453,7 +744,7 @@ export default function App() {
               const s = REG.surfaces[id];
               if (!s) return null;
               return (
-                <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0} data-no-drag
+                <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0} data-no-drag data-tab={id}
                   aria-selected={id === activeTab && !externalUrl} onClick={() => navigate(id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
                   <Icon name={s.icon} />
@@ -586,7 +877,7 @@ export default function App() {
               <button className="icon-btn" aria-label="Focus address bar" title="Search (Ctrl+/)" onClick={focusOmni}><Icon name="search" /></button>
               <span className="cap bb-hint">Hover for tools · Ctrl+B pins · Ctrl+L searches</span>
               <div className="bb-status">
-                <span id="runStatus">Ready</span>
+                <span id="runStatus">{recording ? "REC " + recording.length : "Ready"}</span>
                 <span>A11Y <b>{a11y.hc ? "AAA" : "AA"} / {pct}%</b></span>
                 <span>NODES <b>{Object.keys(REG.nodes).length}</b></span>
                 <span>TOKENS <b>12.4k</b></span>
@@ -647,6 +938,34 @@ export default function App() {
               ))}
             </div>
             <div className="pfoot">Up and Down move / Enter execute / Esc close</div>
+          </div>
+        </div>
+      )}
+
+      {menu && (
+        <ContextMenu x={menu.x} y={menu.y} items={menuItems}
+          title={"Context · " + labelFor(menu.ctx.surface)}
+          onSelect={dispatch} onClose={() => setMenu(null)} />
+      )}
+
+      {pickerOpen && (
+        <ElementPicker tokens={pickerTokens} onPick={handlePick} onCancel={() => setPickerOpen(false)} />
+      )}
+
+      {approval && (
+        <div className="approve-scrim" onClick={(e) => { if (e.target === e.currentTarget) setApproval(null); }}>
+          <div className="approve-card" role="dialog" aria-modal="true" aria-label={approval.title}>
+            <h3>{approval.title}</h3>
+            <p>Ethos requires approval before a self-edit changes the design registry. The previous state is kept for one-step revert.</p>
+            <div className="approve-diff">
+              <span className="before">before: {approval.before}</span>{"\n"}
+              <span className="after">after:  {approval.after}</span>
+            </div>
+            <div className="approve-actions">
+              <button onClick={() => setApproval(null)}>Cancel</button>
+              <button onClick={() => { revertDesign(); setApproval(null); }}>Revert last edit</button>
+              <button className="primary" onClick={() => { approval.apply(); setApproval(null); }}>Approve &amp; apply</button>
+            </div>
           </div>
         </div>
       )}

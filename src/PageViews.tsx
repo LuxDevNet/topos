@@ -1,5 +1,8 @@
+import { useState } from "react";
 import Icon from "./Icon";
 import { REG, urlFor, labelFor } from "./lib/design";
+import type { Grant, GrantMode } from "./lib/ethos";
+import type { PluginManifest, Macro } from "./lib/menu";
 
 type Navigate = (id: string) => void;
 
@@ -149,8 +152,99 @@ export function SettingsView({ ethosMode, setEthosMode }: {
   );
 }
 
-export function ExtensionsView({ regTab, setRegTab }: { regTab: string; setRegTab: (t: string) => void }) {
-  const tabs = ["modules", "nodes", "tools", "models", "adapters"];
+export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantCapability, manifests, onAddManifest, onRemoveManifest, macros, onRemoveMacro }: {
+  regTab: string;
+  setRegTab: (t: string) => void;
+  grants: Grant[];
+  onSetGrant: (subject: string, capability: string, mode: GrantMode) => void;
+  onGrantCapability: (subject: string, capability: string) => void;
+  manifests: PluginManifest[];
+  onAddManifest: (raw: string) => string;
+  onRemoveManifest: (id: string) => void;
+  macros: Macro[];
+  onRemoveMacro: (id: string) => void;
+}) {
+  const [raw, setRaw] = useState("");
+  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState(false);
+  const tabs = ["modules", "nodes", "tools", "models", "adapters", "menus"];
+
+  if (regTab === "menus") return (
+    <div>
+      <div className="regtabs">
+        {tabs.map((t) => <button key={t} data-t={t} className={t === regTab ? "on" : ""} onClick={() => setRegTab(t)}>{t}</button>)}
+      </div>
+      <div className="page-narrow">
+        <div className="panel">
+          <h4>Plugin menus</h4>
+          <p className="mut">Manifests declare intent. Ethos grants authority — an item stays hidden until its capability is granted.</p>
+          <div className="ext-form">
+            <textarea aria-label="Plugin manifest JSON" value={raw} onChange={(e) => setRaw(e.target.value)}
+              placeholder={'{"id":"demo.menu","name":"Demo","menus":[{"label":"Translate selection","capability":"text.translate","action":{"id":"translate"}}]}'} />
+            <div className="ext-row">
+              <button className="primary" onClick={() => {
+                const result = onAddManifest(raw);
+                const ok = !result.toLowerCase().startsWith("error");
+                setMsg(result); setErr(!ok);
+                if (ok) setRaw("");
+              }}>Validate &amp; add</button>
+              <span className={"ext-msg" + (err ? " err" : "")}>{msg}</span>
+            </div>
+          </div>
+        </div>
+        {manifests.map((m) => (
+          <div className="panel" key={m.id}>
+            <div className="ext-row">
+              <h4>{m.name}</h4><code>{m.id}</code><span className="mut">v{m.version}</span>
+              <button onClick={() => onRemoveManifest(m.id)}>Remove</button>
+            </div>
+            <table className="tbl">
+              <thead><tr><th>Label</th><th>Required capability</th><th>Authority</th></tr></thead>
+              <tbody>{m.items.map((it) => {
+                const grant = grants.find((g) => g.capability === it.capability);
+                return <tr key={it.id}>
+                  <td>{it.label}</td><td className="fn">{it.capability}</td>
+                  <td>{grant ? (
+                    <select aria-label={"Authority for " + it.label} value={grant.mode}
+                      onChange={(e) => onSetGrant(grant.subject, it.capability || "", e.target.value as GrantMode)}>
+                      <option value="granted">granted</option><option value="approval">approval</option><option value="denied">denied</option>
+                    </select>
+                  ) : (
+                    <button onClick={() => onGrantCapability(m.name, it.capability || "")}>Grant</button>
+                  )}</td>
+                </tr>;
+              })}</tbody>
+            </table>
+          </div>
+        ))}
+        <div className="panel">
+          <h4>Ethos grants</h4>
+          <table className="tbl">
+            <thead><tr><th>Subject</th><th>Capability</th><th>Scope</th><th>Mode</th></tr></thead>
+            <tbody>{grants.map((g) => (
+              <tr key={g.id}>
+                <td>{g.subject}</td><td className="fn">{g.capability}</td><td className="mut">{g.scope}</td>
+                <td><select aria-label={"Grant " + g.capability} value={g.mode}
+                  onChange={(e) => onSetGrant(g.subject, g.capability, e.target.value as GrantMode)}>
+                  <option value="granted">granted</option><option value="approval">approval</option><option value="denied">denied</option>
+                </select></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <div className="panel">
+          <h4>Recorded macros</h4>
+          {macros.length === 0
+            ? <p className="mut">None yet — use “Start macro recording” in the context menu.</p>
+            : <div className="edge-list">{macros.map((m) => (
+              <div key={m.id}><b>{m.label}</b><span className="mut">{m.steps.join(" → ")}</span>
+                <button aria-label={"Remove " + m.label} onClick={() => onRemoveMacro(m.id)}>×</button></div>
+            ))}</div>}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <div className="regtabs">

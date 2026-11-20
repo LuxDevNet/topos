@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
 import { THEME_ORDER } from "./lib/design";
 import {
@@ -18,13 +18,21 @@ const THEME_SWATCHES: Record<string, string[]> = {
   roses: ["#e6e0e3", "#f7f2f4", "#7c5465"],
 };
 
-export default function DesignView({ settings, onChange, onReset }: {
+export default function DesignView({ settings, onChange, onReset, focusToken }: {
   settings: DesignSettings;
   onChange: (s: DesignSettings) => void;
   onReset: () => void;
+  focusToken?: string;
 }) {
   const [query, setQuery] = useState("");
   const [showTokens, setShowTokens] = useState(false);
+
+  // The element picker can jump straight to the matching registry token.
+  useEffect(() => {
+    if (!focusToken) return;
+    setShowTokens(true);
+    setQuery(focusToken.replace(/^--/, ""));
+  }, [focusToken]);
 
   const set = (patch: Partial<DesignSettings>) => onChange({ ...settings, ...patch });
   const tokens = useMemo(

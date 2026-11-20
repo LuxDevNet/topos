@@ -500,6 +500,112 @@ mod tests {
     }
 }
 
+// ---- Native app + tray menus ----
+// Native menus are intentionally generic: they forward stable command ids to
+// the frontend, where the DOM menu, palette and native menu share one runner.
+// The styled DOM menu remains the primary menu for Borders fidelity.
+
+fn emit_menu_id(app: &tauri::AppHandle, id: &str) {
+    use tauri::Emitter;
+    let _ = app.emit("topos:native-menu", serde_json::json!({ "id": id }));
+}
+
+fn build_native_menus(app: &tauri::AppHandle) -> tauri::Result<()> {
+    use tauri::menu::{IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
+    use tauri::Manager;
+
+    let cmd = |id: &'static str, text: &'static str, key: Option<&'static str>| {
+        MenuItem::with_id(app, id, text, true, key)
+    };
+
+    let app_menu = Submenu::with_items(app, "Topos", true, &[
+        &PredefinedMenuItem::about(app, Some("About Topos"), None)? as &dyn IsMenuItem<_>,
+        &PredefinedMenuItem::separator(app)?,
+        &PredefinedMenuItem::quit(app, Some("Quit"))?,
+    ])?;
+
+    let file_menu = Submenu::with_items(app, "File", true, &[
+        &cmd("note.new", "New note from selection", Some("Ctrl+N"))?,
+        &cmd("canvas.run", "Open canvas", None)?,
+        &PredefinedMenuItem::separator(app)?,
+        &cmd("settings.open", "Settings…", Some("Ctrl+Shift+A"))?,
+        &cmd("extensions.open", "Extensions & grants", None)?,
+    ])?;
+
+    let view_menu = Submenu::with_items(app, "View", true, &[
+        &cmd("theme.toggle", "Cycle theme", Some("Ctrl+Shift+E"))?,
+        &cmd("omnibox.focus", "Focus address bar", Some("Ctrl+L"))?,
+        &cmd("find.in.page", "Find in page", Some("Ctrl+F"))?,
+        &cmd("shell.sidebar.toggle", "Toggle sidebar", Some("Ctrl+Shift+B"))?,
+        &cmd("shell.bottombar.toggle", "Toggle bottom bar", Some("Ctrl+B"))?,
+        &cmd("contrast.toggle", "High contrast", Some("Ctrl+Shift+H"))?,
+        &cmd("motion.toggle", "Reduce motion", Some("Ctrl+Shift+M"))?,
+    ])?;
+
+    let nav_menu = Submenu::with_items(app, "Navigate", true, &[
+        &cmd("nav.back", "Back", Some("Alt+Left"))?,
+        &cmd("nav.forward", "Forward", Some("Alt+Right"))?,
+        &cmd("nav.reload", "Reload", Some("Ctrl+R"))?,
+        &cmd("nav.home", "Home", Some("Alt+Home"))?,
+        &cmd("bookmark.toggle", "Bookmark this page", Some("Ctrl+D"))?,
+        &PredefinedMenuItem::separator(app)?,
+        &cmd("overlay.close", "Close overlay", None)?,
+    ])?;
+
+    let design_menu = Submenu::with_items(app, "Design", true, &[
+        &cmd("design.open", "Design settings…", Some("Ctrl+Shift+D"))?,
+        &cmd("palette.open", "Command palette", Some("Ctrl+K"))?,
+    ])?;
+
+    let menu = Menu::with_items(app, &[
+        &app_menu as &dyn IsMenuItem<_>,
+        &file_menu,
+        &view_menu,
+        &nav_menu,
+        &design_menu,
+    ])?;
+    app.set_menu(menu)?;
+
+    app.on_menu_event(|handle, event| {
+        emit_menu_id(handle, event.id().as_ref());
+    });
+
+    // Tray uses the bundled window icon; no extra image asset or feature.
+    if let Some(icon) = app.default_window_icon().cloned() {
+        use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+        let tray_menu = Menu::with_items(app, &[
+            &cmd("theme.toggle", "Cycle theme", None)? as &dyn IsMenuItem<_>,
+            &cmd("omnibox.focus", "Search", None)?,
+            &cmd("settings.open", "Settings", None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::quit(app, Some("Quit Topos"))?,
+        ])?;
+        let _tray = TrayIconBuilder::new()
+            .icon(icon)
+            .tooltip("Topos")
+            .menu(&tray_menu)
+            .on_menu_event(|handle, event| {
+                emit_menu_id(handle, event.id().as_ref());
+            })
+            .on_tray_icon_event(|tray, event| {
+                if let TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Up,
+                    ..
+                } = event
+                {
+                    if let Some(window) = tray.app_handle().get_webview_window("main") {
+                        let _ = window.show();
+                        let _ = window.set_focus();
+                    }
+                }
+            })
+            .build(app)?;
+    }
+
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -509,6 +615,11 @@ pub fn run() {
             web_search, llm_chat, read_file, write_file,
             list_notes, save_note, load_note, delete_note, data_dir
         ])
+        .setup(|app| {
+            let handle = app.handle().clone();
+            build_native_menus(&handle)?;
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

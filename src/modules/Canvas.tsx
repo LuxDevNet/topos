@@ -17,6 +17,26 @@ export default function Canvas() {
 
   useEffect(() => { saveGraph(graph); }, [graph]);
 
+  // Selection actions from the context menu arrive as a custom event.
+  useEffect(() => {
+    function onAdd(e: Event) {
+      const text = String((e as CustomEvent<{ text?: string }>).detail?.text || "").trim();
+      if (!text) return;
+      const id = `n${Date.now()}`;
+      setGraph((g) => ({
+        ...g,
+        nodes: [...g.nodes, {
+          id, kind: "note", label: text.slice(0, 42),
+          x: 80 + (g.nodes.length % 5) * 40, y: 80 + (g.nodes.length % 5) * 40,
+          value: text,
+        }],
+      }));
+      setSelected(id);
+    }
+    window.addEventListener("topos:canvas-add", onAdd);
+    return () => window.removeEventListener("topos:canvas-add", onAdd);
+  }, []);
+
   function addNode(kind: NodeKind) {
     const id = `n${Date.now()}`;
     const n: CanvasNode = { id, kind, label: kind, x: 80 + (graph.nodes.length % 5) * 40, y: 80 + (graph.nodes.length % 5) * 40, value: "" };
