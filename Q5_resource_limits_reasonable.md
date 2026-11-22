@@ -1,0 +1,3 @@
+Q: What are the graph execution resource limits?
+
+A: Defaults are reasonable and configurable via Ethos policy: 200 nodes per run, max depth 10, 8 concurrent tool calls per node, 30-min wall-clock user-visible countdown with cancellation always available, 2 GB memory per run, 500k tokens per run, checkpoint every node completion. Configurable up or down per project policy; defaults reflect the principle of being reasonable.

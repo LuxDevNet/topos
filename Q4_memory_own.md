@@ -1,0 +1,3 @@
+Q: What is Topos's own memory, separate from Mneme?
+
+A: Topos owns its memory system, not Mneme. The agent-brain is referenced at Z:\luxdev\dev\agent-brain — that path does not exist; the actual vault is at Z:\Vaults\agent-brain. Use that source for user facts, rules, and trust ladder. Mneme naming is a Greek surface reference; Topos's own memory model lives in its own code and config, separate from the Mneme service name.

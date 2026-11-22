@@ -1,0 +1,3 @@
+Q: How does the threat model align with industry browser standards?
+
+A: Follow browser threat model standards: renderer sandboxed via OS-level Chromium process boundary, CSP policies applied, secrets stored in OS vault/keyring never in prompts, tool actions user-visible with configurable confirmation toggles (auto/approval/off/scheduled), audit log of all policy decisions and tool calls, Ethos grants separated from manifest capabilities, plugin sandbox identical to generated UI sandbox (iframe with typed allowlist).
