@@ -1,0 +1,1977 @@
+{
+  "schema": 1,
+  "generator": "oujiji",
+  "criteria": [
+    {
+      "id": "AGENTS.md:11",
+      "source": "doc",
+      "statement": "Never hand-edit emitted files; change the authoring source and run `npm run oujiji:emit -- --write --change <id>`.",
+      "file": "AGENTS.md",
+      "line": 11
+    },
+    {
+      "id": "AGENTS.md:18",
+      "source": "doc",
+      "statement": "success criteria.",
+      "file": "AGENTS.md",
+      "line": 18
+    },
+    {
+      "id": "AGENTS.md:23",
+      "source": "doc",
+      "statement": "never authors the work it reviews.",
+      "file": "AGENTS.md",
+      "line": 23
+    },
+    {
+      "id": "AGENTS.md:27",
+      "source": "doc",
+      "statement": "Never skip a phase, never widen file scope without a contract change, and never edit a source of truth to make a test pass.",
+      "file": "AGENTS.md",
+      "line": 27
+    },
+    {
+      "id": "AGENTS.md:9",
+      "source": "doc",
+      "statement": "Definition of success is explicit.** Every task states its `success` block (assertions + evidence commands) before work starts and is not done until that block is demonstrated.",
+      "file": "AGENTS.md",
+      "line": 9
+    },
+    {
+      "id": "PLAN.md:146",
+      "source": "doc",
+      "statement": "Do not describe any prototype as browser-grade until the first three are verified.",
+      "file": "PLAN.md",
+      "line": 146
+    },
+    {
+      "id": "PLAN.md:77",
+      "source": "doc",
+      "statement": "never reaches privileged services. Browser-grade readiness (platform, distribution, update ownership) stays a separate gate.",
+      "file": "PLAN.md",
+      "line": 77
+    },
+    {
+      "id": "PLAN.md:85",
+      "source": "doc",
+      "statement": "never in prompts; tool actions user-visible with confirmation per the D1 toggle; audit log of policy decisions and tool calls; Ethos authority separate from manifests; plugin sandbox identical to generated-UI sandbox.",
+      "file": "PLAN.md",
+      "line": 85
+    },
+    {
+      "id": "PLAN.md:93",
+      "source": "doc",
+      "statement": "never executes arbitrary UI-provided code.",
+      "file": "PLAN.md",
+      "line": 93
+    },
+    {
+      "id": "Q1_self-editing_sandbox.md:3",
+      "source": "doc",
+      "statement": "never confer privilege. Every self-edit shows a diff/preview; revert is always available. Users can edit UI surfaces; a plugin adapts UI over time via Ethos-granted capability grants with scheduled/approval modes.",
+      "file": "Q1_self-editing_sandbox.md",
+      "line": 3
+    },
+    {
+      "id": "Q7_threat_model_industry.md:3",
+      "source": "doc",
+      "statement": "never in prompts, tool actions user-visible with configurable confirmation toggles (auto/approval/off/scheduled), audit log of all policy decisions and tool calls, Ethos grants separated from manifest capabilities, plugin sandbox identical ",
+      "file": "Q7_threat_model_industry.md",
+      "line": 3
+    },
+    {
+      "id": "README.md:49",
+      "source": "doc",
+      "statement": "Never put keys in prompts.",
+      "file": "README.md",
+      "line": 49
+    },
+    {
+      "id": "README.md:66",
+      "source": "doc",
+      "statement": "definition of success with assertions and",
+      "file": "README.md",
+      "line": 66
+    },
+    {
+      "id": "README.md:67",
+      "source": "doc",
+      "statement": "never edit it to make a test pass.",
+      "file": "README.md",
+      "line": 67
+    },
+    {
+      "id": "engine/oujiji/README.md:45",
+      "source": "doc",
+      "statement": "acceptance criteria, decisions |",
+      "file": "engine/oujiji/README.md",
+      "line": 45
+    },
+    {
+      "id": "engine/oujiji/README.md:69",
+      "source": "doc",
+      "statement": "never conflate the two.",
+      "file": "engine/oujiji/README.md",
+      "line": 69
+    },
+    {
+      "id": "engine/oujiji/README.md:8",
+      "source": "doc",
+      "statement": "never hand-edited and drift fails the build.",
+      "file": "engine/oujiji/README.md",
+      "line": 8
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:110",
+      "source": "doc",
+      "statement": "never label it deterministic.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 110
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:130",
+      "source": "doc",
+      "statement": "do not add craw as",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 130
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:214",
+      "source": "doc",
+      "statement": "never weakens an",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 214
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:216",
+      "source": "doc",
+      "statement": "never in the default suite.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 216
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:27",
+      "source": "doc",
+      "statement": "Never edit anything under `../topos` or",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 27
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:40",
+      "source": "doc",
+      "statement": "Never run",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 40
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:41",
+      "source": "doc",
+      "statement": "never add them to any `package.json`, never add `node_modules`.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 41
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:54",
+      "source": "doc",
+      "statement": "Never edit an authority to make a test pass.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 54
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:57",
+      "source": "doc",
+      "statement": "never hand-edit them. Optionally run `cd ../topos && bun run validate` read-only to",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 57
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:61",
+      "source": "doc",
+      "statement": "do not let",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 61
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:63",
+      "source": "doc",
+      "statement": "Never skip a phase.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 63
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:81",
+      "source": "doc",
+      "statement": "do NOT vendor their code**;",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 81
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:9",
+      "source": "doc",
+      "statement": "never edit**.",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 9
+    },
+    {
+      "id": "extensions/kumo/HANDOFF.md:96",
+      "source": "doc",
+      "statement": "never locator resolution, actionability, artifacts, or interception. No evasion",
+      "file": "extensions/kumo/HANDOFF.md",
+      "line": 96
+    },
+    {
+      "id": "extensions/kumo/PLAN.md:10",
+      "source": "doc",
+      "statement": "never installed into Topos.",
+      "file": "extensions/kumo/PLAN.md",
+      "line": 10
+    },
+    {
+      "id": "extensions/kumo/PLAN.md:140",
+      "source": "doc",
+      "statement": "never used as a gate artifact.",
+      "file": "extensions/kumo/PLAN.md",
+      "line": 140
+    },
+    {
+      "id": "extensions/kumo/research/browser-control.md:16",
+      "source": "doc",
+      "statement": "do not write browsing data to disk; popups belong to the parent context. Relevant controls: `storageState`, `addInitScript`, `setExtraHTTPHeaders`, `grantPermissions`, `setOffline`, `route`, `routeFromHAR`, `routeWebSocket`, `newCDPSession`",
+      "file": "extensions/kumo/research/browser-control.md",
+      "line": 16
+    },
+    {
+      "id": "extensions/kumo/research/browser-control.md:84",
+      "source": "doc",
+      "statement": "Do not add fingerprint spoofing, CAPTCHA solving, or other evasion claims; the research supports behavioral shaping, not anonymity guarantees.",
+      "file": "extensions/kumo/research/browser-control.md",
+      "line": 84
+    },
+    {
+      "id": "extensions/kumo/research/browser-control.md:93",
+      "source": "doc",
+      "statement": "never wall-clock entropy.",
+      "file": "extensions/kumo/research/browser-control.md",
+      "line": 93
+    },
+    {
+      "id": "extensions/kumo/research/craw-integration.md:223",
+      "source": "doc",
+      "statement": "Do not rely on a bare `export function manifest()` — that fallback registers craw's base `scrape`, not Kumo's logic.",
+      "file": "extensions/kumo/research/craw-integration.md",
+      "line": 223
+    },
+    {
+      "id": "extensions/kumo/research/craw-integration.md:236",
+      "source": "doc",
+      "statement": "never silently upgraded.",
+      "file": "extensions/kumo/research/craw-integration.md",
+      "line": 236
+    },
+    {
+      "id": "extensions/kumo/research/craw-integration.md:243",
+      "source": "doc",
+      "statement": "do not implement silent fallback that craw itself deliberately avoids.",
+      "file": "extensions/kumo/research/craw-integration.md",
+      "line": 243
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:10",
+      "source": "doc",
+      "statement": "do not use contributor names to endorse derived work without permission; keep the upstream Parsel BSD attribution for adapted translator code. |",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 10
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:11",
+      "source": "doc",
+      "statement": "do not assume reuse rights for it. | Keep the MIT copyright and permission notice if MCP code is adapted. Do not describe the hosted extraction service as MIT-licensed. |",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 11
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:30",
+      "source": "doc",
+      "statement": "Do not reuse Remotion code because of its custom license.",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 30
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:31",
+      "source": "doc",
+      "statement": "never label a screencast as deterministic output.",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 31
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:47",
+      "source": "doc",
+      "statement": "do not vendor Firecrawl's AGPL server code or Remotion's custom-licensed code. If Apache-2.0 Crawlee, BSD-3-Clause Scrapling, or MIT Craw code is ever adapted, carry the license text, notices, and change markers required by that license.",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 47
+    },
+    {
+      "id": "extensions/kumo/research/extraction-and-video.md:8",
+      "source": "doc",
+      "statement": "Do not copy self-hosted server code into Kumo. MIT-licensed SDK code may be adapted under its notice terms. | Preserve copyright and license notices. If AGPL code is adapted and offered over a network, the AGPL source-availability obligatio",
+      "file": "extensions/kumo/research/extraction-and-video.md",
+      "line": 8
+    },
+    {
+      "id": "issues.md:23",
+      "source": "doc",
+      "statement": "do not widen the current change scope. |",
+      "file": "issues.md",
+      "line": 23
+    },
+    {
+      "id": "issues.md:27",
+      "source": "doc",
+      "statement": "Never close an issue by editing a source of truth to make a check pass.",
+      "file": "issues.md",
+      "line": 27
+    },
+    {
+      "id": "issues.md:28",
+      "source": "doc",
+      "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
+      "file": "issues.md",
+      "line": 28
+    },
+    {
+      "id": "objective.md:14",
+      "source": "doc",
+      "statement": "do not duplicate them.",
+      "file": "objective.md",
+      "line": 14
+    },
+    {
+      "id": "objective.md:28",
+      "source": "doc",
+      "statement": "never hand-edited.",
+      "file": "objective.md",
+      "line": 28
+    },
+    {
+      "id": "objective.md:33",
+      "source": "doc",
+      "statement": "Definition of success: the repository passes `npm test`, `npm run validate`, `npm run build`,",
+      "file": "objective.md",
+      "line": 33
+    },
+    {
+      "id": "objective.md:36",
+      "source": "doc",
+      "statement": "Definition of success: `engine/oujiji/out/` and every emitted file are byte-identical across two runs",
+      "file": "objective.md",
+      "line": 36
+    },
+    {
+      "id": "objective.md:38",
+      "source": "doc",
+      "statement": "Definition of success: every id cited by `runbook/registry.json` resolves to a real file and every",
+      "file": "objective.md",
+      "line": 38
+    },
+    {
+      "id": "objective.md:40",
+      "source": "doc",
+      "statement": "Definition of success: every exported function and registry-declared feature appears in",
+      "file": "objective.md",
+      "line": 40
+    },
+    {
+      "id": "objective.md:68",
+      "source": "doc",
+      "statement": "Never edit a source of truth to make a test pass. When a test and a source of truth disagree, open",
+      "file": "objective.md",
+      "line": 68
+    },
+    {
+      "id": "questions.md:28",
+      "source": "doc",
+      "statement": "Do not describe the prototype as browser-grade until the first three are verified.",
+      "file": "questions.md",
+      "line": 28
+    },
+    {
+      "id": "research/browser-features-alt.md:15",
+      "source": "doc",
+      "statement": "do not publish a version number. |",
+      "file": "research/browser-features-alt.md",
+      "line": 15
+    },
+    {
+      "id": "research/browser-features-alt.md:66",
+      "source": "doc",
+      "statement": "do not cross into regular browsing. (Brave AI browsing post)",
+      "file": "research/browser-features-alt.md",
+      "line": 66
+    },
+    {
+      "id": "runbook/README.md:3",
+      "source": "doc",
+      "statement": "success criteria, and an independent final verdict.",
+      "file": "runbook/README.md",
+      "line": 3
+    },
+    {
+      "id": "runbook/README.md:44",
+      "source": "doc",
+      "statement": "Never skip a phase. Never edit a source of truth to make a test pass. Run `npm run test`, `npm run validate`, `npm run oujiji`, and `npm run emit:check` before declaring work done; add `npm run build` and `cd src-tauri && cargo test --lib` ",
+      "file": "runbook/README.md",
+      "line": 44
+    },
+    {
+      "id": "runbook/README.md:49",
+      "source": "doc",
+      "statement": "do not own files; they describe how work is performed and verified.",
+      "file": "runbook/README.md",
+      "line": 49
+    },
+    {
+      "id": "runbook/README.md:51",
+      "source": "doc",
+      "statement": "success criteria. They assign agents and skills to the four phases.",
+      "file": "runbook/README.md",
+      "line": 51
+    },
+    {
+      "id": "runbook/README.md:58",
+      "source": "doc",
+      "statement": "never use a timestamp.",
+      "file": "runbook/README.md",
+      "line": 58
+    },
+    {
+      "id": "runbook/agents/browser-ops.md:41",
+      "source": "doc",
+      "statement": "never against a reference package: no `dependencies` entries, no `node_modules` additions.",
+      "file": "runbook/agents/browser-ops.md",
+      "line": 41
+    },
+    {
+      "id": "runbook/agents/docs-scribe.md:32",
+      "source": "doc",
+      "statement": "never visible chrome.",
+      "file": "runbook/agents/docs-scribe.md",
+      "line": 32
+    },
+    {
+      "id": "runbook/agents/docs-scribe.md:35",
+      "source": "doc",
+      "statement": "never invent a decision not recorded in PLAN.md or an approved contract.",
+      "file": "runbook/agents/docs-scribe.md",
+      "line": 35
+    },
+    {
+      "id": "runbook/agents/feature-architect.md:32",
+      "source": "doc",
+      "statement": "never invent a parallel vocabulary.",
+      "file": "runbook/agents/feature-architect.md",
+      "line": 32
+    },
+    {
+      "id": "runbook/agents/feature-architect.md:34",
+      "source": "doc",
+      "statement": "Never treat a registry entry as a grant.",
+      "file": "runbook/agents/feature-architect.md",
+      "line": 34
+    },
+    {
+      "id": "runbook/agents/ludvig-designer.md:37",
+      "source": "doc",
+      "statement": "do not hand-edit `src/assets/design/theme.*.json` when a canonical blob exists.",
+      "file": "runbook/agents/ludvig-designer.md",
+      "line": 37
+    },
+    {
+      "id": "runbook/agents/orchestrator.md:38",
+      "source": "doc",
+      "statement": "do not skip or silently patch a source of truth.",
+      "file": "runbook/agents/orchestrator.md",
+      "line": 38
+    },
+    {
+      "id": "runbook/agents/oujiji-engineer.md:33",
+      "source": "doc",
+      "statement": "never become sources of truth by accident.",
+      "file": "runbook/agents/oujiji-engineer.md",
+      "line": 33
+    },
+    {
+      "id": "runbook/agents/oujiji-engineer.md:36",
+      "source": "doc",
+      "statement": "Never force a generated overwrite without that review.",
+      "file": "runbook/agents/oujiji-engineer.md",
+      "line": 36
+    },
+    {
+      "id": "runbook/agents/release-critic.md:27",
+      "source": "doc",
+      "statement": "never be the author of the work it reviews. Re-runs every acceptance check from scratch and issues a pass/fail verdict backed by command output, not by claims.",
+      "file": "runbook/agents/release-critic.md",
+      "line": 27
+    },
+    {
+      "id": "runbook/agents/release-critic.md:30",
+      "source": "doc",
+      "statement": "never `orchestrator` marks the loop complete.",
+      "file": "runbook/agents/release-critic.md",
+      "line": 30
+    },
+    {
+      "id": "runbook/agents/tauri-bridge.md:33",
+      "source": "doc",
+      "statement": "never reaches privileged services; API keys never enter prompts or logs; writes/destructive actions require an Ethos grant and user approval path (`service.policy` / `src/lib/ethos.ts`).",
+      "file": "runbook/agents/tauri-bridge.md",
+      "line": 33
+    },
+    {
+      "id": "runbook/agents/test-engineer.md:33",
+      "source": "doc",
+      "statement": "never part of the default suite.",
+      "file": "runbook/agents/test-engineer.md",
+      "line": 33
+    },
+    {
+      "id": "runbook/agents/test-ops.md:28",
+      "source": "doc",
+      "statement": "definition of success. Adds, renames, or prunes tests only under a `change.*` contract, never weakens an assertion to make a gate pass, and records the reason for every prune in `issues.md` or `todo.md`.",
+      "file": "runbook/agents/test-ops.md",
+      "line": 28
+    },
+    {
+      "id": "runbook/agents/test-ops.md:38",
+      "source": "doc",
+      "statement": "never weakened.",
+      "file": "runbook/agents/test-ops.md",
+      "line": 38
+    },
+    {
+      "id": "runbook/agents/test-ops.md:40",
+      "source": "doc",
+      "statement": "never hand-edit an emitted file.",
+      "file": "runbook/agents/test-ops.md",
+      "line": 40
+    },
+    {
+      "id": "runbook/contracts/agent-interface-contract.md:42",
+      "source": "doc",
+      "statement": "never authors the work it verifies.",
+      "file": "runbook/contracts/agent-interface-contract.md",
+      "line": 42
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:103",
+      "source": "doc",
+      "statement": "never authors the work it reviews.",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 103
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:128",
+      "source": "doc",
+      "statement": "never weakens an assertion to clear a gate.",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 128
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:3",
+      "source": "doc",
+      "statement": "success criteria for the Kumo browser/UI testing pool extension.",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 3
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:39",
+      "source": "doc",
+      "statement": "never dependencies. |",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 39
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:58",
+      "source": "doc",
+      "statement": "never imports craw at runtime.",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 58
+    },
+    {
+      "id": "runbook/contracts/browser-pool-extension-contract.md:88",
+      "source": "doc",
+      "statement": "never hand-edited; only authoring sources change.",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "line": 88
+    },
+    {
+      "id": "runbook/contracts/change-contract.md:46",
+      "source": "doc",
+      "statement": "never by the author alone.",
+      "file": "runbook/contracts/change-contract.md",
+      "line": 46
+    },
+    {
+      "id": "runbook/contracts/definition-of-success-contract.md:12",
+      "source": "doc",
+      "statement": "acceptance criteria\",",
+      "file": "runbook/contracts/definition-of-success-contract.md",
+      "line": 12
+    },
+    {
+      "id": "runbook/contracts/definition-of-success-contract.md:42",
+      "source": "doc",
+      "statement": "never \"reviewed manually\" alone.",
+      "file": "runbook/contracts/definition-of-success-contract.md",
+      "line": 42
+    },
+    {
+      "id": "runbook/contracts/derived-artifacts-contract.md:11",
+      "source": "doc",
+      "statement": "never be hand-edited.",
+      "file": "runbook/contracts/derived-artifacts-contract.md",
+      "line": 11
+    },
+    {
+      "id": "runbook/contracts/derived-artifacts-contract.md:37",
+      "source": "doc",
+      "statement": "do not edit`. |",
+      "file": "runbook/contracts/derived-artifacts-contract.md",
+      "line": 37
+    },
+    {
+      "id": "runbook/contracts/docs-contract.md:40",
+      "source": "doc",
+      "statement": "never become authority by assertion.",
+      "file": "runbook/contracts/docs-contract.md",
+      "line": 40
+    },
+    {
+      "id": "runbook/contracts/feature-contract.md:32",
+      "source": "doc",
+      "statement": "never a chat message. |",
+      "file": "runbook/contracts/feature-contract.md",
+      "line": 32
+    },
+    {
+      "id": "runbook/contracts/feature-contract.md:37",
+      "source": "doc",
+      "statement": "never an authority grant. |",
+      "file": "runbook/contracts/feature-contract.md",
+      "line": 37
+    },
+    {
+      "id": "runbook/contracts/test-validation-contract.md:49",
+      "source": "doc",
+      "statement": "never weakened to make a gate pass. Every",
+      "file": "runbook/contracts/test-validation-contract.md",
+      "line": 49
+    },
+    {
+      "id": "runbook/contracts/workflow-contract.md:40",
+      "source": "doc",
+      "statement": "never skip it.",
+      "file": "runbook/contracts/workflow-contract.md",
+      "line": 40
+    },
+    {
+      "id": "runbook/contracts/workflow-contract.md:42",
+      "source": "doc",
+      "statement": "success criteria in its body.",
+      "file": "runbook/contracts/workflow-contract.md",
+      "line": 42
+    },
+    {
+      "id": "runbook/contracts/workflow-contract.md:48",
+      "source": "doc",
+      "statement": "never \"undo manually\".",
+      "file": "runbook/contracts/workflow-contract.md",
+      "line": 48
+    },
+    {
+      "id": "runbook/skills/contract-first-feature.md:22",
+      "source": "doc",
+      "statement": "never as authority.",
+      "file": "runbook/skills/contract-first-feature.md",
+      "line": 22
+    },
+    {
+      "id": "runbook/skills/contract-first-feature.md:24",
+      "source": "doc",
+      "statement": "do not open source files in this skill.",
+      "file": "runbook/skills/contract-first-feature.md",
+      "line": 24
+    },
+    {
+      "id": "runbook/skills/definition-of-success.md:18",
+      "source": "doc",
+      "statement": "acceptance criteria from the request and its `source` document.",
+      "file": "runbook/skills/definition-of-success.md",
+      "line": 18
+    },
+    {
+      "id": "runbook/skills/definition-of-success.md:6",
+      "source": "doc",
+      "statement": "acceptance criteria from user",
+      "file": "runbook/skills/definition-of-success.md",
+      "line": 6
+    },
+    {
+      "id": "runbook/skills/deterministic-tests.md:21",
+      "source": "doc",
+      "statement": "never read `Date.now()` or `new Date()` unseeded in assertions.",
+      "file": "runbook/skills/deterministic-tests.md",
+      "line": 21
+    },
+    {
+      "id": "runbook/skills/docs-generation.md:21",
+      "source": "doc",
+      "statement": "do not hand-curate a duplicate list.",
+      "file": "runbook/skills/docs-generation.md",
+      "line": 21
+    },
+    {
+      "id": "runbook/skills/docs-generation.md:24",
+      "source": "doc",
+      "statement": "never bypasses the docs-contract.",
+      "file": "runbook/skills/docs-generation.md",
+      "line": 24
+    },
+    {
+      "id": "runbook/skills/emitter-driven-derivation.md:21",
+      "source": "doc",
+      "statement": "Never edit a derived artifact to fix content.",
+      "file": "runbook/skills/emitter-driven-derivation.md",
+      "line": 21
+    },
+    {
+      "id": "runbook/skills/ludvig-generation.md:22",
+      "source": "doc",
+      "statement": "do not edit them by hand.",
+      "file": "runbook/skills/ludvig-generation.md",
+      "line": 22
+    },
+    {
+      "id": "runbook/skills/ludvig-token-audit.md:21",
+      "source": "doc",
+      "statement": "never accidental.",
+      "file": "runbook/skills/ludvig-token-audit.md",
+      "line": 21
+    },
+    {
+      "id": "runbook/skills/repo-survey.md:16",
+      "source": "doc",
+      "statement": "never reference paths or ids that do not exist.",
+      "file": "runbook/skills/repo-survey.md",
+      "line": 16
+    },
+    {
+      "id": "runbook/skills/spine-generation.md:24",
+      "source": "doc",
+      "statement": "Never convert a capability or permission declaration into an Ethos grant; grants remain in `src/lib/ethos.ts`.",
+      "file": "runbook/skills/spine-generation.md",
+      "line": 24
+    },
+    {
+      "id": "runbook/skills/spine-validation.md:30",
+      "source": "doc",
+      "statement": "never silently fixed.",
+      "file": "runbook/skills/spine-validation.md",
+      "line": 30
+    },
+    {
+      "id": "runbook/skills/test-validation.md:23",
+      "source": "doc",
+      "statement": "Do not invent a title; it must match a real, enabled test exactly.",
+      "file": "runbook/skills/test-validation.md",
+      "line": 23
+    },
+    {
+      "id": "runbook/skills/test-validation.md:27",
+      "source": "doc",
+      "statement": "never delete an assertion to clear a gate.",
+      "file": "runbook/skills/test-validation.md",
+      "line": 27
+    },
+    {
+      "id": "runbook/workflows/bug-triage.md:51",
+      "source": "doc",
+      "statement": "Never delete a failing test to close a bug; if the intended behavior changes, supersede the contract explicitly.",
+      "file": "runbook/workflows/bug-triage.md",
+      "line": 51
+    },
+    {
+      "id": "runbook/workflows/coverage-gap-closure.md:30",
+      "source": "doc",
+      "statement": "never weaken the assertion silently. Gate G2.",
+      "file": "runbook/workflows/coverage-gap-closure.md",
+      "line": 30
+    },
+    {
+      "id": "runbook/workflows/coverage-gap-closure.md:45",
+      "source": "doc",
+      "statement": "Do not delete other tests to make the suite green; a superseded assertion must be replaced, not erased.",
+      "file": "runbook/workflows/coverage-gap-closure.md",
+      "line": 45
+    },
+    {
+      "id": "runbook/workflows/derived-artifact-drift.md:48",
+      "source": "doc",
+      "statement": "Never hand-restore a derived file without immediately running `emit:check`.",
+      "file": "runbook/workflows/derived-artifact-drift.md",
+      "line": 48
+    },
+    {
+      "id": "runbook/workflows/doc-spine-drift.md:29",
+      "source": "doc",
+      "statement": "never hand-edit both. Gate G3.",
+      "file": "runbook/workflows/doc-spine-drift.md",
+      "line": 29
+    },
+    {
+      "id": "runbook/workflows/engine-extraction.md:50",
+      "source": "doc",
+      "statement": "Never edit a generated file directly as a fix; regenerate from the canonical source after correcting the generator.",
+      "file": "runbook/workflows/engine-extraction.md",
+      "line": 50
+    },
+    {
+      "id": "runbook/workflows/feature-to-launch.md:54",
+      "source": "doc",
+      "statement": "Never delete a source of truth to make validation pass; mark the contract `superseded` with a replacement id instead.",
+      "file": "runbook/workflows/feature-to-launch.md",
+      "line": 54
+    },
+    {
+      "id": "runbook/workflows/release-verification.md:53",
+      "source": "doc",
+      "statement": "do not ship a partial pass. If an installer was built from the failed change, discard that artifact and rebuild only after a fresh `pass`.",
+      "file": "runbook/workflows/release-verification.md",
+      "line": 53
+    },
+    {
+      "id": "runbook/workflows/test-quality-gate.md:51",
+      "source": "doc",
+      "statement": "do not ship a partial pass. Restore any pruned test from the `change.*` id unless an equivalent or stronger probe-linked replacement and recorded prune reason exist; discard regenerated artifacts and re-derive only after a fresh `pass`.",
+      "file": "runbook/workflows/test-quality-gate.md",
+      "line": 51
+    },
+    {
+      "id": "todo.md:4",
+      "source": "doc",
+      "statement": "do not start a later gate with an earlier",
+      "file": "todo.md",
+      "line": 4
+    },
+    {
+      "id": "todo.md:64",
+      "source": "doc",
+      "statement": "Never mark an item done on a green typecheck alone; the definition of success requires all gates.",
+      "file": "todo.md",
+      "line": 64
+    },
+    {
+      "id": "todo.md:65",
+      "source": "doc",
+      "statement": "Do not widen file scope without a change contract.",
+      "file": "todo.md",
+      "line": 65
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:104",
+      "source": "test",
+      "statement": "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 104
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:112",
+      "source": "test",
+      "statement": "docs emitter > never copies narrative rows into an empty marked region",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 112
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:124",
+      "source": "test",
+      "statement": "docs emitter > throws an error naming the file when a marker is missing",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 124
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:131",
+      "source": "test",
+      "statement": "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 131
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:146",
+      "source": "test",
+      "statement": "docs emitter > never emits a wall-clock timestamp",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 146
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:61",
+      "source": "test",
+      "statement": "docs emitter > preserves every unmarked byte in issues.md and todo.md",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 61
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:76",
+      "source": "test",
+      "statement": "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 76
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:88",
+      "source": "test",
+      "statement": "docs emitter > keeps the changelog header and rows and appends its key once",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 88
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:101",
+      "source": "test",
+      "statement": "oujiji engine emitter > merges config keys into domains",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 101
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:111",
+      "source": "test",
+      "statement": "oujiji engine emitter > discovers scanner domains from scan.ts exports",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 111
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:63",
+      "source": "test",
+      "statement": "oujiji engine emitter > targets exactly engine/oujiji/spec.json",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 63
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:70",
+      "source": "test",
+      "statement": "oujiji engine emitter > emits parseable, sorted, timestamp-free JSON",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 70
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:85",
+      "source": "test",
+      "statement": "oujiji engine emitter > discovers emitter ids from emit-* sources",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 85
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:90",
+      "source": "test",
+      "statement": "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 90
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-engine.test.ts:96",
+      "source": "test",
+      "statement": "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "line": 96
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:105",
+      "source": "test",
+      "statement": "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 105
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:121",
+      "source": "test",
+      "statement": "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 121
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:138",
+      "source": "test",
+      "statement": "ludvig emitter > produces byte-identical output for two generate calls",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 138
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:150",
+      "source": "test",
+      "statement": "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 150
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:164",
+      "source": "test",
+      "statement": "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 164
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:60",
+      "source": "test",
+      "statement": "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 60
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:84",
+      "source": "test",
+      "statement": "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 84
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-ludvig.test.ts:95",
+      "source": "test",
+      "statement": "ludvig emitter > derives tokenGroups as the sorted union of groups across blobs without inventing groups",
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "line": 95
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:101",
+      "source": "test",
+      "statement": "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 101
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:109",
+      "source": "test",
+      "statement": "spine emitter > declares exactly the spine outputs and the required metadata",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 109
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:35",
+      "source": "test",
+      "statement": "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 35
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:55",
+      "source": "test",
+      "statement": "spine emitter > invents no ids that are absent from the authority",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 55
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:74",
+      "source": "test",
+      "statement": "spine emitter > emits a marked YAML file containing each derived id exactly once",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 74
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-spine.test.ts:92",
+      "source": "test",
+      "statement": "spine emitter > produces byte-identical output on repeated generation",
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "line": 92
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:114",
+      "source": "test",
+      "statement": "oujiji emit framework > emits a deterministic marker header for every supported format",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 114
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:123",
+      "source": "test",
+      "statement": "oujiji emit framework > detects the generated marker without false positives",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 123
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:130",
+      "source": "test",
+      "statement": "oujiji emit framework > replaces only the named marked region and is idempotent",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 130
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:159",
+      "source": "test",
+      "statement": "oujiji emit framework > throws when either marker is absent and matches the name verbatim",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 159
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:50",
+      "source": "test",
+      "statement": "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 50
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:70",
+      "source": "test",
+      "statement": "oujiji emit framework > treats an empty existing file as an update, not a create",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 70
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:77",
+      "source": "test",
+      "statement": "oujiji emit framework > throws with both emitter ids when two emitters return the same path",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 77
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:85",
+      "source": "test",
+      "statement": "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 85
+    },
+    {
+      "id": "test:engine/oujiji/src/emit.test.ts:91",
+      "source": "test",
+      "statement": "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "file": "engine/oujiji/src/emit.test.ts",
+      "line": 91
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:100",
+      "source": "test",
+      "statement": "oujiji scanners > does not enumerate array-valued id lists as features or commands",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 100
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:106",
+      "source": "test",
+      "statement": "oujiji scanners > treats design/reference samples as reference material, not blobs",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 106
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:17",
+      "source": "test",
+      "statement": "demo helpers > alpha returns input",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 17
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:37",
+      "source": "test",
+      "statement": "oujiji scanners > finds exported TS functions, arrows and Rust commands",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 37
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:46",
+      "source": "test",
+      "statement": "oujiji scanners > collects stable command ids from code and registry",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 46
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:53",
+      "source": "test",
+      "statement": "oujiji scanners > discovers surfaces, tokens, docs, blobs and tests",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 53
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:63",
+      "source": "test",
+      "statement": "oujiji scanners > builds success criteria from docs and tests without duplicates",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 63
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:71",
+      "source": "test",
+      "statement": "oujiji scanners > builds a deterministic inventory and coverage matrix",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 71
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:85",
+      "source": "test",
+      "statement": "oujiji scanners > does not throw on malformed blobs and records the parse error",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 85
+    },
+    {
+      "id": "test:engine/oujiji/src/scan.test.ts:91",
+      "source": "test",
+      "statement": "oujiji scanners > recognizes Rust in-file #[cfg(test)] coverage",
+      "file": "engine/oujiji/src/scan.test.ts",
+      "line": 91
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:21",
+      "source": "test",
+      "statement": "test validator > classifies enabled, skipped, assertion-free and non-deterministic tests by AST",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:24",
+      "source": "test",
+      "statement": "test validator > passing",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 24
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:26",
+      "source": "test",
+      "statement": "test validator > no assertion",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 26
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:27",
+      "source": "test",
+      "statement": "test validator > uses clock",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 27
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:28",
+      "source": "test",
+      "statement": "test validator > env read",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 28
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:41",
+      "source": "test",
+      "statement": "test validator > ignores test-like and forbidden text inside fixture strings",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 41
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:43",
+      "source": "test",
+      "statement": "test validator > fake",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 43
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:43",
+      "source": "test",
+      "statement": "test validator > real",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 43
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:50",
+      "source": "test",
+      "statement": "test validator > passes a probe whose expected value matches its real run result",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 50
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:60",
+      "source": "test",
+      "statement": "test validator > fails with the probe id when its expected outcome is flipped",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 60
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:70",
+      "source": "test",
+      "statement": "test validator > reports a probe whose linked test title does not exist",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 70
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:77",
+      "source": "test",
+      "statement": "test validator > fails on an invalid test even when every probe passes",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 77
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:88",
+      "source": "test",
+      "statement": "test validator > produces a byte-stable report regardless of probe order",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 88
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:9",
+      "source": "test",
+      "statement": "demo outcome",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 9
+    },
+    {
+      "id": "test:engine/oujiji/src/test-validate.test.ts:95",
+      "source": "test",
+      "statement": "test validator > declares unique probe ids with a non-vague desired outcome and a linked title",
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "line": 95
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:23",
+      "source": "test",
+      "statement": "m${i} > works",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 23
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:28",
+      "source": "test",
+      "statement": "oujiji validation > merges config with defaults deterministically",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 28
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:34",
+      "source": "test",
+      "statement": "oujiji validation > passes a complete, accurate tree",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 34
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:43",
+      "source": "test",
+      "statement": "oujiji validation > fails on missing docs, missing blobs, broken JSON and too few tests",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 43
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:60",
+      "source": "test",
+      "statement": "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 60
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:68",
+      "source": "test",
+      "statement": "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 68
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:71",
+      "source": "test",
+      "statement": "oujiji validation > works",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 71
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:84",
+      "source": "test",
+      "statement": "oujiji validation > returns identical reports for identical input",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 84
+    },
+    {
+      "id": "test:src/lib/agent.test.ts:26",
+      "source": "test",
+      "statement": "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "file": "src/lib/agent.test.ts",
+      "line": 26
+    },
+    {
+      "id": "test:src/lib/agent.test.ts:37",
+      "source": "test",
+      "statement": "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "file": "src/lib/agent.test.ts",
+      "line": 37
+    },
+    {
+      "id": "test:src/lib/agent.test.ts:53",
+      "source": "test",
+      "statement": "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "file": "src/lib/agent.test.ts",
+      "line": 53
+    },
+    {
+      "id": "test:src/lib/agent.test.ts:62",
+      "source": "test",
+      "statement": "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "file": "src/lib/agent.test.ts",
+      "line": 62
+    },
+    {
+      "id": "test:src/lib/design.test.ts:10",
+      "source": "test",
+      "statement": "registry spine helpers > maps registry ids to stable urls and labels",
+      "file": "src/lib/design.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/design.test.ts:18",
+      "source": "test",
+      "statement": "registry spine helpers > walks nested -- tokens and ignores empty or non-string values",
+      "file": "src/lib/design.test.ts",
+      "line": 18
+    },
+    {
+      "id": "test:src/lib/design.test.ts:25",
+      "source": "test",
+      "statement": "registry spine helpers > exposes the three ludvig themes in launch order",
+      "file": "src/lib/design.test.ts",
+      "line": 25
+    },
+    {
+      "id": "test:src/lib/design.test.ts:32",
+      "source": "test",
+      "statement": "registry spine helpers > applies every theme token and clears background images",
+      "file": "src/lib/design.test.ts",
+      "line": 32
+    },
+    {
+      "id": "test:src/lib/design.test.ts:40",
+      "source": "test",
+      "statement": "registry spine helpers > applies optional per-surface token overrides",
+      "file": "src/lib/design.test.ts",
+      "line": 40
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:14",
+      "source": "test",
+      "statement": "ludvig design customization > returns a clean default and persists a round trip",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 14
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:21",
+      "source": "test",
+      "statement": "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:35",
+      "source": "test",
+      "statement": "ludvig design customization > falls back on corrupt storage",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 35
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:40",
+      "source": "test",
+      "statement": "ludvig design customization > parses and normalizes colors",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 40
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:50",
+      "source": "test",
+      "statement": "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 50
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:59",
+      "source": "test",
+      "statement": "ludvig design customization > applies design knobs idempotently from the baseline theme",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 59
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:76",
+      "source": "test",
+      "statement": "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 76
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:83",
+      "source": "test",
+      "statement": "ludvig design customization > applies saturation and opacity deterministically",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 83
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:19",
+      "source": "test",
+      "statement": "canvas engine > emits events per node and supports log()",
+      "file": "src/lib/engine.test.ts",
+      "line": 19
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:34",
+      "source": "test",
+      "statement": "canvas engine > captures node errors without throwing",
+      "file": "src/lib/engine.test.ts",
+      "line": 34
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:43",
+      "source": "test",
+      "statement": "canvas engine > uses injected search and llm deps",
+      "file": "src/lib/engine.test.ts",
+      "line": 43
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:58",
+      "source": "test",
+      "statement": "canvas engine > joins multiple incoming edges in stable edge order",
+      "file": "src/lib/engine.test.ts",
+      "line": 58
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:6",
+      "source": "test",
+      "statement": "canvas engine > runs a chained workflow and returns the final output",
+      "file": "src/lib/engine.test.ts",
+      "line": 6
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:73",
+      "source": "test",
+      "statement": "canvas engine > resolves note nodes through the injected note source",
+      "file": "src/lib/engine.test.ts",
+      "line": 73
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:82",
+      "source": "test",
+      "statement": "canvas engine > runs cyclic nodes once and still emits events for them",
+      "file": "src/lib/engine.test.ts",
+      "line": 82
+    },
+    {
+      "id": "test:src/lib/engine.test.ts:96",
+      "source": "test",
+      "statement": "canvas engine > continues downstream after a node error",
+      "file": "src/lib/engine.test.ts",
+      "line": 96
+    },
+    {
+      "id": "test:src/lib/ethos.test.ts:14",
+      "source": "test",
+      "statement": "ethos grants > persists grants and ignores malformed storage",
+      "file": "src/lib/ethos.test.ts",
+      "line": 14
+    },
+    {
+      "id": "test:src/lib/ethos.test.ts:22",
+      "source": "test",
+      "statement": "ethos grants > prefers the most specific subject match",
+      "file": "src/lib/ethos.test.ts",
+      "line": 22
+    },
+    {
+      "id": "test:src/lib/ethos.test.ts:32",
+      "source": "test",
+      "statement": "ethos grants > denies missing grants and off/scheduled modes",
+      "file": "src/lib/ethos.test.ts",
+      "line": 32
+    },
+    {
+      "id": "test:src/lib/ethos.test.ts:40",
+      "source": "test",
+      "statement": "ethos grants > maps grant modes to runtime permissions",
+      "file": "src/lib/ethos.test.ts",
+      "line": 40
+    },
+    {
+      "id": "test:src/lib/ethos.test.ts:7",
+      "source": "test",
+      "statement": "ethos grants > ships a deterministic built-in grant set",
+      "file": "src/lib/ethos.test.ts",
+      "line": 7
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:13",
+      "source": "test",
+      "statement": "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "file": "src/lib/graph.test.ts",
+      "line": 13
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:21",
+      "source": "test",
+      "statement": "canvas graph storage > round-trips a saved graph",
+      "file": "src/lib/graph.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:8",
+      "source": "test",
+      "statement": "canvas graph storage > exposes a usable default workflow",
+      "file": "src/lib/graph.test.ts",
+      "line": 8
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:101",
+      "source": "test",
+      "statement": "context menu helpers > persists macros",
+      "file": "src/lib/menu.test.ts",
+      "line": 101
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:109",
+      "source": "test",
+      "statement": "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
+      "file": "src/lib/menu.test.ts",
+      "line": 109
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:117",
+      "source": "test",
+      "statement": "context menu helpers > persists plugin manifests and ignores malformed ones",
+      "file": "src/lib/menu.test.ts",
+      "line": 117
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:125",
+      "source": "test",
+      "statement": "context menu helpers > closes missing plugin capabilities by default",
+      "file": "src/lib/menu.test.ts",
+      "line": 125
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:132",
+      "source": "test",
+      "statement": "context menu helpers > disables selection items without a selection and exposes submenus",
+      "file": "src/lib/menu.test.ts",
+      "line": 132
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:145",
+      "source": "test",
+      "statement": "context menu helpers > promotes picked design actions and respects approval grants",
+      "file": "src/lib/menu.test.ts",
+      "line": 145
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:157",
+      "source": "test",
+      "statement": "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "file": "src/lib/menu.test.ts",
+      "line": 157
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:29",
+      "source": "test",
+      "statement": "context menu helpers > fuzzy matches subsequences and rejects misses",
+      "file": "src/lib/menu.test.ts",
+      "line": 29
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:35",
+      "source": "test",
+      "statement": "context menu helpers > reads selection text and nearest link",
+      "file": "src/lib/menu.test.ts",
+      "line": 35
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:49",
+      "source": "test",
+      "statement": "context menu helpers > builds a css selector and matches theme tokens",
+      "file": "src/lib/menu.test.ts",
+      "line": 49
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:62",
+      "source": "test",
+      "statement": "context menu helpers > validates plugin manifests and strips invalid items",
+      "file": "src/lib/menu.test.ts",
+      "line": 62
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:76",
+      "source": "test",
+      "statement": "context menu helpers > gates plugin items behind grants and ranks by context",
+      "file": "src/lib/menu.test.ts",
+      "line": 76
+    },
+    {
+      "id": "test:src/lib/menu.test.ts:93",
+      "source": "test",
+      "statement": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
+      "file": "src/lib/menu.test.ts",
+      "line": 93
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:18",
+      "source": "test",
+      "statement": "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "file": "src/lib/storage.test.ts",
+      "line": 18
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:24",
+      "source": "test",
+      "statement": "browser-storage notes > searches notes with scoring and highlights matches",
+      "file": "src/lib/storage.test.ts",
+      "line": 24
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:34",
+      "source": "test",
+      "statement": "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "file": "src/lib/storage.test.ts",
+      "line": 34
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:41",
+      "source": "test",
+      "statement": "browser-storage notes > escapes HTML before inserting highlight markup",
+      "file": "src/lib/storage.test.ts",
+      "line": 41
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:46",
+      "source": "test",
+      "statement": "browser-storage notes > survives corrupt note storage",
+      "file": "src/lib/storage.test.ts",
+      "line": 46
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:53",
+      "source": "test",
+      "statement": "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "file": "src/lib/storage.test.ts",
+      "line": 53
+    },
+    {
+      "id": "test:src/lib/storage.test.ts:7",
+      "source": "test",
+      "statement": "browser-storage notes > saves, reads, updates and deletes notes",
+      "file": "src/lib/storage.test.ts",
+      "line": 7
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:106",
+      "source": "test",
+      "statement": "search provider settings and IPC > wraps Rust failures with a stable message",
+      "file": "src/lib/tools.test.ts",
+      "line": 106
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:111",
+      "source": "test",
+      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
+      "file": "src/lib/tools.test.ts",
+      "line": 111
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:120",
+      "source": "test",
+      "statement": "search provider settings and IPC > persists schedules",
+      "file": "src/lib/tools.test.ts",
+      "line": 120
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:31",
+      "source": "test",
+      "statement": "default tools > exposes the expected tool set, all enabled",
+      "file": "src/lib/tools.test.ts",
+      "line": 31
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:42",
+      "source": "test",
+      "statement": "default tools > node map search finds canvas nodes and truncates values",
+      "file": "src/lib/tools.test.ts",
+      "line": 42
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:49",
+      "source": "test",
+      "statement": "default tools > notes highlight search finds saved notes",
+      "file": "src/lib/tools.test.ts",
+      "line": 49
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:57",
+      "source": "test",
+      "statement": "default tools > scheduled search records a schedule with a default cron",
+      "file": "src/lib/tools.test.ts",
+      "line": 57
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:65",
+      "source": "test",
+      "statement": "default tools > canvas_run delegates to the injected runner",
+      "file": "src/lib/tools.test.ts",
+      "line": 65
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:69",
+      "source": "test",
+      "statement": "default tools > unknown tools return an error string",
+      "file": "src/lib/tools.test.ts",
+      "line": 69
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:74",
+      "source": "test",
+      "statement": "default tools > does not expose disabled tools and reports disabled invocations",
+      "file": "src/lib/tools.test.ts",
+      "line": 74
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:80",
+      "source": "test",
+      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
+      "file": "src/lib/tools.test.ts",
+      "line": 80
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:89",
+      "source": "test",
+      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "file": "src/lib/tools.test.ts",
+      "line": 89
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:98",
+      "source": "test",
+      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "file": "src/lib/tools.test.ts",
+      "line": 98
+    },
+    {
+      "id": "test:src/shell.test.tsx:103",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "file": "src/shell.test.tsx",
+      "line": 103
+    },
+    {
+      "id": "test:src/shell.test.tsx:113",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
+      "file": "src/shell.test.tsx",
+      "line": 113
+    },
+    {
+      "id": "test:src/shell.test.tsx:121",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
+      "file": "src/shell.test.tsx",
+      "line": 121
+    },
+    {
+      "id": "test:src/shell.test.tsx:144",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "file": "src/shell.test.tsx",
+      "line": 144
+    },
+    {
+      "id": "test:src/shell.test.tsx:151",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "file": "src/shell.test.tsx",
+      "line": 151
+    },
+    {
+      "id": "test:src/shell.test.tsx:169",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "file": "src/shell.test.tsx",
+      "line": 169
+    },
+    {
+      "id": "test:src/shell.test.tsx:183",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "file": "src/shell.test.tsx",
+      "line": 183
+    },
+    {
+      "id": "test:src/shell.test.tsx:81",
+      "source": "test",
+      "statement": "Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions",
+      "file": "src/shell.test.tsx",
+      "line": 81
+    },
+    {
+      "id": "test:src/shell.test.tsx:93",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "file": "src/shell.test.tsx",
+      "line": 93
+    },
+    {
+      "id": "test:src/ui.test.tsx:104",
+      "source": "test",
+      "statement": "Topos surfaces > renders agent search results and honors provider changes",
+      "file": "src/ui.test.tsx",
+      "line": 104
+    },
+    {
+      "id": "test:src/ui.test.tsx:121",
+      "source": "test",
+      "statement": "Topos surfaces > creates notes, previews markdown and searches them",
+      "file": "src/ui.test.tsx",
+      "line": 121
+    },
+    {
+      "id": "test:src/ui.test.tsx:134",
+      "source": "test",
+      "statement": "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "file": "src/ui.test.tsx",
+      "line": 134
+    },
+    {
+      "id": "test:src/ui.test.tsx:152",
+      "source": "test",
+      "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "file": "src/ui.test.tsx",
+      "line": 152
+    },
+    {
+      "id": "test:src/ui.test.tsx:164",
+      "source": "test",
+      "statement": "Topos surfaces > edits ludvig tokens from the design surface",
+      "file": "src/ui.test.tsx",
+      "line": 164
+    },
+    {
+      "id": "test:src/ui.test.tsx:175",
+      "source": "test",
+      "statement": "Topos surfaces > element picker previews a hovered element and picks or cancels",
+      "file": "src/ui.test.tsx",
+      "line": 175
+    },
+    {
+      "id": "test:src/ui.test.tsx:202",
+      "source": "test",
+      "statement": "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "file": "src/ui.test.tsx",
+      "line": 202
+    },
+    {
+      "id": "test:src/ui.test.tsx:221",
+      "source": "test",
+      "statement": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "file": "src/ui.test.tsx",
+      "line": 221
+    },
+    {
+      "id": "test:src/ui.test.tsx:89",
+      "source": "test",
+      "statement": "Topos surfaces > renders icons for known and unknown names",
+      "file": "src/ui.test.tsx",
+      "line": 89
+    },
+    {
+      "id": "test:src/ui.test.tsx:94",
+      "source": "test",
+      "statement": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "file": "src/ui.test.tsx",
+      "line": 94
+    }
+  ],
+  "counts": {
+    "docs": 125,
+    "tests": 156
+  }
+}

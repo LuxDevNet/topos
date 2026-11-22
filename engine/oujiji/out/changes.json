@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "generator": "oujiji",
+  "changes": [
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#toggleBookmarksBar",
+      "detail": "functions src/App.tsx#toggleBookmarksBar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#byLabel",
+      "detail": "functions src/shell.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#click",
+      "detail": "functions src/shell.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#dispatchCommand",
+      "detail": "functions src/shell.test.tsx#dispatchCommand is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#flush",
+      "detail": "functions src/shell.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#mount",
+      "detail": "functions src/shell.test.tsx#mount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#pressKey",
+      "detail": "functions src/shell.test.tsx#pressKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#type",
+      "detail": "functions src/shell.test.tsx#type is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#unmount",
+      "detail": "functions src/shell.test.tsx#unmount is new"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/App.tsx#titlebarDoubleClick",
+      "detail": "functions src/App.tsx#titlebarDoubleClick disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/App.tsx#titlebarDrag",
+      "detail": "functions src/App.tsx#titlebarDrag disappeared"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "shell.bookmarksbar.toggle@design/registry.ludvig.json",
+      "detail": "commands shell.bookmarksbar.toggle@design/registry.ludvig.json is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "shell.bookmarksbar.toggle@src/App.tsx",
+      "detail": "commands shell.bookmarksbar.toggle@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "shell.bookmarksbar.toggle@src/assets/design/registry.json",
+      "detail": "commands shell.bookmarksbar.toggle@src/assets/design/registry.json is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "extensions/kumo/HANDOFF.md",
+      "detail": "docs extensions/kumo/HANDOFF.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "extensions/kumo/PLAN.md",
+      "detail": "docs extensions/kumo/PLAN.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "extensions/kumo/research/browser-control.md",
+      "detail": "docs extensions/kumo/research/browser-control.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "extensions/kumo/research/craw-integration.md",
+      "detail": "docs extensions/kumo/research/craw-integration.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "extensions/kumo/research/extraction-and-video.md",
+      "detail": "docs extensions/kumo/research/extraction-and-video.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "research/browser-features-alt.md",
+      "detail": "docs research/browser-features-alt.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "research/browser-features-mainstream.md",
+      "detail": "docs research/browser-features-mainstream.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "research/browser-features-niche.md",
+      "detail": "docs research/browser-features-niche.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "research/browser-gap-analysis.md",
+      "detail": "docs research/browser-gap-analysis.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/agents/browser-ops.md",
+      "detail": "docs runbook/agents/browser-ops.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/browser-pool-extension-contract.md",
+      "detail": "docs runbook/contracts/browser-pool-extension-contract.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/skills/browser-pool.md",
+      "detail": "docs runbook/skills/browser-pool.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/workflows/browser-session.md",
+      "detail": "docs runbook/workflows/browser-session.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.controls.invoke: corner buttons call the matching window API is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.controls.invoke: rejected window actions are announced",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.controls.invoke: rejected window actions are announced is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions is new"
+    }
+  ]
+}

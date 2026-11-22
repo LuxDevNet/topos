@@ -23,8 +23,13 @@ All are enabled by default; the agent exposes them as OpenAI-compatible function
 bun install
 bun run dev          # Vite only
 bun tauri dev        # full app with hot reload
-bun run test         # vitest unit tests
+bun run test         # deterministic Vitest suite (src + engine)
+bun run test:watch   # watch mode
 bun run build        # typecheck + frontend build
+bun run validate     # doc / spine / ludvig validation
+bun run oujiji       # regenerate engine/oujiji/out/*
+bun run oujiji:accept # regenerate and refresh the committed baseline
+bun run check        # build + test + validate + oujiji
 bun tauri build      # production installers
 ```
 
@@ -45,8 +50,36 @@ Secrets (API keys) stay in the webview config; the Rust backend proxies LLM call
 
 ## Tests
 
-- `bun run test` — 12 TypeScript tests (canvas execution, browser-storage notes, tool registry).
-- `cd src-tauri && cargo test --lib` — 4 Rust tests for the search-result parsers and URL decoders.
+- `bun run test` — the deterministic Vitest suite covering canvas execution, notes storage, tool
+  registry, design tokens, Ethos grants, graph storage, the agent loop, menu ranking, UI surfaces
+  and the Oujiji scanners. The current count is printed by the command and inventoried in
+  `engine/oujiji/out/test-matrix.json`; it is deliberately not hard-coded here.
+- `cd src-tauri && cargo test --lib` — Rust unit tests for the search-result parsers and URL decoders.
 - Live search check (needs network): `cd src-tauri && cargo test --lib live_search -- --ignored --nocapture`
 
 When the network is rate-limited, SearXNG and DuckDuckGo return captcha/anomaly pages and the chain lands on Bing — this is expected; the test still passes because real results are returned.
+
+## Development runbook
+
+Start at [AGENTS.md](AGENTS.md) and [runbook/README.md](runbook/README.md). The runbook is
+tool-agnostic and machine-indexed by `runbook/registry.json`: 11 agents, 18 skills, 10 workflows and
+13 contracts. Every contract carries an explicit definition of success with assertions and
+evidence commands. Read a source of truth before changing it; never edit it to make a test pass.
+
+## Aggregation and emission engine
+
+[Oujiji](engine/oujiji/README.md) is the build-time discovery engine. It inventories features,
+functions, commands, tokens, docs, spine/ludvig blobs and tests, then writes deterministic blobs
+to `engine/oujiji/out/` and a change report against `engine/oujiji/baseline.json`. Its emitters
+also derive `spine/`, `ludvig/`, fenced doc status regions and `engine/oujiji/spec.json` from the
+authoring sources; run `npm run emit:check` to detect drift and
+`npm run oujiji:emit -- --write --change <id>` to regenerate. Update the baseline only with
+`bun run oujiji:accept`. `bun run test:validate` independently checks that every test is enabled,
+assertive and deterministic, and that every outcome probe matches real production behavior.
+
+## Project documents
+
+[objective.md](objective.md) defines this pass, [questions.md](questions.md) indexes the recorded
+answers, [issues.md](issues.md) tracks known defects, [todo.md](todo.md) tracks the launch gates,
+and [changelog.csv](changelog.csv) is the dated change log. Product decisions remain in
+[PLAN.md](PLAN.md) and visual canon in [DESIGN.md](DESIGN.md).

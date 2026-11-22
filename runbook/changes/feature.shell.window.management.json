@@ -1,0 +1,22 @@
+{
+  "id": "feature.shell.window.management",
+  "title": "Frameless shell window management",
+  "source": "DESIGN.md#2-browser-first-chrome",
+  "status": "approved",
+  "owner": "feature-architect",
+  "surfaces": ["module.browser"],
+  "nodes": [],
+  "grants": [
+    "core:window:allow-start-dragging: declared in src-tauri/capabilities/default.json; no runtime authority grant"
+  ],
+  "tests": ["test.window.drag.region", "test.window.controls.invoke"],
+  "success": {
+    "assertions": [
+      "The titlebar background and empty tab-strip space are declared as native Tauri drag regions",
+      "Buttons, inputs and workspace tabs remain interactive inside the titlebar",
+      "Minimize, maximize and close buttons invoke the matching window API",
+      "A failed window action produces a user-visible announcement instead of a silent no-op"
+    ],
+    "evidence": ["npm test", "npm run validate", "npm run build"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "docs.research.browser.gaps",
+  "title": "Document the cross-browser capability review and its tracking issue",
+  "source": "feature.research.browser.gaps",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": ["issues.md", "todo.md", "changelog.csv"],
+  "claims": [
+    "ISS-012 records the capability gaps with feature-architect as owner, justified by research/browser-gap-analysis.md",
+    "todo.md records the completed 33-browser review without claiming the P0 gaps are closed",
+    "changelog.csv records the research and documentation change under its existing dated convention"
+  ],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "Every cited id resolves in the spine or the change contract set",
+      "All relative links in the changed docs resolve",
+      "No planned capability is described as shipped"
+    ],
+    "evidence": ["npm run validate", "npm test"]
+  }
+}

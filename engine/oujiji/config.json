@@ -1,0 +1,37 @@
+{
+  "docs": [
+    "README.md",
+    "PLAN.md",
+    "issues.md",
+    "changelog.csv",
+    "todo.md",
+    "questions.md",
+    "objective.md"
+  ],
+  "spine": [
+    "spine/spine.yaml",
+    "spine/spine.json",
+    "design/registry.ludvig.json"
+  ],
+  "ludvig": [
+    "ludvig/ludvig.json",
+    "ludvig/layout.json",
+    "ludvig/themes/theme.json"
+  ],
+  "themes": ["deep", "wash", "roses"],
+  "surfaces": [
+    "browser.viewport",
+    "workspace.notes",
+    "workspace.canvas",
+    "service.agent_host",
+    "service.design"
+  ],
+  "commands": [
+    "palette.open",
+    "nav.reload",
+    "theme.toggle",
+    "design.open",
+    "bookmark.toggle"
+  ],
+  "minTests": 40
+}

@@ -38,7 +38,7 @@ This is a browser with a workspace inside it, not a tool-selection dashboard.
 - **Tab strip** — workspace tabs in the titlebar (New Tab, Notes, Canvas, Agent), clickable, closable, keyboard `Ctrl+Tab` / `Ctrl+Shift+Tab`.
 - **Navigation toolbar** — back, forward, reload, home, then the omnibox.
 - **Omnibox** — the primary, obvious search. Accepts `topos://` addresses, plain search terms (open the search side panel), and `https://` URLs. Shortcuts `Ctrl+L` / `Ctrl+/`. Bookmark star + go button inline.
-- **Bookmarks bar** — always visible under navigation, from `chrome.bookmarks`; starring a page inserts a chip; `Ctrl+D`.
+- **Bookmarks bar** — hidden by default under navigation, from `chrome.bookmarks`; `Ctrl+Alt+M` or the command palette shows or hides it and the choice persists; starring a page inserts a chip when the bar is shown; `Ctrl+D`.
 - **Page viewport** — a real scrollable page area with `topos://` pages (New Tab, Notes, Canvas, Code, Agent, Memory, Settings, Extensions) and side-panel pages (Search, History, Bookmarks, Downloads).
 - **Find in page** — `Ctrl+F`, live match count.
 - **Left panel** — the original sidebar behaves as an auto-hiding status/tool bar: **bottom bar** peeks at 28px with live status (run state, A11Y, nodes, tokens, wall clock) and springs open to 154px on hover/focus or when pinned (`Ctrl+B`), with grouped surfaces + tools and a filter. The collapsible sidebar card is secondary (`Ctrl+Shift+B`).

@@ -1,0 +1,25 @@
+{
+  "id": "change.research.browser.gaps.1",
+  "title": "Add a source-grounded Topos browser-feature gap analysis",
+  "source": "docs.research.browser.gaps",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": ["research/browser-gap-analysis.md", "issues.md", "todo.md", "runbook/README.md", "changelog.csv"],
+  "skills": ["repo-survey", "docs-sync", "definition-of-success"],
+  "contracts": ["change-contract", "docs-contract", "definition-of-success-contract"],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "All three research reports are referenced and their browser counts are recorded",
+      "Every shortfall names a concrete Topos capability or its absence with an evidence file",
+      "The analysis distinguishes prototype gaps from defects in the current pass",
+      "Relative links resolve and no claim depends on live network or current date"
+    ],
+    "evidence": ["npm test", "npm run validate", "npm run oujiji", "npm run emit:check"]
+  },
+  "notes": [
+    "research/browser-gap-analysis.md is newly created by this change.",
+    "runbook/README.md index counts were out of sync with runbook/registry.json and are corrected here.",
+    "Research reports under research/ are authored outputs, not emitted artifacts."
+  ]
+}

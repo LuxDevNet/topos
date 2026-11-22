@@ -1,0 +1,4791 @@
+[
+  {
+    "id": "bookmark.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "bookmark.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "bookmark.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "bookmark.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.back",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.back",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.bookmark",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.bookmark",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.copy",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.copy",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.copy-link",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.copy-link",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.find",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.find",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.forward",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.forward",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.link-popout",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.link-popout",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.link-system",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.link-system",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.link-tab",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.link-tab",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.reload",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.reload",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.search",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.search",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.viewport",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "canvas.run",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "canvas.run",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "canvas.run",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "canvas.run",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "code",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "contrast.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "contrast.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "contrast.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "contrast.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "csv",
+    "kind": "command",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "data_dir",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "delete_note",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.accent",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.accent",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.open",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.open",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.pick",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "design.pick",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "design.revert",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.revert",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "design.selector",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "design.selector",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "design.token",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "design.token",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "extensions.open",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "extensions.open",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "find.in.page",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "find.in.page",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "find.in.page",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "find.in.page",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "input",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "demo helpers > alpha returns input",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "oujiji validation > returns identical reports for identical input",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "json",
+    "kind": "command",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "oujiji engine emitter > emits parseable, sorted, timestamp-free JSON",
+      "oujiji engine emitter > targets exactly engine/oujiji/spec.json",
+      "oujiji validation > fails on missing docs, missing blobs, broken JSON and too few tests",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "list_notes",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "llm",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "canvas engine > uses injected search and llm deps"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "llm_chat",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "load_note",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "macro.record",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "macro.record",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "macro.stop",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "macro.stop",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "md",
+    "kind": "command",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [
+      "docs emitter > preserves every unmarked byte in issues.md and todo.md"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "motion.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "motion.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "motion.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "motion.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.back",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.back",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.back",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.back",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.forward",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.forward",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.forward",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.forward",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.home",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.home",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.home",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.home",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "nav.reload",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "nav.reload",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "nav.reload",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "nav.reload",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "note",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage",
+      "canvas engine > resolves note nodes through the injected note source",
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "note.new",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "note.new",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "note.new",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "note.new",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "omnibox.focus",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "omnibox.focus",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "omnibox.focus",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "omnibox.focus",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "open.surface",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "output",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "canvas engine > runs a chained workflow and returns the final output",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > produces byte-identical output on repeated generation"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "overlay.close",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "overlay.close",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "overlay.close",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "overlay.close",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "palette.open",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "palette.open",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "palette.open",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "palette.open",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "read_file",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "read_file",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "registry.tools",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "save_note",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "search",
+    "kind": "command",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "search.focus",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "search.focus",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "search.focus",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.agent_host",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.design",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.memory",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.policy",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "settings.open",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "settings.open",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "settings.open",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "settings.open",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.bookmarksbar.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "shell.bookmarksbar.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "shell.bookmarksbar.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "shell.bottombar.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.bottombar.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.bottombar.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.bottombar.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.sidebar.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.sidebar.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.sidebar.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "shell.sidebar.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.next",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.next",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.next",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.previous",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.previous",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "surface.previous",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "tab.close",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.close",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.others",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "tab.others",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "theme.toggle",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "theme.toggle",
+    "kind": "command",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "theme.toggle",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "theme.toggle",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "topos.agent",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.agent",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.bottombar",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.bottombar",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.canvas",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.canvas",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.design",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "topos.design",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "topos.extensions",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.extensions",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.note",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "topos.note",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "topos.sidebar",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.sidebar",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.theme",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "topos.theme",
+    "kind": "command",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "web_search",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.canvas",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.code",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "workspace.notes",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "write_file",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "yaml",
+    "kind": "command",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [
+      "spine emitter > emits a marked YAML file containing each derived id exactly once"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "api.http",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "api.http",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.bookmarks",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.bookmarks",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.downloads",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.downloads",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.history",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.history",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "browser.page",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.page",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.viewport",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "browser.viewport",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "canvas_run",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "default tools > canvas_run delegates to the injected runner"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "canvas_run",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "default tools > canvas_run delegates to the injected runner"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "code.run",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "code.run",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "computer.action",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "computer.action",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "computer.screenshot",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "computer.screenshot",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "cron_search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "cron_search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "file_read",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "file_read",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "file_write",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "file_write",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "flow.branch",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "flow.branch",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "flow.transform",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "flow.transform",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "http.request",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "http.request",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "input.prompt",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "demo helpers > alpha returns input",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "oujiji validation > returns identical reports for identical input",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "input.prompt",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "demo helpers > alpha returns input",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "oujiji validation > returns identical reports for identical input",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "memory.read",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "memory.read",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "model.call",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "model.call",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "model.council",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "model.council",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "model.council.broadcast",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "model.council.broadcast",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "planned"
+  },
+  {
+    "id": "node_map_search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "default tools > node map search finds canvas nodes and truncates values"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "node_map_search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "default tools > node map search finds canvas nodes and truncates values"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "notes_highlight_search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "notes_highlight_search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "notes_list",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "notes_list",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "output.result",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "canvas engine > runs a chained workflow and returns the final output",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > produces byte-identical output on repeated generation"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "output.result",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "canvas engine > runs a chained workflow and returns the final output",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > produces byte-identical output on repeated generation"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "policy.approval",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "context menu helpers > promotes picked design actions and respects approval grants"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "policy.approval",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "context menu helpers > promotes picked design actions and respects approval grants"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "registry.tools",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "registry.tools",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "scheduled_search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "default tools > scheduled search records a schedule with a default cron"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "scheduled_search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "default tools > scheduled search records a schedule with a default cron"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "search.searxng",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "search.searxng",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.agent_host",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.agent_host",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.design",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > edits ludvig tokens from the design surface",
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "ludvig design customization > applies design knobs idempotently from the baseline theme",
+      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
+      "ludvig design customization > falls back on corrupt storage",
+      "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
+      "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
+      "ludvig design customization > parses and normalizes colors",
+      "ludvig design customization > returns a clean default and persists a round trip",
+      "oujiji scanners > treats design/reference samples as reference material, not blobs"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.design",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > edits ludvig tokens from the design surface",
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "ludvig design customization > applies design knobs idempotently from the baseline theme",
+      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
+      "ludvig design customization > falls back on corrupt storage",
+      "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
+      "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
+      "ludvig design customization > parses and normalizes colors",
+      "ludvig design customization > returns a clean default and persists a round trip",
+      "oujiji scanners > treats design/reference samples as reference material, not blobs"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.memory",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.memory",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "service.policy",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "service.policy",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "web_search",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "web_search",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.canvas",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > captures node errors without throwing",
+      "canvas engine > continues downstream after a node error",
+      "canvas engine > emits events per node and supports log()",
+      "canvas engine > joins multiple incoming edges in stable edge order",
+      "canvas engine > resolves note nodes through the injected note source",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "canvas engine > uses injected search and llm deps",
+      "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > round-trips a saved graph",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.canvas",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > captures node errors without throwing",
+      "canvas engine > continues downstream after a node error",
+      "canvas engine > emits events per node and supports log()",
+      "canvas engine > joins multiple incoming edges in stable edge order",
+      "canvas engine > resolves note nodes through the injected note source",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "canvas engine > uses injected search and llm deps",
+      "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > round-trips a saved graph",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.code",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.code",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.notes",
+    "kind": "feature",
+    "source": "design/registry.ludvig.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage",
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "workspace.notes",
+    "kind": "feature",
+    "source": "src/assets/design/registry.json",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage",
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/cli.ts#snapshot",
+    "kind": "function",
+    "source": "engine/oujiji/src/cli.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#changelogDelimiter",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#changelogRow",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#deriveChangelog",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#deriveIssues",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#deriveTodo",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#markedSpan",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#replaceSpan",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#resolve",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [
+      "canvas engine > resolves note nodes through the injected note source",
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
+      "oujiji validation > warns on unresolved relative doc links and unreferenced tokens"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-docs.ts#rowsFor",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-docs.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#discoverDomains",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#discoverEmitters",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#discoverScanners",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#fixedSpec",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#generate",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "oujiji emit framework > detects the generated marker without false positives",
+      "oujiji engine emitter > is byte-identical across repeated generate calls"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-engine.ts#ordered",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-engine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.test.ts#baseFiles",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.test.ts#blob",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.test.ts",
+    "tests": [
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "ludvig emitter > derives tokenGroups as the sorted union of groups across blobs without inventing groups",
+      "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "oujiji scanners > discovers surfaces, tokens, docs, blobs and tests",
+      "oujiji scanners > does not throw on malformed blobs and records the parse error",
+      "oujiji scanners > treats design/reference samples as reference material, not blobs",
+      "oujiji validation > fails on missing docs, missing blobs, broken JSON and too few tests"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.test.ts#generated",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.test.ts",
+    "tests": [
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "oujiji emit framework > detects the generated marker without false positives"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.test.ts#parsed",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.ts#asPlain",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.ts#asText",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.ts#exists",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.ts#parseJson",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-ludvig.ts#render",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-ludvig.ts",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders icons for known and unknown names",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.test.ts#files",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.test.ts",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
+      "search provider settings and IPC > reads and writes files through the native bridge"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.test.ts#generate",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.test.ts",
+    "tests": [
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "oujiji emit framework > detects the generated marker without false positives",
+      "oujiji engine emitter > is byte-identical across repeated generate calls"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#isObject",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#needsQuotes",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#registryFrom",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#sectionIds",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#serializeYaml",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#sortedKeysOf",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit-spine.ts#yamlScalar",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit-spine.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit.test.ts#emitter",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.test.ts",
+    "tests": [
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "docs emitter > keeps the changelog header and rows and appends its key once",
+      "docs emitter > never copies narrative rows into an empty marked region",
+      "docs emitter > never emits a wall-clock timestamp",
+      "docs emitter > preserves every unmarked byte in issues.md and todo.md",
+      "docs emitter > throws an error naming the file when a marker is missing",
+      "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "ludvig emitter > derives tokenGroups as the sorted union of groups across blobs without inventing groups",
+      "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "oujiji emit framework > throws with both emitter ids when two emitters return the same path",
+      "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "oujiji engine emitter > discovers emitter ids from emit-* sources",
+      "oujiji engine emitter > discovers scanner domains from scan.ts exports",
+      "oujiji engine emitter > emits parseable, sorted, timestamp-free JSON",
+      "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
+      "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji engine emitter > merges config keys into domains",
+      "oujiji engine emitter > targets exactly engine/oujiji/spec.json",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "spine emitter > emits a marked YAML file containing each derived id exactly once",
+      "spine emitter > invents no ids that are absent from the authority",
+      "spine emitter > produces byte-identical output on repeated generation",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#buildEmitPlan",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#generatedHeader",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#hasGeneratedMarker",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#lineCount",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#renderEmitPlan",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/emit.ts#replaceMarkedRegion",
+    "kind": "function",
+    "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/files.ts#isTextFile",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/files.ts#readRepo",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/files.ts#toPosix",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#TEXT",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [
+      "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
+      "context menu helpers > builds a css selector and matches theme tokens",
+      "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
+      "context menu helpers > closes missing plugin capabilities by default",
+      "context menu helpers > disables selection items without a selection and exposes submenus",
+      "context menu helpers > fuzzy matches subsequences and rejects misses",
+      "context menu helpers > gates plugin items behind grants and ranks by context",
+      "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "context menu helpers > persists macros",
+      "context menu helpers > persists plugin manifests and ignores malformed ones",
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "context menu helpers > reads selection text and nearest link",
+      "context menu helpers > validates plugin manifests and strips invalid items",
+      "test validator > ignores test-like and forbidden text inside fixture strings"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#buildInventory",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#buildTestMatrix",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectBlobs",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectCommands",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectDocs",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectFeatures",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectFunctions",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectSuccess",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectTests",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#collectTokens",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#covered",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/scan.ts#lineAt",
+    "kind": "function",
+    "source": "engine/oujiji/src/scan.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#callKind",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#calleeName",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#collectTestQuality",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#findForbidden",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#hasAssertion",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#titleOf",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/test-validate.ts#validateTestSuite",
+    "kind": "function",
+    "source": "engine/oujiji/src/test-validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#check",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#isNonShippable",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#mergeConfig",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#normalizePath",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#validate",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [
+      "context menu helpers > validates plugin manifests and strips invalid items"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/build.rs#main",
+    "kind": "function",
+    "source": "src-tauri/build.rs",
+    "tests": [
+      "oujiji engine emitter > discovers scanner domains from scan.ts exports",
+      "oujiji engine emitter > merges config keys into domains"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#build_native_menus",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#data_dir",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#decode_bing_url",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#decode_google_url",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#decode_uddg",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#decodes_encoded_urls",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#delete_note",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#emit_menu_id",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#hex_val",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#list_notes",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#live_search",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#llm_chat",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#load_note",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#notes_dir",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parse_bing_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parse_ddg_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parse_searx_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parses_bing_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parses_duckduckgo_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#parses_searx_html",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#percent_decode",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#read_file",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#run",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "ethos grants > maps grant modes to runtime permissions",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "test validator > passes a probe whose expected value matches its real run result"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#save_note",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#search_bing",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#search_ddg",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#search_google",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#search_searx",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#urlencode",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#web_search",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#write_file",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/main.rs#main",
+    "kind": "function",
+    "source": "src-tauri/src/main.rs",
+    "tests": [
+      "oujiji engine emitter > discovers scanner domains from scan.ts exports",
+      "oujiji engine emitter > merges config keys into domains"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#App",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "docs emitter > keeps the changelog header and rows and appends its key once",
+      "ludvig design customization > applies design knobs idempotently from the baseline theme",
+      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "registry spine helpers > applies every theme token and clears background images",
+      "registry spine helpers > applies optional per-surface token overrides"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#activate",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#addManifestFromRaw",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#announce",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: rejected window actions are announced"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#buildContext",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#bump",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#closeTab",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#collapseBottombar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#copyText",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#cycleTheme",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#dispatch",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#execPal",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#focusOmni",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#fuzzy",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "context menu helpers > fuzzy matches subsequences and rejects misses"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#goBack",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#goForward",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#goHome",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#grantCapability",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#handlePick",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#navigate",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#onNative",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#openContextMenu",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#openExternal",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#openMenuAt",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#openSurface",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#palData",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#pinBottombar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#reload",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#removeMacro",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#removeManifest",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#renderPage",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#requestDesignEdit",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#revertDesign",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#runCommand",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#runMacro",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#runSearch",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#setGrantMode",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#submitOmni",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleBookmarksBar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleContrast",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleFind",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleMotion",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#togglePalette",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleSidebar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#toggleStar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#updateScale",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#winAction",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextMenu.tsx#ContextMenu",
+    "kind": "function",
+    "source": "src/ContextMenu.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ContextMenu.tsx#choose",
+    "kind": "function",
+    "source": "src/ContextMenu.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextMenu.tsx#handleKeys",
+    "kind": "function",
+    "source": "src/ContextMenu.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextMenu.tsx#move",
+    "kind": "function",
+    "source": "src/ContextMenu.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/DesignView.tsx#DesignView",
+    "kind": "function",
+    "source": "src/DesignView.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/DesignView.tsx#setToken",
+    "kind": "function",
+    "source": "src/DesignView.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#ElementPicker",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ElementPicker.tsx#onCtx",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#onDownCapture",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#onKey",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#onMove",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#readElement",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ElementPicker.tsx#underlying",
+    "kind": "function",
+    "source": "src/ElementPicker.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/Icon.tsx#Icon",
+    "kind": "function",
+    "source": "src/Icon.tsx",
+    "tests": [
+      "Topos surfaces > renders icons for known and unknown names"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.tsx#ExtensionsView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/PageViews.tsx#MemoryView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/PageViews.tsx#NewTabView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.tsx#PageHead",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/PageViews.tsx#SettingsView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.tsx#SideBookmarksView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/PageViews.tsx#SideDownloadsView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/PageViews.tsx#SideHistoryView",
+    "kind": "function",
+    "source": "src/PageViews.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/agent.test.ts#completion",
+    "kind": "function",
+    "source": "src/lib/agent.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/agent.ts#extractSources",
+    "kind": "function",
+    "source": "src/lib/agent.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/agent.ts#llmRequest",
+    "kind": "function",
+    "source": "src/lib/agent.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/agent.ts#runAgent",
+    "kind": "function",
+    "source": "src/lib/agent.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#applyTheme",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#labelFor",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#surfaceOverride",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#themeBlob",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#urlFor",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#walkTokens",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#applyDesign",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#hslToRgb",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/designCustom.ts#isColor",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#loadDesign",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#parseColor",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/designCustom.ts#rgbToHsl",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/designCustom.ts#saturate",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/designCustom.ts#saveDesign",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#themeTokens",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#toHex",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/engine.ts#order",
+    "kind": "function",
+    "source": "src/lib/engine.ts",
+    "tests": [
+      "canvas engine > joins multiple incoming edges in stable edge order",
+      "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "registry spine helpers > exposes the three ludvig themes in launch order",
+      "test validator > produces a byte-stable report regardless of probe order"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/engine.ts#runGraph",
+    "kind": "function",
+    "source": "src/lib/engine.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/ethos.ts#canUse",
+    "kind": "function",
+    "source": "src/lib/ethos.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/ethos.ts#findGrant",
+    "kind": "function",
+    "source": "src/lib/ethos.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/ethos.ts#loadGrants",
+    "kind": "function",
+    "source": "src/lib/ethos.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/ethos.ts#saveGrants",
+    "kind": "function",
+    "source": "src/lib/ethos.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/graph.ts#loadGraph",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/graph.ts#saveGraph",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.test.ts#ctx",
+    "kind": "function",
+    "source": "src/lib/menu.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#addMacro",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#buildMenuItems",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#cssSelector",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#fuzzy",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [
+      "context menu helpers > fuzzy matches subsequences and rejects misses"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#item",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [
+      "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
+      "context menu helpers > disables selection items without a selection and exposes submenus",
+      "context menu helpers > gates plugin items behind grants and ranks by context",
+      "context menu helpers > validates plugin manifests and strips invalid items"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#loadMacros",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#loadManifests",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#matchToken",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#parseManifest",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#rankItems",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#readSelection",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#saveMacros",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/menu.ts#saveManifests",
+    "kind": "function",
+    "source": "src/lib/menu.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#deleteNote",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#escapeHtml",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/storage.ts#getNote",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#highlight",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#listNotes",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#read",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "context menu helpers > reads selection text and nearest link",
+      "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "test validator > env read"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#saveNote",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#searchNotes",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/storage.ts#write",
+    "kind": "function",
+    "source": "src/lib/storage.ts",
+    "tests": [
+      "search provider settings and IPC > reads and writes files through the native bridge"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.test.ts#ctx",
+    "kind": "function",
+    "source": "src/lib/tools.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#createTools",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#loadSchedules",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#runTool",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#saveSchedules",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#searchProvider",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#searxInstance",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#setSearchProvider",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#toolsForApi",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#webSearch",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Agent.tsx#Agent",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Agent.tsx#loadSettings",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Agent.tsx#onPrompt",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Agent.tsx#patch",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Agent.tsx#send",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Browser.tsx#Browser",
+    "kind": "function",
+    "source": "src/modules/Browser.tsx",
+    "tests": [
+      "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Browser.tsx#go",
+    "kind": "function",
+    "source": "src/modules/Browser.tsx",
+    "tests": [
+      "search provider settings and IPC > defaults to Google and remembers a valid provider"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Browser.tsx#openInWindow",
+    "kind": "function",
+    "source": "src/modules/Browser.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Browser.tsx#openPopout",
+    "kind": "function",
+    "source": "src/modules/Browser.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#Canvas",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > captures node errors without throwing",
+      "canvas engine > continues downstream after a node error",
+      "canvas engine > emits events per node and supports log()",
+      "canvas engine > joins multiple incoming edges in stable edge order",
+      "canvas engine > resolves note nodes through the injected note source",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "canvas engine > uses injected search and llm deps",
+      "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > round-trips a saved graph",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#addNode",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#connect",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#deleteNode",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#onAdd",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#onPointerDown",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#onPointerMove",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#onPointerUp",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#run",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "ethos grants > maps grant modes to runtime permissions",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "test validator > passes a probe whose expected value matches its real run result"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#updateNode",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#Code",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [
+      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "oujiji scanners > collects stable command ids from code and registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.tsx#edit",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [
+      "Topos surfaces > edits ludvig tokens from the design surface",
+      "Topos surfaces > opens, edits and saves code files through the native bridge"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.tsx#openFile",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#saveFile",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Notes.tsx#Notes",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage",
+      "default tools > notes highlight search finds saved notes"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Notes.tsx#exportFile",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Notes.tsx#importFile",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Notes.tsx#newNote",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Notes.tsx#openNote",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Notes.tsx#persist",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "context menu helpers > persists macros",
+      "context menu helpers > persists plugin manifests and ignores malformed ones",
+      "ethos grants > persists grants and ignores malformed storage",
+      "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
+      "ludvig design customization > returns a clean default and persists a round trip",
+      "search provider settings and IPC > persists schedules"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Notes.tsx#remove",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Notes.tsx#renderMarkdown",
+    "kind": "function",
+    "source": "src/modules/Notes.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Search.tsx#Search",
+    "kind": "function",
+    "source": "src/modules/Search.tsx",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "canvas engine > uses injected search and llm deps",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "default tools > notes highlight search finds saved notes",
+      "default tools > scheduled search records a schedule with a default cron",
+      "research agent loop > clamps step limits and tolerates malformed tool arguments",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > persists schedules",
+      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > wraps Rust failures with a stable message"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Search.tsx#run",
+    "kind": "function",
+    "source": "src/modules/Search.tsx",
+    "tests": [
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "canvas engine > runs a chained workflow and returns the final output",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "default tools > canvas_run delegates to the injected runner",
+      "default tools > node map search finds canvas nodes and truncates values",
+      "ethos grants > maps grant modes to runtime permissions",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "test validator > passes a probe whose expected value matches its real run result"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#click",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#dispatchCommand",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#flush",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#mount",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#pressKey",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#type",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [
+      "context menu helpers > matches colors only and builds selectors with nth-of-type"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#unmount",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#all",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "default tools > exposes the expected tool set, all enabled",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "docs emitter > never emits a wall-clock timestamp",
+      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > falls back on corrupt storage",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
+      "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > merges config with defaults deterministically",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#byText",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#click",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#key",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "docs emitter > keeps the changelog header and rows and appends its key once",
+      "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
+      "oujiji engine emitter > merges config keys into domains",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#render",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders icons for known and unknown names",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ui.test.tsx#type",
+    "kind": "function",
+    "source": "src/ui.test.tsx",
+    "tests": [
+      "context menu helpers > matches colors only and builds selectors with nth-of-type"
+    ],
+    "covered": true,
+    "status": "covered"
+  }
+]

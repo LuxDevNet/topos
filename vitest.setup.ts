@@ -1,3 +1,16 @@
+// Deterministic DOM shims for React component tests.
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
+if (!globalThis.requestAnimationFrame) globalThis.requestAnimationFrame = (cb: FrameRequestCallback) => setTimeout(() => cb(0), 0) as unknown as number;
+if (!globalThis.cancelAnimationFrame) globalThis.cancelAnimationFrame = () => {};
+
+// jsdom cannot navigate. Anchor clicks are asserted through their href in tests,
+// so suppress the "Not implemented: navigation" noise without changing app code.
+document.addEventListener("click", (event) => {
+  const anchor = (event.target as Element | null)?.closest?.("a[href]");
+  if (anchor) event.preventDefault();
+}, true);
+
 // Minimal localStorage polyfill for jsdom environments that don't expose it.
 if (typeof globalThis.localStorage === "undefined") {
   const store = new Map<string, string>();

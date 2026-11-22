@@ -1,0 +1,24 @@
+{
+  "id": "test.window.controls.invoke",
+  "title": "Corner window controls dispatch and report failures",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: mocked window API with resettable spies and one rejected minimize call"],
+  "tests": [
+    "test.window.controls.invoke: corner buttons call the matching window API",
+    "test.window.controls.invoke: maximize and close dispatch without dragging",
+    "test.window.controls.invoke: rejected window actions are announced",
+    "test.window.controls.invoke: resize listener is unsubscribed on unmount"
+  ],
+  "success": {
+    "assertions": [
+      "Each button calls exactly its matching window API and never startDragging",
+      "A rejected action writes 'Window action unavailable' into the live region",
+      "The resize listener unsubscribes on unmount"
+    ],
+    "evidence": ["npm test", "npm test", "npm run validate"]
+  }
+}

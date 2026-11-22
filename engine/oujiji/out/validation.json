@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "generator": "oujiji",
+  "ok": true,
+  "checks": [
+    {
+      "id": "blobs.parse",
+      "status": "pass",
+      "message": "All spine/ludvig blobs parse",
+      "evidence": []
+    },
+    {
+      "id": "command.bookmark.toggle",
+      "status": "pass",
+      "message": "Command bookmark.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.design.open",
+      "status": "pass",
+      "message": "Command design.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.nav.reload",
+      "status": "pass",
+      "message": "Command nav.reload is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.palette.open",
+      "status": "pass",
+      "message": "Command palette.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.theme.toggle",
+      "status": "pass",
+      "message": "Command theme.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "doc.ok.PLAN.md",
+      "status": "pass",
+      "message": "PLAN.md: 150 lines, 12 headings",
+      "evidence": [
+        "PLAN.md"
+      ]
+    },
+    {
+      "id": "doc.ok.README.md",
+      "status": "pass",
+      "message": "README.md: 86 lines, 9 headings",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "doc.ok.changelog.csv",
+      "status": "pass",
+      "message": "changelog.csv: 17 lines, 0 headings",
+      "evidence": [
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "doc.ok.issues.md",
+      "status": "pass",
+      "message": "issues.md: 30 lines, 2 headings",
+      "evidence": [
+        "issues.md"
+      ]
+    },
+    {
+      "id": "doc.ok.objective.md",
+      "status": "pass",
+      "message": "objective.md: 70 lines, 6 headings",
+      "evidence": [
+        "objective.md"
+      ]
+    },
+    {
+      "id": "doc.ok.questions.md",
+      "status": "pass",
+      "message": "questions.md: 29 lines, 2 headings",
+      "evidence": [
+        "questions.md"
+      ]
+    },
+    {
+      "id": "doc.ok.todo.md",
+      "status": "pass",
+      "message": "todo.md: 66 lines, 9 headings",
+      "evidence": [
+        "todo.md"
+      ]
+    },
+    {
+      "id": "docs.links",
+      "status": "pass",
+      "message": "All relative documentation links resolve",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.file.ludvig/layout.json",
+      "status": "pass",
+      "message": "ludvig/layout.json is present",
+      "evidence": [
+        "ludvig/layout.json"
+      ]
+    },
+    {
+      "id": "ludvig.file.ludvig/ludvig.json",
+      "status": "pass",
+      "message": "ludvig/ludvig.json is present",
+      "evidence": [
+        "ludvig/ludvig.json"
+      ]
+    },
+    {
+      "id": "ludvig.file.ludvig/themes/theme.json",
+      "status": "pass",
+      "message": "ludvig/themes/theme.json is present",
+      "evidence": [
+        "ludvig/themes/theme.json"
+      ]
+    },
+    {
+      "id": "ludvig.present",
+      "status": "pass",
+      "message": "9 ludvig blob(s) found",
+      "evidence": [
+        "design/theme.deep.ludvig.json",
+        "design/theme.ludvig.json",
+        "design/theme.roses.ludvig.json",
+        "ludvig/layout.json",
+        "ludvig/ludvig.json",
+        "ludvig/themes/theme.json",
+        "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.wash.json"
+      ]
+    },
+    {
+      "id": "ludvig.theme.deep",
+      "status": "pass",
+      "message": "Theme deep is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.roses",
+      "status": "pass",
+      "message": "Theme roses is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.wash",
+      "status": "pass",
+      "message": "Theme wash is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.tokens",
+      "status": "pass",
+      "message": "246 ludvig tokens discovered and referenced",
+      "evidence": []
+    },
+    {
+      "id": "spine.file.design/registry.ludvig.json",
+      "status": "pass",
+      "message": "design/registry.ludvig.json is present",
+      "evidence": [
+        "design/registry.ludvig.json"
+      ]
+    },
+    {
+      "id": "spine.file.spine/spine.json",
+      "status": "pass",
+      "message": "spine/spine.json is present",
+      "evidence": [
+        "spine/spine.json"
+      ]
+    },
+    {
+      "id": "spine.file.spine/spine.yaml",
+      "status": "pass",
+      "message": "spine/spine.yaml is present",
+      "evidence": [
+        "spine/spine.yaml"
+      ]
+    },
+    {
+      "id": "spine.present",
+      "status": "pass",
+      "message": "11 spine blob(s) found",
+      "evidence": [
+        "design/preview.html",
+        "design/registry.ludvig.json",
+        "design/theme.deep.ludvig.json",
+        "design/theme.ludvig.json",
+        "design/theme.roses.ludvig.json",
+        "spine/spine.json",
+        "spine/spine.yaml",
+        "src/assets/design/registry.json",
+        "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.wash.json"
+      ]
+    },
+    {
+      "id": "spine.surface.browser.viewport",
+      "status": "pass",
+      "message": "Surface browser.viewport is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.service.agent_host",
+      "status": "pass",
+      "message": "Surface service.agent_host is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.service.design",
+      "status": "pass",
+      "message": "Surface service.design is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.workspace.canvas",
+      "status": "pass",
+      "message": "Surface workspace.canvas is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.workspace.notes",
+      "status": "pass",
+      "message": "Surface workspace.notes is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "tests.count",
+      "status": "pass",
+      "message": "156 deterministic tests discovered",
+      "evidence": []
+    },
+    {
+      "id": "tests.coverage",
+      "status": "pass",
+      "message": "Every source file has a direct test companion",
+      "evidence": []
+    }
+  ],
+  "counts": {
+    "pass": 33,
+    "warn": 0,
+    "fail": 0
+  }
+}

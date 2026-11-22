@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import Icon from "./Icon";
 import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
 import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
@@ -38,6 +38,7 @@ export default function App() {
   const [history, setHistory] = useState<string[]>(["browser.viewport"]);
   const [histIdx, setHistIdx] = useState(0);
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
+  const [bookmarksVisible, setBookmarksVisible] = useState<boolean>(() => kvGet("bookmarks.visible", false));
   const [a11y, setA11y] = useState({ hc: false, motion: false });
   const [bottombarPinned, setBottombarPinned] = useState(false);
   const [bottombarCollapsed, setBottombarCollapsed] = useState(false);
@@ -95,6 +96,11 @@ export default function App() {
     surfaceOverride(activeTab);
     saveDesign(design);
   }, [design, activeTab]);
+
+  // Bookmarks bar visibility is a user preference, hidden until explicitly shown.
+  useEffect(() => {
+    kvSet("bookmarks.visible", bookmarksVisible);
+  }, [bookmarksVisible]);
 
   // Accessibility body state.
   useEffect(() => {
@@ -268,6 +274,11 @@ export default function App() {
     announce(v ? "Bottom bar collapsed" : "Bottom bar restored");
   }
   function toggleSidebar() { setSidebarOpen((v) => !v); }
+  function toggleBookmarksBar() {
+    const next = !bookmarksVisible;
+    setBookmarksVisible(next);
+    announce(next ? "Bookmarks bar shown" : "Bookmarks bar hidden");
+  }
   function togglePalette() { setPaletteOpen((v) => !v); }
   function toggleContrast() { setA11y((a) => ({ ...a, hc: !a.hc })); }
   function toggleMotion() { setA11y((a) => ({ ...a, motion: !a.motion })); }
@@ -509,24 +520,36 @@ export default function App() {
     }
   }
 
-  // Embedded Windows window management (native OS decorations are disabled).
-  // The titlebar is the drag region; interactive chrome opts out via data-no-drag.
-  // The safe wrapper keeps the app usable in a plain browser preview (no Tauri internals).
+  // Frameless shell window management. Native drag regions are declared in the
+  // titlebar markup; this wrapper serves the corner controls and maximize state.
+  // Outside Tauri the actions reject so the failure can be announced instead of
+  // looking like a dead button.
   const win = useMemo(() => {
-    const noop = () => Promise.resolve();
+    const unavailable = (action: string) => () => Promise.reject(new Error(`${action} requires the desktop app`));
     try {
       const w = getCurrentWindow();
       return {
         minimize: () => w.minimize(),
         toggleMaximize: () => w.toggleMaximize(),
         close: () => w.close(),
-        startDragging: () => w.startDragging(),
         isMaximized: () => w.isMaximized(),
-        onResized: (cb: () => void) => { const u = w.onResized(cb); return typeof u === "function" ? u : () => {}; },
+        onResized: (cb: () => void) => {
+          const result = w.onResized(cb) as (() => void) | Promise<() => void>;
+          if (typeof result === "function") return result;
+          let unlisten: (() => void) | undefined;
+          let disposed = false;
+          void Promise.resolve(result).then((fn) => {
+            unlisten = typeof fn === "function" ? fn : undefined;
+            if (disposed) unlisten?.();
+          }).catch(() => {});
+          return () => { disposed = true; unlisten?.(); };
+        },
       };
     } catch {
       return {
-        minimize: noop, toggleMaximize: noop, close: noop, startDragging: noop,
+        minimize: unavailable("minimize"),
+        toggleMaximize: unavailable("maximize"),
+        close: unavailable("close"),
         isMaximized: () => Promise.resolve(false),
         onResized: (_cb: () => void) => () => {},
       };
@@ -541,17 +564,8 @@ export default function App() {
     return () => { alive = false; unsub(); };
   }, [win]);
   function winAction(action: "minimize" | "maximize" | "close") {
-    if (action === "minimize") win.minimize().catch(() => {});
-    else if (action === "close") win.close().catch(() => {});
-    else win.toggleMaximize().catch(() => {});
-  }
-  function titlebarDrag(e: ReactPointerEvent<HTMLElement>) {
-    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
-    if (e.button === 0 && !maximized) win.startDragging().catch(() => {});
-  }
-  function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
-    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
-    win.toggleMaximize().catch(() => {});
+    const call = action === "minimize" ? win.minimize() : action === "maximize" ? win.toggleMaximize() : win.close();
+    void call.catch(() => announce(`Window action unavailable: ${action}`));
   }
 
   function runCommand(id: string) {
@@ -564,6 +578,7 @@ export default function App() {
       case "nav.reload": reload(); break;
       case "nav.home": goHome(); break;
       case "bookmark.toggle": toggleStar(); break;
+      case "shell.bookmarksbar.toggle": toggleBookmarksBar(); break;
       case "shell.bottombar.toggle": pinBottombar(); break;
       case "shell.sidebar.toggle": toggleSidebar(); break;
       case "contrast.toggle": toggleContrast(); break;
@@ -633,6 +648,7 @@ export default function App() {
     }
     if (c && e.shiftKey && k === "e") { e.preventDefault(); cycleTheme(); return; }
     if (c && e.shiftKey && k === "h") { e.preventDefault(); toggleContrast(); return; }
+    if (c && e.altKey && k === "m") { e.preventDefault(); toggleBookmarksBar(); return; }
     if (c && e.shiftKey && k === "m") { e.preventDefault(); toggleMotion(); return; }
     if (c && e.shiftKey && k === "a") { e.preventDefault(); openSurface("service.policy"); return; }
     if (c && e.shiftKey && k === "d") { e.preventDefault(); openSurface("service.design"); return; }
@@ -755,13 +771,13 @@ export default function App() {
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
       <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
-        <header className="titlebar" data-drag="true" onPointerDown={titlebarDrag} onDoubleClick={titlebarDoubleClick}>
+        <header className="titlebar" data-drag="true" data-tauri-drag-region>
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
             <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
-          <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs">
+          <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs" data-tauri-drag-region>
             {tabs.map((id) => {
               const s = REG.surfaces[id];
               if (!s) return null;
@@ -888,20 +904,22 @@ export default function App() {
               </div>
             )}
 
-            <div className="bookmarks-bar" role="toolbar" aria-label="Bookmarks">
-              {REG.chrome.bookmarks.map((b, i) => (
-                <button key={i} className="bm-chip" title={b.url} onClick={() => {
-                  if (/^https?:\/\//i.test(b.url)) openExternal(b.url);
-                  else announce("Would open " + b.url);
-                }}><Icon name={b.icon || "bookmark"} />{b.label}</button>
-              ))}
-              {Object.keys(bookmarked).filter((k) => bookmarked[k]).map((id) => (
-                <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}>
-                  <Icon name={REG.surfaces[id]?.icon || "bookmark"} />{labelFor(id)}
-                </button>
-              ))}
-              <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}><Icon name="plus" /></button>
-            </div>
+            {bookmarksVisible && (
+              <div className="bookmarks-bar" role="toolbar" aria-label="Bookmarks">
+                {REG.chrome.bookmarks.map((b, i) => (
+                  <button key={i} className="bm-chip" title={b.url} onClick={() => {
+                    if (/^https?:\/\//i.test(b.url)) openExternal(b.url);
+                    else announce("Would open " + b.url);
+                  }}><Icon name={b.icon || "bookmark"} />{b.label}</button>
+                ))}
+                {Object.keys(bookmarked).filter((k) => bookmarked[k]).map((id) => (
+                  <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}>
+                    <Icon name={REG.surfaces[id]?.icon || "bookmark"} />{labelFor(id)}
+                  </button>
+                ))}
+                <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}><Icon name="plus" /></button>
+              </div>
+            )}
 
             <div className="page-viewport" id="pageViewport" ref={pageViewportRef} tabIndex={-1}>
               <div ref={pageContentRef}>{renderPage()}</div>

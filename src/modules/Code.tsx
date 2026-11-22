@@ -24,11 +24,12 @@ export default function Code() {
   }
 
   async function saveFile(path?: string) {
-    const target = path || active;
+    const saveAs = path === "__saveas";
+    const target = saveAs || !path ? active : path;
     const tab = tabs.find((t) => t.path === target);
     if (!tab) return;
     let dest = target!;
-    if (!dest || path === "__saveas") {
+    if (!dest || saveAs) {
       const picked = await save({ defaultPath: "untitled.txt" });
       if (!picked) return;
       dest = picked;

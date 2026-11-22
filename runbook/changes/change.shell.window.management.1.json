@@ -1,0 +1,28 @@
+{
+  "id": "change.shell.window.management.1",
+  "title": "Make the frameless header draggable and the corner window controls functional",
+  "source": "feature.shell.window.management",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": ["src/App.tsx", "src/App.css", "src/shell.test.tsx", "vitest.config.ts", "vitest.setup.ts"],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation"],
+  "contracts": ["feature-contract", "test-contract", "definition-of-success-contract", "change-contract"],
+  "tests": ["test.window.drag.region", "test.window.controls.invoke"],
+  "success": {
+    "assertions": [
+      "Header and tab-strip empty space carry data-tauri-drag-region; buttons and tabs do not",
+      "Each corner button calls exactly one of minimize, toggleMaximize or close on the mocked window API",
+      "Clicking a corner button never calls startDragging",
+      "A rejected window action sets the live announcement text",
+      "The resize listener is unsubscribed on unmount"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build", "npm run emit:check"]
+  },
+  "notes": [
+    "src/shell.test.tsx is newly created by this change.",
+    "vitest.config.ts and vitest.setup.ts are in scope because they enable deterministic App-level .tsx tests.",
+    "No Tauri configuration or Rust source is in scope: capabilities/default.json already grants the required core:window permissions.",
+    "Double-click maximize is delegated to Tauri's native drag region on supported platforms; the previous JS handler was removed to avoid two competing drag paths.",
+    "Generated files under engine/oujiji/out are regenerated with npm run oujiji, never hand-edited."
+  ]
+}

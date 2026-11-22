@@ -1,0 +1,23 @@
+{
+  "id": "feature.shell.bookmarksbar.default",
+  "title": "Hidden-by-default bookmarks bar with a persistent user choice",
+  "source": "DESIGN.md#2-browser-first-chrome",
+  "status": "approved",
+  "owner": "feature-architect",
+  "surfaces": ["module.browser"],
+  "nodes": [],
+  "grants": [],
+  "tests": ["test.bookmarksbar.hidden.default", "test.bookmarksbar.toggle.persists"],
+  "success": {
+    "assertions": [
+      "A profile with no stored preference renders no bookmarks bar",
+      "The shell.bookmarksbar.toggle command shows or hides the bar",
+      "The chosen visibility is stored under topos.bookmarks.visible and survives a remount",
+      "DESIGN.md and design/registry.ludvig.json agree with the runtime default"
+    ],
+    "evidence": ["npm test", "npm run validate", "npm run emit:check"]
+  },
+  "notes": [
+    "This feature explicitly supersedes the 'always visible' sentence in DESIGN.md#2-browser-first-chrome and the shell.slots.bookmarksbar.visible flag in design/registry.ludvig.json."
+  ]
+}

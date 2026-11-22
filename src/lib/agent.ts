@@ -77,7 +77,7 @@ export async function runAgent(
   ];
   const steps: AgentStep[] = [];
   const toolResults: string[] = [];
-  const maxSteps = Math.max(1, Math.min(settings.maxSteps || 6, 12));
+  const maxSteps = Math.max(1, Math.min(settings.maxSteps ?? 6, 12));
 
   let answer = "";
   for (let i = 0; i < maxSteps; i++) {

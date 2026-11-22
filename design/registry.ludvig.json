@@ -88,7 +88,7 @@
       },
       "bookmarksbar": {
         "source": "chrome.bookmarks",
-        "visible": true,
+        "visible": false,
         "placement": "under-navigation"
       },
       "ribbon": {
@@ -824,6 +824,11 @@
     "bookmark.toggle": {
       "label": "Bookmark this page",
       "key": "Ctrl+D",
+      "surface": "shell.workspace"
+    },
+    "shell.bookmarksbar.toggle": {
+      "label": "Show or hide the bookmarks bar",
+      "key": "Ctrl+Alt+M",
       "surface": "shell.workspace"
     },
     "shell.bottombar.toggle": {

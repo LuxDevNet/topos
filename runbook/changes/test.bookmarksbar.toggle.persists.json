@@ -1,0 +1,24 @@
+{
+  "id": "test.bookmarksbar.toggle.persists",
+  "title": "Bookmarks bar toggle persists across remount",
+  "source": "feature.shell.bookmarksbar.default",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: native-menu CustomEvent with id shell.bookmarksbar.toggle"],
+  "tests": [
+    "test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+    "test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+    "test.bookmarksbar.toggle.persists: the command palette toggles the bar"
+  ],
+  "success": {
+    "assertions": [
+      "The toggle shows the bar and stores JSON true under topos.bookmarks.visible",
+      "A remount with the same storage keeps the bar visible",
+      "A second toggle hides it and stores JSON false",
+      "Ctrl+Alt+M and the command palette reach the same toggle"
+    ],
+    "evidence": ["npm test", "npm test", "npm run validate"]
+  }
+}

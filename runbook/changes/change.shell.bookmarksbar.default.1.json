@@ -1,0 +1,33 @@
+{
+  "id": "change.shell.bookmarksbar.default.1",
+  "title": "Hide the bookmarks bar on first launch and persist the user's choice",
+  "source": "feature.shell.bookmarksbar.default",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.tsx",
+    "src/shell.test.tsx",
+    "DESIGN.md",
+    "design/registry.ludvig.json",
+    "src/assets/design/registry.json"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation", "spine-validation", "docs-sync"],
+  "contracts": ["feature-contract", "test-contract", "definition-of-success-contract", "change-contract", "spine-contract", "docs-contract"],
+  "tests": ["test.bookmarksbar.hidden.default", "test.bookmarksbar.toggle.persists"],
+  "success": {
+    "assertions": [
+      "Cleared localStorage renders no element with class bookmarks-bar",
+      "Dispatching shell.bookmarksbar.toggle renders the bar and writes JSON true to localStorage key topos.bookmarks.visible",
+      "Unmounting and remounting with the same storage keeps the bar visible",
+      "shell.bookmarksbar.toggle is declared in design/registry.ludvig.json and dispatched by runCommand",
+      "DESIGN.md and the registry visible flag both state hidden by default"
+    ],
+    "evidence": ["npm test", "npm run validate", "npm run build", "npm run oujiji:emit -- --write --change change.shell.bookmarksbar.default.1", "npm run emit:check"]
+  },
+  "notes": [
+    "src/assets/design/registry.json is the authored runtime mirror of design/registry.ludvig.json; it is kept in sync by hand and is not an Oujiji-emitted file.",
+    "Generated mirrors ludvig/layout.json, spine/spine.json and spine/spine.yaml are updated only by npm run oujiji:emit -- --write --change change.shell.bookmarksbar.default.1.",
+    "src/shell.test.tsx is newly created by change.shell.window.management.1 and extended here.",
+    "bookmark.toggle keeps its existing meaning: starring the current page."
+  ]
+}

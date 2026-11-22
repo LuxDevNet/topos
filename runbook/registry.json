@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "generatedBy": "topos-runbook",
+  "agents": [
+    {
+      "id": "browser-ops",
+      "file": "runbook/agents/browser-ops.md",
+      "description": "Owns the Kumo browser/UI testing pool: crawling, scraping, humanized interaction, recording and its MCP/agent surfaces.",
+      "skills": [
+        "browser-pool",
+        "coverage-matrix",
+        "deterministic-tests",
+        "repo-survey",
+        "test-validation"
+      ],
+      "contracts": [
+        "browser-pool-extension-contract",
+        "change-contract",
+        "definition-of-success-contract",
+        "test-contract",
+        "test-validation-contract"
+      ]
+    },
+    {
+      "id": "docs-scribe",
+      "file": "runbook/agents/docs-scribe.md",
+      "description": "Keeps README, PLAN, questions, changelog, todo, issues, and objective docs accurate and in sync.",
+      "skills": [
+        "docs-generation",
+        "docs-sync",
+        "repo-survey",
+        "spine-validation"
+      ],
+      "contracts": [
+        "change-contract",
+        "docs-contract"
+      ]
+    },
+    {
+      "id": "feature-architect",
+      "file": "runbook/agents/feature-architect.md",
+      "description": "Turns requests into feature contracts grounded in docs, spine, and Ludvig sources.",
+      "skills": [
+        "contract-first-feature",
+        "definition-of-success",
+        "repo-survey",
+        "spine-validation"
+      ],
+      "contracts": [
+        "change-contract",
+        "definition-of-success-contract",
+        "feature-contract"
+      ]
+    },
+    {
+      "id": "ludvig-designer",
+      "file": "runbook/agents/ludvig-designer.md",
+      "description": "Owns Ludvig themes, layout and token blobs, and harmonious token changes.",
+      "skills": [
+        "ludvig-generation",
+        "ludvig-token-audit",
+        "performance-budget",
+        "spine-validation"
+      ],
+      "contracts": [
+        "change-contract",
+        "ludvig-contract",
+        "token-contract"
+      ]
+    },
+    {
+      "id": "orchestrator",
+      "file": "runbook/agents/orchestrator.md",
+      "description": "Routes tasks, decomposes work, and enforces workflow gates and contract use.",
+      "skills": [
+        "contract-first-feature",
+        "coverage-matrix",
+        "definition-of-success",
+        "repo-survey"
+      ],
+      "contracts": [
+        "change-contract",
+        "feature-contract",
+        "workflow-contract"
+      ]
+    },
+    {
+      "id": "oujiji-engineer",
+      "file": "runbook/agents/oujiji-engineer.md",
+      "description": "Maintains the engine/oujiji extraction and generation engine and its deterministic artifacts.",
+      "skills": [
+        "deterministic-tests",
+        "docs-generation",
+        "ludvig-generation",
+        "oujiji-scan",
+        "spine-generation"
+      ],
+      "contracts": [
+        "change-contract",
+        "docs-contract",
+        "spine-contract"
+      ]
+    },
+    {
+      "id": "release-critic",
+      "file": "runbook/agents/release-critic.md",
+      "description": "Independently verifies acceptance checks, build, tests, validation, and absence of drift.",
+      "skills": [
+        "deterministic-tests",
+        "docs-sync",
+        "performance-budget",
+        "spine-validation",
+        "tauri-command-audit"
+      ],
+      "contracts": [
+        "change-contract",
+        "definition-of-success-contract",
+        "test-contract"
+      ]
+    },
+    {
+      "id": "spine-guardian",
+      "file": "runbook/agents/spine-guardian.md",
+      "description": "Owns spine documents and cross-reference accuracy across surfaces, nodes, tools, and commands.",
+      "skills": [
+        "docs-sync",
+        "repo-survey",
+        "spine-generation",
+        "spine-validation"
+      ],
+      "contracts": [
+        "change-contract",
+        "spine-contract"
+      ]
+    },
+    {
+      "id": "tauri-bridge",
+      "file": "runbook/agents/tauri-bridge.md",
+      "description": "Owns Rust IPC commands, IPC contracts, performance, and safety in src-tauri.",
+      "skills": [
+        "deterministic-tests",
+        "performance-budget",
+        "tauri-command-audit"
+      ],
+      "contracts": [
+        "change-contract",
+        "feature-contract",
+        "test-contract"
+      ]
+    },
+    {
+      "id": "test-engineer",
+      "file": "runbook/agents/test-engineer.md",
+      "description": "Owns deterministic tests, coverage matrices, and definitions of success.",
+      "skills": [
+        "coverage-matrix",
+        "definition-of-success",
+        "deterministic-tests",
+        "test-generation"
+      ],
+      "contracts": [
+        "definition-of-success-contract",
+        "feature-contract",
+        "test-contract"
+      ]
+    },
+    {
+      "id": "test-ops",
+      "file": "runbook/agents/test-ops.md",
+      "description": "Owns the deterministic test suite and outcome-probe validation for test-quality gates.",
+      "skills": [
+        "coverage-matrix",
+        "definition-of-success",
+        "deterministic-tests",
+        "emitter-driven-derivation",
+        "test-generation",
+        "test-validation"
+      ],
+      "contracts": [
+        "change-contract",
+        "definition-of-success-contract",
+        "test-contract",
+        "test-validation-contract"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "browser-pool",
+      "file": "runbook/skills/browser-pool.md",
+      "description": "Builds and operates the Kumo crawling, scraping, interaction and recording pool without runtime dependencies."
+    },
+    {
+      "id": "contract-first-feature",
+      "file": "runbook/skills/contract-first-feature.md",
+      "description": "Creates a feature contract before any implementation work."
+    },
+    {
+      "id": "coverage-matrix",
+      "file": "runbook/skills/coverage-matrix.md",
+      "description": "Maps requirements to tests, success assertions, and status."
+    },
+    {
+      "id": "definition-of-success",
+      "file": "runbook/skills/definition-of-success.md",
+      "description": "Writes measurable success assertions and evidence commands."
+    },
+    {
+      "id": "deterministic-tests",
+      "file": "runbook/skills/deterministic-tests.md",
+      "description": "Produces flake-free tests with no network, clock, or random dependence."
+    },
+    {
+      "id": "docs-generation",
+      "file": "runbook/skills/docs-generation.md",
+      "description": "Generates deterministic docs from contracts and spine."
+    },
+    {
+      "id": "docs-sync",
+      "file": "runbook/skills/docs-sync.md",
+      "description": "Detects and fixes drift between docs, spine, and implementation."
+    },
+    {
+      "id": "emitter-driven-derivation",
+      "file": "runbook/skills/emitter-driven-derivation.md",
+      "description": "Derives spine, ludvig, docs and engine spec artifacts from authoring sources with Oujiji emitters."
+    },
+    {
+      "id": "ludvig-generation",
+      "file": "runbook/skills/ludvig-generation.md",
+      "description": "Regenerates deterministic Ludvig token and layout artifacts."
+    },
+    {
+      "id": "ludvig-token-audit",
+      "file": "runbook/skills/ludvig-token-audit.md",
+      "description": "Audits Ludvig token blobs and CSS custom properties for safe, harmonious changes."
+    },
+    {
+      "id": "oujiji-scan",
+      "file": "runbook/skills/oujiji-scan.md",
+      "description": "Scans engine/oujiji sources and verifies deterministic generated artifacts."
+    },
+    {
+      "id": "performance-budget",
+      "file": "runbook/skills/performance-budget.md",
+      "description": "Checks resource limits and latency budgets against implementation."
+    },
+    {
+      "id": "repo-survey",
+      "file": "runbook/skills/repo-survey.md",
+      "description": "Inventories repository paths and ownership before any change."
+    },
+    {
+      "id": "spine-generation",
+      "file": "runbook/skills/spine-generation.md",
+      "description": "Regenerates deterministic spine artifacts from canonical sources."
+    },
+    {
+      "id": "spine-validation",
+      "file": "runbook/skills/spine-validation.md",
+      "description": "Validates spine structure, stable ids, and cross-references."
+    },
+    {
+      "id": "tauri-command-audit",
+      "file": "runbook/skills/tauri-command-audit.md",
+      "description": "Audits Rust command signatures, IPC shapes, timeouts, and safety."
+    },
+    {
+      "id": "test-generation",
+      "file": "runbook/skills/test-generation.md",
+      "description": "Generates tests from contracts and the coverage matrix."
+    },
+    {
+      "id": "test-validation",
+      "file": "runbook/skills/test-validation.md",
+      "description": "Runs outcome probes and test-quality checks independently of a green test suite."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "browser-session",
+      "file": "runbook/workflows/browser-session.md",
+      "description": "Fixture-backed crawl, scrape, interact and record session with deterministic replay."
+    },
+    {
+      "id": "bug-triage",
+      "file": "runbook/workflows/bug-triage.md",
+      "description": "Reproduce, contract, fix, and verify a bug."
+    },
+    {
+      "id": "coverage-gap-closure",
+      "file": "runbook/workflows/coverage-gap-closure.md",
+      "description": "Close uncovered or failing requirement gaps."
+    },
+    {
+      "id": "derived-artifact-drift",
+      "file": "runbook/workflows/derived-artifact-drift.md",
+      "description": "Detect and repair drift between authoring sources and Oujiji-derived artifacts."
+    },
+    {
+      "id": "doc-spine-drift",
+      "file": "runbook/workflows/doc-spine-drift.md",
+      "description": "Detect and repair documentation and spine drift."
+    },
+    {
+      "id": "engine-extraction",
+      "file": "runbook/workflows/engine-extraction.md",
+      "description": "Deterministic extraction and regeneration via engine/oujiji."
+    },
+    {
+      "id": "feature-to-launch",
+      "file": "runbook/workflows/feature-to-launch.md",
+      "description": "Feature request to documented, verified launch."
+    },
+    {
+      "id": "release-verification",
+      "file": "runbook/workflows/release-verification.md",
+      "description": "Independent pre-release verification and verdict."
+    },
+    {
+      "id": "test-quality-gate",
+      "file": "runbook/workflows/test-quality-gate.md",
+      "description": "Independent gate proving the deterministic suite asserts desired outcomes before ship."
+    },
+    {
+      "id": "token-change",
+      "file": "runbook/workflows/token-change.md",
+      "description": "Harmonious Ludvig token or theme change."
+    }
+  ],
+  "contracts": [
+    {
+      "id": "agent-interface-contract",
+      "file": "runbook/contracts/agent-interface-contract.md",
+      "description": "Required shape for an agent definition and its handoff."
+    },
+    {
+      "id": "browser-pool-extension-contract",
+      "file": "runbook/contracts/browser-pool-extension-contract.md",
+      "description": "Required shape, interfaces and success criteria for the Kumo browser/UI testing pool extension."
+    },
+    {
+      "id": "change-contract",
+      "file": "runbook/contracts/change-contract.md",
+      "description": "Required shape for every repository change before implementation."
+    },
+    {
+      "id": "definition-of-success-contract",
+      "file": "runbook/contracts/definition-of-success-contract.md",
+      "description": "Required shape for measurable task success."
+    },
+    {
+      "id": "derived-artifacts-contract",
+      "file": "runbook/contracts/derived-artifacts-contract.md",
+      "description": "Required shape and invariants for Oujiji emitters that derive repository files from authoring sources."
+    },
+    {
+      "id": "docs-contract",
+      "file": "runbook/contracts/docs-contract.md",
+      "description": "Required shape for documentation updates and sync."
+    },
+    {
+      "id": "feature-contract",
+      "file": "runbook/contracts/feature-contract.md",
+      "description": "Required shape for any new surface, node, tool, or behavior."
+    },
+    {
+      "id": "ludvig-contract",
+      "file": "runbook/contracts/ludvig-contract.md",
+      "description": "Required shape for Ludvig theme and layout artifacts."
+    },
+    {
+      "id": "spine-contract",
+      "file": "runbook/contracts/spine-contract.md",
+      "description": "Required shape for spine entries and cross-references."
+    },
+    {
+      "id": "test-contract",
+      "file": "runbook/contracts/test-contract.md",
+      "description": "Required shape for a deterministic test and its evidence."
+    },
+    {
+      "id": "test-validation-contract",
+      "file": "runbook/contracts/test-validation-contract.md",
+      "description": "Required shape for outcome probes, test-quality checks and test-ops changes."
+    },
+    {
+      "id": "token-contract",
+      "file": "runbook/contracts/token-contract.md",
+      "description": "Required shape for a CSS custom property token change."
+    },
+    {
+      "id": "workflow-contract",
+      "file": "runbook/contracts/workflow-contract.md",
+      "description": "Required shape for a workflow definition and gates."
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import {
   fuzzy, readSelection, cssSelector, matchToken, parseManifest,
   buildMenuItems, rankItems, loadMacros, saveMacros, addMacro,
-  type MenuContext, type SelectionInfo,
+  loadManifests, saveManifests, type MenuContext, type SelectionInfo,
 } from "./menu";
 import { DEFAULT_GRANTS, type Grant } from "./ethos";
 
@@ -104,5 +104,63 @@ describe("context menu helpers", () => {
     expect(list[0].steps).toEqual(["nav.reload", "find.in.page"]);
     saveMacros(list);
     expect(loadMacros()[0].label).toBe("Review");
+  });
+
+  it("caps macro steps, supplies a label and ignores malformed storage", () => {
+    const list = addMacro([], "  ", Array.from({ length: 100 }, (_, i) => String(i)));
+    expect(list[0].label).toBe("Macro 1");
+    expect(list[0].steps).toHaveLength(64);
+    localStorage.setItem("topos.macros.v1", "{}");
+    expect(loadMacros()).toEqual([]);
+  });
+
+  it("persists plugin manifests and ignores malformed ones", () => {
+    const manifest = parseManifest(JSON.stringify({ id: "demo", menus: [{ label: "Do it", action: { id: "go" } }] }))!;
+    saveManifests([manifest]);
+    expect(loadManifests()).toEqual([manifest]);
+    localStorage.setItem("topos.manifests.v1", '{"id":"bad"}');
+    expect(loadManifests()).toEqual([]);
+  });
+
+  it("closes missing plugin capabilities by default", () => {
+    const item = parseManifest(JSON.stringify({ id: "plug", menus: [{ label: "Go", action: { id: "go" } }] }))!.items[0];
+    expect(item.capability).toBe("plugin.plug.invoke");
+    const c = ctx({ pluginItems: [item] });
+    expect(rankItems(buildMenuItems(c), c, "Go", c.grants).some((i) => i.id === item.id)).toBe(false);
+  });
+
+  it("disables selection items without a selection and exposes submenus", () => {
+    const items = buildMenuItems(ctx());
+    const byId = new Map(items.map((i) => [i.id, i]));
+    expect(byId.get("browser.copy")?.disabled).toBe(true);
+    expect(byId.get("browser.link-tab")?.disabled).toBe(true);
+    expect(byId.get("topos.note")?.disabled).toBe(true);
+    expect(byId.get("open.surface")?.children?.[0].id).toBe("open.workspace.notes");
+    expect(byId.get("design.pick")?.capability).toBe("design.write");
+    const selected = buildMenuItems(ctx({ selection: { text: "hello", url: "https://x.test" } }));
+    expect(selected.find((i) => i.id === "browser.copy")?.disabled).toBe(false);
+    expect(selected.find((i) => i.id === "browser.copy")?.label).toContain("hello");
+  });
+
+  it("promotes picked design actions and respects approval grants", () => {
+    const picked = { selector: "#a", token: "--function" };
+    const grants: Grant[] = [...DEFAULT_GRANTS, { id: "x", subject: "Demo", capability: "plugin.x", scope: "x", mode: "approval" }];
+    const plugin = parseManifest(JSON.stringify({ id: "x", menus: [{ label: "Approved", capability: "plugin.x", action: { id: "a" } }] }))!.items[0];
+    const c = ctx({ picked, pluginItems: [plugin], grants });
+    const ranked = rankItems(buildMenuItems(c), c, "", grants);
+    expect(ranked.some((i) => i.id === "design.token")).toBe(true);
+    expect(ranked.some((i) => i.id === "design.selector")).toBe(true);
+    expect(ranked.some((i) => i.id === plugin.id)).toBe(true);
+    expect(rankItems(buildMenuItems(c), c, "zzzz", grants)).toEqual([]);
+  });
+
+  it("matches colors only and builds selectors with nth-of-type", () => {
+    expect(matchToken(["not-a-color"], [{ key: "--x", value: "#fff", color: true }])).toBeNull();
+    const parent = document.createElement("div");
+    for (let i = 0; i < 2; i++) parent.appendChild(document.createElement("span"));
+    document.body.appendChild(parent);
+    expect(cssSelector(parent.children[1])).toContain("span:nth-of-type(2)");
+    expect(cssSelector(null as unknown as Element)).toBe("");
+    parent.remove();
   });
 });

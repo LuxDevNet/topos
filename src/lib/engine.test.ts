@@ -54,4 +54,54 @@ describe("canvas engine", () => {
     });
     expect(out).toBe("prompt:[q]");
   });
+
+  it("joins multiple incoming edges in stable edge order", async () => {
+    const graph: CanvasGraph = {
+      nodes: [
+        { id: "a", kind: "input", label: "a", x: 0, y: 0, value: "first" },
+        { id: "b", kind: "input", label: "b", x: 0, y: 0, value: "second" },
+        { id: "c", kind: "output", label: "c", x: 0, y: 0, value: "" },
+      ],
+      edges: [
+        { id: "e1", from: "a", to: "c" },
+        { id: "e2", from: "b", to: "c" },
+      ],
+    };
+    expect(await runGraph(graph)).toBe("first\nsecond");
+  });
+
+  it("resolves note nodes through the injected note source", async () => {
+    const graph: CanvasGraph = {
+      nodes: [{ id: "n", kind: "note", label: "note", x: 0, y: 0, value: "n1" }],
+      edges: [],
+    };
+    expect(await runGraph(graph, { note: (id) => (id === "n1" ? "saved body" : undefined) })).toBe("saved body");
+    expect(await runGraph(graph, { note: () => undefined })).toContain("note not found");
+  });
+
+  it("runs cyclic nodes once and still emits events for them", async () => {
+    const graph: CanvasGraph = {
+      nodes: [
+        { id: "a", kind: "input", label: "a", x: 0, y: 0, value: "A" },
+        { id: "b", kind: "code", label: "b", x: 0, y: 0, value: "return input + 'B';" },
+      ],
+      edges: [{ id: "e1", from: "a", to: "b" }, { id: "e2", from: "b", to: "a" }],
+    };
+    const events: RunEvent[] = [];
+    const out = await runGraph(graph, {}, (e) => events.push(e));
+    expect(events.filter((e) => e.status !== "running")).toHaveLength(2);
+    expect(out).toContain("B");
+  });
+
+  it("continues downstream after a node error", async () => {
+    const graph: CanvasGraph = {
+      nodes: [
+        { id: "a", kind: "code", label: "bad", x: 0, y: 0, value: "throw new Error('boom')" },
+        { id: "b", kind: "output", label: "out", x: 0, y: 0, value: "" },
+      ],
+      edges: [{ id: "e1", from: "a", to: "b" }],
+    };
+    const out = await runGraph(graph);
+    expect(out).toContain("boom");
+  });
 });

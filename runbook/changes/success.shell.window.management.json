@@ -1,0 +1,22 @@
+{
+  "id": "success.shell.window.management",
+  "title": "Frameless window management acceptance criteria",
+  "source": "change.shell.window.management.1",
+  "status": "approved",
+  "owner": "test-engineer",
+  "assertions": [
+    "Header and tab-strip empty space carry data-tauri-drag-region; buttons and tabs do not",
+    "Each corner button calls exactly one of minimize, toggleMaximize or close on the mocked window API",
+    "Clicking a corner button never calls startDragging",
+    "A rejected window action sets the live announcement text",
+    "The resize listener is unsubscribed on unmount"
+  ],
+  "tests": ["test.window.drag.region", "test.window.controls.invoke"],
+  "success": {
+    "assertions": [
+      "All listed assertions are observed by deterministic jsdom tests",
+      "No live browser session, network, clock or random value is required"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build"]
+  }
+}
