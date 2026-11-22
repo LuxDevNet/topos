@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { THEME_ORDER } from "./lib/design";
+import { THEME_ORDER, type ThemeName } from "./lib/design";
 import {
   FONT_PRESETS, BG_PRESETS, themeTokens, isColor, toHex,
   DEFAULT_DESIGN, type DesignSettings,
@@ -12,11 +12,13 @@ const THEME_LABELS: Record<string, string> = {
   roses: "Dusty rose",
 };
 
-const THEME_SWATCHES: Record<string, string[]> = {
-  deep: ["#0f2324", "#162c2d", "#84c4ba"],
-  wash: ["#cbdedb", "#f4f8f7", "#2b585e"],
-  roses: ["#e6e0e3", "#f7f2f4", "#7c5465"],
-};
+function tokenValue(name: ThemeName, key: string): string {
+  return themeTokens(name).find((t) => t.key === key)?.value || "";
+}
+
+function themeSwatches(name: ThemeName): string[] {
+  return ["--frame-bg", "--card-bg", "--function"].map((key) => tokenValue(name, key));
+}
 
 export default function DesignView({ settings, onChange, onReset, focusToken }: {
   settings: DesignSettings;
@@ -25,7 +27,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
   focusToken?: string;
 }) {
   const [query, setQuery] = useState("");
-  const [showTokens, setShowTokens] = useState(false);
+  const [showTokens, setShowTokens] = useState(true);
 
   // The element picker can jump straight to the matching registry token.
   useEffect(() => {
@@ -49,6 +51,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
 
   const themeNames = THEME_ORDER;
   const changed = JSON.stringify(settings) !== JSON.stringify(DEFAULT_DESIGN);
+  const functionColor = tokenValue(settings.theme, "--function");
 
   return (
     <div className="design">
@@ -67,7 +70,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
             {themeNames.map((name) => (
               <button key={name} className={"theme-card" + (settings.theme === name ? " on" : "")} onClick={() => set({ theme: name })}>
                 <span className="swatches">
-                  {(THEME_SWATCHES[name] || []).map((c, i) => <i key={i} style={{ background: c }} />)}
+                  {themeSwatches(name).map((c, i) => <i key={i} style={{ background: c }} />)}
                 </span>
                 <span>{THEME_LABELS[name] || name}</span>
               </button>
@@ -100,7 +103,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
           <label className="field-row">
             <span>Accent override</span>
             <span className="color-field">
-              <input type="color" aria-label="Accent color" value={toHex(settings.accent || "#84c4ba")}
+              <input type="color" aria-label="Accent color" value={toHex(settings.accent || functionColor, functionColor)}
                 onChange={(e) => set({ accent: e.target.value })} />
               <input type="text" aria-label="Accent color value" placeholder="theme default"
                 value={settings.accent} onChange={(e) => set({ accent: e.target.value })} />
@@ -162,7 +165,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
                     <code>{t.key}</code>
                     {t.color ? (
                       <span className="color-field">
-                        <input type="color" aria-label={t.key + " color"} value={toHex(value)} onChange={(e) => setToken(t.key, e.target.value)} />
+                        <input type="color" aria-label={t.key + " color"} value={toHex(value, t.value)} onChange={(e) => setToken(t.key, e.target.value)} />
                         <input type="text" aria-label={t.key + " value"} value={value} onChange={(e) => setToken(t.key, e.target.value)} />
                       </span>
                     ) : (

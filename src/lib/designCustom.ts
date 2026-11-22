@@ -1,6 +1,7 @@
 // User-facing design registry customization. All knobs are persisted locally and
 // applied as CSS custom properties, so no source rebuild is needed to restyle Topos.
-import { THEME_ORDER, applyTheme, themeBlob, walkTokens, type ThemeName } from "./design";
+import typeLudvig from "../assets/design/type.ludvig.json";
+import { THEME_ORDER, applyTheme, applyChrome, applyContrast, themeBlob, chromeBlob, walkTokens, type ThemeName } from "./design";
 
 export interface DesignSettings {
   theme: ThemeName;
@@ -66,62 +67,20 @@ export function saveDesign(s: DesignSettings): void {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
 }
 
-export const FONT_PRESETS: Record<string, { label: string; header: string; body: string; code: string }> = {
-  borders: {
-    label: "Borders (Schibsted + Instrument)",
-    header: '"Schibsted Grotesk", "Instrument Sans", sans-serif',
-    body: '"Instrument Sans", "Schibsted Grotesk", sans-serif',
-    code: '"Cascadia Code", "JetBrains Mono", Consolas, monospace',
-  },
-  bricolage: {
-    label: "Bricolage + Instrument",
-    header: '"Bricolage Grotesk", "Instrument Sans", sans-serif',
-    body: '"Instrument Sans", "Bricolage Grotesk", sans-serif',
-    code: '"JetBrains Mono", "Cascadia Code", monospace',
-  },
-  inter: {
-    label: "Inter",
-    header: '"Inter", "Instrument Sans", sans-serif',
-    body: '"Inter", system-ui, sans-serif',
-    code: '"JetBrains Mono", Consolas, monospace',
-  },
-  system: {
-    label: "System UI",
-    header: 'system-ui, -apple-system, "Segoe UI", sans-serif',
-    body: 'system-ui, -apple-system, "Segoe UI", sans-serif',
-    code: 'ui-monospace, Consolas, monospace',
-  },
-  serif: {
-    label: "Editorial serif",
-    header: 'Georgia, "Times New Roman", serif',
-    body: 'Georgia, "Times New Roman", serif',
-    code: '"Cascadia Code", Consolas, monospace',
-  },
-};
+type FontEntry = { label: string; theme: { typography: Record<string, string> } };
 
-export const BG_PRESETS: Record<string, { label: string; image: string; size: string }> = {
-  none: { label: "Solid", image: "none", size: "auto" },
-  grid: {
-    label: "Grid",
-    image: "linear-gradient(rgba(132,196,186,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(132,196,186,.10) 1px, transparent 1px)",
-    size: "26px 26px",
-  },
-  dots: {
-    label: "Dots",
-    image: "radial-gradient(rgba(132,196,186,.22) 1px, transparent 1px)",
-    size: "18px 18px",
-  },
-  aurora: {
-    label: "Aurora",
-    image: "radial-gradient(900px 520px at 8% -12%, rgba(132,196,186,.20), transparent 62%),radial-gradient(760px 420px at 100% 0%, rgba(198,178,196,.16), transparent 58%)",
-    size: "cover",
-  },
-  weave: {
-    label: "Weave",
-    image: "repeating-linear-gradient(45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px)",
-    size: "auto",
-  },
-};
+export const FONT_PRESETS: Record<string, { label: string; header: string; body: string; code: string }> =
+  Object.fromEntries(Object.entries(typeLudvig as Record<string, FontEntry>).map(([key, entry]) => [
+    key,
+    {
+      label: entry.label,
+      header: entry.theme.typography["--header-font"],
+      body: entry.theme.typography["--body-font"],
+      code: entry.theme.typography["--code-font"],
+    },
+  ]));
+
+export const BG_PRESETS: Record<string, { label: string; image: string; size: string }> = chromeBlob().backgrounds;
 
 interface RGB { r: number; g: number; b: number; a: number }
 
@@ -150,9 +109,9 @@ export function isColor(v: string): boolean {
   return !!parseColor(v);
 }
 
-export function toHex(v: string): string {
-  const p = parseColor(v);
-  if (!p) return "#84c4ba";
+export function toHex(v: string, fallback = ""): string {
+  const p = parseColor(v) || parseColor(fallback);
+  if (!p) return "";
   return "#" + [p.r, p.g, p.b].map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
 }
 
@@ -193,12 +152,17 @@ const SKIP_TOKENS = new Set([
   "--pattern-style", "--pattern-one", "--pattern-two",
 ]);
 
-export function themeTokens(name: ThemeName): Array<{ key: string; value: string; color: boolean }> {
-  const out: Array<{ key: string; value: string; color: boolean }> = [];
-  walkTokens(themeBlob(name).theme, (key, value) => {
+function collectTokens(obj: unknown, out: Array<{ key: string; value: string; color: boolean }>): void {
+  walkTokens(obj, (key, value) => {
     if (!value || SKIP_TOKENS.has(key) || key.startsWith("--opacity-")) return;
     out.push({ key, value, color: isColor(value) });
   });
+}
+
+export function themeTokens(name: ThemeName): Array<{ key: string; value: string; color: boolean }> {
+  const out: Array<{ key: string; value: string; color: boolean }> = [];
+  collectTokens(themeBlob(name).theme, out);
+  collectTokens(chromeBlob().theme, out);
   return out;
 }
 
@@ -208,18 +172,24 @@ const SURFACE_TOKENS = [
   "--menu", "--surface",
 ];
 
+function paintSolid(root: HTMLElement, theme: ThemeName): void {
+  const fromTheme = themeBlob(theme).theme?.base?.["--frame-bg"];
+  const solidFrame = root.style.getPropertyValue("--frame-bg").trim() || (typeof fromTheme === "string" ? fromTheme : "");
+  if (solidFrame) root.style.backgroundColor = solidFrame;
+}
+
 /** Apply every customization knob to the document. Idempotent: always starts from the theme. */
-export function applyDesign(s: DesignSettings): void {
+export function applyDesign(s: DesignSettings, hc = false): void {
   const root = document.documentElement;
   applyTheme(s.theme);
 
   // Keep a solid backdrop behind translucent surfaces.
-  const solidFrame = root.style.getPropertyValue("--frame-bg").trim() || "#0f2324";
-  root.style.backgroundColor = solidFrame;
+  paintSolid(root, s.theme);
 
   if (s.saturation !== 1) {
-    themeTokens(s.theme).forEach(({ key, value }) => {
-      if (isColor(value)) root.style.setProperty(key, saturate(value, s.saturation));
+    walkTokens(themeBlob(s.theme).theme, (key, value) => {
+      if (SKIP_TOKENS.has(key) || key.startsWith("--opacity-") || !isColor(value)) return;
+      root.style.setProperty(key, saturate(value, s.saturation));
     });
   }
 
@@ -230,11 +200,6 @@ export function applyDesign(s: DesignSettings): void {
     });
   }
 
-  // Explicit per-token edits win over the derived values above.
-  Object.entries(s.tokens).forEach(([key, value]) => {
-    if (key.startsWith("--") && value) root.style.setProperty(key, value);
-  });
-
   if (s.accent) {
     root.style.setProperty("--function", s.accent);
     root.style.setProperty("--accent-sage", s.accent);
@@ -242,6 +207,10 @@ export function applyDesign(s: DesignSettings): void {
     root.style.setProperty("--border-color", `color-mix(in srgb, ${s.accent} 24%, transparent)`);
     root.style.setProperty("--border-subtle", `color-mix(in srgb, ${s.accent} 12%, transparent)`);
   }
+
+  // Chrome carries the authored shadows, spacing, and pattern formulas.
+  // It is applied after saturation so those values are not recolored.
+  applyChrome();
 
   root.style.setProperty("--card-radius", `${s.radius}px`);
   root.style.setProperty("--tile-radius", `${Math.max(2, Math.round(s.radius * 0.75))}px`);
@@ -261,4 +230,14 @@ export function applyDesign(s: DesignSettings): void {
   // Scale the whole frame, not just #root: inverse-size in CSS so the frame
   // still fills the window exactly at any scale (no gaps, no overflow).
   root.style.setProperty("--ui-scale", String(s.scale));
+
+  if (hc) {
+    applyContrast();
+    paintSolid(root, s.theme);
+  }
+
+  // An explicit token edit wins over theme, accent, font preset, background, and contrast.
+  Object.entries(s.tokens).forEach(([key, value]) => {
+    if (key.startsWith("--") && value) root.style.setProperty(key, value);
+  });
 }

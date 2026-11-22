@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import Icon from "./Icon";
 import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
 import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
@@ -18,6 +18,9 @@ import Notes from "./modules/Notes";
 import Code from "./modules/Code";
 import Agent from "./modules/Agent";
 import { kvGet, kvSet, listNotes, saveNote } from "./lib/storage";
+import { loadWidgets, saveWidgets, makeWidget, parseWidgetAsk, manifestFor, tabIdFor, widgetIdFromTab, type Widget } from "./lib/widgets";
+import { webSearch } from "./lib/tools";
+import WidgetBoard from "./WidgetBoard";
 import { themeTokens } from "./lib/designCustom";
 import { loadGrants, saveGrants, canUse, type Grant, type GrantMode } from "./lib/ethos";
 import {
@@ -31,7 +34,11 @@ type PalItem = { label: string; source: string; key?: string; action: () => void
 
 export default function App() {
   const [design, setDesign] = useState<DesignSettings>(() => loadDesign());
-  const [tabs, setTabs] = useState<string[]>(["browser.viewport", "workspace.notes", "workspace.canvas", "service.agent_host"]);
+  const [tabs, setTabs] = useState<string[]>(() => {
+    const base = ["browser.viewport", "workspace.notes", "workspace.canvas", "service.agent_host"];
+    const saved = loadWidgets().map(tabIdFor).filter((id) => !base.includes(id));
+    return [...base, ...saved];
+  });
   const [activeTab, setActiveTab] = useState("browser.viewport");
   const [sidePanel, setSidePanel] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -67,6 +74,21 @@ export default function App() {
   const [grants, setGrants] = useState<Grant[]>(() => loadGrants());
   const [manifests, setManifests] = useState<PluginManifest[]>(() => loadManifests());
   const [macros, setMacros] = useState<Macro[]>(() => loadMacros());
+  const [widgets, setWidgets] = useState<Widget[]>(() => loadWidgets());
+  const [focusWidget, setFocusWidget] = useState<string | null>(null);
+  const widgetsRef = useRef<Widget[]>(widgets);
+  widgetsRef.current = widgets;
+
+  function addressFor(id: string): string {
+    const widgetId = widgetIdFromTab(id);
+    if (!widgetId) return urlFor(id);
+    const widget = widgetsRef.current.find((w) => w.id === widgetId);
+    return widget ? "topos://widget/" + encodeURIComponent(widget.title) : id;
+  }
+
+  function tabLabel(id: string): string {
+    return REG.surfaces[id]?.label || widgetsRef.current.find((w) => tabIdFor(w) === id)?.title || id;
+  }
   const [counts, setCounts] = useState<Record<string, number>>(() => kvGet("menu.counts", {}));
   const [recording, setRecording] = useState<string[] | null>(null);
   const [approval, setApproval] = useState<{ title: string; before: string; after: string; apply: () => void } | null>(null);
@@ -91,10 +113,10 @@ export default function App() {
   // The design registry drives every `--` token on :root, plus fonts, radius,
   // scale and frame background. Persist on every change.
   useEffect(() => {
-    applyDesign(design);
+    applyDesign(design, a11y.hc);
     surfaceOverride(activeTab);
     saveDesign(design);
-  }, [design, activeTab]);
+  }, [design, activeTab, a11y.hc]);
 
   // Accessibility body state.
   useEffect(() => {
@@ -128,21 +150,24 @@ export default function App() {
 
   function activate(id: string) {
     const s = REG.surfaces[id];
-    if (!s) return;
+    const widgetId = widgetIdFromTab(id);
+    if (!s && !widgetId) return;
     setActiveTab(id);
     setSidePanel(null);
     setExternalUrl(null);
     setTabs((t) => (t.includes(id) ? t : [...t, id]));
-    setOmnibox(urlFor(id));
+    if (widgetId) setFocusWidget(widgetId);
+    setOmnibox(s ? urlFor(id) : addressFor(id));
     requestAnimationFrame(() => {
-      pageViewportRef.current?.scrollTo({ top: 0 });
+      pageContentRef.current?.scrollTo({ top: 0 });
       pageViewportRef.current?.focus();
     });
   }
 
   function navigate(id: string, push = true) {
     const s = REG.surfaces[id];
-    if (!s) return;
+    const widgetId = widgetIdFromTab(id);
+    if (!s && !widgetId) return;
     if (push) {
       const next = history.slice(0, histIdx + 1);
       next.push(id);
@@ -150,7 +175,8 @@ export default function App() {
       setHistIdx(next.length - 1);
     }
     activate(id);
-    announce("Opened " + s.label);
+    const title = s?.label || widgetsRef.current.find((w) => w.id === widgetId)?.title || id;
+    announce("Opened " + title);
   }
 
   function openExternal(url: string) {
@@ -196,13 +222,15 @@ export default function App() {
   }
 
   function closeTab(id: string) {
+    const widgetId = widgetIdFromTab(id);
+    if (widgetId) { closeWidget(widgetId); return; }
     if (tabs.length === 1) return;
     const next = tabs.filter((t) => t !== id);
     setTabs(next);
     if (activeTab === id) {
       const a = next[next.length - 1];
       setActiveTab(a);
-      setOmnibox(urlFor(a));
+      setOmnibox(addressFor(a));
       setExternalUrl(null);
     }
     announce("Tab closed");
@@ -234,7 +262,76 @@ export default function App() {
   function toggleStar() {
     const next = !bookmarked[activeTab];
     setBookmarked({ ...bookmarked, [activeTab]: next });
-    announce(next ? "Bookmarked " + labelFor(activeTab) : "Bookmark removed");
+    announce(next ? "Bookmarked " + tabLabel(activeTab) : "Bookmark removed");
+  }
+
+  function placeWidget(input: { title: string; query: string; body: string }) {
+    const widget = makeWidget(input, widgetsRef.current.length);
+    const next = [...widgetsRef.current, widget];
+    widgetsRef.current = next;
+    setWidgets(next);
+    saveWidgets(next);
+    const tab = tabIdFor(widget);
+    setTabs((t) => (t.includes(tab) ? t : [...t, tab]));
+    setActiveTab(tab);
+    setFocusWidget(widget.id);
+    setExternalUrl(null);
+    setOmnibox(addressFor(tab));
+    addManifestFromRaw(manifestFor(widget));
+    grantCapability("Widget", "widget.focus");
+    announce("Placed widget " + widget.title);
+  }
+
+  async function placeFromAsk(text: string) {
+    const ask = parseWidgetAsk(text);
+    if (!ask) return;
+    announce("Building a widget for " + ask.topic);
+    let body = "";
+    try {
+      const results = await webSearch(ask.topic, 6);
+      body = results.map((r, i) => `${i + 1}. ${r.title}\n${r.url}\n${r.content}`).join("\n\n") || "No results.";
+    } catch (e: any) {
+      body = "Search did not run in this window.\n" + (e?.message || String(e));
+    }
+    placeWidget({ title: ask.topic, query: ask.topic, body });
+  }
+
+  function moveWidget(id: string, x: number, y: number) {
+    setWidgets((list) => {
+      const next = list.map((w) => w.id === id ? { ...w, x, y } : w);
+      widgetsRef.current = next;
+      saveWidgets(next);
+      return next;
+    });
+  }
+
+  function resizeWidget(id: string, w: number, h: number) {
+    setWidgets((list) => {
+      const next = list.map((item) => item.id === id ? { ...item, w, h } : item);
+      widgetsRef.current = next;
+      saveWidgets(next);
+      return next;
+    });
+  }
+
+  function closeWidget(id: string) {
+    const next = widgetsRef.current.filter((w) => w.id !== id);
+    widgetsRef.current = next;
+    setWidgets(next);
+    saveWidgets(next);
+    const tab = "widget." + id;
+    const remaining = tabs.filter((item) => item !== tab);
+    const finalTabs = remaining.length ? remaining : ["browser.viewport"];
+    setTabs(finalTabs);
+    if (activeTab === tab) {
+      const nextTab = finalTabs[finalTabs.length - 1];
+      setActiveTab(nextTab);
+      setOmnibox(addressFor(nextTab));
+      setExternalUrl(null);
+    }
+    removeManifest("widget." + id);
+    if (focusWidget === id) setFocusWidget(null);
+    announce("Widget closed");
   }
 
   function submitOmni() {
@@ -246,6 +343,14 @@ export default function App() {
     const hit = bySlug || byLabel;
     if (hit) { navigate(hit); return; }
     if (/^https?:\/\//i.test(q)) { openExternal(q); return; }
+    const widgetUrl = q.match(/^topos:\/\/widget\/(.+)$/i);
+    if (widgetUrl) {
+      let title = widgetUrl[1];
+      try { title = decodeURIComponent(widgetUrl[1]); } catch { /* keep the raw title */ }
+      const found = widgetsRef.current.find((w) => w.title === title);
+      if (found) { navigate(tabIdFor(found)); return; }
+    }
+    if (parseWidgetAsk(q)) { void placeFromAsk(q); return; }
     setSearchQuery(q);
     navigate("browser.search");
     announce("Searching for " + q);
@@ -490,8 +595,16 @@ export default function App() {
       case "tab.others": {
         const keep = item.payload;
         if (keep && tabs.includes(keep)) {
+          const drop = widgetsRef.current.filter((w) => tabIdFor(w) !== keep);
+          if (drop.length) {
+            const nextWidgets = widgetsRef.current.filter((w) => tabIdFor(w) === keep);
+            widgetsRef.current = nextWidgets;
+            setWidgets(nextWidgets);
+            saveWidgets(nextWidgets);
+            drop.forEach((w) => removeManifest("widget." + w.id));
+          }
           setTabs([keep]);
-          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(urlFor(keep)); setExternalUrl(null); }
+          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(addressFor(keep)); setExternalUrl(null); }
         }
         announce("Other tabs closed"); break;
       }
@@ -502,8 +615,13 @@ export default function App() {
         } else if (item.id.startsWith("open.")) {
           openSurface(item.payload || "");
         } else if (item.id.startsWith("plugin.")) {
-          window.dispatchEvent(new CustomEvent("topos:plugin-action", { detail: { id: item.id, payload: item.payload } }));
-          announce("Plugin action: " + item.label);
+          const show = /^(widget\.[a-zA-Z0-9._-]+):show$/.exec(item.payload || "");
+          const widget = show ? widgetsRef.current.find((w) => tabIdFor(w) === show[1]) : undefined;
+          if (widget && show) navigate(show[1]);
+          else {
+            window.dispatchEvent(new CustomEvent("topos:plugin-action", { detail: { id: item.id, payload: item.payload } }));
+            announce("Plugin action: " + item.label);
+          }
         }
         break;
     }
@@ -545,14 +663,7 @@ export default function App() {
     else if (action === "close") win.close().catch(() => {});
     else win.toggleMaximize().catch(() => {});
   }
-  function titlebarDrag(e: ReactPointerEvent<HTMLElement>) {
-    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
-    if (e.button === 0 && !maximized) win.startDragging().catch(() => {});
-  }
-  function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
-    if ((e.target as HTMLElement).closest("button, input, [data-no-drag]")) return;
-    win.toggleMaximize().catch(() => {});
-  }
+
 
   function runCommand(id: string) {
     switch (id) {
@@ -597,6 +708,7 @@ export default function App() {
       ...Object.keys(REG.nodes).map((id) => ({ label: "Add node " + REG.nodes[id].label, source: "node", action: () => navigate("workspace.canvas") })),
       ...REG.chrome.bookmarks.map((b) => ({ label: b.label + " / " + b.url, source: "bookmark", action: () => { if (/^https?:\/\//i.test(b.url)) openExternal(b.url); else navigate("browser.viewport"); } })),
       ...Object.entries(REG.tools).map(([, t]) => ({ label: t.label, source: "tool", action: () => navigate("service.agent_host") })),
+      ...widgetsRef.current.map((w) => ({ label: "Show widget " + w.title, source: "plugin", action: () => navigate(tabIdFor(w)) })),
     ];
   }
 
@@ -685,7 +797,30 @@ export default function App() {
     return () => window.removeEventListener("topos:native-menu", onNative);
   }, []);
 
+  const placeRef = useRef(placeWidget);
+  placeRef.current = placeWidget;
+  useEffect(() => {
+    function onPlace(e: Event) {
+      const detail = (e as CustomEvent<{ title?: string; query?: string; body?: string }>).detail;
+      if (!detail?.query && !detail?.title) return;
+      placeRef.current({
+        title: detail.title || detail.query || "Widget",
+        query: detail.query || detail.title || "",
+        body: detail.body || "",
+      });
+    }
+    window.addEventListener("topos:place-widget", onPlace);
+    return () => window.removeEventListener("topos:place-widget", onPlace);
+  }, []);
+
   function renderPage() {
+    if (widgetIdFromTab(activeTab)) {
+      return (
+        <div className="page work-board">
+          <p className="hint">Drag the widget by its title. Leave it where you want it.</p>
+        </div>
+      );
+    }
     if (externalUrl) {
       return (
         <div className="page">
@@ -707,7 +842,7 @@ export default function App() {
           </div>
         );
       case "browser.search":
-        return <div className="page"><PageHead id={activeTab} /><Search key={"search-" + searchQuery} initialQuery={searchQuery} onOpenUrl={openExternal} /></div>;
+        return <div className="page search-fill"><PageHead id={activeTab} /><Search key={"search-" + searchQuery} initialQuery={searchQuery} onOpenUrl={openExternal} /></div>;
       case "workspace.notes":
         return <div className="page"><PageHead id={activeTab} /><Notes /></div>;
       case "workspace.canvas":
@@ -754,8 +889,8 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
-      <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
-        <header className="titlebar" data-drag="true" onPointerDown={titlebarDrag} onDoubleClick={titlebarDoubleClick}>
+      <div className="app-frame" id="shell" data-tauri-drag-region onContextMenu={openContextMenu}>
+        <header className="titlebar" data-tauri-drag-region="deep">
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
@@ -764,14 +899,17 @@ export default function App() {
           <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs">
             {tabs.map((id) => {
               const s = REG.surfaces[id];
-              if (!s) return null;
+              const widget = widgets.find((w) => tabIdFor(w) === id);
+              if (!s && !widget) return null;
+              const label = s?.label || widget?.title || id;
+              const icon = s?.icon || "box";
               return (
                 <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0} data-no-drag data-tab={id}
                   aria-selected={id === activeTab && !externalUrl} onClick={() => navigate(id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
-                  <Icon name={s.icon} />
-                  <span className="tab-label">{s.label}</span>
-                  <button className="tab-close" aria-label={"Close " + s.label}
+                  <Icon name={icon} />
+                  <span className="tab-label">{label}</span>
+                  <button className="tab-close" aria-label={"Close " + label}
                     onClick={(e) => { e.stopPropagation(); closeTab(id); }}><Icon name="close" /></button>
                 </div>
               );
@@ -819,13 +957,16 @@ export default function App() {
               <div className="tree-section-label">Tabs</div>
               {tabs.map((id) => {
                 const s = REG.surfaces[id];
-                if (!s) return null;
+                const widget = widgets.find((w) => tabIdFor(w) === id);
+                if (!s && !widget) return null;
+                const label = s?.label || widget?.title || id;
+                const icon = s?.icon || "box";
                 return (
                   <div key={id} className={"tree-item" + (id === activeTab && !externalUrl ? " active" : "")} data-tree={id} role="button" tabIndex={0}
                     onClick={() => navigate(id)}
                     onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
-                    <div className="tree-item-left"><Icon name={s.icon} /><span className="tree-item-name">{s.label}</span></div>
-                    <span className="tree-item-badge">{id === activeTab && !externalUrl ? "active" : (s.key || "")}</span>
+                    <div className="tree-item-left"><Icon name={icon} /><span className="tree-item-name">{label}</span></div>
+                    <span className="tree-item-badge">{id === activeTab && !externalUrl ? "active" : (s?.key || (widget ? "widget" : ""))}</span>
                   </div>
                 );
               })}
@@ -896,15 +1037,25 @@ export default function App() {
                 }}><Icon name={b.icon || "bookmark"} />{b.label}</button>
               ))}
               {Object.keys(bookmarked).filter((k) => bookmarked[k]).map((id) => (
-                <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}>
-                  <Icon name={REG.surfaces[id]?.icon || "bookmark"} />{labelFor(id)}
+                <button key={id} className="bm-chip" title={addressFor(id)} onClick={() => navigate(id)}>
+                  <Icon name={REG.surfaces[id]?.icon || "box"} />{tabLabel(id)}
                 </button>
               ))}
               <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}><Icon name="plus" /></button>
             </div>
 
             <div className="page-viewport" id="pageViewport" ref={pageViewportRef} tabIndex={-1}>
-              <div ref={pageContentRef}>{renderPage()}</div>
+              <div className="page-scroll" ref={pageContentRef}>{renderPage()}</div>
+              {widgetIdFromTab(activeTab) && (
+                <WidgetBoard
+                  widgets={widgets.filter((w) => tabIdFor(w) === activeTab)}
+                  activeId={focusWidget}
+                  onMove={moveWidget}
+                  onResize={resizeWidget}
+                  onClose={closeWidget}
+                  onFocus={setFocusWidget}
+                />
+              )}
             </div>
           </main>
 

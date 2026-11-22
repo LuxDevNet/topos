@@ -4,6 +4,8 @@ import registryJson from "../assets/design/registry.json";
 import washJson from "../assets/design/theme.wash.json";
 import deepJson from "../assets/design/theme.deep.json";
 import rosesJson from "../assets/design/theme.roses.json";
+import chromeJson from "../assets/design/theme.chrome.json";
+import hcJson from "../assets/design/theme.hc.json";
 
 export interface Surface {
   label: string;
@@ -87,10 +89,24 @@ export function themeBlob(name: ThemeName): any {
   return blobs[name];
 }
 
+export function chromeBlob(): any {
+  return chromeJson;
+}
+
 export function applyTheme(name: ThemeName): void {
   const root = document.documentElement;
   walkTokens(blobs[name].theme, (k, v) => root.style.setProperty(k, v));
   root.style.setProperty("--bg-image", "none");
+}
+
+/** Metrics, elevation, and pattern formulas. Applied after color saturation so scrims stay as authored. */
+export function applyChrome(): void {
+  walkTokens(chromeJson.theme, (k, v) => document.documentElement.style.setProperty(k, v));
+}
+
+/** High-contrast palette from theme.hc.json. Does not carry type or metrics. */
+export function applyContrast(): void {
+  walkTokens(hcJson.theme, (k, v) => document.documentElement.style.setProperty(k, v));
 }
 
 export function surfaceOverride(id: string): void {

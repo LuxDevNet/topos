@@ -56,6 +56,7 @@ describe("context menu helpers", () => {
     expect(cssSelector(child)).toContain("#shell");
     expect(cssSelector(child)).toContain(".title-brand");
     expect(matchToken(["rgb(132, 196, 186)"], [{ key: "--function", value: "#84c4ba", color: true }])).toBe("--function");
+    expect(matchToken(["rgb(1, 2, 3)"], [{ key: "--function", value: "#84c4ba", color: true }])).toBeNull();
     root.remove();
   });
 

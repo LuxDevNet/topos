@@ -19,9 +19,12 @@ describe("browser-storage notes", () => {
     saveNote({ id: "a", title: "Greece", body: "Athens is the capital of Greece. Greece is historic.", tags: [] });
     saveNote({ id: "b", title: "Italy", body: "Rome is the capital of Italy.", tags: [] });
     const hits = searchNotes("Greece");
-    expect(hits[0].note.id).toBe("a");
-    expect(hits[0].score).toBeGreaterThan(1);
-    expect(highlight("Greece is great", "greece")).toContain("<mark>Greece</mark>");
+    expect(hits.map((h) => h.note.id)).toEqual(["a"]);
+    expect(hits[0].snippet).toContain("Athens");
+    expect(hits[0].score).toBeGreaterThanOrEqual(5);
+    expect(highlight("Greece is great", "greece")).toBe("<mark>Greece</mark> is great");
+    expect(highlight("<b>no</b>", "greece")).toBe("&lt;b&gt;no&lt;/b&gt;");
+    expect(searchNotes("")).toEqual([]);
   });
 
   it("stores generic key/values", () => {

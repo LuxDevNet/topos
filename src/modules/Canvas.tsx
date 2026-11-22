@@ -117,7 +117,7 @@ export default function Canvas() {
                 if (!a || !b) return null;
                 const x1 = a.x + 150, y1 = a.y + 22, x2 = b.x, y2 = b.y + 22;
                 const d = `M ${x1} ${y1} C ${x1 + 60} ${y1}, ${x2 - 60} ${y2}, ${x2} ${y2}`;
-                return <path key={e.id} d={d} stroke="#4f7cff" strokeWidth={2} fill="none" />;
+                return <path key={e.id} d={d} stroke="var(--function)" strokeWidth={2} fill="none" />;
               })}
             </svg>
             {graph.nodes.map((n) => (

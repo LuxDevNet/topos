@@ -1,0 +1,70 @@
+{
+  "theme": {
+    "metrics": {
+      "--space-1": "4px",
+      "--space-2": "6px",
+      "--space-3": "8px",
+      "--space-4": "10px",
+      "--space-5": "12px",
+      "--space-6": "16px",
+      "--control-h": "28px",
+      "--spring-duration": "460ms",
+      "--spring-ease": "linear(0,0.006,0.025,0.06 4%,0.22 14%,0.52 30%,0.82 48%,1.03 66%,0.985 84%,1 100%)",
+      "--spring-pad-rest": "8px",
+      "--spring-pad-open": "13px",
+      "--card-radius": "12px",
+      "--tile-radius": "9px",
+      "--control-radius": "6px",
+      "--pal-radius": "11px",
+      "--pill-radius": "999px",
+      "--picker-radius": "4px",
+      "--duration": "140ms",
+      "--icon-s": "14px",
+      "--icon-m": "16px",
+      "--icon-l": "22px",
+      "--icon-stroke": "2",
+      "--icon-btn-size": "32px",
+      "--icon-btn-pad": "7px",
+      "--bg-image": "none",
+      "--bg-size": "auto",
+      "--ui-scale": "1",
+      "--edge": "var(--border-color)"
+    },
+    "elevation": {
+      "--shadow-a11y": "0 10px 28px rgba(0,0,0,.08)",
+      "--shadow-search": "0 6px 22px rgba(21,49,47,.05)",
+      "--shadow-search-focus": "0 10px 30px rgba(21,49,47,.10)",
+      "--shadow-restore": "0 -3px 10px rgba(0,0,0,.08)",
+      "--scrim": "rgba(15,35,36,.72)",
+      "--shadow-pal": "0 20px 60px rgba(0,0,0,.18)",
+      "--shadow-menu": "0 18px 48px rgba(0,0,0,.38)",
+      "--picker-veil": "rgba(9,24,25,.28)",
+      "--shadow-banner": "0 8px 24px rgba(0,0,0,.24)",
+      "--picker-fill": "color-mix(in srgb, var(--function) 10%, transparent)",
+      "--picker-ring": "rgba(9,24,25,.6)",
+      "--shadow-tip": "0 8px 20px rgba(0,0,0,.28)",
+      "--shadow-approve": "0 20px 60px rgba(0,0,0,.3)",
+      "--shadow-widget": "0 18px 48px rgba(0,0,0,.28)",
+      "--shadow-widget-focus": "0 22px 56px rgba(0,0,0,.36), 0 0 0 1px var(--function)"
+    },
+    "patterns": {
+      "--bg-none": "none",
+      "--bg-none-size": "auto",
+      "--bg-grid": "linear-gradient(color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px)",
+      "--bg-grid-size": "26px 26px",
+      "--bg-dots": "radial-gradient(color-mix(in srgb, var(--function) 22%, transparent) 1px, transparent 1px)",
+      "--bg-dots-size": "18px 18px",
+      "--bg-aurora": "radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--function) 20%, transparent), transparent 62%),radial-gradient(760px 420px at 100% 0%, color-mix(in srgb, var(--highlights) 16%, transparent), transparent 58%)",
+      "--bg-aurora-size": "cover",
+      "--bg-weave": "repeating-linear-gradient(45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px)",
+      "--bg-weave-size": "auto"
+    }
+  },
+  "backgrounds": {
+    "none": { "label": "Solid", "image": "var(--bg-none)", "size": "var(--bg-none-size)" },
+    "grid": { "label": "Grid", "image": "var(--bg-grid)", "size": "var(--bg-grid-size)" },
+    "dots": { "label": "Dots", "image": "var(--bg-dots)", "size": "var(--bg-dots-size)" },
+    "aurora": { "label": "Aurora", "image": "var(--bg-aurora)", "size": "var(--bg-aurora-size)" },
+    "weave": { "label": "Weave", "image": "var(--bg-weave)", "size": "var(--bg-weave-size)" }
+  }
+}

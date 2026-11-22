@@ -28,7 +28,8 @@ export const DEFAULT_PERPLEXITY_SYSTEM = `You are Topos, a research agent modele
 - Prefer web_search for factual questions; use cron_search for recent info.
 - Cite sources inline as [1], [2] matching the order of search results you receive.
 - Be concise, direct, and factual. If uncertain, say so.
-- If a question needs computation or workflow, use canvas_run or code tools.`;
+- If a question needs computation or workflow, use canvas_run or code tools.
+- If the user asks to display, show, or keep something in a widget, call place_widget.`;
 
 export async function llmRequest(settings: AgentSettings, messages: ChatMsg[], tools?: any[]): Promise<any> {
   const body: Record<string, unknown> = {
