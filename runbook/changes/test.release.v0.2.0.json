@@ -1,0 +1,27 @@
+{
+  "id": "test.release.v0.2.0",
+  "title": "Release gates: change JSON parses, Kumo stays separate, ISS-010 closed",
+  "source": "change.release.v0.2.0",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "engine/oujiji/src/validate.test.ts",
+  "target": "engine/oujiji/src/validate.ts",
+  "fixtures": [
+    "inline FileMap fixture with a malformed runbook/changes/change.demo.json",
+    "inline path fixtures for extensions/kumo",
+    "inline issues/todo/changelog fixtures for the docs emitter"
+  ],
+  "tests": [
+    "oujiji validation > fails when a change contract is not valid JSON",
+    "repository reader > keeps the separate Kumo repository out of the Topos inventory",
+    "docs emitter > appends the ISS-010 row and the todo checkbox exactly once"
+  ],
+  "success": {
+    "assertions": [
+      "The validator reports runbook.changes.parse fail for malformed JSON",
+      "isSeparateRepo is true for extensions/kumo paths and false for other paths",
+      "The docs emitter emits ISS-010 with status closed and stays idempotent"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

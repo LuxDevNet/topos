@@ -15,7 +15,7 @@
     {
       "id": "engine/oujiji/src/emit-docs.ts#changelogDelimiter",
       "file": "engine/oujiji/src/emit-docs.ts",
-      "line": 73,
+      "line": 75,
       "name": "changelogDelimiter",
       "language": "ts",
       "exported": false,
@@ -24,7 +24,7 @@
     {
       "id": "engine/oujiji/src/emit-docs.ts#changelogRow",
       "file": "engine/oujiji/src/emit-docs.ts",
-      "line": 86,
+      "line": 88,
       "name": "changelogRow",
       "language": "ts",
       "exported": false,
@@ -33,7 +33,7 @@
     {
       "id": "engine/oujiji/src/emit-docs.ts#deriveChangelog",
       "file": "engine/oujiji/src/emit-docs.ts",
-      "line": 98,
+      "line": 100,
       "name": "deriveChangelog",
       "language": "ts",
       "exported": false,
@@ -51,7 +51,7 @@
     {
       "id": "engine/oujiji/src/emit-docs.ts#deriveTodo",
       "file": "engine/oujiji/src/emit-docs.ts",
-      "line": 65,
+      "line": 67,
       "name": "deriveTodo",
       "language": "ts",
       "exported": false,
@@ -373,9 +373,18 @@
       "signature": "export function replaceMarkedRegion(content: string, name: string, block: string)"
     },
     {
+      "id": "engine/oujiji/src/files.ts#isSeparateRepo",
+      "file": "engine/oujiji/src/files.ts",
+      "line": 17,
+      "name": "isSeparateRepo",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function isSeparateRepo(path: string)"
+    },
+    {
       "id": "engine/oujiji/src/files.ts#isTextFile",
       "file": "engine/oujiji/src/files.ts",
-      "line": 13,
+      "line": 21,
       "name": "isTextFile",
       "language": "ts",
       "exported": true,
@@ -384,7 +393,7 @@
     {
       "id": "engine/oujiji/src/files.ts#readRepo",
       "file": "engine/oujiji/src/files.ts",
-      "line": 19,
+      "line": 27,
       "name": "readRepo",
       "language": "ts",
       "exported": true,
@@ -393,7 +402,7 @@
     {
       "id": "engine/oujiji/src/files.ts#toPosix",
       "file": "engine/oujiji/src/files.ts",
-      "line": 9,
+      "line": 12,
       "name": "toPosix",
       "language": "ts",
       "exported": true,
@@ -1023,7 +1032,7 @@
     {
       "id": "src/App.tsx#execPal",
       "file": "src/App.tsx",
-      "line": 623,
+      "line": 650,
       "name": "execPal",
       "language": "tsx",
       "exported": false,
@@ -1041,7 +1050,7 @@
     {
       "id": "src/App.tsx#fuzzy",
       "file": "src/App.tsx",
-      "line": 599,
+      "line": 626,
       "name": "fuzzy",
       "language": "tsx",
       "exported": false,
@@ -1104,7 +1113,7 @@
     {
       "id": "src/App.tsx#onNative",
       "file": "src/App.tsx",
-      "line": 696,
+      "line": 723,
       "name": "onNative",
       "language": "tsx",
       "exported": false,
@@ -1149,7 +1158,7 @@
     {
       "id": "src/App.tsx#palData",
       "file": "src/App.tsx",
-      "line": 607,
+      "line": 634,
       "name": "palData",
       "language": "tsx",
       "exported": false,
@@ -1194,7 +1203,7 @@
     {
       "id": "src/App.tsx#renderPage",
       "file": "src/App.tsx",
-      "line": 704,
+      "line": 731,
       "name": "renderPage",
       "language": "tsx",
       "exported": false,
@@ -1221,7 +1230,7 @@
     {
       "id": "src/App.tsx#runCommand",
       "file": "src/App.tsx",
-      "line": 571,
+      "line": 598,
       "name": "runCommand",
       "language": "tsx",
       "exported": false,
@@ -1262,6 +1271,24 @@
       "language": "tsx",
       "exported": false,
       "signature": "function submitOmni()"
+    },
+    {
+      "id": "src/App.tsx#titlebarDoubleClick",
+      "file": "src/App.tsx",
+      "line": 588,
+      "name": "titlebarDoubleClick",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>)"
+    },
+    {
+      "id": "src/App.tsx#titlebarMouseDown",
+      "file": "src/App.tsx",
+      "line": 580,
+      "name": "titlebarMouseDown",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function titlebarMouseDown(e: ReactMouseEvent<HTMLElement>)"
     },
     {
       "id": "src/App.tsx#toggleBookmarksBar",
@@ -1338,11 +1365,20 @@
     {
       "id": "src/App.tsx#winAction",
       "file": "src/App.tsx",
-      "line": 566,
+      "line": 572,
       "name": "winAction",
       "language": "tsx",
       "exported": false,
       "signature": "function winAction(action: \"minimize\" | \"maximize\" | \"close\")"
+    },
+    {
+      "id": "src/App.tsx#windowEdgeMouseDown",
+      "file": "src/App.tsx",
+      "line": 593,
+      "name": "windowEdgeMouseDown",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function windowEdgeMouseDown(e: ReactMouseEvent<HTMLElement>, direction: \"West\" | \"East\" | \"South\")"
     },
     {
       "id": "src/ContextMenu.tsx#ContextMenu",
@@ -2391,7 +2427,7 @@
     {
       "id": "src/shell.test.tsx#byLabel",
       "file": "src/shell.test.tsx",
-      "line": 34,
+      "line": 35,
       "name": "byLabel",
       "language": "tsx",
       "exported": false,
@@ -2400,7 +2436,7 @@
     {
       "id": "src/shell.test.tsx#click",
       "file": "src/shell.test.tsx",
-      "line": 40,
+      "line": 41,
       "name": "click",
       "language": "tsx",
       "exported": false,
@@ -2409,7 +2445,7 @@
     {
       "id": "src/shell.test.tsx#dispatchCommand",
       "file": "src/shell.test.tsx",
-      "line": 44,
+      "line": 45,
       "name": "dispatchCommand",
       "language": "tsx",
       "exported": false,
@@ -2418,7 +2454,7 @@
     {
       "id": "src/shell.test.tsx#flush",
       "file": "src/shell.test.tsx",
-      "line": 61,
+      "line": 62,
       "name": "flush",
       "language": "tsx",
       "exported": false,
@@ -2427,7 +2463,7 @@
     {
       "id": "src/shell.test.tsx#mount",
       "file": "src/shell.test.tsx",
-      "line": 26,
+      "line": 27,
       "name": "mount",
       "language": "tsx",
       "exported": false,
@@ -2436,7 +2472,7 @@
     {
       "id": "src/shell.test.tsx#pressKey",
       "file": "src/shell.test.tsx",
-      "line": 50,
+      "line": 51,
       "name": "pressKey",
       "language": "tsx",
       "exported": false,
@@ -2445,7 +2481,7 @@
     {
       "id": "src/shell.test.tsx#type",
       "file": "src/shell.test.tsx",
-      "line": 54,
+      "line": 55,
       "name": "type",
       "language": "tsx",
       "exported": false,
@@ -2454,7 +2490,7 @@
     {
       "id": "src/shell.test.tsx#unmount",
       "file": "src/shell.test.tsx",
-      "line": 30,
+      "line": 31,
       "name": "unmount",
       "language": "tsx",
       "exported": false,
@@ -3797,7 +3833,7 @@
     {
       "id": "bookmark.toggle",
       "file": "src/App.tsx",
-      "line": 580,
+      "line": 607,
       "source": "src/App.tsx"
     },
     {
@@ -3941,7 +3977,7 @@
     {
       "id": "browser.viewport",
       "file": "src/App.tsx",
-      "line": 714,
+      "line": 741,
       "source": "src/App.tsx"
     },
     {
@@ -3959,7 +3995,7 @@
     {
       "id": "canvas.run",
       "file": "src/App.tsx",
-      "line": 590,
+      "line": 617,
       "source": "src/App.tsx"
     },
     {
@@ -3989,7 +4025,7 @@
     {
       "id": "contrast.toggle",
       "file": "src/App.tsx",
-      "line": 584,
+      "line": 611,
       "source": "src/App.tsx"
     },
     {
@@ -4037,7 +4073,7 @@
     {
       "id": "design.open",
       "file": "src/App.tsx",
-      "line": 587,
+      "line": 614,
       "source": "src/App.tsx"
     },
     {
@@ -4097,7 +4133,7 @@
     {
       "id": "extensions.open",
       "file": "src/App.tsx",
-      "line": 588,
+      "line": 615,
       "source": "src/App.tsx"
     },
     {
@@ -4115,7 +4151,7 @@
     {
       "id": "find.in.page",
       "file": "src/App.tsx",
-      "line": 575,
+      "line": 602,
       "source": "src/App.tsx"
     },
     {
@@ -4205,7 +4241,7 @@
     {
       "id": "motion.toggle",
       "file": "src/App.tsx",
-      "line": 585,
+      "line": 612,
       "source": "src/App.tsx"
     },
     {
@@ -4229,7 +4265,7 @@
     {
       "id": "nav.back",
       "file": "src/App.tsx",
-      "line": 576,
+      "line": 603,
       "source": "src/App.tsx"
     },
     {
@@ -4253,7 +4289,7 @@
     {
       "id": "nav.forward",
       "file": "src/App.tsx",
-      "line": 577,
+      "line": 604,
       "source": "src/App.tsx"
     },
     {
@@ -4277,7 +4313,7 @@
     {
       "id": "nav.home",
       "file": "src/App.tsx",
-      "line": 579,
+      "line": 606,
       "source": "src/App.tsx"
     },
     {
@@ -4301,7 +4337,7 @@
     {
       "id": "nav.reload",
       "file": "src/App.tsx",
-      "line": 578,
+      "line": 605,
       "source": "src/App.tsx"
     },
     {
@@ -4325,7 +4361,7 @@
     {
       "id": "note.new",
       "file": "src/App.tsx",
-      "line": 589,
+      "line": 616,
       "source": "src/App.tsx"
     },
     {
@@ -4355,7 +4391,7 @@
     {
       "id": "omnibox.focus",
       "file": "src/App.tsx",
-      "line": 574,
+      "line": 601,
       "source": "src/App.tsx"
     },
     {
@@ -4391,7 +4427,7 @@
     {
       "id": "overlay.close",
       "file": "src/App.tsx",
-      "line": 592,
+      "line": 619,
       "source": "src/App.tsx"
     },
     {
@@ -4415,7 +4451,7 @@
     {
       "id": "palette.open",
       "file": "src/App.tsx",
-      "line": 591,
+      "line": 618,
       "source": "src/App.tsx"
     },
     {
@@ -4439,7 +4475,7 @@
     {
       "id": "registry.tools",
       "file": "src/App.tsx",
-      "line": 741,
+      "line": 768,
       "source": "src/App.tsx"
     },
     {
@@ -4457,7 +4493,7 @@
     {
       "id": "search.focus",
       "file": "src/App.tsx",
-      "line": 574,
+      "line": 601,
       "source": "src/App.tsx"
     },
     {
@@ -4475,25 +4511,25 @@
     {
       "id": "service.agent_host",
       "file": "src/App.tsx",
-      "line": 733,
+      "line": 760,
       "source": "src/App.tsx"
     },
     {
       "id": "service.design",
       "file": "src/App.tsx",
-      "line": 739,
+      "line": 766,
       "source": "src/App.tsx"
     },
     {
       "id": "service.memory",
       "file": "src/App.tsx",
-      "line": 735,
+      "line": 762,
       "source": "src/App.tsx"
     },
     {
       "id": "service.policy",
       "file": "src/App.tsx",
-      "line": 737,
+      "line": 764,
       "source": "src/App.tsx"
     },
     {
@@ -4511,7 +4547,7 @@
     {
       "id": "settings.open",
       "file": "src/App.tsx",
-      "line": 586,
+      "line": 613,
       "source": "src/App.tsx"
     },
     {
@@ -4529,7 +4565,7 @@
     {
       "id": "shell.bookmarksbar.toggle",
       "file": "src/App.tsx",
-      "line": 581,
+      "line": 608,
       "source": "src/App.tsx"
     },
     {
@@ -4553,7 +4589,7 @@
     {
       "id": "shell.bottombar.toggle",
       "file": "src/App.tsx",
-      "line": 582,
+      "line": 609,
       "source": "src/App.tsx"
     },
     {
@@ -4577,7 +4613,7 @@
     {
       "id": "shell.sidebar.toggle",
       "file": "src/App.tsx",
-      "line": 583,
+      "line": 610,
       "source": "src/App.tsx"
     },
     {
@@ -4595,7 +4631,7 @@
     {
       "id": "surface.next",
       "file": "src/App.tsx",
-      "line": 593,
+      "line": 620,
       "source": "src/App.tsx"
     },
     {
@@ -4613,7 +4649,7 @@
     {
       "id": "surface.previous",
       "file": "src/App.tsx",
-      "line": 594,
+      "line": 621,
       "source": "src/App.tsx"
     },
     {
@@ -4661,7 +4697,7 @@
     {
       "id": "theme.toggle",
       "file": "src/App.tsx",
-      "line": 573,
+      "line": 600,
       "source": "src/App.tsx"
     },
     {
@@ -4775,19 +4811,19 @@
     {
       "id": "workspace.canvas",
       "file": "src/App.tsx",
-      "line": 729,
+      "line": 756,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.code",
       "file": "src/App.tsx",
-      "line": 731,
+      "line": 758,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.notes",
       "file": "src/App.tsx",
-      "line": 727,
+      "line": 754,
       "source": "src/App.tsx"
     },
     {
@@ -6898,7 +6934,7 @@
     {
       "path": "README.md",
       "title": "Topos",
-      "lines": 86,
+      "lines": 102,
       "headings": [
         "Topos",
         "Surfaces",
@@ -6907,6 +6943,8 @@
         "Data",
         "Tests",
         "Development runbook",
+        "Branch summaries",
+        "origin/no5 — \"Add widgets and refine search experience\" (@43b6e17, vs merge base ba27fe6)",
         "Aggregation and emission engine",
         "Project documents"
       ],
@@ -6915,6 +6953,7 @@
         "AGENTS.md",
         "DESIGN.md",
         "PLAN.md",
+        "branch-summary-no5.md",
         "changelog.csv",
         "engine/oujiji/README.md",
         "issues.md",
@@ -6925,9 +6964,24 @@
       ]
     },
     {
+      "path": "branch-summary-no5.md",
+      "title": "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
+      "lines": 76,
+      "headings": [
+        "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
+        "Feature diffs — new user-visible features",
+        "Functional diffs — internal / behavior changes",
+        "User preferences (from review)",
+        "Recommendations — keep vs discard",
+        "Verification notes (read-only)"
+      ],
+      "todo": 0,
+      "links": []
+    },
+    {
       "path": "changelog.csv",
       "title": "changelog.csv",
-      "lines": 17,
+      "lines": 19,
       "headings": [],
       "todo": 0,
       "links": []
@@ -6948,101 +7002,9 @@
       "links": []
     },
     {
-      "path": "extensions/kumo/HANDOFF.md",
-      "title": "Handoff prompt: implement Kumo (standalone sibling project)",
-      "lines": 218,
-      "headings": [
-        "Handoff prompt: implement Kumo (standalone sibling project)",
-        "Paths (resolve these first)",
-        "Objective",
-        "Hard constraints (non-negotiable)",
-        "Decisions already made",
-        "Research findings you must honor (full detail in `../topos/extensions/kumo/research/`)",
-        "Target layout (rooted at `<kumo>`, not in Topos)",
-        "CLI surface",
-        "Implementation phases (execute in order; gate each)",
-        "Success block",
-        "Working rules"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "extensions/kumo/PLAN.md",
-      "title": "Kumo plan",
-      "lines": 142,
-      "headings": [
-        "Kumo plan",
-        "Non-negotiables",
-        "Decisions already made",
-        "Architecture",
-        "Core",
-        "Human layer",
-        "Crawl and extract",
-        "Record and replay",
-        "Surfaces",
-        "CLI surface",
-        "Phases and gates",
-        "Success criteria",
-        "Risks"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "extensions/kumo/research/browser-control.md",
-      "title": "Browser control research",
-      "lines": 102,
-      "headings": [
-        "Browser control research",
-        "Sources and licenses",
-        "Extractable algorithms (per project)",
-        "Playwright",
-        "ghost-cursor",
-        "playwright-humanize",
-        "What Kumo should implement itself (no dependency)",
-        "CLI surface notes",
-        "Relevant file/API names to mirror"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "extensions/kumo/research/craw-integration.md",
-      "title": "Craw integration research",
-      "lines": 244,
-      "headings": [
-        "Craw integration research",
-        "Verified package facts",
-        "Plugin contract",
-        "Output shapes",
-        "Integration options for Kumo",
-        "Minimal compatibility checklist",
-        "Risks and mismatches"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "extensions/kumo/research/extraction-and-video.md",
-      "title": "Extraction and video research",
-      "lines": 56,
-      "headings": [
-        "Extraction and video research",
-        "Sources and licenses",
-        "Extraction techniques worth extracting",
-        "Video techniques worth extracting",
-        "Storage/output shapes to mirror",
-        "What Kumo should implement itself (no dependency)",
-        "CLI surface notes"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
       "path": "issues.md",
       "title": "Issues",
-      "lines": 30,
+      "lines": 31,
       "headings": [
         "Issues",
         "Rules"
@@ -7052,6 +7014,33 @@
         "AGENTS.md",
         "objective.md"
       ]
+    },
+    {
+      "path": "kumo-issues.md",
+      "title": "Kumo review issues",
+      "lines": 55,
+      "headings": [
+        "Kumo review issues",
+        "Issues found",
+        "Live-run note (browser tool review of Topos buttons, 2026-11-22)"
+      ],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "next-things.md",
+      "title": "Next 20 things that can be done",
+      "lines": 72,
+      "headings": [
+        "Next 20 things that can be done",
+        "Topos — window management & scale (no_8)",
+        "Topos — extension system",
+        "Kumo",
+        "lux-pack",
+        "Cross"
+      ],
+      "todo": 0,
+      "links": []
     },
     {
       "path": "objective.md",
@@ -8505,63 +8494,98 @@
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "file": "src/shell.test.tsx",
-      "line": 144
+      "line": 205
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 169
+      "line": 230
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 183
+      "line": 244
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "file": "src/shell.test.tsx",
-      "line": 151
+      "line": 212
     },
     {
       "id": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 93
+      "line": 154
     },
     {
       "id": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: maximize and close dispatch without dragging",
       "file": "src/shell.test.tsx",
-      "line": 103
+      "line": 164
     },
     {
       "id": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: rejected window actions are announced",
       "file": "src/shell.test.tsx",
-      "line": 113
+      "line": 174
     },
     {
       "id": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "file": "src/shell.test.tsx",
-      "line": 121
+      "line": 182
     },
     {
-      "id": "Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions",
+      "id": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "suite": "Shell window management",
-      "name": "test.window.drag.region: titlebar and empty tab space are native drag regions",
+      "name": "test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 81
+      "line": 100
+    },
+    {
+      "id": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "suite": "Shell window management",
+      "name": "test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "file": "src/shell.test.tsx",
+      "line": 115
+    },
+    {
+      "id": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "suite": "Shell window management",
+      "name": "test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "file": "src/shell.test.tsx",
+      "line": 91
+    },
+    {
+      "id": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "suite": "Shell window management",
+      "name": "test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "file": "src/shell.test.tsx",
+      "line": 82
+    },
+    {
+      "id": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "suite": "Shell window management",
+      "name": "test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "file": "src/shell.test.tsx",
+      "line": 124
+    },
+    {
+      "id": "Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
+      "suite": "Shell window management",
+      "name": "test.window.scale.adapts: the A+ control raises --ui-scale",
+      "file": "src/shell.test.tsx",
+      "line": 141
     },
     {
       "id": "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -8932,7 +8956,7 @@
       "suite": "docs emitter",
       "name": "declares exactly the three outputs and all authoring/metadata inputs",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 131
+      "line": 141
     },
     {
       "id": "docs emitter > keeps the changelog header and rows and appends its key once",
@@ -8946,14 +8970,14 @@
       "suite": "docs emitter",
       "name": "never copies narrative rows into an empty marked region",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 112
+      "line": 122
     },
     {
       "id": "docs emitter > never emits a wall-clock timestamp",
       "suite": "docs emitter",
       "name": "never emits a wall-clock timestamp",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 146
+      "line": 156
     },
     {
       "id": "docs emitter > preserves every unmarked byte in issues.md and todo.md",
@@ -8963,11 +8987,18 @@
       "line": 61
     },
     {
+      "id": "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "suite": "docs emitter",
+      "name": "replaces a stale ISS-010 row with the closed canonical row",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 112
+    },
+    {
       "id": "docs emitter > throws an error naming the file when a marker is missing",
       "suite": "docs emitter",
       "name": "throws an error naming the file when a marker is missing",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 124
+      "line": 134
     },
     {
       "id": "docs emitter > uses the full canonical row when the changelog already has three columns",
@@ -9313,6 +9344,13 @@
       "line": 43
     },
     {
+      "id": "oujiji validation > fails when a change contract is not valid JSON",
+      "suite": "oujiji validation",
+      "name": "fails when a change contract is not valid JSON",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 84
+    },
+    {
       "id": "oujiji validation > merges config with defaults deterministically",
       "suite": "oujiji validation",
       "name": "merges config with defaults deterministically",
@@ -9338,7 +9376,7 @@
       "suite": "oujiji validation",
       "name": "returns identical reports for identical input",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 84
+      "line": 94
     },
     {
       "id": "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
@@ -9388,6 +9426,13 @@
       "name": "walks nested -- tokens and ignores empty or non-string values",
       "file": "src/lib/design.test.ts",
       "line": 18
+    },
+    {
+      "id": "repository reader > keeps the separate Kumo repository out of the Topos inventory",
+      "suite": "repository reader",
+      "name": "keeps the separate Kumo repository out of the Topos inventory",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 5
     },
     {
       "id": "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -9672,25 +9717,25 @@
       "line": 3
     },
     {
-      "id": "README.md:49",
+      "id": "README.md:52",
       "source": "doc",
       "statement": "Never put keys in prompts.",
       "file": "README.md",
-      "line": 49
+      "line": 52
     },
     {
-      "id": "README.md:66",
+      "id": "README.md:69",
       "source": "doc",
       "statement": "definition of success with assertions and",
       "file": "README.md",
-      "line": 66
+      "line": 69
     },
     {
-      "id": "README.md:67",
+      "id": "README.md:70",
       "source": "doc",
       "statement": "never edit it to make a test pass.",
       "file": "README.md",
-      "line": 67
+      "line": 70
     },
     {
       "id": "engine/oujiji/README.md:45",
@@ -9714,221 +9759,39 @@
       "line": 8
     },
     {
-      "id": "extensions/kumo/HANDOFF.md:110",
-      "source": "doc",
-      "statement": "never label it deterministic.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 110
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:130",
-      "source": "doc",
-      "statement": "do not add craw as",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 130
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:214",
-      "source": "doc",
-      "statement": "never weakens an",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 214
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:216",
-      "source": "doc",
-      "statement": "never in the default suite.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 216
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:27",
-      "source": "doc",
-      "statement": "Never edit anything under `../topos` or",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 27
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:40",
-      "source": "doc",
-      "statement": "Never run",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 40
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:41",
-      "source": "doc",
-      "statement": "never add them to any `package.json`, never add `node_modules`.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 41
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:54",
-      "source": "doc",
-      "statement": "Never edit an authority to make a test pass.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 54
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:57",
-      "source": "doc",
-      "statement": "never hand-edit them. Optionally run `cd ../topos && bun run validate` read-only to",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 57
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:61",
-      "source": "doc",
-      "statement": "do not let",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 61
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:63",
-      "source": "doc",
-      "statement": "Never skip a phase.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 63
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:81",
-      "source": "doc",
-      "statement": "do NOT vendor their code**;",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 81
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:9",
-      "source": "doc",
-      "statement": "never edit**.",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 9
-    },
-    {
-      "id": "extensions/kumo/HANDOFF.md:96",
-      "source": "doc",
-      "statement": "never locator resolution, actionability, artifacts, or interception. No evasion",
-      "file": "extensions/kumo/HANDOFF.md",
-      "line": 96
-    },
-    {
-      "id": "extensions/kumo/PLAN.md:10",
-      "source": "doc",
-      "statement": "never installed into Topos.",
-      "file": "extensions/kumo/PLAN.md",
-      "line": 10
-    },
-    {
-      "id": "extensions/kumo/PLAN.md:140",
-      "source": "doc",
-      "statement": "never used as a gate artifact.",
-      "file": "extensions/kumo/PLAN.md",
-      "line": 140
-    },
-    {
-      "id": "extensions/kumo/research/browser-control.md:16",
-      "source": "doc",
-      "statement": "do not write browsing data to disk; popups belong to the parent context. Relevant controls: `storageState`, `addInitScript`, `setExtraHTTPHeaders`, `grantPermissions`, `setOffline`, `route`, `routeFromHAR`, `routeWebSocket`, `newCDPSession`",
-      "file": "extensions/kumo/research/browser-control.md",
-      "line": 16
-    },
-    {
-      "id": "extensions/kumo/research/browser-control.md:84",
-      "source": "doc",
-      "statement": "Do not add fingerprint spoofing, CAPTCHA solving, or other evasion claims; the research supports behavioral shaping, not anonymity guarantees.",
-      "file": "extensions/kumo/research/browser-control.md",
-      "line": 84
-    },
-    {
-      "id": "extensions/kumo/research/browser-control.md:93",
-      "source": "doc",
-      "statement": "never wall-clock entropy.",
-      "file": "extensions/kumo/research/browser-control.md",
-      "line": 93
-    },
-    {
-      "id": "extensions/kumo/research/craw-integration.md:223",
-      "source": "doc",
-      "statement": "Do not rely on a bare `export function manifest()` — that fallback registers craw's base `scrape`, not Kumo's logic.",
-      "file": "extensions/kumo/research/craw-integration.md",
-      "line": 223
-    },
-    {
-      "id": "extensions/kumo/research/craw-integration.md:236",
-      "source": "doc",
-      "statement": "never silently upgraded.",
-      "file": "extensions/kumo/research/craw-integration.md",
-      "line": 236
-    },
-    {
-      "id": "extensions/kumo/research/craw-integration.md:243",
-      "source": "doc",
-      "statement": "do not implement silent fallback that craw itself deliberately avoids.",
-      "file": "extensions/kumo/research/craw-integration.md",
-      "line": 243
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:10",
-      "source": "doc",
-      "statement": "do not use contributor names to endorse derived work without permission; keep the upstream Parsel BSD attribution for adapted translator code. |",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 10
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:11",
-      "source": "doc",
-      "statement": "do not assume reuse rights for it. | Keep the MIT copyright and permission notice if MCP code is adapted. Do not describe the hosted extraction service as MIT-licensed. |",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 11
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:30",
-      "source": "doc",
-      "statement": "Do not reuse Remotion code because of its custom license.",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 30
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:31",
-      "source": "doc",
-      "statement": "never label a screencast as deterministic output.",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 31
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:47",
-      "source": "doc",
-      "statement": "do not vendor Firecrawl's AGPL server code or Remotion's custom-licensed code. If Apache-2.0 Crawlee, BSD-3-Clause Scrapling, or MIT Craw code is ever adapted, carry the license text, notices, and change markers required by that license.",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 47
-    },
-    {
-      "id": "extensions/kumo/research/extraction-and-video.md:8",
-      "source": "doc",
-      "statement": "Do not copy self-hosted server code into Kumo. MIT-licensed SDK code may be adapted under its notice terms. | Preserve copyright and license notices. If AGPL code is adapted and offered over a network, the AGPL source-availability obligatio",
-      "file": "extensions/kumo/research/extraction-and-video.md",
-      "line": 8
-    },
-    {
-      "id": "issues.md:23",
+      "id": "issues.md:24",
       "source": "doc",
       "statement": "do not widen the current change scope. |",
       "file": "issues.md",
-      "line": 23
-    },
-    {
-      "id": "issues.md:27",
-      "source": "doc",
-      "statement": "Never close an issue by editing a source of truth to make a check pass.",
-      "file": "issues.md",
-      "line": 27
+      "line": 24
     },
     {
       "id": "issues.md:28",
       "source": "doc",
-      "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
+      "statement": "Never close an issue by editing a source of truth to make a check pass.",
       "file": "issues.md",
       "line": 28
+    },
+    {
+      "id": "issues.md:29",
+      "source": "doc",
+      "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
+      "file": "issues.md",
+      "line": 29
+    },
+    {
+      "id": "kumo-issues.md:22",
+      "source": "doc",
+      "statement": "never exercise live buttons. (Evidence: `src/core/browser.ts:72-90`",
+      "file": "kumo-issues.md",
+      "line": 22
+    },
+    {
+      "id": "kumo-issues.md:23",
+      "source": "doc",
+      "statement": "Never launches a browser\"; `VERIFICATION.md` Gate 1 `[missing] browser` line.)",
+      "file": "kumo-issues.md",
+      "line": 23
     },
     {
       "id": "objective.md:14",
@@ -10479,30 +10342,37 @@
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:112",
       "source": "test",
-      "statement": "docs emitter > never copies narrative rows into an empty marked region",
+      "statement": "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
       "file": "engine/oujiji/src/emit-docs.test.ts",
       "line": 112
     },
     {
-      "id": "test:engine/oujiji/src/emit-docs.test.ts:124",
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:122",
+      "source": "test",
+      "statement": "docs emitter > never copies narrative rows into an empty marked region",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 122
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:134",
       "source": "test",
       "statement": "docs emitter > throws an error naming the file when a marker is missing",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 124
+      "line": 134
     },
     {
-      "id": "test:engine/oujiji/src/emit-docs.test.ts:131",
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:141",
       "source": "test",
       "statement": "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 131
+      "line": 141
     },
     {
-      "id": "test:engine/oujiji/src/emit-docs.test.ts:146",
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:156",
       "source": "test",
       "statement": "docs emitter > never emits a wall-clock timestamp",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 146
+      "line": 156
     },
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:61",
@@ -10736,6 +10606,13 @@
       "line": 91
     },
     {
+      "id": "test:engine/oujiji/src/files.test.ts:5",
+      "source": "test",
+      "statement": "repository reader > keeps the separate Kumo repository out of the Topos inventory",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 5
+    },
+    {
       "id": "test:engine/oujiji/src/scan.test.ts:100",
       "source": "test",
       "statement": "oujiji scanners > does not enumerate array-valued id lists as features or commands",
@@ -10962,9 +10839,16 @@
     {
       "id": "test:engine/oujiji/src/validate.test.ts:84",
       "source": "test",
-      "statement": "oujiji validation > returns identical reports for identical input",
+      "statement": "oujiji validation > fails when a change contract is not valid JSON",
       "file": "engine/oujiji/src/validate.test.ts",
       "line": 84
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:94",
+      "source": "test",
+      "statement": "oujiji validation > returns identical reports for identical input",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 94
     },
     {
       "id": "test:src/lib/agent.test.ts:26",
@@ -11429,67 +11313,102 @@
       "line": 98
     },
     {
-      "id": "test:src/shell.test.tsx:103",
+      "id": "test:src/shell.test.tsx:100",
       "source": "test",
-      "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "statement": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 103
+      "line": 100
     },
     {
-      "id": "test:src/shell.test.tsx:113",
+      "id": "test:src/shell.test.tsx:115",
       "source": "test",
-      "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
+      "statement": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "file": "src/shell.test.tsx",
-      "line": 113
+      "line": 115
     },
     {
-      "id": "test:src/shell.test.tsx:121",
+      "id": "test:src/shell.test.tsx:124",
       "source": "test",
-      "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
+      "statement": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "file": "src/shell.test.tsx",
-      "line": 121
+      "line": 124
     },
     {
-      "id": "test:src/shell.test.tsx:144",
+      "id": "test:src/shell.test.tsx:141",
       "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "statement": "Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
       "file": "src/shell.test.tsx",
-      "line": 144
+      "line": 141
     },
     {
-      "id": "test:src/shell.test.tsx:151",
-      "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
-      "file": "src/shell.test.tsx",
-      "line": 151
-    },
-    {
-      "id": "test:src/shell.test.tsx:169",
-      "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
-      "file": "src/shell.test.tsx",
-      "line": 169
-    },
-    {
-      "id": "test:src/shell.test.tsx:183",
-      "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
-      "file": "src/shell.test.tsx",
-      "line": 183
-    },
-    {
-      "id": "test:src/shell.test.tsx:81",
-      "source": "test",
-      "statement": "Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions",
-      "file": "src/shell.test.tsx",
-      "line": 81
-    },
-    {
-      "id": "test:src/shell.test.tsx:93",
+      "id": "test:src/shell.test.tsx:154",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 93
+      "line": 154
+    },
+    {
+      "id": "test:src/shell.test.tsx:164",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "file": "src/shell.test.tsx",
+      "line": 164
+    },
+    {
+      "id": "test:src/shell.test.tsx:174",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
+      "file": "src/shell.test.tsx",
+      "line": 174
+    },
+    {
+      "id": "test:src/shell.test.tsx:182",
+      "source": "test",
+      "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
+      "file": "src/shell.test.tsx",
+      "line": 182
+    },
+    {
+      "id": "test:src/shell.test.tsx:205",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "file": "src/shell.test.tsx",
+      "line": 205
+    },
+    {
+      "id": "test:src/shell.test.tsx:212",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "file": "src/shell.test.tsx",
+      "line": 212
+    },
+    {
+      "id": "test:src/shell.test.tsx:230",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
+      "file": "src/shell.test.tsx",
+      "line": 230
+    },
+    {
+      "id": "test:src/shell.test.tsx:244",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
+      "file": "src/shell.test.tsx",
+      "line": 244
+    },
+    {
+      "id": "test:src/shell.test.tsx:82",
+      "source": "test",
+      "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "file": "src/shell.test.tsx",
+      "line": 82
+    },
+    {
+      "id": "test:src/shell.test.tsx:91",
+      "source": "test",
+      "statement": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "file": "src/shell.test.tsx",
+      "line": 91
     },
     {
       "id": "test:src/ui.test.tsx:104",
@@ -11564,16 +11483,16 @@
   ],
   "gaps": [],
   "counts": {
-    "functions": 279,
+    "functions": 283,
     "features": 76,
     "commands": 170,
     "tokens": 246,
-    "docs": 80,
+    "docs": 78,
     "spineBlobs": 11,
     "ludvigBlobs": 9,
-    "tests": 156,
-    "successCriteria": 281,
-    "coverageGaps": 241,
+    "tests": 164,
+    "successCriteria": 263,
+    "coverageGaps": 244,
     "planned": 16,
     "gaps": 0
   }

@@ -14,3 +14,5 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-22,Hid the bookmarks bar by default with a persistent show/hide command
 2026-11-22,Added cross-browser feature research for 33 browsers and a Topos gap analysis
 2026-11-22,Synced runbook README index counts and links with the machine registry
+2026-11-23,Released v0.2.0 with x64 Windows and Linux installers
+2026-11-23,Separated the Kumo extension from the Topos spine and closed ISS-010

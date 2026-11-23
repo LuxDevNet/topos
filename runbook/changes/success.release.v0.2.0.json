@@ -1,0 +1,23 @@
+{
+  "id": "success.release.v0.2.0",
+  "title": "v0.2.0 release acceptance criteria",
+  "source": "change.release.v0.2.0",
+  "status": "approved",
+  "owner": "test-engineer",
+  "assertions": [
+    "All three version files report 0.2.0",
+    "A malformed runbook/changes contract fails validation instead of passing silently",
+    "extensions/kumo is not inventoried as Topos source",
+    "ISS-010 is closed in the emitter output and the issues table",
+    "The deterministic suite and Rust unit tests pass",
+    "The GitHub release has Windows x64, Windows ARM64 and Linux x64 assets"
+  ],
+  "tests": ["test.release.v0.2.0"],
+  "success": {
+    "assertions": [
+      "All listed assertions are observed by deterministic tests or by the recorded release evidence",
+      "No live browser session, network, clock or random value is required by the test suite"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build", "gh release view v0.2.0"]
+  }
+}

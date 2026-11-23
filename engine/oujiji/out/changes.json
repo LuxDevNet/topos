@@ -5,8 +5,26 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "engine/oujiji/src/files.ts#isSeparateRepo",
+      "detail": "functions engine/oujiji/src/files.ts#isSeparateRepo is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#titlebarMouseDown",
+      "detail": "functions src/App.tsx#titlebarMouseDown is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#toggleBookmarksBar",
       "detail": "functions src/App.tsx#toggleBookmarksBar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#windowEdgeMouseDown",
+      "detail": "functions src/App.tsx#windowEdgeMouseDown is new"
     },
     {
       "kind": "added",
@@ -59,12 +77,6 @@
     {
       "kind": "removed",
       "domain": "functions",
-      "id": "src/App.tsx#titlebarDoubleClick",
-      "detail": "functions src/App.tsx#titlebarDoubleClick disappeared"
-    },
-    {
-      "kind": "removed",
-      "domain": "functions",
       "id": "src/App.tsx#titlebarDrag",
       "detail": "functions src/App.tsx#titlebarDrag disappeared"
     },
@@ -89,32 +101,20 @@
     {
       "kind": "added",
       "domain": "docs",
-      "id": "extensions/kumo/HANDOFF.md",
-      "detail": "docs extensions/kumo/HANDOFF.md is new"
+      "id": "branch-summary-no5.md",
+      "detail": "docs branch-summary-no5.md is new"
     },
     {
       "kind": "added",
       "domain": "docs",
-      "id": "extensions/kumo/PLAN.md",
-      "detail": "docs extensions/kumo/PLAN.md is new"
+      "id": "kumo-issues.md",
+      "detail": "docs kumo-issues.md is new"
     },
     {
       "kind": "added",
       "domain": "docs",
-      "id": "extensions/kumo/research/browser-control.md",
-      "detail": "docs extensions/kumo/research/browser-control.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "extensions/kumo/research/craw-integration.md",
-      "detail": "docs extensions/kumo/research/craw-integration.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "extensions/kumo/research/extraction-and-video.md",
-      "detail": "docs extensions/kumo/research/extraction-and-video.md is new"
+      "id": "next-things.md",
+      "detail": "docs next-things.md is new"
     },
     {
       "kind": "added",
@@ -167,6 +167,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "engine/oujiji/src/emit-docs.test.ts:docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "detail": "tests engine/oujiji/src/emit-docs.test.ts:docs emitter > replaces a stale ISS-010 row with the closed canonical row is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/files.test.ts:repository reader > keeps the separate Kumo repository out of the Topos inventory",
+      "detail": "tests engine/oujiji/src/files.test.ts:repository reader > keeps the separate Kumo repository out of the Topos inventory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > fails when a change contract is not valid JSON",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > fails when a change contract is not valid JSON is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar is new"
     },
@@ -215,8 +233,38 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/shell.test.tsx:Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions",
-      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.region: titlebar and empty tab space are native drag regions is new"
+      "id": "src/shell.test.tsx:Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.interactive: buttons and tabs never start dragging is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale is new"
     }
   ]
 }

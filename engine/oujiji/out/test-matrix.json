@@ -480,6 +480,7 @@
       "oujiji engine emitter > emits parseable, sorted, timestamp-free JSON",
       "oujiji engine emitter > targets exactly engine/oujiji/spec.json",
       "oujiji validation > fails on missing docs, missing blobs, broken JSON and too few tests",
+      "oujiji validation > fails when a change contract is not valid JSON",
       "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
     ],
     "covered": true,
@@ -2583,6 +2584,7 @@
       "docs emitter > never copies narrative rows into an empty marked region",
       "docs emitter > never emits a wall-clock timestamp",
       "docs emitter > preserves every unmarked byte in issues.md and todo.md",
+      "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
       "docs emitter > throws an error naming the file when a marker is missing",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -2657,6 +2659,14 @@
     "id": "engine/oujiji/src/emit.ts#replaceMarkedRegion",
     "kind": "function",
     "source": "engine/oujiji/src/emit.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/files.ts#isSeparateRepo",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.ts",
     "tests": [],
     "covered": true,
     "status": "covered"
@@ -3508,6 +3518,22 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#titlebarDoubleClick",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#titlebarMouseDown",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#toggleBookmarksBar",
     "kind": "function",
     "source": "src/App.tsx",
@@ -3573,6 +3599,14 @@
   },
   {
     "id": "src/App.tsx#winAction",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#windowEdgeMouseDown",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -4160,6 +4194,7 @@
       "browser-storage notes > saves, reads, updates and deletes notes",
       "context menu helpers > reads selection text and nearest link",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "search provider settings and IPC > reads and writes files through the native bridge",
       "test validator > env read"
     ],
@@ -4647,7 +4682,9 @@
     "id": "src/shell.test.tsx#click",
     "kind": "function",
     "source": "src/shell.test.tsx",
-    "tests": [],
+    "tests": [
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -4712,6 +4749,8 @@
     "source": "src/ui.test.tsx",
     "tests": [
       "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
@@ -4747,7 +4786,9 @@
     "id": "src/ui.test.tsx#click",
     "kind": "function",
     "source": "src/ui.test.tsx",
-    "tests": [],
+    "tests": [
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
+    ],
     "covered": true,
     "status": "covered"
   },

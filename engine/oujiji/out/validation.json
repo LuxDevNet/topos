@@ -50,7 +50,7 @@
     {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 86 lines, 9 headings",
+      "message": "README.md: 102 lines, 11 headings",
       "evidence": [
         "README.md"
       ]
@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.changelog.csv",
       "status": "pass",
-      "message": "changelog.csv: 17 lines, 0 headings",
+      "message": "changelog.csv: 19 lines, 0 headings",
       "evidence": [
         "changelog.csv"
       ]
@@ -66,7 +66,7 @@
     {
       "id": "doc.ok.issues.md",
       "status": "pass",
-      "message": "issues.md: 30 lines, 2 headings",
+      "message": "issues.md: 31 lines, 2 headings",
       "evidence": [
         "issues.md"
       ]
@@ -166,6 +166,12 @@
       "evidence": []
     },
     {
+      "id": "runbook.changes.parse",
+      "status": "pass",
+      "message": "24 change contract(s) parse",
+      "evidence": []
+    },
+    {
       "id": "spine.file.design/registry.ludvig.json",
       "status": "pass",
       "message": "design/registry.ludvig.json is present",
@@ -240,7 +246,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "156 deterministic tests discovered",
+      "message": "164 deterministic tests discovered",
       "evidence": []
     },
     {
@@ -251,7 +257,7 @@
     }
   ],
   "counts": {
-    "pass": 33,
+    "pass": 34,
     "warn": 0,
     "fail": 0
   }

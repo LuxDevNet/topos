@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 146,
-    "enabled": 146,
+    "tests": 154,
+    "enabled": 154,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 138
+    "unlinkedTests": 146
   },
   "probes": [
     {
@@ -193,6 +193,10 @@
     },
     {
       "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "replaces a stale ISS-010 row with the closed canonical row"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
       "title": "throws an error naming the file when a marker is missing"
     },
     {
@@ -300,6 +304,10 @@
       "title": "treats an empty existing file as an update, not a create"
     },
     {
+      "file": "engine/oujiji/src/files.test.ts",
+      "title": "keeps the separate Kumo repository out of the Topos inventory"
+    },
+    {
       "file": "engine/oujiji/src/scan.test.ts",
       "title": "builds success criteria from docs and tests without duplicates"
     },
@@ -362,6 +370,10 @@
     {
       "file": "engine/oujiji/src/test-validate.test.ts",
       "title": "reports a probe whose linked test title does not exist"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "fails when a change contract is not valid JSON"
     },
     {
       "file": "engine/oujiji/src/validate.test.ts",
@@ -681,7 +693,27 @@
     },
     {
       "file": "src/shell.test.tsx",
-      "title": "test.window.drag.region: titlebar and empty tab space are native drag regions"
+      "title": "test.window.drag.interactive: buttons and tabs never start dragging"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.maximize: double-click on the titlebar toggles maximize"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.start: mousedown on non-interactive titlebar children drags too"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.start: mousedown on the titlebar calls startDragging once"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.edges.resize: edge strips call startResizeDragging with the matching direction"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.scale.adapts: the A+ control raises --ui-scale"
     },
     {
       "file": "src/ui.test.tsx",

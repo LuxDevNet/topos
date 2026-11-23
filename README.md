@@ -34,10 +34,13 @@ bun tauri build      # production installers
 ```
 
 Installers land in `src-tauri/target/release/bundle/`:
-- NSIS single-file: `nsis/topos_0.1.0_arm64-setup.exe`
-- MSI: `msi/topos_0.1.0_arm64_en-US.msi`
+- Windows x64: `nsis/topos_0.2.0_x64-setup.exe`
+- Windows ARM64: `nsis/topos_0.2.0_arm64-setup.exe`
+- Linux x64: `appimage/topos_0.2.0_amd64.AppImage` and `deb/topos_0.2.0_amd64.deb`
 
-Release copies are kept in `releases/`.
+Release copies are kept in `releases/` and published on GitHub Releases. The `release` workflow
+builds Windows x64 and Linux x64 from a `v*` tag; the Windows ARM64 installer is built on the ARM64
+development host.
 
 ## Data
 
@@ -65,6 +68,19 @@ Start at [AGENTS.md](AGENTS.md) and [runbook/README.md](runbook/README.md). The 
 tool-agnostic and machine-indexed by `runbook/registry.json`: 11 agents, 18 skills, 10 workflows and
 13 contracts. Every contract carries an explicit definition of success with assertions and
 evidence commands. Read a source of truth before changing it; never edit it to make a test pass.
+
+## Branch summaries
+
+Read-only reviews of open remote branches, written up in [branch-summary-*.md](branch-summary-no5.md).
+
+### origin/no5 — "Add widgets and refine search experience" (@43b6e17, vs merge base ba27fe6)
+
+A design-system + feature pass on top of `no_8`:
+
+- **Features:** draggable, resizable search-result widgets (persisted, tabbed, focus-highlighted) placed from the omnibox grammar ("display … in a widget", "updates on … from the market") or by the `place_widget` agent tool; a redesigned search page with host/snippet cards, a status line and a 60s per-(provider, instance, query) cache; Rust `web_search` now races two providers with short timeouts; chrome tokens (radii, elevations, scrims, bg patterns) move into `theme.chrome.json` with new saturation/opacity design knobs and a high-contrast theme; new font presets (`borders`, `bricolage`, `inter`, `system`, `serif`).
+- **User preferences:** double-click-to-maximize is implemented on `no_8`; the new design options should live in the Ludvig blob rather than TS defaults in `designCustom.ts`; the `bricolage` preset family name needs verification against Google Fonts.
+
+Full details, feature/functional diffs and keep/discard recommendations: [branch-summary-no5.md](branch-summary-no5.md).
 
 ## Aggregation and emission engine
 
