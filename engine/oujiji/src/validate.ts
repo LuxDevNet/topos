@@ -86,6 +86,20 @@ export function validate(files: FileMap, config: ValidationConfig = DEFAULT_CONF
     ? check("docs.links", "warn", `${brokenLinks.length} relative doc link(s) unresolved`, brokenLinks)
     : check("docs.links", "pass", "All relative documentation links resolve"));
 
+  // --- change contracts ---
+  const changeFiles = sortedKeys(files).filter((f) => /^runbook\/changes\/[^/]+\.json$/.test(f));
+  const invalidChanges = changeFiles.filter((f) => {
+    try {
+      JSON.parse(files[f]);
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  checks.push(invalidChanges.length
+    ? check("runbook.changes.parse", "fail", `${invalidChanges.length} change contract(s) are not valid JSON`, invalidChanges)
+    : check("runbook.changes.parse", "pass", `${changeFiles.length} change contract(s) parse`));
+
   // --- spine ---
   const parseErrors = [...spine, ...ludvig].filter((b) => b.parseError);
   for (const blob of parseErrors) checks.push(check(`blob.parse.${blob.path}`, "fail", `Cannot parse ${blob.path}: ${blob.parseError}`, [blob.path]));

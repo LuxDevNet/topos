@@ -81,6 +81,16 @@ describe("oujiji validation", () => {
     expect(report.checks.find((c) => c.id === "tests.coverage")?.status).toBe("pass");
   });
 
+  it("fails when a change contract is not valid JSON", () => {
+    const broken: FileMap = {
+      ...good,
+      "runbook/changes/change.demo.json": "{ \"id\": \"change.demo\" ",
+    };
+    const report = validate(broken, mergeConfig({ minTests: 20 }));
+    expect(report.ok).toBe(false);
+    expect(report.checks.find((c) => c.id === "runbook.changes.parse")?.status).toBe("fail");
+  });
+
   it("returns identical reports for identical input", () => {
     expect(validate(good, mergeConfig({ minTests: 20 }))).toEqual(validate(good, mergeConfig({ minTests: 20 })));
   });

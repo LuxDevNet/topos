@@ -75,7 +75,7 @@ describe("docs emitter", () => {
 
   it("appends the ISS-010 row and the todo checkbox exactly once", () => {
     const out = generate(files);
-    const issueRow = "| ISS-010 | open | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Enforced by the emit contract. |";
+    const issueRow = "| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Closed: emitters derive 9 files and emit:check fails on drift. |";
     const todoRow = "- [x] Derive spine/ludvig/docs artifacts from authoring sources with Oujiji emitters.";
 
     expect(out["issues.md"].split(issueRow)).toHaveLength(2);
@@ -109,13 +109,23 @@ describe("docs emitter", () => {
     expect(generate({ ...three, "changelog.csv": out })["changelog.csv"]).toBe(out);
   });
 
+  it("replaces a stale ISS-010 row with the closed canonical row", () => {
+    const stale: FileMap = {
+      ...files,
+      "issues.md": ["# Issues", "", BEGIN, "| ISS-010 | open | medium | Old. | evidence | resolution |", END, ""].join("\n"),
+    };
+    const out = generate(stale)["issues.md"];
+    expect(out).toContain("| ISS-010 | closed | medium |");
+    expect(out).not.toContain("| ISS-010 | open | medium |");
+  });
+
   it("never copies narrative rows into an empty marked region", () => {
     const emptyRegion: FileMap = {
       ...files,
       "issues.md": ["# Issues", "", BEGIN, END, "", "| ISS-004 | open | low | Outside. |", ""].join("\n"),
     };
     const out = generate(emptyRegion)["issues.md"];
-    expect(out).toContain("| ISS-010 | open | medium |");
+    expect(out).toContain("| ISS-010 | closed | medium |");
     expect(out.match(/ISS-004/g)).toHaveLength(1);
     expect(out.endsWith("| ISS-004 | open | low | Outside. |\n")).toBe(true);
     expect(generate({ ...emptyRegion, "issues.md": out })["issues.md"]).toBe(out);

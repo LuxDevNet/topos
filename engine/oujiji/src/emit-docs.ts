@@ -15,7 +15,7 @@ const ISSUES = "issues.md";
 const TODO = "todo.md";
 const CHANGELOG = "changelog.csv";
 
-const ISS_010 = "| ISS-010 | open | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Enforced by the emit contract. |";
+const ISS_010 = "| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Closed: emitters derive 9 files and emit:check fails on drift. |";
 const TODO_DERIVE = "- [x] Derive spine/ludvig/docs artifacts from authoring sources with Oujiji emitters.";
 const CHANGELOG_KEY = "OUJIJI-EMIT";
 const CHANGELOG_DOMAIN = "derived-artifacts";
@@ -57,8 +57,10 @@ function rowsFor(region: string, matcher: RegExp): string[] {
 function deriveIssues(files: FileMap): string {
   const content = resolve(files, ISSUES);
   const rows = rowsFor(markedSpan(content, ISSUES), ISSUE_ROW);
-  const ids = new Set(rows.map((row) => ISSUE_ROW.exec(row)?.[1]));
-  if (!ids.has("ISS-010")) rows.push(ISS_010);
+  const index = rows.findIndex((row) => ISSUE_ROW.exec(row)?.[1] === "ISS-010");
+  // The canonical row is authoritative: replace a stale status instead of keeping it.
+  if (index >= 0) rows[index] = ISS_010;
+  else rows.push(ISS_010);
   return replaceSpan(content, ISSUES, rows);
 }
 

@@ -5,7 +5,7 @@ real check in [objective.md](objective.md) or from a defect found while adding d
 tests. Closed rows keep their id so the history remains searchable.
 
 <!-- oujiji:begin status -->
-| ISS-010 | open | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Enforced by the emit contract. |
+| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Closed: emitters derive 9 files and emit:check fails on drift. |
 <!-- oujiji:end status -->
 
 | ID | Status | Severity | Issue | Evidence | Resolution |
@@ -19,6 +19,7 @@ tests. Closed rows keep their id so the history remains searchable.
 | ISS-007 | open | high | Most Tauri commands have no Rust-side unit test; the default suite covers parsers only. | `cd src-tauri && cargo test --lib` reports 4 unit tests. | Add parser/validation tests per `tauri-command-audit`; keep live commands ignored. |
 | ISS-008 | open | medium | Coverage matrix still lists untested rows where an implemented function or declared id is not named in a deterministic test. | `engine/oujiji/out/test-matrix.json` reports 240 `untested` and 16 `planned` rows. `planned` means declared in a registry but not implemented and is tracked by `PLAN.md`, not a coverage gap. | Close through the `coverage-gap-closure` workflow, not by weakening assertions. |
 | ISS-009 | mitigated | medium | Oujiji inventories but does not yet generate docs, spine or ludvig blobs. | `bun run emit:check` derives 9 files from the authoring sources. | Emitters now derive spine, ludvig, fenced doc regions and the engine spec with `--check`/`--write`; emitting Canvas feature/function blobs remains deferred. |
+| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | `bun run oujiji:emit --check` | Emitters derive 9 files; `emit:check` fails on any drift. |
 | ISS-011 | mitigated | medium | A green test suite did not prove that tests assert the desired outcome or that probes are linked to real tests. | `bun run test:validate` ran 8 outcome probes with 0 invalid tests; flipping an `expected` value failed with that probe id. | Owner `test-ops`: added `probes.ts`, `test-validate.ts`, its CLI and deterministic validator tests. Probe-linked coverage is enforced; tests outside probes remain informational until the coverage gate closes them. |
 | ISS-012 | open | high | Topos is not browser-grade: the iframe webview blocks framed sites and the tab, privacy, extension, sync and document surfaces present in 33 surveyed browsers are missing. | `research/browser-gap-analysis.md` maps official-source capability signals onto README.md, PLAN.md and the source tree; P0 items are enumerated there. | Owner `feature-architect`: treat as capability gaps for a future browser-engine decision, not defects in the current pass. The engine decision is already deferred in `todo.md`; do not widen the current change scope. |
 

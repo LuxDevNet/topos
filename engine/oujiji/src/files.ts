@@ -6,8 +6,16 @@ import type { FileMap } from "./types";
 const SKIP_DIRS = new Set([".git", "node_modules", "dist", "target", "releases", ".vscode", "out"]);
 const TEXT_EXT = new Set([".ts", ".tsx", ".rs", ".json", ".yaml", ".yml", ".md", ".csv", ".html", ".js"]);
 
+/** Sibling repositories nested in this tree are inventoried by their own engine, not Topos. */
+const SEPARATE_REPOS = ["extensions/kumo"];
+
 export function toPosix(p: string): string {
   return p.split(sep).join("/");
+}
+
+/** True when a repo-relative path belongs to a separate nested repository. */
+export function isSeparateRepo(path: string): boolean {
+  return SEPARATE_REPOS.some((repo) => path === repo || path.startsWith(`${repo}/`));
 }
 
 export function isTextFile(path: string): boolean {
@@ -24,7 +32,7 @@ export function readRepo(root: string): FileMap {
       const stat = statSync(full);
       const rel = toPosix(relative(root, full));
       if (stat.isDirectory()) {
-        if (!SKIP_DIRS.has(entry)) walk(full);
+        if (!SKIP_DIRS.has(entry) && !isSeparateRepo(rel)) walk(full);
       } else if (stat.isFile() && isTextFile(rel)) {
         // Generated baselines are outputs, not repository inputs.
         if (rel === "engine/oujiji/baseline.json") continue;
