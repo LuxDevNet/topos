@@ -526,6 +526,8 @@ export default function App() {
   // looking like a dead button.
   const win = useMemo(() => {
     const unavailable = (action: string) => () => Promise.reject(new Error(`${action} requires the desktop app`));
+    type WinHandle = ReturnType<typeof getCurrentWindow>;
+    type ResizeDirection = Parameters<WinHandle["startResizeDragging"]>[0];
     try {
       const w = getCurrentWindow();
       return {
@@ -533,6 +535,8 @@ export default function App() {
         toggleMaximize: () => w.toggleMaximize(),
         close: () => w.close(),
         isMaximized: () => w.isMaximized(),
+        startDragging: () => w.startDragging(),
+        startResizeDragging: (direction: ResizeDirection) => w.startResizeDragging(direction),
         onResized: (cb: () => void) => {
           const result = w.onResized(cb) as (() => void) | Promise<() => void>;
           if (typeof result === "function") return result;
@@ -551,6 +555,8 @@ export default function App() {
         toggleMaximize: unavailable("maximize"),
         close: unavailable("close"),
         isMaximized: () => Promise.resolve(false),
+        startDragging: unavailable("drag"),
+        startResizeDragging: (_direction: Parameters<ReturnType<typeof getCurrentWindow>["startResizeDragging"]>[0]) => unavailable("resize")(),
         onResized: (_cb: () => void) => () => {},
       };
     }
@@ -566,6 +572,27 @@ export default function App() {
   function winAction(action: "minimize" | "maximize" | "close") {
     const call = action === "minimize" ? win.minimize() : action === "maximize" ? win.toggleMaximize() : win.close();
     void call.catch(() => announce(`Window action unavailable: ${action}`));
+  }
+
+  // Programmatic native drag: the titlebar is one drag region; interactive
+  // targets (buttons, links, tabs) keep their own behavior. No JS runs while
+  // the window moves, so there is nothing to lag or displace.
+  function titlebarMouseDown(e: ReactMouseEvent<HTMLElement>) {
+    if (e.button !== 0) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest?.("button, input, a, select, textarea, [role='tab']")) return;
+    e.preventDefault();
+    win.startDragging().catch(() => {});
+  }
+
+  function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
+    if ((e.target as HTMLElement).closest?.("button, input, a, select, textarea, [role='tab']")) return;
+    win.toggleMaximize().catch(() => {});
+  }
+
+  function windowEdgeMouseDown(e: ReactMouseEvent<HTMLElement>, direction: "West" | "East" | "South") {
+    e.preventDefault();
+    win.startResizeDragging(direction).catch(() => {});
   }
 
   function runCommand(id: string) {
@@ -771,13 +798,18 @@ export default function App() {
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
       <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
-        <header className="titlebar" data-drag="true" data-tauri-drag-region>
+        <div className="win-edges" aria-hidden="true">
+          <div className="win-edge win-edge-left" onMouseDown={(e) => windowEdgeMouseDown(e, "West")} />
+          <div className="win-edge win-edge-right" onMouseDown={(e) => windowEdgeMouseDown(e, "East")} />
+          <div className="win-edge win-edge-bottom" onMouseDown={(e) => windowEdgeMouseDown(e, "South")} />
+        </div>
+        <header className="titlebar" onMouseDown={titlebarMouseDown} onDoubleClick={titlebarDoubleClick}>
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
             <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
-          <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs" data-tauri-drag-region>
+          <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs">
             {tabs.map((id) => {
               const s = REG.surfaces[id];
               if (!s) return null;

@@ -2,17 +2,21 @@
   "id": "test.window.drag.region",
   "title": "Titlebar and empty tab space expose native drag regions",
   "source": "feature.shell.window.management",
-  "status": "passing",
+  "status": "retired",
   "owner": "test-engineer",
   "file": "src/shell.test.tsx",
   "target": "src/App.tsx",
   "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
-  "tests": ["test.window.drag.region: titlebar and empty tab space are native drag regions"],
+  "tests": [],
   "success": {
     "assertions": [
-      "header.titlebar and .workspace-tabs carry data-tauri-drag-region",
-      "buttons and .ws-tab elements do not carry the attribute"
+      "Historical (while active): header.titlebar and .workspace-tabs carried data-tauri-drag-region",
+      "Retired: superseded by test.window.drag.start and test.window.drag.interactive, which assert programmatic Window.startDragging()"
     ],
-    "evidence": ["npm test", "npm test", "npm run validate"]
-  }
+    "evidence": ["npm test", "npm run validate"]
+  },
+  "notes": [
+    "Superseded by change.shell.window.management.2: mousedown on the titlebar now calls Window.startDragging() and double-click calls Window.toggleMaximize(); the native attributes are removed from header.titlebar and .workspace-tabs.",
+    "Keep this contract only as history of the earlier frameless change."
+  ]
 }

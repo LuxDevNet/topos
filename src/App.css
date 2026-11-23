@@ -81,7 +81,15 @@ label{color:var(--text-muted);font-size:11px;display:flex;flex-direction:column;
 .win-btn:hover{border-color:transparent;background:var(--sidebar-hover-bg);color:var(--headers)}
 .win-btn.close:hover{background:#a5454c;color:#fff}
 .win-btn:focus-visible{outline-offset:-3px}
-.titlebar[data-drag="true"]{cursor:default}
+.titlebar{cursor:grab}
+.titlebar :is(button, input, a, select, textarea, [role="tab"]){cursor:pointer}
+
+/* Native decorations are off; the window edges are grab-able strips so users can resize. */
+.win-edges{position:absolute;inset:0;z-index:3}
+.win-edge{position:absolute;background:transparent;user-select:none;touch-action:none}
+.win-edge-left{left:0;top:0;bottom:0;width:6px;cursor:ew-resize}
+.win-edge-right{right:0;top:0;bottom:0;width:6px;cursor:ew-resize}
+.win-edge-bottom{left:0;right:0;bottom:0;height:6px;cursor:ns-resize}
 
 /* a11y bar */
 .a11ybar{position:absolute;z-index:60;right:var(--space-3);top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);max-width:430px;padding:var(--space-2) var(--space-3);background:var(--menu);border:1px solid var(--border-color);border-radius:var(--card-radius);box-shadow:0 10px 28px rgba(0,0,0,.08)}

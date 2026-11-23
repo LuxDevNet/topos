@@ -1,0 +1,28 @@
+{
+  "id": "change.shell.window.management.2",
+  "title": "Make the shell window completely draggable, edge-resizable and scale-aware",
+  "source": "feature.shell.window.management",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": ["src/App.tsx", "src/App.css", "src/shell.test.tsx", "src-tauri/capabilities/default.json"],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation"],
+  "contracts": ["feature-contract", "test-contract", "definition-of-success-contract", "change-contract"],
+  "tests": ["test.window.drag.start", "test.window.drag.interactive", "test.window.drag.maximize", "test.window.edges.resize", "test.window.controls.invoke", "test.window.scale.adapts"],
+  "success": {
+    "assertions": [
+      "Mousedown on the titlebar calls win.startDragging exactly once (native caption drag, no JS during the move)",
+      "Mousedown on titlebar buttons, links and .ws-tab elements does not call startDragging",
+      "Double-click on the titlebar calls win.toggleMaximize",
+      "Mousedown on .win-edge-left, .win-edge-right and .win-edge-bottom calls win.startResizeDragging with West, East and South",
+      "Corner buttons still call minimize, toggleMaximize and close and never startDragging",
+      "The A+ button raises --ui-scale by 0.125 from the mounted default of 1"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build", "npm run emit:check"]
+  },
+  "notes": [
+    "Native drag regions (data-tauri-drag-region on the header and tab strip) are replaced by one programmatic path: mousedown on the titlebar calls Window.startDragging(); interactive targets keep their behavior.",
+    "src-tauri/capabilities/default.json adds core:window:allow-start-resize-dragging for the edge handles; start_dragging is already granted.",
+    "test.window.drag.region is retired: its contract (native regions on header/nav) is superseded by the new drag contracts.",
+    "The window scales through --ui-scale (App.css .app-frame inverse-size + zoom); asserted by test.window.scale.adapts."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test.window.drag.start",
+  "title": "Titlebar mousedown starts the native drag; interactive targets do not",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
+  "tests": ["test.window.drag.start: mousedown on the titlebar calls startDragging once"],
+  "success": {
+    "assertions": [
+      "Mousedown on header.titlebar calls winApi.startDragging exactly once",
+      "Mousedown on a non-interactive titlebar child (e.g. .titlebar-left-actions) also calls it"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

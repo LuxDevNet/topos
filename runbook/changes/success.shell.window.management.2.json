@@ -1,0 +1,23 @@
+{
+  "id": "success.shell.window.management.2",
+  "title": "Window management acceptance criteria: drag, resize, controls, scale",
+  "source": "change.shell.window.management.2",
+  "status": "approved",
+  "owner": "test-engineer",
+  "assertions": [
+    "Window.startDragging is called exactly once per titlebar mousedown",
+    "Interactive titlebar targets (buttons, links, tabs) do not start dragging",
+    "Double-click on the titlebar toggles maximize",
+    "Edge strips resize the window West/East/South",
+    "Corner buttons behave as before and never start dragging",
+    "--ui-scale updates from the A+ control"
+  ],
+  "tests": ["test.window.drag.start", "test.window.drag.interactive", "test.window.drag.maximize", "test.window.edges.resize", "test.window.controls.invoke", "test.window.scale.adapts"],
+  "success": {
+    "assertions": [
+      "All listed assertions are observed by deterministic jsdom tests",
+      "No live browser session, network, clock or random value is required"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build"]
+  }
+}

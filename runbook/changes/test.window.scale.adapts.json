@@ -1,0 +1,18 @@
+{
+  "id": "test.window.scale.adapts",
+  "title": "The A+ control raises --ui-scale",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
+  "tests": ["test.window.scale.adapts: the UI scale knob updates the frame scale token"],
+  "success": {
+    "assertions": [
+      "Mount applies --ui-scale 1 on the root element",
+      "Clicking Increase text size raises --ui-scale to 1.125"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

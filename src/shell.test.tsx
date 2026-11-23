@@ -8,6 +8,7 @@ const winApi = vi.hoisted(() => ({
   toggleMaximize: vi.fn(async () => {}),
   close: vi.fn(async () => {}),
   startDragging: vi.fn(async () => {}),
+  startResizeDragging: vi.fn(async (_dir: string) => {}),
   isMaximized: vi.fn(async () => false),
   onResized: vi.fn(async (_cb: () => void) => () => {}),
 }));
@@ -78,16 +79,76 @@ describe("Shell window management", () => {
     host.remove();
   });
 
-  it("test.window.drag.region: titlebar and empty tab space are native drag regions", async () => {
+  it("test.window.drag.start: mousedown on the titlebar calls startDragging once", async () => {
     mount();
     await flush();
     const header = host.querySelector("header.titlebar");
-    const tabs = host.querySelector(".workspace-tabs");
-    expect(header?.hasAttribute("data-tauri-drag-region")).toBe(true);
-    expect(tabs?.hasAttribute("data-tauri-drag-region")).toBe(true);
-    for (const el of host.querySelectorAll("header.titlebar button, header.titlebar .ws-tab")) {
-      expect(el.hasAttribute("data-tauri-drag-region")).toBe(false);
-    }
+    expect(header).not.toBeNull();
+    act(() => { header!.dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startDragging).toHaveBeenCalledTimes(1);
+  });
+
+  it("test.window.drag.start: mousedown on non-interactive titlebar children drags too", async () => {
+    mount();
+    await flush();
+    const leftActions = host.querySelector("header.titlebar .titlebar-left-actions");
+    expect(leftActions).not.toBeNull();
+    act(() => { leftActions!.dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startDragging).toHaveBeenCalledTimes(1);
+  });
+
+  it("test.window.drag.interactive: buttons and tabs never start dragging", async () => {
+    mount();
+    await flush();
+    const header = host.querySelector("header.titlebar");
+    const targets = [
+      ...Array.from(header!.querySelectorAll("button")),
+      ...Array.from(host.querySelectorAll(".ws-tab")),
+    ];
+    expect(targets.length).toBeGreaterThan(0);
+    act(() => {
+      for (const el of targets) el.dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true }));
+    });
+    expect(winApi.startDragging).not.toHaveBeenCalled();
+  });
+
+  it("test.window.drag.maximize: double-click on the titlebar toggles maximize", async () => {
+    mount();
+    await flush();
+    const header = host.querySelector("header.titlebar");
+    expect(header).not.toBeNull();
+    act(() => { header!.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); });
+    expect(winApi.toggleMaximize).toHaveBeenCalledTimes(1);
+  });
+
+  it("test.window.edges.resize: edge strips call startResizeDragging with the matching direction", async () => {
+    mount();
+    await flush();
+    const edge = (cls: string): HTMLElement => {
+      const el = host.querySelector<HTMLElement>(`.win-edge-${cls}`);
+      expect(el).not.toBeNull();
+      return el!;
+    };
+    act(() => { edge("left").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("West");
+    act(() => { edge("right").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("East");
+    act(() => { edge("bottom").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("South");
+    expect(winApi.startResizeDragging).toHaveBeenCalledTimes(3);
+  });
+
+  it("test.window.scale.adapts: the A+ control raises --ui-scale", async () => {
+    mount();
+    await flush();
+    expect(document.documentElement.style.getPropertyValue("--ui-scale")).toBe("1");
+    const a11y = host.querySelector("button.aa");
+    expect(a11y).not.toBeNull();
+    click(a11y!);
+    await flush();
+    click(byLabel("Increase text size"));
+    await flush();
+    expect(document.documentElement.style.getPropertyValue("--ui-scale")).toBe("1.125");
   });
 
   it("test.window.controls.invoke: corner buttons call the matching window API", async () => {
