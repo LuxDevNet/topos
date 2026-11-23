@@ -68,10 +68,14 @@ jobs:
         with:
           path: artifacts
 
+      - name: Derive version
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
       - name: Generate checksums
         run: |
           cd artifacts
-          find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
 
       - uses: softprops/action-gh-release@v2
         with:
@@ -88,9 +92,9 @@ jobs:
             - **Kumo separated** - the browser/UI testing pool remains a separate repository and is not part of the Topos inventory or this release.
 
             ## Installers
-            - Windows x64: `topos_0.2.0_x64-setup.exe` (NSIS) and `topos_0.2.0_x64_en-US.msi`
-            - Windows ARM64: `topos_0.2.0_arm64-setup.exe` (uploaded from the ARM64 development host)
-            - Linux x64: `topos_0.2.0_amd64.AppImage` and `topos_0.2.0_amd64.deb`
+            - Windows x64: `topos_${{ steps.version.outputs.value }}_x64-setup.exe` (NSIS) and `topos_${{ steps.version.outputs.value }}_x64_en-US.msi`
+            - Windows ARM64: `topos_${{ steps.version.outputs.value }}_arm64-setup.exe` (uploaded from the ARM64 development host)
+            - Linux x64: `topos_${{ steps.version.outputs.value }}_amd64.AppImage` and `topos_${{ steps.version.outputs.value }}_amd64.deb`
             - `SHA256SUMS.txt` covers the CI-built assets.
 
             ## Notes
