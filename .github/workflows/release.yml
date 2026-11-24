@@ -85,11 +85,8 @@ jobs:
             Topos ${{ github.ref_name }} - internal dogfooding build.
 
             ## Highlights
-            - **Frameless window management** - programmatic titlebar drag, double-click maximize, edge resize strips, and scale-aware A+/A- controls.
-            - **Hidden bookmarks bar by default** with a persistent show/hide command.
-            - **Full tier-3 context menu** with Ethos-granted design edits, native app/tray menus, and macro recording.
-            - **Design registry customization** - saturation, opacity, radius, scale, font presets, background presets, accent override, per-token editor.
-            - **Kumo separated** - the browser/UI testing pool remains a separate repository and is not part of the Topos inventory or this release.
+            - **Clicks restored** - v0.2.0 shipped a full-window window-edge overlay that captured every pointer event, so the shell could not be clicked. The container is now click-through and only the six-pixel resize strips opt back in.
+            - **Regression guard** - a deterministic check reads `src/App.css` and fails if the full-window container can capture pointer events again. jsdom dispatches events straight at a target, so it could never have caught this class of bug.
 
             ## Installers
             - Windows x64: `topos_${{ steps.version.outputs.value }}_x64-setup.exe` (NSIS) and `topos_${{ steps.version.outputs.value }}_x64_en-US.msi`

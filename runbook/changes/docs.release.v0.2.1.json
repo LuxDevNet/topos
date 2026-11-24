@@ -1,0 +1,21 @@
+{
+  "id": "docs.release.v0.2.1",
+  "title": "Document the v0.2.1 installers and the click-through edge fix",
+  "source": "change.release.v0.2.1",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": ["README.md", "changelog.csv"],
+  "claims": [
+    "README names the 0.2.1 installer paths for Windows x64, Windows ARM64 and Linux x64 and states that the release workflow builds Windows x64 and Linux x64 from a v* tag",
+    "changelog.csv records the click-blocking regression and the 0.2.1 release under its existing dated convention"
+  ],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "Every cited path and command exists in the repository",
+      "All relative links in the changed docs resolve",
+      "No planned capability is described as shipped"
+    ],
+    "evidence": ["npm run validate", "npm test"]
+  }
+}

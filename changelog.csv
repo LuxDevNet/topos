@@ -16,3 +16,4 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-22,Synced runbook README index counts and links with the machine registry
 2026-11-23,Released v0.2.0 with x64 Windows and Linux installers
 2026-11-23,Separated the Kumo extension from the Topos spine and closed ISS-010
+2026-11-23,Fixed the v0.2.0 window-edge overlay that blocked every click and released v0.2.1

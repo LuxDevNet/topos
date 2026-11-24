@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.changelog.csv",
       "status": "pass",
-      "message": "changelog.csv: 19 lines, 0 headings",
+      "message": "changelog.csv: 20 lines, 0 headings",
       "evidence": [
         "changelog.csv"
       ]
@@ -168,7 +168,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "26 change contract(s) parse",
+      "message": "29 change contract(s) parse",
       "evidence": []
     },
     {

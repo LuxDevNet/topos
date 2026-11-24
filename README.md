@@ -34,9 +34,9 @@ bun tauri build      # production installers
 ```
 
 Installers land in `src-tauri/target/release/bundle/`:
-- Windows x64: `nsis/topos_0.2.0_x64-setup.exe`
-- Windows ARM64: `nsis/topos_0.2.0_arm64-setup.exe`
-- Linux x64: `appimage/topos_0.2.0_amd64.AppImage` and `deb/topos_0.2.0_amd64.deb`
+- Windows x64: `nsis/topos_0.2.1_x64-setup.exe`
+- Windows ARM64: `nsis/topos_0.2.1_arm64-setup.exe`
+- Linux x64: `appimage/topos_0.2.1_amd64.AppImage` and `deb/topos_0.2.1_amd64.deb`
 
 Release copies are kept in `releases/` and published on GitHub Releases. The `release` workflow
 builds Windows x64 and Linux x64 from a `v*` tag; the Windows ARM64 installer is built on the ARM64
