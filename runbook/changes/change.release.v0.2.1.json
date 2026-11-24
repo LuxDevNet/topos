@@ -18,9 +18,9 @@
     "runbook/changes/test.window.edges.pointerevents.json",
     "runbook/changes/change.release.v0.2.1.json",
     "runbook/changes/docs.release.v0.2.1.json",
-    "runbook/changes/success.release.v0.2.1.json"
-  ],
-  "skills": [
+    "runbook/changes/success.release.v0.2.1.json",
+    "releases/topos_0.2.1_arm64-setup.exe"
+  ],  "skills": [
     "repo-survey",
     "deterministic-tests",
     "docs-sync",
