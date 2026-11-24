@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 154,
-    "enabled": 154,
+    "tests": 155,
+    "enabled": 155,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 146
+    "unlinkedTests": 147
   },
   "probes": [
     {
@@ -706,6 +706,10 @@
     {
       "file": "src/shell.test.tsx",
       "title": "test.window.drag.start: mousedown on the titlebar calls startDragging once"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.edges.pointerevents: the edge container never captures clicks"
     },
     {
       "file": "src/shell.test.tsx",

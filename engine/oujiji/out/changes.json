@@ -65,6 +65,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/shell.test.tsx#rule",
+      "detail": "functions src/shell.test.tsx#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/shell.test.tsx#type",
       "detail": "functions src/shell.test.tsx#type is new"
     },
@@ -265,6 +271,12 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
       "detail": "tests src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.window.edges.pointerevents: the edge container never captures clicks",
+      "detail": "tests src/shell.test.tsx:test.window.edges.pointerevents: the edge container never captures clicks is new"
     }
   ]
 }

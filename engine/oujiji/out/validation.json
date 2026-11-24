@@ -168,7 +168,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "24 change contract(s) parse",
+      "message": "26 change contract(s) parse",
       "evidence": []
     },
     {
@@ -246,7 +246,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "164 deterministic tests discovered",
+      "message": "165 deterministic tests discovered",
       "evidence": []
     },
     {

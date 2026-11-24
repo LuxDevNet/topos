@@ -2427,7 +2427,7 @@
     {
       "id": "src/shell.test.tsx#byLabel",
       "file": "src/shell.test.tsx",
-      "line": 35,
+      "line": 37,
       "name": "byLabel",
       "language": "tsx",
       "exported": false,
@@ -2436,7 +2436,7 @@
     {
       "id": "src/shell.test.tsx#click",
       "file": "src/shell.test.tsx",
-      "line": 41,
+      "line": 43,
       "name": "click",
       "language": "tsx",
       "exported": false,
@@ -2445,7 +2445,7 @@
     {
       "id": "src/shell.test.tsx#dispatchCommand",
       "file": "src/shell.test.tsx",
-      "line": 45,
+      "line": 47,
       "name": "dispatchCommand",
       "language": "tsx",
       "exported": false,
@@ -2454,7 +2454,7 @@
     {
       "id": "src/shell.test.tsx#flush",
       "file": "src/shell.test.tsx",
-      "line": 62,
+      "line": 64,
       "name": "flush",
       "language": "tsx",
       "exported": false,
@@ -2463,7 +2463,7 @@
     {
       "id": "src/shell.test.tsx#mount",
       "file": "src/shell.test.tsx",
-      "line": 27,
+      "line": 29,
       "name": "mount",
       "language": "tsx",
       "exported": false,
@@ -2472,16 +2472,25 @@
     {
       "id": "src/shell.test.tsx#pressKey",
       "file": "src/shell.test.tsx",
-      "line": 51,
+      "line": 53,
       "name": "pressKey",
       "language": "tsx",
       "exported": false,
       "signature": "function pressKey(init: KeyboardEventInit)"
     },
     {
+      "id": "src/shell.test.tsx#rule",
+      "file": "src/shell.test.tsx",
+      "line": 266,
+      "name": "rule",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function rule(selector: string)"
+    },
+    {
       "id": "src/shell.test.tsx#type",
       "file": "src/shell.test.tsx",
-      "line": 55,
+      "line": 57,
       "name": "type",
       "language": "tsx",
       "exported": false,
@@ -2490,7 +2499,7 @@
     {
       "id": "src/shell.test.tsx#unmount",
       "file": "src/shell.test.tsx",
-      "line": 31,
+      "line": 33,
       "name": "unmount",
       "language": "tsx",
       "exported": false,
@@ -8494,98 +8503,98 @@
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "file": "src/shell.test.tsx",
-      "line": 205
+      "line": 207
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 230
+      "line": 232
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 244
+      "line": 246
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "suite": "Shell bookmarks bar",
       "name": "test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "file": "src/shell.test.tsx",
-      "line": 212
+      "line": 214
     },
     {
       "id": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 154
+      "line": 156
     },
     {
       "id": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: maximize and close dispatch without dragging",
       "file": "src/shell.test.tsx",
-      "line": 164
+      "line": 166
     },
     {
       "id": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: rejected window actions are announced",
       "file": "src/shell.test.tsx",
-      "line": 174
+      "line": 176
     },
     {
       "id": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "suite": "Shell window management",
       "name": "test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "file": "src/shell.test.tsx",
-      "line": 182
+      "line": 184
     },
     {
       "id": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "suite": "Shell window management",
       "name": "test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 100
+      "line": 102
     },
     {
       "id": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "suite": "Shell window management",
       "name": "test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "file": "src/shell.test.tsx",
-      "line": 115
+      "line": 117
     },
     {
       "id": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
       "suite": "Shell window management",
       "name": "test.window.drag.start: mousedown on non-interactive titlebar children drags too",
       "file": "src/shell.test.tsx",
-      "line": 91
+      "line": 93
     },
     {
       "id": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "suite": "Shell window management",
       "name": "test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "file": "src/shell.test.tsx",
-      "line": 82
+      "line": 84
     },
     {
       "id": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "suite": "Shell window management",
       "name": "test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "file": "src/shell.test.tsx",
-      "line": 124
+      "line": 126
     },
     {
       "id": "Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
       "suite": "Shell window management",
       "name": "test.window.scale.adapts: the A+ control raises --ui-scale",
       "file": "src/shell.test.tsx",
-      "line": 141
+      "line": 143
     },
     {
       "id": "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -9636,6 +9645,13 @@
       "name": "uses clock",
       "file": "engine/oujiji/src/test-validate.test.ts",
       "line": 27
+    },
+    {
+      "id": "test.window.edges.pointerevents: the edge container never captures clicks",
+      "suite": "src/shell.test.tsx",
+      "name": "test.window.edges.pointerevents: the edge container never captures clicks",
+      "file": "src/shell.test.tsx",
+      "line": 273
     }
   ],
   "definitionsOfSuccess": [
@@ -11313,102 +11329,109 @@
       "line": 98
     },
     {
-      "id": "test:src/shell.test.tsx:100",
+      "id": "test:src/shell.test.tsx:102",
       "source": "test",
       "statement": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 100
+      "line": 102
     },
     {
-      "id": "test:src/shell.test.tsx:115",
+      "id": "test:src/shell.test.tsx:117",
       "source": "test",
       "statement": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "file": "src/shell.test.tsx",
-      "line": 115
+      "line": 117
     },
     {
-      "id": "test:src/shell.test.tsx:124",
+      "id": "test:src/shell.test.tsx:126",
       "source": "test",
       "statement": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "file": "src/shell.test.tsx",
-      "line": 124
+      "line": 126
     },
     {
-      "id": "test:src/shell.test.tsx:141",
+      "id": "test:src/shell.test.tsx:143",
       "source": "test",
       "statement": "Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
       "file": "src/shell.test.tsx",
-      "line": 141
+      "line": 143
     },
     {
-      "id": "test:src/shell.test.tsx:154",
+      "id": "test:src/shell.test.tsx:156",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 154
+      "line": 156
     },
     {
-      "id": "test:src/shell.test.tsx:164",
+      "id": "test:src/shell.test.tsx:166",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "file": "src/shell.test.tsx",
-      "line": 164
+      "line": 166
     },
     {
-      "id": "test:src/shell.test.tsx:174",
+      "id": "test:src/shell.test.tsx:176",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
       "file": "src/shell.test.tsx",
-      "line": 174
+      "line": 176
     },
     {
-      "id": "test:src/shell.test.tsx:182",
+      "id": "test:src/shell.test.tsx:184",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "file": "src/shell.test.tsx",
-      "line": 182
+      "line": 184
     },
     {
-      "id": "test:src/shell.test.tsx:205",
+      "id": "test:src/shell.test.tsx:207",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "file": "src/shell.test.tsx",
-      "line": 205
+      "line": 207
     },
     {
-      "id": "test:src/shell.test.tsx:212",
+      "id": "test:src/shell.test.tsx:214",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "file": "src/shell.test.tsx",
-      "line": 212
+      "line": 214
     },
     {
-      "id": "test:src/shell.test.tsx:230",
+      "id": "test:src/shell.test.tsx:232",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 230
+      "line": 232
     },
     {
-      "id": "test:src/shell.test.tsx:244",
+      "id": "test:src/shell.test.tsx:246",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 244
+      "line": 246
     },
     {
-      "id": "test:src/shell.test.tsx:82",
+      "id": "test:src/shell.test.tsx:273",
+      "source": "test",
+      "statement": "test.window.edges.pointerevents: the edge container never captures clicks",
+      "file": "src/shell.test.tsx",
+      "line": 273
+    },
+    {
+      "id": "test:src/shell.test.tsx:84",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "file": "src/shell.test.tsx",
-      "line": 82
+      "line": 84
     },
     {
-      "id": "test:src/shell.test.tsx:91",
+      "id": "test:src/shell.test.tsx:93",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
       "file": "src/shell.test.tsx",
-      "line": 91
+      "line": 93
     },
     {
       "id": "test:src/ui.test.tsx:104",
@@ -11483,15 +11506,15 @@
   ],
   "gaps": [],
   "counts": {
-    "functions": 283,
+    "functions": 284,
     "features": 76,
     "commands": 170,
     "tokens": 246,
     "docs": 78,
     "spineBlobs": 11,
     "ludvigBlobs": 9,
-    "tests": 164,
-    "successCriteria": 263,
+    "tests": 165,
+    "successCriteria": 264,
     "coverageGaps": 244,
     "planned": 16,
     "gaps": 0

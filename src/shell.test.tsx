@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -251,5 +253,25 @@ describe("Shell bookmarks bar", () => {
     pressKey({ key: "Enter" });
     expect(host.querySelector(".bookmarks-bar")).not.toBeNull();
     expect(localStorage.getItem("topos.bookmarks.visible")).toBe("true");
+  });
+});
+
+describe("Shell hit testing", () => {
+  // jsdom dispatches events straight at a target, so it cannot reproduce CSS
+  // hit-testing. The full-window edge container once shipped without
+  // pointer-events:none and swallowed every click in the app; this guard reads
+  // the stylesheet directly because no DOM assertion can catch that class of bug.
+  const css = readFileSync(resolve(process.cwd(), "src/App.css"), "utf8");
+
+  function rule(selector: string): string {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
+    if (!match) throw new Error(`missing CSS rule: ${selector}`);
+    return match[1].replace(/\s+/g, " ").trim();
+  }
+
+  it("test.window.edges.pointerevents: the edge container never captures clicks", () => {
+    expect(rule(".win-edges")).toContain("pointer-events:none");
+    expect(rule(".win-edge")).toContain("pointer-events:auto");
   });
 });

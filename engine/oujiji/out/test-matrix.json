@@ -4683,7 +4683,8 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
-      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "test.window.edges.pointerevents: the edge container never captures clicks"
     ],
     "covered": true,
     "status": "covered"
@@ -4717,6 +4718,14 @@
   },
   {
     "id": "src/shell.test.tsx#pressKey",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#rule",
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [],
@@ -4787,7 +4796,8 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
-      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "test.window.edges.pointerevents: the edge container never captures clicks"
     ],
     "covered": true,
     "status": "covered"

@@ -85,8 +85,10 @@ label{color:var(--text-muted);font-size:11px;display:flex;flex-direction:column;
 .titlebar :is(button, input, a, select, textarea, [role="tab"]){cursor:pointer}
 
 /* Native decorations are off; the window edges are grab-able strips so users can resize. */
-.win-edges{position:absolute;inset:0;z-index:3}
-.win-edge{position:absolute;background:transparent;user-select:none;touch-action:none}
+/* The container spans the whole window, so it MUST stay click-through: a transparent
+   element still captures pointer events across its border box. Only the strips opt in. */
+.win-edges{position:absolute;inset:0;z-index:3;pointer-events:none}
+.win-edge{position:absolute;pointer-events:auto;background:transparent;user-select:none;touch-action:none}
 .win-edge-left{left:0;top:0;bottom:0;width:6px;cursor:ew-resize}
 .win-edge-right{right:0;top:0;bottom:0;width:6px;cursor:ew-resize}
 .win-edge-bottom{left:0;right:0;bottom:0;height:6px;cursor:ns-resize}
