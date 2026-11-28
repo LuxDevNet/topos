@@ -39,3 +39,12 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-27,Added Windows ARM64 to the release workflow and validated the Rust note path guard
 2026-11-27,Moved root plans questions issues changelog and notes into docs and kept only entry files and build inputs at the root
 2026-11-28,Published v0.3.0 for Windows x64 Windows ARM64 and Linux x64 and verified all published checksums
+2026-11-28,Replaced frame-blocked web iframes with native child webviews and kept the full URL only in the address bar
+2026-11-28,Added stable tab identity with per-tab back and forward stacks workspace restore and multi-select tab groups
+2026-11-28,Opened search results in the current tab and added a deterministic AI summary card with a collapsible right pane
+2026-11-28,Expanded search with cross-provider merge fallbacks and made find-in-page scroll the first match
+2026-11-28,Rebuilt the Canvas interaction model and added LLM prompt system soul variables and persisted add-to-canvas
+2026-11-28,Added IDE new pages and Prettier formatting plus desktop-bridge download records and webview download capture
+2026-11-28,Consolidated Design into one page added frameless window snap and made registered plugin actions execute behind Ethos
+2026-11-28,Adapted the canvas-template node styling connectors toolbar controls marquee selection and minimap into the Topos canvas
+2026-11-28,Released v0.4.0 with native webviews workspace restore tab groups AI search summaries canvas template adaptation and IDE pages

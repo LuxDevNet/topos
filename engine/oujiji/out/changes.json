@@ -11,6 +11,90 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
+      "detail": "functions src-tauri/src/lib.rs#caps_merged_results_at_the_limit is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#eval_script_blocking",
+      "detail": "functions src-tauri/src/lib.rs#eval_script_blocking is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#find_script",
+      "detail": "functions src-tauri/src/lib.rs#find_script is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#find_webview",
+      "detail": "functions src-tauri/src/lib.rs#find_webview is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#logical_rect",
+      "detail": "functions src-tauri/src/lib.rs#logical_rect is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#merge_results",
+      "detail": "functions src-tauri/src/lib.rs#merge_results is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#merges_search_results_without_duplicate_destinations",
+      "detail": "functions src-tauri/src/lib.rs#merges_search_results_without_duplicate_destinations is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#normalize_result_url",
+      "detail": "functions src-tauri/src/lib.rs#normalize_result_url is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parse_eval_number",
+      "detail": "functions src-tauri/src/lib.rs#parse_eval_number is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parse_google_html",
+      "detail": "functions src-tauri/src/lib.rs#parse_google_html is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parse_webview_url",
+      "detail": "functions src-tauri/src/lib.rs#parse_webview_url is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parses_eval_numbers_from_webview_callbacks",
+      "detail": "functions src-tauri/src/lib.rs#parses_eval_numbers_from_webview_callbacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parses_google_html_pages",
+      "detail": "functions src-tauri/src/lib.rs#parses_google_html_pages is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
+      "detail": "functions src-tauri/src/lib.rs#rejects_non_http_webview_urls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#safe_note_name",
       "detail": "functions src-tauri/src/lib.rs#safe_note_name is new"
     },
@@ -23,8 +107,104 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_back",
+      "detail": "functions src-tauri/src/lib.rs#webview_back is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_close",
+      "detail": "functions src-tauri/src/lib.rs#webview_close is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_create",
+      "detail": "functions src-tauri/src/lib.rs#webview_create is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_find",
+      "detail": "functions src-tauri/src/lib.rs#webview_find is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_forward",
+      "detail": "functions src-tauri/src/lib.rs#webview_forward is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_get_scroll",
+      "detail": "functions src-tauri/src/lib.rs#webview_get_scroll is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_hide",
+      "detail": "functions src-tauri/src/lib.rs#webview_hide is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_navigate",
+      "detail": "functions src-tauri/src/lib.rs#webview_navigate is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_reload",
+      "detail": "functions src-tauri/src/lib.rs#webview_reload is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_set_bounds",
+      "detail": "functions src-tauri/src/lib.rs#webview_set_bounds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_set_scroll",
+      "detail": "functions src-tauri/src/lib.rs#webview_set_scroll is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_set_zoom",
+      "detail": "functions src-tauri/src/lib.rs#webview_set_zoom is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_show",
+      "detail": "functions src-tauri/src/lib.rs#webview_show is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#webview_url",
+      "detail": "functions src-tauri/src/lib.rs#webview_url is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#activateTabId",
+      "detail": "functions src/App.tsx#activateTabId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#applyOmniSuggestion",
       "detail": "functions src/App.tsx#applyOmniSuggestion is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#applyWorkspace",
+      "detail": "functions src/App.tsx#applyWorkspace is new"
     },
     {
       "kind": "added",
@@ -71,8 +251,20 @@
     {
       "kind": "added",
       "domain": "functions",
-      "id": "src/App.tsx#focusPage",
-      "detail": "functions src/App.tsx#focusPage is new"
+      "id": "src/App.tsx#handlePageScroll",
+      "detail": "functions src/App.tsx#handlePageScroll is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#navigateCurrentSurface",
+      "detail": "functions src/App.tsx#navigateCurrentSurface is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#navigateSurface",
+      "detail": "functions src/App.tsx#navigateSurface is new"
     },
     {
       "kind": "added",
@@ -85,6 +277,54 @@
       "domain": "functions",
       "id": "src/App.tsx#omniForTab",
       "detail": "functions src/App.tsx#omniForTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onDownload",
+      "detail": "functions src/App.tsx#onDownload is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onNewWindow",
+      "detail": "functions src/App.tsx#onNewWindow is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onPage",
+      "detail": "functions src/App.tsx#onPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onSummary",
+      "detail": "functions src/App.tsx#onSummary is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onSummaryOpen",
+      "detail": "functions src/App.tsx#onSummaryOpen is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onTabClick",
+      "detail": "functions src/App.tsx#onTabClick is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onTabContextMenu",
+      "detail": "functions src/App.tsx#onTabContextMenu is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onTitle",
+      "detail": "functions src/App.tsx#onTitle is new"
     },
     {
       "kind": "added",
@@ -119,12 +359,6 @@
     {
       "kind": "added",
       "domain": "functions",
-      "id": "src/App.tsx#pushNav",
-      "detail": "functions src/App.tsx#pushNav is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
       "id": "src/App.tsx#record",
       "detail": "functions src/App.tsx#record is new"
     },
@@ -155,8 +389,32 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#runPluginItem",
+      "detail": "functions src/App.tsx#runPluginItem is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#selectProject",
       "detail": "functions src/App.tsx#selectProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#snapWindow",
+      "detail": "functions src/App.tsx#snapWindow is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#submitGroupDialog",
+      "detail": "functions src/App.tsx#submitGroupDialog is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#tabGroupFor",
+      "detail": "functions src/App.tsx#tabGroupFor is new"
     },
     {
       "kind": "added",
@@ -455,6 +713,168 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/canvasLayout.ts#autoLayout",
+      "detail": "functions src/lib/canvasLayout.ts#autoLayout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasLayout.ts#graphDepths",
+      "detail": "functions src/lib/canvasLayout.ts#graphDepths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#basename",
+      "detail": "functions src/lib/downloads.ts#basename is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#clearDownloads",
+      "detail": "functions src/lib/downloads.ts#clearDownloads is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#formatDownloadTime",
+      "detail": "functions src/lib/downloads.ts#formatDownloadTime is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#loadDownloads",
+      "detail": "functions src/lib/downloads.ts#loadDownloads is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#recordDownload",
+      "detail": "functions src/lib/downloads.ts#recordDownload is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#removeDownload",
+      "detail": "functions src/lib/downloads.ts#removeDownload is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/downloads.ts#saveDownloads",
+      "detail": "functions src/lib/downloads.ts#saveDownloads is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/engine.ts#nodeTemplateContext",
+      "detail": "functions src/lib/engine.ts#nodeTemplateContext is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/engine.ts#renderNodeTemplate",
+      "detail": "functions src/lib/engine.ts#renderNodeTemplate is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/engine.ts#runLlmNode",
+      "detail": "functions src/lib/engine.ts#runLlmNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/findInPage.ts#clearFindHighlights",
+      "detail": "functions src/lib/findInPage.ts#clearFindHighlights is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/findInPage.ts#findHits",
+      "detail": "functions src/lib/findInPage.ts#findHits is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/findInPage.ts#highlightFindMatches",
+      "detail": "functions src/lib/findInPage.ts#highlightFindMatches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/findInPage.ts#scrollToFindHit",
+      "detail": "functions src/lib/findInPage.ts#scrollToFindHit is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/format.ts#formatDocument",
+      "detail": "functions src/lib/format.ts#formatDocument is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/format.ts#formatParserFor",
+      "detail": "functions src/lib/format.ts#formatParserFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/format.ts#loadPlugins",
+      "detail": "functions src/lib/format.ts#loadPlugins is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/format.ts#supportsFormatting",
+      "detail": "functions src/lib/format.ts#supportsFormatting is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#appendNode",
+      "detail": "functions src/lib/graph.ts#appendNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#appendTextNode",
+      "detail": "functions src/lib/graph.ts#appendTextNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#createNode",
+      "detail": "functions src/lib/graph.ts#createNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#newEdgeId",
+      "detail": "functions src/lib/graph.ts#newEdgeId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#newNodeId",
+      "detail": "functions src/lib/graph.ts#newNodeId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#spawnPoint",
+      "detail": "functions src/lib/graph.ts#spawnPoint is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#updatePersistedNode",
+      "detail": "functions src/lib/graph.ts#updatePersistedNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/history.test.ts#entry",
       "detail": "functions src/lib/history.test.ts#entry is new"
     },
@@ -605,6 +1025,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/menu.ts#parsePluginAction",
+      "detail": "functions src/lib/menu.ts#parsePluginAction is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/panels.ts#clampPanel",
       "detail": "functions src/lib/panels.ts#clampPanel is new"
     },
@@ -637,6 +1063,30 @@
       "domain": "functions",
       "id": "src/lib/panels.ts#storageKey",
       "detail": "functions src/lib/panels.ts#storageKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/pluginActions.test.ts#deps",
+      "detail": "functions src/lib/pluginActions.test.ts#deps is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/pluginActions.ts#describePluginAction",
+      "detail": "functions src/lib/pluginActions.ts#describePluginAction is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/pluginActions.ts#executePluginAction",
+      "detail": "functions src/lib/pluginActions.ts#executePluginAction is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/pluginActions.ts#withSelection",
+      "detail": "functions src/lib/pluginActions.ts#withSelection is new"
     },
     {
       "kind": "added",
@@ -689,6 +1139,54 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/summary.ts#buildSummary",
+      "detail": "functions src/lib/summary.ts#buildSummary is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#clean",
+      "detail": "functions src/lib/summary.ts#clean is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#isMultiWordQuery",
+      "detail": "functions src/lib/summary.ts#isMultiWordQuery is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#queryTerms",
+      "detail": "functions src/lib/summary.ts#queryTerms is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#scoreSentence",
+      "detail": "functions src/lib/summary.ts#scoreSentence is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#splitSentences",
+      "detail": "functions src/lib/summary.ts#splitSentences is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/summary.ts#summaryPrompt",
+      "detail": "functions src/lib/summary.ts#summaryPrompt is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#appUrlFor",
+      "detail": "functions src/lib/tabs.ts#appUrlFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/tabs.ts#externalTabId",
       "detail": "functions src/lib/tabs.ts#externalTabId is new"
     },
@@ -703,6 +1201,12 @@
       "domain": "functions",
       "id": "src/lib/tabs.ts#isExternalTab",
       "detail": "functions src/lib/tabs.ts#isExternalTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#parseAppUrl",
+      "detail": "functions src/lib/tabs.ts#parseAppUrl is new"
     },
     {
       "kind": "added",
@@ -727,6 +1231,312 @@
       "domain": "functions",
       "id": "src/lib/tabs.ts#tabUrl",
       "detail": "functions src/lib/tabs.ts#tabUrl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/template.ts#parseVariables",
+      "detail": "functions src/lib/template.ts#parseVariables is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/template.ts#promptFor",
+      "detail": "functions src/lib/template.ts#promptFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/template.ts#renderTemplate",
+      "detail": "functions src/lib/template.ts#renderTemplate is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/template.ts#variablesToText",
+      "detail": "functions src/lib/template.ts#variablesToText is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#llmConfig",
+      "detail": "functions src/lib/tools.ts#llmConfig is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#boundsFromRect",
+      "detail": "functions src/lib/webview.ts#boundsFromRect is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#isTauriRuntime",
+      "detail": "functions src/lib/webview.ts#isTauriRuntime is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#sameBounds",
+      "detail": "functions src/lib/webview.ts#sameBounds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#webviewLabel",
+      "detail": "functions src/lib/webview.ts#webviewLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#activateTab",
+      "detail": "functions src/lib/workspace.ts#activateTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#activeTab",
+      "detail": "functions src/lib/workspace.ts#activeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#addTab",
+      "detail": "functions src/lib/workspace.ts#addTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#assignGroup",
+      "detail": "functions src/lib/workspace.ts#assignGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#canGoBack",
+      "detail": "functions src/lib/workspace.ts#canGoBack is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#canGoForward",
+      "detail": "functions src/lib/workspace.ts#canGoForward is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#closeTabState",
+      "detail": "functions src/lib/workspace.ts#closeTabState is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#createGroup",
+      "detail": "functions src/lib/workspace.ts#createGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#defaultWorkspace",
+      "detail": "functions src/lib/workspace.ts#defaultWorkspace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#ensureNav",
+      "detail": "functions src/lib/workspace.ts#ensureNav is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#findSurfaceTab",
+      "detail": "functions src/lib/workspace.ts#findSurfaceTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#findTab",
+      "detail": "functions src/lib/workspace.ts#findTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#goBack",
+      "detail": "functions src/lib/workspace.ts#goBack is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#goForward",
+      "detail": "functions src/lib/workspace.ts#goForward is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#groupOf",
+      "detail": "functions src/lib/workspace.ts#groupOf is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#isLocation",
+      "detail": "functions src/lib/workspace.ts#isLocation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#loadScrollMap",
+      "detail": "functions src/lib/workspace.ts#loadScrollMap is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#loadWorkspace",
+      "detail": "functions src/lib/workspace.ts#loadWorkspace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#locationFromKey",
+      "detail": "functions src/lib/workspace.ts#locationFromKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#locationIcon",
+      "detail": "functions src/lib/workspace.ts#locationIcon is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#locationKey",
+      "detail": "functions src/lib/workspace.ts#locationKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#locationLabel",
+      "detail": "functions src/lib/workspace.ts#locationLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#locationUrl",
+      "detail": "functions src/lib/workspace.ts#locationUrl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#makeSurfaceTab",
+      "detail": "functions src/lib/workspace.ts#makeSurfaceTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#makeTab",
+      "detail": "functions src/lib/workspace.ts#makeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#makeWebTab",
+      "detail": "functions src/lib/workspace.ts#makeWebTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#newTabId",
+      "detail": "functions src/lib/workspace.ts#newTabId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#patchTab",
+      "detail": "functions src/lib/workspace.ts#patchTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#pushLocation",
+      "detail": "functions src/lib/workspace.ts#pushLocation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#removeGroup",
+      "detail": "functions src/lib/workspace.ts#removeGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#replaceLocation",
+      "detail": "functions src/lib/workspace.ts#replaceLocation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#sanitizeGroup",
+      "detail": "functions src/lib/workspace.ts#sanitizeGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#sanitizeTab",
+      "detail": "functions src/lib/workspace.ts#sanitizeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#saveScrollMap",
+      "detail": "functions src/lib/workspace.ts#saveScrollMap is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#saveWorkspace",
+      "detail": "functions src/lib/workspace.ts#saveWorkspace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#step",
+      "detail": "functions src/lib/workspace.ts#step is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#tabIcon",
+      "detail": "functions src/lib/workspace.ts#tabIcon is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#tabLabel",
+      "detail": "functions src/lib/workspace.ts#tabLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#tabUrl",
+      "detail": "functions src/lib/workspace.ts#tabUrl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#tabsInGroup",
+      "detail": "functions src/lib/workspace.ts#tabsInGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#toggleGroupCollapsed",
+      "detail": "functions src/lib/workspace.ts#toggleGroupCollapsed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/workspace.ts#updateGroup",
+      "detail": "functions src/lib/workspace.ts#updateGroup is new"
     },
     {
       "kind": "added",
@@ -815,8 +1625,68 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Browser.tsx#onPage",
+      "detail": "functions src/modules/Browser.tsx#onPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#NodeFields",
+      "detail": "functions src/modules/Canvas.tsx#NodeFields is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#anchor",
+      "detail": "functions src/modules/Canvas.tsx#anchor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#canvasPoint",
       "detail": "functions src/modules/Canvas.tsx#canvasPoint is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#cloneGraph",
+      "detail": "functions src/modules/Canvas.tsx#cloneGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#commit",
+      "detail": "functions src/modules/Canvas.tsx#commit is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#commitRename",
+      "detail": "functions src/modules/Canvas.tsx#commitRename is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#cycleControls",
+      "detail": "functions src/modules/Canvas.tsx#cycleControls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#deleteSelected",
+      "detail": "functions src/modules/Canvas.tsx#deleteSelected is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#dispatchMenu",
+      "detail": "functions src/modules/Canvas.tsx#dispatchMenu is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#duplicateNode",
+      "detail": "functions src/modules/Canvas.tsx#duplicateNode is new"
     },
     {
       "kind": "added",
@@ -833,14 +1703,68 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Canvas.tsx#loadCanvasStyle",
+      "detail": "functions src/modules/Canvas.tsx#loadCanvasStyle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#nextId",
       "detail": "functions src/modules/Canvas.tsx#nextId is new"
     },
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Canvas.tsx#nodePreview",
+      "detail": "functions src/modules/Canvas.tsx#nodePreview is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onKey",
+      "detail": "functions src/modules/Canvas.tsx#onKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onLegacyAdd",
+      "detail": "functions src/modules/Canvas.tsx#onLegacyAdd is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onMinimapPointerDown",
+      "detail": "functions src/modules/Canvas.tsx#onMinimapPointerDown is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onNode",
+      "detail": "functions src/modules/Canvas.tsx#onNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#onWheel",
       "detail": "functions src/modules/Canvas.tsx#onWheel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#openMenuAt",
+      "detail": "functions src/modules/Canvas.tsx#openMenuAt is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#redo",
+      "detail": "functions src/modules/Canvas.tsx#redo is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#resetGraph",
+      "detail": "functions src/modules/Canvas.tsx#resetGraph is new"
     },
     {
       "kind": "added",
@@ -853,6 +1777,36 @@
       "domain": "functions",
       "id": "src/modules/Canvas.tsx#screenToWorld",
       "detail": "functions src/modules/Canvas.tsx#screenToWorld is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#selectEdge",
+      "detail": "functions src/modules/Canvas.tsx#selectEdge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#selectNode",
+      "detail": "functions src/modules/Canvas.tsx#selectNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#setControls",
+      "detail": "functions src/modules/Canvas.tsx#setControls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#setZoomPercent",
+      "detail": "functions src/modules/Canvas.tsx#setZoomPercent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#smoothPath",
+      "detail": "functions src/modules/Canvas.tsx#smoothPath is new"
     },
     {
       "kind": "added",
@@ -875,6 +1829,24 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startRename",
+      "detail": "functions src/modules/Canvas.tsx#startRename is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#undo",
+      "detail": "functions src/modules/Canvas.tsx#undo is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#updateEdge",
+      "detail": "functions src/modules/Canvas.tsx#updateEdge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#zoomBy",
       "detail": "functions src/modules/Canvas.tsx#zoomBy is new"
     },
@@ -893,6 +1865,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.tsx#formatCurrent",
+      "detail": "functions src/modules/Code.tsx#formatCurrent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.tsx#languageFor",
       "detail": "functions src/modules/Code.tsx#languageFor is new"
     },
@@ -901,6 +1879,24 @@
       "domain": "functions",
       "id": "src/modules/Code.tsx#loadRecent",
       "detail": "functions src/modules/Code.tsx#loadRecent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#newPage",
+      "detail": "functions src/modules/Code.tsx#newPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#onNewPage",
+      "detail": "functions src/modules/Code.tsx#onNewPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#onOpenFile",
+      "detail": "functions src/modules/Code.tsx#onOpenFile is new"
     },
     {
       "kind": "added",
@@ -953,6 +1949,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Search.tsx#openResult",
+      "detail": "functions src/modules/Search.tsx#openResult is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Search.tsx#renderResults",
       "detail": "functions src/modules/Search.tsx#renderResults is new"
     },
@@ -977,6 +1979,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/shell.test.tsx#byText",
+      "detail": "functions src/shell.test.tsx#byText is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/shell.test.tsx#changeValue",
       "detail": "functions src/shell.test.tsx#changeValue is new"
     },
@@ -985,6 +1993,12 @@
       "domain": "functions",
       "id": "src/shell.test.tsx#click",
       "detail": "functions src/shell.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#clickWith",
+      "detail": "functions src/shell.test.tsx#clickWith is new"
     },
     {
       "kind": "added",
@@ -1025,6 +2039,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/shell.test.tsx#tabByLocation",
+      "detail": "functions src/shell.test.tsx#tabByLocation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/shell.test.tsx#type",
       "detail": "functions src/shell.test.tsx#type is new"
     },
@@ -1037,6 +2057,12 @@
     {
       "kind": "removed",
       "domain": "functions",
+      "id": "src/App.tsx#activate",
+      "detail": "functions src/App.tsx#activate disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
       "id": "src/App.tsx#titlebarDrag",
       "detail": "functions src/App.tsx#titlebarDrag disappeared"
     },
@@ -1045,6 +2071,12 @@
       "domain": "functions",
       "id": "src/PageViews.tsx#SideHistoryView",
       "detail": "functions src/PageViews.tsx#SideHistoryView disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onAdd",
+      "detail": "functions src/modules/Canvas.tsx#onAdd disappeared"
     },
     {
       "kind": "removed",
@@ -1067,8 +2099,188 @@
     {
       "kind": "added",
       "domain": "commands",
+      "id": "babel@src/lib/format.ts",
+      "detail": "commands babel@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
       "id": "browser.history@src/App.tsx",
       "detail": "commands browser.history@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "canvas.add.input@src/App.tsx",
+      "detail": "commands canvas.add.input@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "canvas.add.kinds@src/lib/menu.ts",
+      "detail": "commands canvas.add.kinds@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "canvas.add.llm@src/App.tsx",
+      "detail": "commands canvas.add.llm@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "canvas.add.note@src/App.tsx",
+      "detail": "commands canvas.add.note@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "canvas.add.search@src/App.tsx",
+      "detail": "commands canvas.add.search@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "code@src/modules/Canvas.tsx",
+      "detail": "commands code@src/modules/Canvas.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "command@src/lib/pluginActions.ts",
+      "detail": "commands command@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "copy@src/lib/pluginActions.ts",
+      "detail": "commands copy@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "css@src/lib/format.ts",
+      "detail": "commands css@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.close@src/App.tsx",
+      "detail": "commands group.close@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.close@src/lib/menu.ts",
+      "detail": "commands group.close@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.collapse@src/App.tsx",
+      "detail": "commands group.collapse@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.collapse@src/lib/menu.ts",
+      "detail": "commands group.collapse@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.rename@src/App.tsx",
+      "detail": "commands group.rename@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.rename@src/lib/menu.ts",
+      "detail": "commands group.rename@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.ungroup@src/App.tsx",
+      "detail": "commands group.ungroup@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "group.ungroup@src/lib/menu.ts",
+      "detail": "commands group.ungroup@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "html@src/lib/format.ts",
+      "detail": "commands html@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "ide.new-page@src-tauri/src/lib.rs",
+      "detail": "commands ide.new-page@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "ide.new-page@src/App.tsx",
+      "detail": "commands ide.new-page@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "input@src/modules/Canvas.tsx",
+      "detail": "commands input@src/modules/Canvas.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "json@src/lib/format.ts",
+      "detail": "commands json@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "llm@src/modules/Canvas.tsx",
+      "detail": "commands llm@src/modules/Canvas.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "markdown@src/lib/format.ts",
+      "detail": "commands markdown@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "note@src/lib/pluginActions.ts",
+      "detail": "commands note@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "note@src/modules/Canvas.tsx",
+      "detail": "commands note@src/modules/Canvas.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "script@src/lib/pluginActions.ts",
+      "detail": "commands script@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "search@src/lib/pluginActions.ts",
+      "detail": "commands search@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "search@src/modules/Canvas.tsx",
+      "detail": "commands search@src/modules/Canvas.tsx is new"
     },
     {
       "kind": "added",
@@ -1091,8 +2303,260 @@
     {
       "kind": "added",
       "domain": "commands",
+      "id": "summary.toggle@src-tauri/src/lib.rs",
+      "detail": "commands summary.toggle@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "summary.toggle@src/App.tsx",
+      "detail": "commands summary.toggle@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "surface@src/lib/pluginActions.ts",
+      "detail": "commands surface@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.group.add@src/lib/menu.ts",
+      "detail": "commands tab.group.add@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.group.new@src/App.tsx",
+      "detail": "commands tab.group.new@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.group.new@src/lib/menu.ts",
+      "detail": "commands tab.group.new@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.group.remove@src/App.tsx",
+      "detail": "commands tab.group.remove@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.group.remove@src/lib/menu.ts",
+      "detail": "commands tab.group.remove@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.new@src-tauri/src/lib.rs",
+      "detail": "commands tab.new@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
       "id": "tab.new@src/App.tsx",
       "detail": "commands tab.new@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.select.none@src/App.tsx",
+      "detail": "commands tab.select.none@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.select.none@src/lib/menu.ts",
+      "detail": "commands tab.select.none@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.select.range@src/App.tsx",
+      "detail": "commands tab.select.range@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.select.range@src/lib/menu.ts",
+      "detail": "commands tab.select.range@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "topos.summary@src/App.tsx",
+      "detail": "commands topos.summary@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "typescript@src/lib/format.ts",
+      "detail": "commands typescript@src/lib/format.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "url@src/lib/pluginActions.ts",
+      "detail": "commands url@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_back@src-tauri/src/lib.rs",
+      "detail": "commands webview_back@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_close@src-tauri/src/lib.rs",
+      "detail": "commands webview_close@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_create@src-tauri/src/lib.rs",
+      "detail": "commands webview_create@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_find@src-tauri/src/lib.rs",
+      "detail": "commands webview_find@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_forward@src-tauri/src/lib.rs",
+      "detail": "commands webview_forward@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_get_scroll@src-tauri/src/lib.rs",
+      "detail": "commands webview_get_scroll@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_hide@src-tauri/src/lib.rs",
+      "detail": "commands webview_hide@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_navigate@src-tauri/src/lib.rs",
+      "detail": "commands webview_navigate@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_reload@src-tauri/src/lib.rs",
+      "detail": "commands webview_reload@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_set_bounds@src-tauri/src/lib.rs",
+      "detail": "commands webview_set_bounds@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_set_scroll@src-tauri/src/lib.rs",
+      "detail": "commands webview_set_scroll@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_set_zoom@src-tauri/src/lib.rs",
+      "detail": "commands webview_set_zoom@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_show@src-tauri/src/lib.rs",
+      "detail": "commands webview_show@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "webview_url@src-tauri/src/lib.rs",
+      "detail": "commands webview_url@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.maximize@src/App.tsx",
+      "detail": "commands window.maximize@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.maximize@src/lib/menu.ts",
+      "detail": "commands window.maximize@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.minimize@src/App.tsx",
+      "detail": "commands window.minimize@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.minimize@src/lib/menu.ts",
+      "detail": "commands window.minimize@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.left@src-tauri/src/lib.rs",
+      "detail": "commands window.snap.left@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.left@src/App.tsx",
+      "detail": "commands window.snap.left@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.left@src/lib/menu.ts",
+      "detail": "commands window.snap.left@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.max@src/App.tsx",
+      "detail": "commands window.snap.max@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.right@src-tauri/src/lib.rs",
+      "detail": "commands window.snap.right@src-tauri/src/lib.rs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.right@src/App.tsx",
+      "detail": "commands window.snap.right@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "window.snap.right@src/lib/menu.ts",
+      "detail": "commands window.snap.right@src/lib/menu.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "yaml@src/lib/format.ts",
+      "detail": "commands yaml@src/lib/format.ts is new"
     },
     {
       "kind": "added",
@@ -3983,6 +5447,12 @@
     {
       "kind": "added",
       "domain": "docs",
+      "id": "docs/HANDOFF-20261128.md",
+      "detail": "docs docs/HANDOFF-20261128.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
       "id": "docs/HANDOFF.md",
       "detail": "docs docs/HANDOFF.md is new"
     },
@@ -4055,8 +5525,26 @@
     {
       "kind": "added",
       "domain": "docs",
+      "id": "docs/changes/change.browser.workspace.1.md",
+      "detail": "docs docs/changes/change.browser.workspace.1.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/changes/change.canvas.template.1.md",
+      "detail": "docs docs/changes/change.canvas.template.1.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
       "id": "docs/issues.md",
       "detail": "docs docs/issues.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/20261128_canvas-template-review.md",
+      "detail": "docs docs/notes/20261128_canvas-template-review.md is new"
     },
     {
       "kind": "added",
@@ -4087,6 +5575,12 @@
       "domain": "docs",
       "id": "docs/questions.md",
       "detail": "docs docs/questions.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/release/RELEASE-0.4.0.md",
+      "detail": "docs docs/release/RELEASE-0.4.0.md is new"
     },
     {
       "kind": "added",
@@ -4361,6 +5855,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/canvasLayout.test.ts:canvas auto layout > keeps source order for independent nodes and terminates on cycles",
+      "detail": "tests src/lib/canvasLayout.test.ts:canvas auto layout > keeps source order for independent nodes and terminates on cycles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasLayout.test.ts:canvas auto layout > places nodes in dependency columns",
+      "detail": "tests src/lib/canvasLayout.test.ts:canvas auto layout > places nodes in dependency columns is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasLayout.test.ts:canvas auto layout > returns an empty graph unchanged",
+      "detail": "tests src/lib/canvasLayout.test.ts:canvas auto layout > returns an empty graph unchanged is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/design.test.ts:registry spine helpers > exposes the nine ludvig themes in launch order",
       "detail": "tests src/lib/design.test.ts:registry spine helpers > exposes the nine ludvig themes in launch order is new"
     },
@@ -4381,6 +5893,90 @@
       "domain": "tests",
       "id": "src/lib/designCustom.test.ts:ludvig design customization > applies saturation and whole-app opacity deterministically",
       "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > applies saturation and whole-app opacity deterministically is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths",
+      "detail": "tests src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/downloads.test.ts:download records > formats a stable timestamp",
+      "detail": "tests src/lib/downloads.test.ts:download records > formats a stable timestamp is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/downloads.test.ts:download records > records files opened through the desktop bridge",
+      "detail": "tests src/lib/downloads.test.ts:download records > records files opened through the desktop bridge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/downloads.test.ts:download records > records webview downloads with their url and success state",
+      "detail": "tests src/lib/downloads.test.ts:download records > records webview downloads with their url and success state is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/downloads.test.ts:download records > removes, clears and tolerates malformed storage",
+      "detail": "tests src/lib/downloads.test.ts:download records > removes, clears and tolerates malformed storage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/engine.test.ts:canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "detail": "tests src/lib/engine.test.ts:canvas engine > renders optional LLM prompt, system, soul, variables and model is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/engine.test.ts:canvas engine > skips disabled nodes and passes their input through",
+      "detail": "tests src/lib/engine.test.ts:canvas engine > skips disabled nodes and passes their input through is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/findInPage.test.ts:find in page > counts case-insensitive matches and keeps the original text",
+      "detail": "tests src/lib/findInPage.test.ts:find in page > counts case-insensitive matches and keeps the original text is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/findInPage.test.ts:find in page > replaces previous highlights and handles empty or missing roots",
+      "detail": "tests src/lib/findInPage.test.ts:find in page > replaces previous highlights and handles empty or missing roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/findInPage.test.ts:find in page > scrolls the first match into view while the count stays available",
+      "detail": "tests src/lib/findInPage.test.ts:find in page > scrolls the first match into view while the count stays available is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/format.test.ts:prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "detail": "tests src/lib/format.test.ts:prettier formatting > formats TypeScript, JSON and Markdown by default is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/format.test.ts:prettier formatting > leaves unsupported and empty documents untouched",
+      "detail": "tests src/lib/format.test.ts:prettier formatting > leaves unsupported and empty documents untouched is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/format.test.ts:prettier formatting > maps extensions to parsers",
+      "detail": "tests src/lib/format.test.ts:prettier formatting > maps extensions to parsers is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > appends new nodes to the persisted graph before a surface renders is new"
     },
     {
       "kind": "added",
@@ -4445,6 +6041,12 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/menu.test.ts:context menu helpers > exposes tab-group controls on tabs and on group headers",
+      "detail": "tests src/lib/menu.test.ts:context menu helpers > exposes tab-group controls on tabs and on group headers is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/panels.test.ts:workspace panel widths > clamps, rounds and falls back to the default",
       "detail": "tests src/lib/panels.test.ts:workspace panel widths > clamps, rounds and falls back to the default is new"
     },
@@ -4471,6 +6073,24 @@
       "domain": "tests",
       "id": "src/lib/panels.test.ts:workspace panel widths > steps with arrow keys in the direction the separator moves",
       "detail": "tests src/lib/panels.test.ts:workspace panel widths > steps with arrow keys in the direction the separator moves is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > parses declared actions and infers obvious types",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > parses declared actions and infers obvious types is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > reports invalid actions instead of silently doing nothing",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > reports invalid actions instead of silently doing nothing is new"
     },
     {
       "kind": "added",
@@ -4517,8 +6137,38 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/summary.test.ts:AI summary builder > extracts query-relevant sentences deterministically",
+      "detail": "tests src/lib/summary.test.ts:AI summary builder > extracts query-relevant sentences deterministically is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/summary.test.ts:AI summary builder > only summarizes queries longer than one word",
+      "detail": "tests src/lib/summary.test.ts:AI summary builder > only summarizes queries longer than one word is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/summary.test.ts:AI summary builder > returns null without results and falls back to a short snippet",
+      "detail": "tests src/lib/summary.test.ts:AI summary builder > returns null without results and falls back to a short snippet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/summary.test.ts:AI summary builder > splits sentences, drops stop words and builds a grounded prompt",
+      "detail": "tests src/lib/summary.test.ts:AI summary builder > splits sentences, drops stop words and builds a grounded prompt is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/tabs.test.ts:external and surface tabs > keeps surface tabs on registry labels and urls",
       "detail": "tests src/lib/tabs.test.ts:external and surface tabs > keeps surface tabs on registry labels and urls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tabs.test.ts:external and surface tabs > parses full in-app addresses, aliases and search state",
+      "detail": "tests src/lib/tabs.test.ts:external and surface tabs > parses full in-app addresses, aliases and search state is new"
     },
     {
       "kind": "added",
@@ -4531,6 +6181,96 @@
       "domain": "tests",
       "id": "src/lib/tabs.test.ts:external and surface tabs > survives malformed external ids",
       "detail": "tests src/lib/tabs.test.ts:external and surface tabs > survives malformed external ids is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/template.test.ts:canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "detail": "tests src/lib/template.test.ts:canvas prompt templates > falls back to the incoming value when the prompt is empty is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/template.test.ts:canvas prompt templates > parses variables and round-trips them",
+      "detail": "tests src/lib/template.test.ts:canvas prompt templates > parses variables and round-trips them is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/template.test.ts:canvas prompt templates > renders input, variables and node references",
+      "detail": "tests src/lib/template.test.ts:canvas prompt templates > renders input, variables and node references is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
+      "detail": "tests src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > adds a web tab with a stable id and derived label/url",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > adds a web tab with a stable id and derived label/url is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > closes a tab and picks a valid neighbour",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > closes a tab and picks a valid neighbour is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > creates the default registry-backed workspace",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > creates the default registry-backed workspace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > does not duplicate consecutive locations and keeps distinct tab stacks",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > does not duplicate consecutive locations and keeps distinct tab stacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > finds an existing surface tab",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > finds an existing surface tab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > groups tabs, collapses them and ungroups on removal",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > groups tabs, collapses them and ungroups on removal is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > keeps the forward branch when a page-load event echoes the current location",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > keeps the forward branch when a page-load event echoes the current location is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > pushes and truncates a single tab's stack without touching another tab",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > pushes and truncates a single tab's stack without touching another tab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > round-trips per-tab scroll positions",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > round-trips per-tab scroll positions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks",
+      "detail": "tests src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks is new"
     },
     {
       "kind": "added",
@@ -4589,6 +6329,36 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.downloads.webview: finished native downloads are recorded",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.downloads.webview: finished native downloads are recorded is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.find.in.page: the count stays and the first match is highlighted",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.find.in.page: the count stays and the first match is highlighted is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.nav.per-tab: back and forward follow the active tab's own stack",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.nav.per-tab: back and forward follow the active tab's own stack is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/shell.test.tsx:Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
       "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts is new"
     },
@@ -4597,6 +6367,12 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.plugin.execute: a registered manifest performs its declared action after a grant",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.plugin.execute: a registered manifest performs its declared action after a grant is new"
     },
     {
       "kind": "added",
@@ -4619,14 +6395,44 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/shell.test.tsx:Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
-      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays is new"
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.search.summary.pane: multi-word searches show a summary card and right-edge pane",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.search.summary.pane: multi-word searches show a summary card and right-edge pane is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group is new"
     },
     {
       "kind": "added",
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
       "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.workspace.restore: open tabs and the active page survive a relaunch",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.workspace.restore: open tabs and the active page survive a relaunch is new"
     },
     {
       "kind": "added",
@@ -4775,6 +6581,48 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/ui.test.tsx:Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id is new"
     },
@@ -4789,6 +6637,12 @@
       "domain": "tests",
       "id": "src/ui.test.tsx:Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "detail": "tests src/ui.test.tsx:Topos surfaces > test.extensions.views: filters, groups and switches table/card views is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting is new"
     },
     {
       "kind": "removed",

@@ -98,6 +98,22 @@ describe("context menu helpers", () => {
     expect(buildMenuItems(ctx()).some((i) => i.id === "tab.close")).toBe(false);
   });
 
+  it("exposes tab-group controls on tabs and on group headers", () => {
+    const groups = [{ id: "g1", name: "Research", color: "function" }];
+    const tabCtx = ctx({
+      targetId: "tab:tab.a", groups, selectedTabIds: ["tab.a", "tab.b"], tabGroupId: "g1",
+    });
+    const tabIds = buildMenuItems(tabCtx).map((item) => item.id);
+    expect(tabIds).toContain("tab.group.new");
+    expect(tabIds).toContain("tab.group.remove");
+    expect(tabIds).toContain("tab.group.add");
+    const addGroup = buildMenuItems(tabCtx).find((item) => item.id === "tab.group.add");
+    expect(addGroup?.children?.[0].id).toBe("tab.group.add.g1");
+
+    const groupIds = buildMenuItems(ctx({ targetId: "group:g1", groups })).map((item) => item.id);
+    expect(groupIds).toEqual(expect.arrayContaining(["group.rename", "group.collapse", "group.ungroup", "group.close"]));
+  });
+
   it("persists macros", () => {
     expect(loadMacros()).toEqual([]);
     const list = addMacro(loadMacros(), "Review", ["nav.reload", "find.in.page"]);

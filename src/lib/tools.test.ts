@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import {
-  createTools, loadSchedules, runTool, saveSchedules, searchProvider, searxInstance,
+  createTools, llmConfig, loadSchedules, runTool, saveSchedules, searchProvider, searxInstance,
   setSearchProvider, toolsForApi, webSearch,
 } from "./tools";
 import { saveNote } from "./storage";
@@ -37,6 +37,16 @@ describe("default tools", () => {
     expect(tools.every((t) => t.enabled)).toBe(true);
     expect(toolsForApi(tools).length).toBe(tools.length);
     expect(toolsForApi(tools)[0]).toEqual({ type: "function", function: expect.objectContaining({ name: "web_search", parameters: expect.any(Object) }) });
+  });
+
+  it("reads LLM settings from the Agent surface with legacy key fallbacks", () => {
+    expect(llmConfig()).toEqual({ base: "https://api.openai.com/v1", key: "", model: "gpt-4o-mini" });
+    localStorage.setItem("topos.agent", JSON.stringify({ base: "https://example.test/v1/", key: "k", model: "m" }));
+    expect(llmConfig()).toEqual({ base: "https://example.test/v1", key: "k", model: "m" });
+    localStorage.removeItem("topos.agent");
+    localStorage.setItem("topos.agent.key", "legacy");
+    localStorage.setItem("topos.agent.model", "legacy-model");
+    expect(llmConfig()).toMatchObject({ key: "legacy", model: "legacy-model" });
   });
 
   it("node map search finds canvas nodes and truncates values", async () => {

@@ -4,8 +4,12 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import App from "./App";
+import Code from "./modules/Code";
+import { SideDownloadsView } from "./PageViews";
 import { clearSearchCache } from "./lib/searchCache";
+import { loadDownloads } from "./lib/downloads";
 
 const winApi = vi.hoisted(() => ({
   minimize: vi.fn(async () => {}),
@@ -14,10 +18,21 @@ const winApi = vi.hoisted(() => ({
   startDragging: vi.fn(async () => {}),
   startResizeDragging: vi.fn(async (_dir: string) => {}),
   isMaximized: vi.fn(async () => false),
+  setSize: vi.fn(async (_size: unknown) => {}),
+  setPosition: vi.fn(async (_position: unknown) => {}),
   onResized: vi.fn(async (_cb: () => void) => () => {}),
 }));
 
-vi.mock("@tauri-apps/api/window", () => ({ getCurrentWindow: () => winApi }));
+const monitor = vi.hoisted(() => ({
+  position: { x: 0, y: 0 },
+  size: { width: 1600, height: 900 },
+  scaleFactor: 1,
+}));
+
+vi.mock("@tauri-apps/api/window", () => ({
+  getCurrentWindow: () => winApi,
+  currentMonitor: vi.fn(async () => monitor),
+}));
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn(async () => undefined) }));
 vi.mock("@tauri-apps/plugin-dialog", () => ({ open: vi.fn(), save: vi.fn() }));
 vi.mock("@tauri-apps/plugin-opener", () => ({ openUrl: vi.fn(async () => {}) }));
@@ -48,6 +63,10 @@ function click(el: Element) {
   act(() => { el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
 }
 
+function clickWith(el: Element, init: MouseEventInit) {
+  act(() => { el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ...init })); });
+}
+
 function dispatchCommand(id: string) {
   act(() => {
     window.dispatchEvent(new CustomEvent("topos:native-menu", { detail: { id } }));
@@ -59,10 +78,17 @@ function pressKey(init: KeyboardEventInit) {
 }
 
 function type(el: Element, value: string) {
+  const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   act(() => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, value);
+    Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(el, value);
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
+}
+
+function byText(text: string, selector = "button"): HTMLElement {
+  const el = Array.from(host.querySelectorAll<HTMLElement>(selector)).find((item) => item.textContent?.includes(text));
+  if (!el) throw new Error(`missing ${selector} containing: ${text}`);
+  return el;
 }
 
 async function flush() {
@@ -146,7 +172,13 @@ describe("Shell window management", () => {
     expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("East");
     act(() => { edge("bottom").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
     expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("South");
-    expect(winApi.startResizeDragging).toHaveBeenCalledTimes(3);
+    act(() => { edge("top").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("North");
+    act(() => { edge("nw").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("NorthWest");
+    act(() => { edge("se").dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })); });
+    expect(winApi.startResizeDragging).toHaveBeenLastCalledWith("SouthEast");
+    expect(winApi.startResizeDragging).toHaveBeenCalledTimes(6);
   });
 
   it("test.window.scale.adapts: the settings A+ control raises --ui-scale", async () => {
@@ -322,7 +354,7 @@ describe("Shell workspace layout", () => {
     expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.viewport");
     expect(host.querySelector(".nt-brand")).not.toBeNull();
     const omni = host.querySelector<HTMLInputElement>("#omnibox")!;
-    expect(omni.value).toBe("");
+    expect(omni.value).toBe("topos://newtab");
     expect(document.activeElement).toBe(omni);
   });
 
@@ -553,7 +585,7 @@ describe("Shell flattened chrome", () => {
     expect(log[0]).toMatchObject({ kind: "search", query: "paris hotels", provider: "google" });
   });
 
-  it("test.search.result.backgrouptab: a result opens a background tab and the search stays", async () => {
+  it("test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab", async () => {
     call.mockResolvedValue([{ title: "Paris", url: "https://example.com/paris", content: "City", engine: "google" }]);
     mount();
     await flush();
@@ -569,13 +601,25 @@ describe("Shell flattened chrome", () => {
     expect(link).not.toBeNull();
     click(link!);
     await flush();
-    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
-    expect(host.querySelector('.ws-tab[data-tab^="ext:"]')).not.toBeNull();
+    // The search tab itself becomes the result page.
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toMatch(/^ext:https%3A%2F%2Fexample\.com%2Fparis$/);
     const log = JSON.parse(localStorage.getItem("topos.history.log.v1")!);
     const opened = log.find((e: { kind: string }) => e.kind === "open");
     expect(opened).toMatchObject({
       query: "paris", url: "https://example.com/paris", host: "example.com", provider: "google",
     });
+
+    click(host.querySelector("#navBack")!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
+    const again = host.querySelector(".result a");
+    expect(again).not.toBeNull();
+    act(() => {
+      again!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true }));
+    });
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
+    expect(host.querySelector('.ws-tab[data-tab^="ext:"]')).not.toBeNull();
   });
 
   it("test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples", async () => {
@@ -607,5 +651,220 @@ describe("Shell hit testing", () => {
   it("test.window.edges.pointerevents: the edge container never captures clicks", () => {
     expect(rule(".win-edges")).toContain("pointer-events:none");
     expect(rule(".win-edge")).toContain("pointer-events:auto");
+  });
+});
+
+describe("Workspace continuity and window snapping", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    clearSearchCache();
+    call.mockReset();
+    call.mockResolvedValue([]);
+    Object.values(winApi).forEach((fn) => fn.mockReset());
+    winApi.isMaximized.mockResolvedValue(false);
+    winApi.onResized.mockResolvedValue(() => {});
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(() => {
+    try { unmount(); } catch { /* already unmounted */ }
+    host.remove();
+  });
+
+  function tabByLocation(location: string): HTMLElement {
+    const el = host.querySelector<HTMLElement>(`.ws-tab[data-tab="${location}"]`);
+    if (!el) throw new Error(`missing tab: ${location}`);
+    return el;
+  }
+
+  it("test.window.snap: commands snap the frameless window to the monitor halves", async () => {
+    mount();
+    await flush();
+    dispatchCommand("window.snap.left");
+    await flush();
+    expect(winApi.setSize).toHaveBeenCalledWith(expect.objectContaining({ width: 800, height: 900 }));
+    expect(winApi.setPosition).toHaveBeenCalledWith(expect.objectContaining({ x: 0, y: 0 }));
+    winApi.setSize.mockClear();
+    winApi.setPosition.mockClear();
+    dispatchCommand("window.snap.right");
+    await flush();
+    expect(winApi.setPosition).toHaveBeenCalledWith(expect.objectContaining({ x: 800, y: 0 }));
+  });
+
+  it("test.omnibox.full-url: the address bar shows the full app URL of the active page", async () => {
+    mount();
+    await flush();
+    expect(host.querySelector<HTMLInputElement>("#omnibox")!.value).toBe("topos://newtab");
+    click(byLabel("Notes"));
+    await flush();
+    expect(host.querySelector<HTMLInputElement>("#omnibox")!.value).toBe("topos://notes");
+  });
+
+  it("test.nav.per-tab: back and forward follow the active tab's own stack", async () => {
+    mount();
+    await flush();
+    click(byLabel("Notes"));
+    await flush();
+    click(byLabel("Canvas"));
+    await flush();
+    click(host.querySelector(".title-brand")!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.viewport");
+    expect(host.querySelector<HTMLButtonElement>("#navBack")!.disabled).toBe(false);
+    click(host.querySelector("#navBack")!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("workspace.canvas");
+    expect(host.querySelector<HTMLButtonElement>("#navFwd")!.disabled).toBe(false);
+    click(tabByLocation("workspace.notes"));
+    await flush();
+    expect(host.querySelector<HTMLButtonElement>("#navBack")!.disabled).toBe(true);
+  });
+
+  it("test.workspace.restore: open tabs and the active page survive a relaunch", async () => {
+    mount();
+    await flush();
+    click(byLabel("Notes"));
+    await flush();
+    click(byLabel("Canvas"));
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("workspace.canvas");
+    unmount();
+    host.remove();
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    mount();
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("workspace.canvas");
+    expect(tabByLocation("workspace.notes")).not.toBeNull();
+    expect(tabByLocation("browser.viewport")).not.toBeNull();
+  });
+
+  it("test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group", async () => {
+    mount();
+    await flush();
+    clickWith(tabByLocation("workspace.notes"), { ctrlKey: true });
+    clickWith(tabByLocation("workspace.canvas"), { ctrlKey: true });
+    const groupButton = host.querySelector<HTMLElement>(".tab-group-add");
+    expect(groupButton).not.toBeNull();
+    click(groupButton!);
+    const input = host.querySelector<HTMLInputElement>('.group-dialog input[aria-label="Group name"]');
+    expect(input).not.toBeNull();
+    type(input!, "Research");
+    const form = input!.closest("form")!;
+    act(() => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+    await flush();
+    expect(host.querySelector(".ws-group-name")?.textContent).toBe("Research");
+    const grouped = host.querySelectorAll('.ws-tab[data-group]');
+    expect(grouped.length).toBe(2);
+    const chip = host.querySelector<HTMLElement>(".ws-group")!;
+    act(() => { chip.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 30, clientY: 30 })); });
+    await flush();
+    expect(host.querySelector(".ctx-menu")?.textContent).toContain("Rename group");
+  });
+
+  it("test.tabs.context-menu: right-clicking a tab exposes close and group controls", async () => {
+    mount();
+    await flush();
+    const tab = tabByLocation("workspace.notes");
+    act(() => { tab.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 })); });
+    await flush();
+    const text = host.querySelector(".ctx-menu")?.textContent || "";
+    expect(text).toContain("Close tab");
+    expect(text).toContain("Add tab to a new group");
+  });
+
+  it("test.find.in.page: the count stays and the first match is highlighted", async () => {
+    const scrollSpy = vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(() => {});
+    mount();
+    await flush();
+    pressKey({ key: "f", ctrlKey: true });
+    await flush();
+    const input = host.querySelector<HTMLElement>(".findbar input");
+    expect(input).not.toBeNull();
+    type(input!, "topos");
+    await flush();
+    await settle();
+    expect(host.querySelector(".findbar")?.textContent).toContain("1 match");
+    expect(host.querySelector("mark.find-hit")?.textContent).toBe("topos");
+    expect(scrollSpy).toHaveBeenCalled();
+    pressKey({ key: "Escape" });
+    await flush();
+    expect(host.querySelector("mark.find-hit")).toBeNull();
+    scrollSpy.mockRestore();
+  });
+
+  it("test.search.summary.pane: multi-word searches show a summary card and right-edge pane", async () => {
+    call.mockResolvedValue([{
+      title: "Amazon river",
+      url: "https://example.com/amazon",
+      content: "The Amazon is the largest river by discharge volume in the world. It flows through South America into the Atlantic Ocean.",
+      engine: "google",
+    }]);
+    mount();
+    await flush();
+    const input = host.querySelector<HTMLInputElement>("#omnibox")!;
+    act(() => { input.focus(); });
+    type(input, "amazon river");
+    act(() => { input.closest("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+    await flush();
+    await flush();
+    expect(host.querySelector(".ai-summary")).not.toBeNull();
+    click(byText("Open pane", ".ai-summary-open"));
+    await flush();
+    expect(host.querySelector(".summary-pane.open")).not.toBeNull();
+    expect(host.querySelector(".summary-pane")?.textContent).toContain("largest river");
+    click(byLabel("Collapse AI summary"));
+    await flush();
+    expect(host.querySelector(".summary-pane.open")).toBeNull();
+  });
+
+  it("test.plugin.execute: a registered manifest performs its declared action after a grant", async () => {
+    mount();
+    await flush();
+    dispatchCommand("extensions.open");
+    await flush();
+    const manifest = JSON.stringify({
+      id: "demo.actions", name: "Demo actions", version: "1.0",
+      menus: [{ label: "Open notes", action: { type: "surface", value: "workspace.notes" } }],
+    });
+    type(host.querySelector('textarea[aria-label="Plugin manifest JSON"]')!, manifest);
+    click(byText("Validate & add"));
+    await flush();
+    expect(host.textContent).toContain("Demo actions");
+    click(byText("Grant"));
+    await flush();
+    click(byText("Run", ".ext-run"));
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("workspace.notes");
+  });
+
+  it("test.downloads.webview: finished native downloads are recorded", async () => {
+    mount();
+    await flush();
+    act(() => {
+      window.dispatchEvent(new CustomEvent("topos:download", {
+        detail: { phase: "finished", url: "https://example.com/file.pdf", path: "C:\\Downloads\\file.pdf", success: true },
+      }));
+    });
+    await flush();
+    const items = loadDownloads();
+    expect(items[0]).toMatchObject({ path: "C:\\Downloads\\file.pdf", url: "https://example.com/file.pdf", action: "download" });
+  });
+
+  it("test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel", async () => {
+    const pick = vi.mocked(openDialog);
+    pick.mockResolvedValue("C:\\work\\brief.md");
+    call.mockImplementation(async (cmd: string) => (cmd === "read_file" ? "# Brief" : undefined));
+    act(() => { root.render(<Code />); });
+    await flush();
+    click(byText("Open file"));
+    await flush();
+    expect(loadDownloads().map((item) => item.name)).toContain("brief.md");
+    act(() => { root.render(<SideDownloadsView />); });
+    await flush();
+    expect(host.textContent).toContain("brief.md");
   });
 });

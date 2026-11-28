@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
-  externalTabId, externalUrlFor, isExternalTab, surfaceIdForUrl, tabIcon, tabLabel, tabUrl,
+  appUrlFor, externalTabId, externalUrlFor, isExternalTab, parseAppUrl, surfaceIdForUrl,
+  tabIcon, tabLabel, tabUrl,
 } from "./tabs";
 
 describe("external and surface tabs", () => {
@@ -26,5 +27,17 @@ describe("external and surface tabs", () => {
   it("survives malformed external ids", () => {
     expect(externalUrlFor("ext:%E0%A4%A")).toBeNull();
     expect(tabLabel("ext:%E0%A4%A")).toBe("ext:%E0%A4%A");
+  });
+
+  it("parses full in-app addresses, aliases and search state", () => {
+    expect(parseAppUrl("topos://notes")).toEqual({ surface: "workspace.notes", query: undefined });
+    expect(parseAppUrl("tops://notes")).toEqual({ surface: "workspace.notes", query: undefined });
+    expect(parseAppUrl("topos://page/notes")).toEqual({ surface: "workspace.notes", query: undefined });
+    expect(parseAppUrl("topos://search?q=paris%20hotels")).toEqual({ surface: "browser.search", query: "paris hotels" });
+    expect(parseAppUrl("topos://browser.viewport")).toEqual({ surface: "browser.viewport", query: undefined });
+    expect(parseAppUrl("topos://does-not-exist")).toBeNull();
+    expect(parseAppUrl("https://example.com")).toBeNull();
+    expect(appUrlFor("browser.search", "paris hotels")).toBe("topos://search?q=paris%20hotels");
+    expect(appUrlFor("workspace.notes")).toBe("topos://notes");
   });
 });

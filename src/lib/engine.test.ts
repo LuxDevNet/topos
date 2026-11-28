@@ -55,6 +55,52 @@ describe("canvas engine", () => {
     expect(out).toBe("prompt:[q]");
   });
 
+  it("renders optional LLM prompt, system, soul, variables and model", async () => {
+    const graph: CanvasGraph = {
+      nodes: [
+        { id: "a", kind: "input", label: "Source", x: 0, y: 0, value: "otters" },
+        {
+          id: "b", kind: "llm", label: "Writer", x: 0, y: 0, value: "",
+          prompt: "Write about {{input}} for {{audience}} from {{node:Source}}",
+          system: "You are a careful editor.",
+          soul: "Warm and concise.",
+          variables: { audience: "children" },
+          model: "test-model",
+          temperature: 0.2,
+        },
+      ],
+      edges: [{ id: "e1", from: "a", to: "b" }],
+    };
+    const calls: Array<{ prompt: string; input: string; options?: unknown }> = [];
+    const out = await runGraph(graph, {
+      llm: async (prompt, input, options) => {
+        calls.push({ prompt, input, options });
+        return "rendered";
+      },
+    });
+    expect(out).toBe("rendered");
+    expect(calls[0].prompt).toBe("Write about otters for children from otters");
+    expect(calls[0].input).toBe("otters");
+    expect(calls[0].options).toMatchObject({
+      system: "You are a careful editor.\n\nWarm and concise.",
+      soul: "Warm and concise.",
+      model: "test-model",
+      temperature: 0.2,
+    });
+  });
+
+  it("skips disabled nodes and passes their input through", async () => {
+    const graph: CanvasGraph = {
+      nodes: [
+        { id: "a", kind: "input", label: "A", x: 0, y: 0, value: "value" },
+        { id: "b", kind: "code", label: "Off", x: 0, y: 0, value: "return 'wrong';", disabled: true },
+        { id: "c", kind: "output", label: "Out", x: 0, y: 0, value: "" },
+      ],
+      edges: [{ id: "e1", from: "a", to: "b" }, { id: "e2", from: "b", to: "c" }],
+    };
+    expect(await runGraph(graph)).toBe("value");
+  });
+
   it("joins multiple incoming edges in stable edge order", async () => {
     const graph: CanvasGraph = {
       nodes: [

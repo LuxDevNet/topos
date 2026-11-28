@@ -42,7 +42,7 @@
     {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 36 lines, 4 headings",
+      "message": "README.md: 37 lines, 4 headings",
       "evidence": [
         "README.md"
       ]
@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 42 lines, 0 headings",
+      "message": "docs/changelog.csv: 51 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -66,7 +66,7 @@
     {
       "id": "doc.ok.docs/issues.md",
       "status": "pass",
-      "message": "docs/issues.md: 33 lines, 2 headings",
+      "message": "docs/issues.md: 34 lines, 2 headings",
       "evidence": [
         "docs/issues.md"
       ]
@@ -90,7 +90,7 @@
     {
       "id": "doc.ok.docs/todo.md",
       "status": "pass",
-      "message": "docs/todo.md: 81 lines, 11 headings",
+      "message": "docs/todo.md: 109 lines, 12 headings",
       "evidence": [
         "docs/todo.md"
       ]
@@ -306,7 +306,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "236 deterministic tests discovered",
+      "message": "296 deterministic tests discovered",
       "evidence": []
     },
     {

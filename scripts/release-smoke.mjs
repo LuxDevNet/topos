@@ -19,7 +19,7 @@ const value = (name, fallback) => {
 };
 
 const url = value("--url", "http://localhost:1420/");
-const reportPath = resolve(value("--report", "docs/release/smoke-0.3.0.json"));
+const reportPath = resolve(value("--report", "docs/release/smoke-0.4.0.json"));
 const checkOnly = args.includes("--check");
 const edge = value(
   "--edge",
@@ -88,7 +88,8 @@ ws.onmessage = (event) => {
     if (message.error) entry.reject(new Error(JSON.stringify(message.error)));
     else entry.resolve(message.result);
   } else if (message.method === "Runtime.exceptionThrown") {
-    errors.push(message.params.exceptionDetails?.text || "exception");
+    const detail = message.params.exceptionDetails || {};
+    errors.push([detail.text, detail.exception?.description, detail.url, detail.lineNumber].filter(Boolean).join(" "));
   } else if (message.method === "Runtime.consoleAPICalled" && message.params.type === "error") {
     errors.push(message.params.args?.map((arg) => arg.value || arg.description || "").join(" "));
   }
@@ -167,7 +168,7 @@ for (const [label, expected] of Object.entries(expectedSurfaces)) {
 await clickRibbon("Canvas");
 let addedCount = 0;
 for (let index = 0; index < 3; index += 1) {
-  const added = await evaluate(`(() => { const add = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '+ note'); if (!add) return false; add.click(); return true; })()`);
+  const added = await evaluate(`(() => { const add = document.querySelector('.palette-node.kind-note'); if (!add) return false; add.click(); return true; })()`);
   if (added) addedCount += 1;
   await sleep(150);
 }
@@ -197,7 +198,21 @@ result.canvas = {
     hasEdges: nodeText.includes('"edges"'),
     kind: typeof nodeData.kind === "string" ? nodeData.kind : "",
   },
+  template: await evaluate(`({
+    toolbar: !!document.querySelector('.canvas-toolbar'),
+    controls: !!document.querySelector('.canvas-controls'),
+    minimap: !!document.querySelector('.minimap'),
+    title: !!document.querySelector('.node-title'),
+    desc: !!document.querySelector('.node-desc'),
+    accent: !!document.querySelector('.node-accent'),
+    edges: document.querySelectorAll('.edge-path').length,
+    styleSaved: !!localStorage.getItem('topos.canvas.style.v1'),
+  })`),
 };
+const canvasShot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+const canvasShotPath = resolve("docs/release/smoke-0.4.0-canvas.png");
+writeFileSync(canvasShotPath, Buffer.from(canvasShot.data, "base64"));
+result.screenshots = { canvas: canvasShotPath };
 
 await evaluate(`(() => { const b = [...document.querySelectorAll('.bb-peek button')].find((x) => x.getAttribute('aria-label') === 'History'); b?.click(); })()`);
 await sleep(300);
@@ -242,6 +257,13 @@ if (result.canvas.addedCount !== 3) failures.push(`canvas added ${result.canvas.
 if (!result.canvas.uniqueIds) failures.push("canvas ids are not unique");
 if (!result.canvas.graph.hasNodes || !result.canvas.graph.hasEdges) failures.push("graph JSON missing");
 if (!result.canvas.node.hasKind || result.canvas.node.hasEdges) failures.push("node JSON missing");
+if (!result.canvas.template.toolbar || !result.canvas.template.controls || !result.canvas.template.minimap) {
+  failures.push(`canvas template chrome missing: ${JSON.stringify(result.canvas.template)}`);
+}
+if (!result.canvas.template.title || !result.canvas.template.desc || !result.canvas.template.accent) {
+  failures.push("canvas template node chrome missing");
+}
+if (result.canvas.template.edges < 1) failures.push("canvas template edges missing");
 if (result.bottomHistory.active !== "browser.history" || !result.bottomHistory.visible) failures.push("history did not open");
 if (!result.homeInput) failures.push("home input missing");
 if (result.search.active !== "browser.search" || !result.search.results.includes("Smoke result")) failures.push("search did not render");

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { DEFAULT_GRAPH, loadGraph, saveGraph } from "./graph";
+import { DEFAULT_GRAPH, appendNode, appendTextNode, loadGraph, saveGraph } from "./graph";
 import type { CanvasGraph } from "./types";
 
 describe("canvas graph storage", () => {
@@ -22,5 +22,15 @@ describe("canvas graph storage", () => {
     const graph: CanvasGraph = { nodes: [{ id: "a", kind: "note", label: "N", x: 1, y: 2, value: "n1" }], edges: [] };
     saveGraph(graph);
     expect(loadGraph()).toEqual(graph);
+  });
+
+  it("appends new nodes to the persisted graph before a surface renders", () => {
+    const node = appendNode("search", { value: "paris" });
+    const persisted = loadGraph();
+    expect(persisted.nodes.some((item) => item.id === node.id)).toBe(true);
+    const text = appendTextNode("selected words", "note");
+    expect(loadGraph().nodes.find((item) => item.id === text.id)?.value).toBe("selected words");
+    const llm = appendTextNode("write a poem", "llm");
+    expect(loadGraph().nodes.find((item) => item.id === llm.id)).toMatchObject({ value: "", prompt: "write a poem" });
   });
 });

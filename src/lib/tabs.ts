@@ -42,3 +42,37 @@ export function surfaceIdForUrl(url: string): string | null {
   const hit = Object.keys(REG.surfaces).find((id) => urlFor(id) === url);
   return hit || null;
 }
+
+export interface AppUrl {
+  surface: string;
+  query?: string;
+}
+
+/**
+ * Parse an in-app address. `tops://` is accepted as an alias for `topos://`,
+ * and `topos://page/notes` resolves to the `workspace.notes` surface so the
+ * address bar can always show a full canonical URL.
+ */
+export function parseAppUrl(input: string): AppUrl | null {
+  const match = /^(?:topos|tops):\/\/(.*)$/i.exec(input.trim());
+  if (!match) return null;
+  const [rawPath, rawQuery = ""] = match[1].split("?", 2);
+  let slug = rawPath.replace(/^\/+|\/+$/g, "").toLowerCase();
+  if (!slug) return null;
+  if (slug.startsWith("page/")) slug = slug.slice("page/".length);
+  const bySlug = Object.keys(REG.surfaces).find((id) => urlFor(id).slice("topos://".length) === slug);
+  const byId = REG.surfaces[slug] ? slug : null;
+  const byLabel = Object.keys(REG.surfaces).find((id) => REG.surfaces[id].label.toLowerCase() === slug);
+  const surface = bySlug || byId || byLabel;
+  if (!surface) return null;
+  const params = new URLSearchParams(rawQuery);
+  const query = params.get("q")?.trim();
+  return { surface, query: query || undefined };
+}
+
+/** Canonical address-bar URL for a surface, including search state. */
+export function appUrlFor(surface: string, query?: string): string {
+  const base = urlFor(surface);
+  if (surface === "browser.search" && query?.trim()) return `${base}?q=${encodeURIComponent(query.trim())}`;
+  return base;
+}

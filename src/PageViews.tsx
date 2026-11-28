@@ -1,12 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { REG, THEME_LABELS, THEME_ORDER, urlFor } from "./lib/design";
+import { REG, urlFor } from "./lib/design";
 import type { Grant, GrantMode } from "./lib/ethos";
-import type { PluginManifest, Macro } from "./lib/menu";
+import type { PluginManifest, Macro, MenuItem } from "./lib/menu";
 import type { Bookmark } from "./lib/bookmarks";
 import type { DesignSettings } from "./lib/designCustom";
 import { SEARCH_LAYOUTS, type SearchLayout } from "./lib/searchLayout";
 import type { SearchProvider } from "./lib/tools";
+import { clearDownloads, formatDownloadTime, loadDownloads, removeDownload, type DownloadRecord } from "./lib/downloads";
 import BrainView from "./modules/Brain";
 
 const PROVIDER_LABELS: Record<SearchProvider, string> = {
@@ -68,13 +69,13 @@ export function MemoryView() {
   return <BrainView />;
 }
 
-export function SettingsView({ ethosMode, setEthosMode, design, onDesign, provider, onProvider,
+export function SettingsView({ ethosMode, setEthosMode, design, provider, onProvider,
   layout, onLayout, onOpenDesign, onOpenAgent, onOpenHistory, onClearHistory, onResetBookmarks,
   a11y, onToggleContrast, onToggleMotion, onScale, historyCount, bookmarkCount, noteCount, version }: {
   ethosMode: string;
   setEthosMode: (m: string) => void;
   design: DesignSettings;
-  onDesign: (settings: DesignSettings) => void;
+  onDesign?: (settings: DesignSettings) => void;
   provider: SearchProvider;
   onProvider: (provider: SearchProvider) => void;
   layout: SearchLayout;
@@ -94,9 +95,9 @@ export function SettingsView({ ethosMode, setEthosMode, design, onDesign, provid
   version: string;
 }) {
   const p = REG.policy;
-  const [tab, setTab] = useState<"general" | "search" | "appearance" | "privacy" | "advanced">("general");
+  const [tab, setTab] = useState<"general" | "search" | "privacy" | "advanced">("general");
   const tabs = [
-    ["general", "General"], ["search", "Search"], ["appearance", "Appearance"],
+    ["general", "General"], ["search", "Search"],
     ["privacy", "Privacy & data"], ["advanced", "Advanced"],
   ] as const;
 
@@ -185,28 +186,6 @@ export function SettingsView({ ethosMode, setEthosMode, design, onDesign, provid
         </div>
       )}
 
-      {tab === "appearance" && (
-        <div className="settings-sections">
-          <section className="settings-section">
-            <div className="settings-section-head"><h2>Theme</h2><span>Nine presets</span></div>
-            <div className="settings-controls settings-theme-list">
-              {THEME_ORDER.map((name) => (
-                <button key={name} aria-pressed={design.theme === name} onClick={() => onDesign({ ...design, theme: name })}>
-                  {THEME_LABELS[name]}
-                </button>
-              ))}
-            </div>
-          </section>
-          <section className="settings-section">
-            <div className="settings-section-head"><h2>App opacity</h2><span>{Math.round(design.opacity * 100)}%</span></div>
-            <input className="settings-range" type="range" min="0.35" max="1" step="0.05" value={design.opacity}
-              aria-label="App opacity" onChange={(e) => onDesign({ ...design, opacity: Number(e.target.value) })} />
-            <p className="settings-note">Applies to the whole window. Detailed tokens and fonts live in Design.</p>
-            <button className="settings-inline-link" onClick={onOpenDesign}>Open Design tokens →</button>
-          </section>
-        </div>
-      )}
-
       {tab === "privacy" && (
         <div className="settings-sections">
           <section className="settings-section">
@@ -274,7 +253,7 @@ interface ExtEntity {
   remove?: () => void;
 }
 
-export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantCapability, manifests, onAddManifest, onRemoveManifest, macros, onRemoveMacro }: {
+export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantCapability, manifests, onAddManifest, onRemoveManifest, macros, onRemoveMacro, onRunPlugin }: {
   regTab: string;
   setRegTab: (t: string) => void;
   grants: Grant[];
@@ -285,6 +264,7 @@ export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantC
   onRemoveManifest: (id: string) => void;
   macros: Macro[];
   onRemoveMacro: (id: string) => void;
+  onRunPlugin?: (item: MenuItem) => void;
 }) {
   const [raw, setRaw] = useState("");
   const [msg, setMsg] = useState("");
@@ -477,11 +457,13 @@ export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantC
             <div className="ext-perm-block" key={m.id}>
               <div className="ext-row"><b>{m.name}</b><code>{m.id}</code><span className="mut">v{m.version}</span></div>
               <table className="ext-table">
-                <thead><tr><th>Item</th><th>Required capability</th><th>Authority</th></tr></thead>
+                <thead><tr><th>Item</th><th>Declared action</th><th>Required capability</th><th>Authority</th><th /></tr></thead>
                 <tbody>{m.items.map((it) => {
                   const grant = grants.find((g) => g.capability === it.capability);
                   return <tr key={it.id}>
-                    <td>{it.label}</td><td className="fn">{it.capability}</td>
+                    <td>{it.label}</td>
+                    <td className="mut">{it.action ? `${it.action.type}: ${it.action.value}` : "none"}</td>
+                    <td className="fn">{it.capability}</td>
                     <td>{grant ? (
                       <select aria-label={"Authority for " + it.label} value={grant.mode}
                         onChange={(e) => onSetGrant(grant.subject, it.capability || "", e.target.value as GrantMode)}>
@@ -490,6 +472,7 @@ export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantC
                     ) : (
                       <button onClick={() => onGrantCapability(m.name, it.capability || "")}>Grant</button>
                     )}</td>
+                    <td><button className="ext-run" onClick={() => onRunPlugin?.(it)} disabled={!onRunPlugin || !grant || grant.mode === "denied"}>Run</button></td>
                   </tr>;
                 })}</tbody>
               </table>
@@ -551,11 +534,34 @@ export function SideBookmarksView({ bookmarks, onOpen, onRemove }: {
   );
 }
 
-export function SideDownloadsView() {
+export function SideDownloadsView({ onOpen }: { onOpen?: (path: string, url?: string) => void } = {}) {
+  const [items, setItems] = useState<DownloadRecord[]>(() => loadDownloads());
+  useEffect(() => {
+    const refresh = () => setItems(loadDownloads());
+    window.addEventListener("topos:downloads-changed", refresh);
+    return () => window.removeEventListener("topos:downloads-changed", refresh);
+  }, []);
   return (
-    <div className="browselist">
-      <h3>Downloads</h3>
-      <div className="sp-empty">No downloads yet. Files opened through the desktop bridge will appear here.</div>
+    <div className="browselist downloads-list">
+      <div className="downloads-head">
+        <h3>Downloads</h3>
+        {items.length > 0 && <button className="downloads-clear" onClick={() => setItems(clearDownloads())}>Clear</button>}
+      </div>
+      {items.length === 0 && <div className="sp-empty">No downloads yet. Files opened through the desktop bridge will appear here.</div>}
+      {items.map((item) => (
+        <div className="sp-item download-item" key={item.id}>
+          <button className="sp-open" onClick={() => onOpen?.(item.path, item.url)} title={item.path}>
+            <Icon name={item.kind === "web" ? "globe" : "filetext"} />
+            <span className="download-meta">
+              <span>{item.name}</span>
+              <em>{item.action} · {formatDownloadTime(item.time)}</em>
+            </span>
+          </button>
+          <button className="sp-remove" aria-label={"Remove " + item.name} onClick={() => setItems(removeDownload(item.id))}>
+            <Icon name="close" />
+          </button>
+        </div>
+      ))}
     </div>
   );
 }

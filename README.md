@@ -5,6 +5,7 @@ Standalone plugin-ready agentic browser workbench. Rust (Tauri 2) host + React/T
 ## Start here
 
 - [docs/README.md](docs/README.md) - product, workspace, data and testing docs
+- [docs/release/RELEASE-0.4.0.md](docs/release/RELEASE-0.4.0.md) - 0.4.0 release record
 - [docs/HANDOFF.md](docs/HANDOFF.md) - 0.3.0 release handoff
 - [AGENTS.md](AGENTS.md) - agent entry rules
 - [runbook/README.md](runbook/README.md) - operating manual and contracts

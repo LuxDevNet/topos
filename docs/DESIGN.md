@@ -60,7 +60,7 @@ This is a browser with a workspace inside it, not a tool-selection dashboard.
 - **Grouping and filter** — the History page groups by date, site, project and locally derived topic, filters across every stored field, and offers **Run again** for saved searches and **Open** for saved results.
 - **Projects** — a project is a named set of notes, one canvas and the searches recorded while it is active. Saving a note while a project is active links it; opening the canvas links it; searches carry the project id.
 - **Topics** — query words are clustered locally inside a two-hour window. No model or network call labels history. A cluster can be renamed; names persist in `topos.history.topicNames.v1`.
-- **Real chrome** — Downloads is an honest empty state until a real download exists; Memory counts notes, canvas nodes, history, projects and bookmarks; the bottom bar reports real node/history/note counts instead of fixed samples.
+- **Real chrome** - Downloads records desktop-bridge opens/saves and finished native webview downloads; Memory counts notes, canvas nodes, history, projects and bookmarks; the bottom bar reports real node/history/note counts instead of fixed samples.
 
 ## 2.2 Infinite canvas
 
@@ -72,7 +72,7 @@ The Canvas surface is a world, not a fixed box. `.canvas` is the viewport; `.can
 - **Code IDE** — `.ide` is a full-height grid: activity rail, explorer with open editors and recent files, tabs, breadcrumbs, line-number gutter, code textarea, minimap and a status bar with Ln/Col, language and dirty state. The Code page uses `page-ide` (no page padding).
 - **Research agent** — one thread per question: question block, answer, source cards, research trail and related questions. Settings are a flat drawer; the composer is the only bottom bar. `Remember` writes an answer into Brain memory.
 - **Brain** — memory facts and context toggles live in `src/lib/brain.ts` (`topos.brain.memory.v1`, `topos.brain.context.v1`, `topos.brain.profile.v1`, `topos.graph.settings.v1`). The Agent rail shows the compact graph and memory; the Brain page is the full manager with an editable profile, top topics, memory cards/timeline, contacts/objects summaries and source toggles. The graph is a deterministic 3D projection of notes, canvas nodes, history sites, bookmarks and memories with keyword bridges; it supports orbit, pan, wheel zoom, full screen, fit and adjustable node size, link length, link tension, labels and link-type visibility. No model labels it.
-- **Settings and Extensions** — Settings is a full page with General, Search, Appearance, Privacy and Advanced tabs. Extensions presents registry modules, nodes, tools, commands and plugin menus in table or card view with filters and group-by group/type/permission.
+- **Settings and Extensions** - Settings is a full page with General, Search, Privacy and Advanced tabs; Design is one standalone page with no duplicate Appearance sub-page. Extensions presents registry modules, nodes, tools, commands and plugin menus in table or card view with filters and group-by group/type/permission.
 - **Canvas inspector** — the right inspector collapses from page tools; JSON view shows the selected node or the whole graph.
 
 ## 3. Registry-driven architecture
@@ -190,7 +190,7 @@ Functional checklist (implementation target, after approval):
 
 ## 9. Out of scope / decisions
 
-- Rust-native Chromium (CDP/CEF) is the forward target; current MVP uses Tauri 2 + WebView2 with an iframe browser. No C++ bridge tree.
+- Rust-native Chromium (CDP/CEF) is the forward target; the current MVP uses Tauri 2 + WebView2 with one native child webview per web tab (no iframe). No C++ bridge tree.
 - Memory is Topos-owned; Mneme is a registry label only.
 - Model council aligned with Hermes + Perplexity; catalog source `codice_provider_model_catalog`. Not in MVP.
 - Release = local `releases/` artifacts + committed installer; no GitHub remote/push/Release.

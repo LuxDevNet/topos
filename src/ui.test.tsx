@@ -137,6 +137,7 @@ describe("Topos surfaces", () => {
       expect(query(".results " + selector).getAttribute("data-layout")).toBe(id);
     }
     expect(query(".search-cards .result a").textContent).toContain("Paris");
+    expect(host.querySelector(".ai-summary")).toBeNull();
   });
 
   it("shows a search empty state without its own chrome", () => {
@@ -165,6 +166,7 @@ describe("Topos surfaces", () => {
   it("test.code.ide: opens, edits and saves code files through the native bridge", async () => {
     pick.mockResolvedValue("/tmp/a.ts");
     save.mockResolvedValue("/tmp/b.ts");
+    localStorage.setItem("topos.ide.formatOnSave", "false");
     call.mockImplementation(async (cmd: string) => (cmd === "read_file" ? "const x = 1;" : undefined));
     render(<Code />);
     click(byText("Open file"));
@@ -243,6 +245,113 @@ describe("Topos surfaces", () => {
     const nodeJson = query(".canvas-json").textContent || "";
     expect(nodeJson).toContain('"kind": "note"');
     expect(nodeJson).not.toContain('"edges"');
+  });
+
+  it("test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land", async () => {
+    render(<Canvas />);
+    click(byText("+ llm"));
+    expect(host.textContent).toContain("System prompt");
+    expect(host.textContent).toContain("Soul");
+    expect(host.textContent).toContain("Variables (key=value per line)");
+    act(() => {
+      window.dispatchEvent(new CustomEvent("topos:canvas-node", {
+        detail: { id: "external-1", kind: "note", label: "From menu", x: 10, y: 10, value: "selection text" },
+      }));
+    });
+    expect(query('[data-node-id="external-1"]')).not.toBeNull();
+    expect(host.textContent).toContain("From menu");
+  });
+
+  it("test.canvas.llm.run: an LLM node calls the configured model and shows its output", async () => {
+    localStorage.setItem("topos.agent.key", "test-key");
+    call.mockResolvedValue(JSON.stringify({ choices: [{ message: { content: "llm answer" } }] }));
+    render(<Canvas />);
+    click(byText("+ llm"));
+    type(query('textarea[placeholder="Write about {{input}} for {{audience}}"]'), "Say hi");
+    click(byText("Run"));
+    await act(async () => {
+      for (let i = 0; i < 10; i++) await Promise.resolve();
+    });
+    expect(call).toHaveBeenCalledWith("llm_chat", expect.objectContaining({
+      body: expect.objectContaining({ messages: expect.arrayContaining([expect.objectContaining({ role: "user", content: "Say hi" })]) }),
+    }));
+    expect(host.textContent).toContain("llm answer");
+  });
+
+  it("test.ide.new-page: the IDE creates a page and exposes Prettier formatting", async () => {
+    render(<Code />);
+    click(byText("New page"));
+    expect(all(".ide-tab")).toHaveLength(1);
+    expect(query<HTMLTextAreaElement>("textarea").value).toBe("");
+    expect(byText("Format").getAttribute("disabled")).toBeNull();
+    expect(host.textContent).toContain("Prettier on save");
+  });
+
+  it("test.canvas.template.rename: double-click and pencil rename a node inline", () => {
+    render(<Canvas />);
+    const title = query(".node-title");
+    act(() => { title.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true })); });
+    const input = query<HTMLInputElement>(".node-input");
+    type(input, "Renamed node");
+    key(input, "Enter");
+    expect(all(".node-title")[0].textContent).toBe("Renamed node");
+  });
+
+  it("test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar", () => {
+    render(<Canvas />);
+    const before = all(".node").length;
+    click(byText("Add node", ".rf-toolbar-btn"));
+    click(byText("LLM", ".canvas-add-kinds button"));
+    expect(all(".node")).toHaveLength(before + 1);
+    click(all(".node")[0]);
+    click(byText("Delete selected", ".rf-toolbar-btn"));
+    expect(all(".node")).toHaveLength(before);
+    click(byText("Reset to default", ".rf-toolbar-btn"));
+    expect(all(".node")).toHaveLength(4);
+  });
+
+  it("test.canvas.template.marquee: shift-drag selects every intersecting node", () => {
+    render(<Canvas />);
+    const canvas = query(".canvas");
+    Object.defineProperty(canvas, "getBoundingClientRect", {
+      value: () => ({ left: 0, top: 0, width: 800, height: 600, right: 800, bottom: 600, x: 0, y: 0, toJSON: () => ({}) }),
+    });
+    act(() => {
+      canvas.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, button: 0, shiftKey: true, clientX: 30, clientY: 30 }));
+      canvas.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 720, clientY: 420 }));
+      canvas.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, clientX: 720, clientY: 420 }));
+    });
+    expect(all(".node.selected").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("test.canvas.template.edges: an edge can be selected, labelled and dashed", () => {
+    render(<Canvas />);
+    click(query(".edge-path"));
+    expect(host.textContent).toContain("Edge");
+    type(query('input[aria-label="Edge label"]'), "uses");
+    const dashed = all(".inspector .canvas-toggle input");
+    const dashedInput = dashed[dashed.length - 1]!;
+    act(() => { dashedInput.click(); });
+    expect(query(".edge-label").textContent).toBe("uses");
+    expect(query(".edge-path").getAttribute("class")).toContain("dashed");
+  });
+
+  it("test.canvas.template.controls: style controls change opacity, accent and collapse", async () => {
+    render(<Canvas />);
+    click(query('[aria-label="Accent Mauve"]'));
+    const opacity = query<HTMLInputElement>('input[aria-label="Node opacity"]');
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(opacity, "60");
+      opacity.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {});
+    const saved = JSON.parse(localStorage.getItem("topos.canvas.style.v1")!);
+    expect(saved.accent).toBe("var(--highlights)");
+    expect(saved.opacity).toBeCloseTo(0.6);
+    click(query('[aria-label="Hide controls"]'));
+    expect(query(".canvas-controls-tab")).not.toBeNull();
+    click(query(".canvas-controls-tab"));
+    expect(all(".canvas-controls").length).toBe(1);
   });
 
   it("test.canvas.unique-ids: rapid creation never reuses a node id", () => {
@@ -358,6 +467,7 @@ describe("Topos surfaces", () => {
       historyCount={0} bookmarkCount={0} noteCount={0} version="0.3.0" />);
     click(byText("approval"));
     expect(setEthosMode).toHaveBeenCalledWith("approval");
+    expect(all(".settings-tabs button").map((button) => button.textContent)).not.toContain("Appearance");
     click(byText("Search", ".settings-tabs button"));
     click(byText("Bing", ".settings-controls button"));
     expect(onProvider).toHaveBeenCalledWith("bing");

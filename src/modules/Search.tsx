@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import type { SearchResult } from "../lib/types";
-import { searxInstance, searchProvider, webSearch, type SearchProvider } from "../lib/tools";
+import { searxInstance, searchProvider, webSearch, llmConfig, type SearchProvider } from "../lib/tools";
 import { invalidateSearchCache, readSearchCache, searchCacheKey, writeSearchCache } from "../lib/searchCache";
 import type { SearchLayout } from "../lib/searchLayout";
+import { buildSummary, isMultiWordQuery, summaryPrompt, type AiSummary } from "../lib/summary";
+import Icon from "../Icon";
 
 const PROVIDER_LABELS: Record<SearchProvider, string> = {
   google: "Google",
@@ -12,6 +15,11 @@ const PROVIDER_LABELS: Record<SearchProvider, string> = {
   auto: "Auto",
 };
 
+export interface OpenResultOptions {
+  newTab?: boolean;
+  background?: boolean;
+}
+
 export default function Search({ initialQuery, provider = searchProvider(), layout = "cards", runId, recentSearches = [], onRunSearch, onOpenResult }: {
   initialQuery?: string;
   provider?: SearchProvider;
@@ -19,7 +27,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
   runId?: number;
   recentSearches?: string[];
   onRunSearch?: (query: string) => void;
-  onOpenResult: (result: SearchResult) => void;
+  onOpenResult: (result: SearchResult, options?: OpenResultOptions) => void;
 } = { onOpenResult: () => {} }) {
   const query = (initialQuery || "").trim();
   const instance = searxInstance();
@@ -38,6 +46,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
   const [err, setErr] = useState("");
   const [selected, setSelected] = useState(0);
   const [attempt, setAttempt] = useState(0);
+  const [llmSummary, setLlmSummary] = useState<AiSummary | null>(null);
 
   // Results live in a module cache, so returning from a background tab keeps
   // the search page intact without a refetch.
@@ -59,7 +68,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     let alive = true;
     setLoading(true);
     setErr("");
-    webSearch(query, 20).then((r) => {
+    webSearch(query, 50).then((r) => {
       if (!alive) return;
       if (r.length) writeSearchCache(cacheKey, r);
       setResults(r);
@@ -81,11 +90,68 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     setAttempt((a) => a + 1);
   }
 
+  const wantsSummary = isMultiWordQuery(query);
+  const summary = useMemo(() => {
+    if (!wantsSummary) return null;
+    if (llmSummary && llmSummary.query === query) return llmSummary;
+    return buildSummary(query, results);
+  }, [query, results, wantsSummary, llmSummary]);
+
+  // When the user configured a model, ask it for grounded prose. The
+  // extractive summary is used immediately and replaced if the model answers.
+  useEffect(() => {
+    if (!wantsSummary || !results.length) return;
+    const config = llmConfig();
+    if (!config.key) return;
+    let alive = true;
+    setLlmSummary(null);
+    void invoke<string>("llm_chat", {
+      base: config.base,
+      key: config.key,
+      body: {
+        model: config.model,
+        messages: [
+          { role: "system", content: "You summarize search results. Be concise, neutral and grounded in the supplied sources." },
+          { role: "user", content: summaryPrompt(query, results) },
+        ],
+      },
+    }).then((raw) => {
+      if (!alive || !raw) return;
+      try {
+        const content = JSON.parse(raw)?.choices?.[0]?.message?.content;
+        if (typeof content === "string" && content.trim()) {
+          const fallback = buildSummary(query, results);
+          setLlmSummary({
+            query,
+            text: content.trim(),
+            bullets: fallback?.bullets || [],
+            sources: fallback?.sources || [],
+            kind: "llm",
+          });
+        }
+      } catch { /* keep the extractive summary */ }
+    }).catch(() => { /* keep the extractive summary */ });
+    return () => { alive = false; };
+  }, [query, results, wantsSummary]);
+
+  useEffect(() => {
+    if (!query) return;
+    window.dispatchEvent(new CustomEvent("topos:search-summary", { detail: { query, summary } }));
+  }, [query, summary]);
+
+  function openResult(event: ReactMouseEvent<HTMLElement>, result: SearchResult) {
+    event.preventDefault();
+    const newTab = event.ctrlKey || event.metaKey || (event.shiftKey && !event.altKey);
+    if (!newTab) { onOpenResult(result); return; }
+    const background = (event.ctrlKey || event.metaKey) && !event.shiftKey;
+    onOpenResult(result, { newTab: true, background });
+  }
+
   function renderTitle(r: SearchResult, i: number, withRank = true) {
     return (
       <div className="result-head">
         {withRank && <span className="rank">{i + 1}</span>}
-        <a href={r.url} onClick={(e) => { e.preventDefault(); onOpenResult(r); }}>{r.title || r.url}</a>
+        <a href={r.url} onClick={(e) => openResult(e, r)}>{r.title || r.url}</a>
         <span className="engine">{r.engine}</span>
       </div>
     );
@@ -113,7 +179,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
             <div className="result result-compact" key={i}>
               <span className="result-rank">{i + 1}</span>
               <div className="result-body">
-                <a href={r.url} onClick={(e) => { e.preventDefault(); onOpenResult(r); }}>{r.title || r.url}</a>
+                <a href={r.url} onClick={(e) => openResult(e, r)}>{r.title || r.url}</a>
                 <div className="url">{r.url}</div>
               </div>
               <span className="snippet">{r.content}</span>
@@ -162,7 +228,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
             <span className="cap">Preview</span>
             <h3>{active.title || active.url}</h3>
             <p>{active.content || "No snippet returned for this result."}</p>
-            <a href={active.url} onClick={(e) => { e.preventDefault(); onOpenResult(active); }}>{active.url}</a>
+            <a href={active.url} onClick={(e) => openResult(e, active)}>{active.url}</a>
           </div>
         </div>
       );
@@ -209,16 +275,41 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
             <span>{loading ? "Searching..." : results.length + " results"}</span>
           </>
         ) : (
-          <span>Type in the address bar to search. Results stay here while you open links in new tabs.</span>
+          <span>Type in the address bar to search. Results open in the current tab; Ctrl-click opens a new one.</span>
         )}
-        <span className="search-note">Results open in a background tab</span>
+        <span className="search-note">Click opens here · Ctrl-click opens a new tab</span>
       </div>
       {err && <div className="err search-error">{err} <button className="btn" onClick={retry}>Retry</button></div>}
+      {wantsSummary && (
+        <section className="ai-summary" aria-label="AI summary">
+          <div className="ai-summary-head">
+            <span className="cap"><Icon name="sparkles" /> AI summary</span>
+            {summary && (
+              <button className="ai-summary-open" onClick={() => window.dispatchEvent(new CustomEvent("topos:summary-open"))}>
+                Open pane
+              </button>
+            )}
+          </div>
+          {summary
+            ? <p className="ai-summary-text">{summary.text}</p>
+            : <p className="ai-summary-text mut">{loading ? "Summarizing the results…" : "No summary is available for these results yet."}</p>}
+          {summary && (
+            <div className="ai-summary-sources">
+              {summary.sources.slice(0, 3).map((source) => (
+                <button key={source.url}
+                  onClick={() => onOpenResult({ title: source.title, url: source.url, content: "", engine: source.engine })}>
+                  {source.title}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
       {!query && (
         <div className="search-empty">
           <span className="cap">Search</span>
           <h2>Search from the address bar</h2>
-          <p>Results stay here while links open in background tabs. The provider is set in the address bar or the profile menu.</p>
+          <p>Results open in this tab. Use Ctrl-click or a command to open one in a new tab. The provider is set in the address bar or the profile menu.</p>
           {recentSearches.length > 0 && (
             <div className="search-recent">
               <span className="cap">Recent searches</span>

@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import Icon from "./Icon";
-import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
+import { REG, THEME_ORDER, surfaceOverride, labelFor } from "./lib/design";
 import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { getCurrentWindow, currentMonitor } from "@tauri-apps/api/window";
+import { PhysicalPosition, PhysicalSize } from "@tauri-apps/api/dpi";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { invoke } from "@tauri-apps/api/core";
 import DesignView from "./DesignView";
 import ProfileMenu from "./ProfileMenu";
 import ContextMenu from "./ContextMenu";
@@ -33,9 +35,22 @@ import {
   loadTopicNames, newProject, saveActiveProjectId, saveProjects, saveTopicNames,
   type HistoryEntry, type Project,
 } from "./lib/history";
+import { appUrlFor, parseAppUrl } from "./lib/tabs";
 import {
-  externalTabId, externalUrlFor, isExternalTab, surfaceIdForUrl, tabIcon, tabLabel, tabUrl,
-} from "./lib/tabs";
+  GROUP_COLORS, GROUP_COLOR_VALUES, activateTab as wsActivate, addTab as wsAddTab,
+  activeTab as wsActiveTab, assignGroup, canGoBack, canGoForward, closeTabState, createGroup,
+  findSurfaceTab, goBack as wsGoBack, goForward as wsGoForward, loadScrollMap,
+  loadWorkspace, locationKey, locationUrl, makeSurfaceTab, makeWebTab, patchTab, pushLocation,
+  removeGroup, saveScrollMap, saveWorkspace, tabIcon as wsTabIcon, tabLabel as wsTabLabel,
+  toggleGroupCollapsed, updateGroup, type TabGroup, type WorkspaceState, type WorkspaceTab,
+} from "./lib/workspace";
+import { type AiSummary } from "./lib/summary";
+import { recordDownload } from "./lib/downloads";
+import { clearFindHighlights, highlightFindMatches, scrollToFindHit } from "./lib/findInPage";
+import { describePluginAction, executePluginAction } from "./lib/pluginActions";
+import { isTauriRuntime, webviewLabel } from "./lib/webview";
+import { appendNode, appendTextNode, NODE_DEFS, NODE_KINDS } from "./lib/graph";
+import type { NodeKind } from "./lib/types";
 import { loadGraph } from "./lib/graph";
 import { loadGrants, saveGrants, canUse, type Grant, type GrantMode } from "./lib/ethos";
 import {
@@ -51,19 +66,26 @@ type OmniSuggestion = { kind: "query" | "host"; value: string; label: string };
 
 export default function App() {
   const [design, setDesign] = useState<DesignSettings>(() => loadDesign());
-  const [tabs, setTabs] = useState<string[]>(["browser.viewport", "workspace.notes", "workspace.canvas", "service.agent_host"]);
-  const [activeTab, setActiveTab] = useState("browser.viewport");
+  const [workspace, setWorkspace] = useState<WorkspaceState>(() => loadWorkspace());
+  const [selectedTabs, setSelectedTabs] = useState<string[]>([]);
+  const [tabAnchor, setTabAnchor] = useState(-1);
+  const [groupDialog, setGroupDialog] = useState<{ mode: "create" | "rename"; groupId?: string; tabIds: string[]; name: string } | null>(null);
   const [sidePanel, setSidePanel] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [panelWidths, setPanelWidths] = useState(() => ({ left: loadPanelWidth("left"), right: loadPanelWidth("right") }));
-  const [history, setHistory] = useState<string[]>(["browser.viewport"]);
-  const [histIdx, setHistIdx] = useState(0);
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(() => loadBookmarks());
   const [bookmarksVisible, setBookmarksVisible] = useState<boolean>(() => kvGet("bookmarks.visible", false));
   const [a11y, setA11y] = useState({ hc: false, motion: false });
   const [bottombarPinned, setBottombarPinned] = useState(false);
   const [bottombarCollapsed, setBottombarCollapsed] = useState(false);
-  const [omnibox, setOmnibox] = useState("");
+  const [omnibox, setOmnibox] = useState(() => {
+    const tab = wsActiveTab(workspace);
+    if (!tab) return appUrlFor("browser.viewport");
+    if (tab.location.kind === "surface" && tab.location.id === "browser.search") {
+      return appUrlFor("browser.search", tab.query || "");
+    }
+    return locationUrl(tab.location, tab.query);
+  });
   const [omniFocus, setOmniFocus] = useState(false);
   const [omniPick, setOmniPick] = useState(-1);
   const [bbFilter, setBbFilter] = useState("");
@@ -77,7 +99,10 @@ export default function App() {
   const [ethosMode, setEthosMode] = useState<string>(REG.policy.ethos.default);
   const [regTab, setRegTab] = useState("modules");
   const [live, setLive] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const tab = wsActiveTab(workspace);
+    return tab?.location.kind === "surface" && tab.location.id === "browser.search" ? tab.query || "" : "";
+  });
   const [searchRun, setSearchRun] = useState(0);
   const [provider, setProvider] = useState<SearchProvider>(() => searchProvider());
   const [layout, setLayout] = useState<SearchLayout>(() => loadSearchLayout());
@@ -88,6 +113,18 @@ export default function App() {
   const [recentSearches, setRecentSearches] = useState<string[]>(() => kvGet("recent.searches", []));
   const [reloadKey, setReloadKey] = useState(0);
   const [reloading, setReloading] = useState(false);
+  const [summary, setSummary] = useState<AiSummary | null>(null);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+
+  const tabs = workspace.tabs;
+  const activeTabRecord = wsActiveTab(workspace);
+  const activeTabId = workspace.activeTabId;
+  const activeLocation = activeTabRecord?.location || { kind: "surface" as const, id: "browser.viewport" };
+  const activeTab = locationKey(activeLocation);
+  const activeSurface = activeLocation.kind === "surface" ? activeLocation.id : null;
+  const externalUrl = activeLocation.kind === "web" ? activeLocation.url : null;
+  const scrollPositions = useRef<Record<string, number>>(loadScrollMap());
+  const scrollTimer = useRef<number | null>(null);
 
   // Tier-3 context menu, element picker, Ethos grants and macros.
   const [menu, setMenu] = useState<{ x: number; y: number; ctx: MenuContext } | null>(null);
@@ -111,7 +148,6 @@ export default function App() {
 
   function announce(msg: string) { setLive(msg); }
 
-  const externalUrl = externalUrlFor(activeTab);
   const currentBookmark = currentBookmarkEntry(activeTab, externalUrl);
 
   const pluginItems = useMemo(() => manifests.flatMap((m) => m.items), [manifests]);
@@ -156,16 +192,112 @@ export default function App() {
     active.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [activeTab, tabs]);
 
-  // Find-in-page live match count.
+  // Workspace state is the session: tabs, active page, groups and per-tab
+  // history survive a restart. Scroll positions are stored separately.
   useEffect(() => {
-    if (!findOpen) { setFindCount(0); return; }
-    const text = pageContentRef.current?.innerText || "";
-    const q = findQuery.trim().toLowerCase();
-    const lower = text.toLowerCase();
-    let count = 0, idx = 0;
-    if (q) { while ((idx = lower.indexOf(q, idx)) >= 0) { count++; idx += q.length; } }
+    saveWorkspace(workspace);
+  }, [workspace]);
+
+  useEffect(() => {
+    if (externalUrl) return;
+    const viewport = pageViewportRef.current;
+    if (!viewport) return;
+    const saved = scrollPositions.current[activeTabId] ?? 0;
+    requestAnimationFrame(() => {
+      if (pageViewportRef.current === viewport) viewport.scrollTop = saved;
+    });
+  }, [activeTabId, activeTab, reloadKey, externalUrl]);
+
+  useEffect(() => {
+    function onSummary(event: Event) {
+      const detail = (event as CustomEvent<{ summary?: AiSummary | null }>).detail;
+      setSummary(detail?.summary || null);
+    }
+    function onSummaryOpen() { setSummaryOpen(true); }
+    function onPage(event: Event) {
+      const detail = (event as CustomEvent<{ label?: string; url?: string; phase?: string }>).detail;
+      if (!detail?.label || !detail.url || !/^https?:/i.test(detail.url)) return;
+      const tab = tabs.find((item) => webviewLabel(item.id) === detail.label);
+      if (!tab) return;
+      setWorkspace((current) => {
+        if (!current.tabs.some((item) => item.id === tab.id)) return current;
+        if (locationKey(tab.location) === locationKey({ kind: "web", url: detail.url! })) return current;
+        return pushLocation(current, tab.id, { kind: "web", url: detail.url! });
+      });
+      if (tab.id === activeTabId && !omniFocus) setOmnibox(detail.url);
+    }
+    function onTitle(event: Event) {
+      const detail = (event as CustomEvent<{ label?: string; title?: string }>).detail;
+      if (!detail?.label || !detail.title) return;
+      const tab = tabs.find((item) => webviewLabel(item.id) === detail.label);
+      if (!tab) return;
+      setWorkspace((current) => patchTab(current, tab.id, { title: detail.title }));
+    }
+    function onNewWindow(event: Event) {
+      const url = (event as CustomEvent<{ url?: string }>).detail?.url;
+      if (url) openExternal(url, { newTab: true, query: "" });
+    }
+    function onDownload(event: Event) {
+      const detail = (event as CustomEvent<{
+        phase?: string; url?: string; path?: string | null; success?: boolean;
+      }>).detail;
+      if (!detail) return;
+      if (detail.phase !== "finished") return;
+      const recordPath = detail.path || detail.url || "";
+      if (!recordPath) return;
+      recordDownload({
+        path: recordPath,
+        url: detail.url,
+        kind: "web",
+        action: "download",
+        success: detail.success,
+        name: detail.path ? undefined : "Web download",
+      });
+      announce("Download complete");
+    }
+    window.addEventListener("topos:search-summary", onSummary);
+    window.addEventListener("topos:summary-open", onSummaryOpen);
+    window.addEventListener("topos:webview-page", onPage);
+    window.addEventListener("topos:webview-title", onTitle);
+    window.addEventListener("topos:webview-new-window", onNewWindow);
+    window.addEventListener("topos:download", onDownload);
+    return () => {
+      window.removeEventListener("topos:search-summary", onSummary);
+      window.removeEventListener("topos:summary-open", onSummaryOpen);
+      window.removeEventListener("topos:webview-page", onPage);
+      window.removeEventListener("topos:webview-title", onTitle);
+      window.removeEventListener("topos:webview-new-window", onNewWindow);
+      window.removeEventListener("topos:download", onDownload);
+    };
+  }, [tabs, activeTabId, omniFocus]);
+
+  // Find-in-page: the count stays while the first match scrolls into view.
+  useEffect(() => {
+    if (!findOpen) {
+      clearFindHighlights(pageContentRef.current);
+      setFindCount(0);
+      if (externalUrl && isTauriRuntime()) {
+        void invoke("webview_find", { label: webviewLabel(activeTabId), query: "" }).catch(() => {});
+      }
+      return;
+    }
+    const query = findQuery.trim();
+    if (!query) {
+      clearFindHighlights(pageContentRef.current);
+      setFindCount(0);
+      return;
+    }
+    if (externalUrl && isTauriRuntime()) {
+      void invoke<number>("webview_find", { label: webviewLabel(activeTabId), query })
+        .then((count) => setFindCount(Number(count) || 0))
+        .catch(() => setFindCount(0));
+      return;
+    }
+    const root = pageContentRef.current;
+    const count = highlightFindMatches(root, query);
     setFindCount(count);
-  }, [findOpen, findQuery, activeTab, reloadKey, externalUrl, searchQuery]);
+    if (count > 0) requestAnimationFrame(() => scrollToFindHit(root));
+  }, [findOpen, findQuery, activeTab, activeTabId, externalUrl, reloadKey, searchQuery]);
 
   useEffect(() => {
     if (findOpen) requestAnimationFrame(() => findInputRef.current?.focus());
@@ -179,56 +311,67 @@ export default function App() {
     }
   }, [paletteOpen]);
 
-  function focusPage() {
+  function omniForTab(tab: WorkspaceTab | undefined): string {
+    if (!tab) return appUrlFor("browser.viewport");
+    if (tab.location.kind === "surface" && tab.location.id === "browser.search") {
+      return appUrlFor("browser.search", tab.query ?? searchQuery);
+    }
+    return locationUrl(tab.location, tab.query);
+  }
+
+  /** Commit a workspace state and synchronize address bar, query and scroll. */
+  function applyWorkspace(next: WorkspaceState) {
+    setWorkspace(next);
+    const tab = wsActiveTab(next);
+    if (tab?.location.kind === "surface" && tab.location.id === "browser.search") {
+      setSearchQuery(tab.query ?? "");
+    }
+    setOmnibox(omniForTab(tab));
+    setSidePanel(null);
     requestAnimationFrame(() => {
       const viewport = pageViewportRef.current;
-      if (viewport) { viewport.scrollTop = 0; viewport.focus(); }
+      if (!viewport || tab?.location.kind !== "surface") return;
+      viewport.scrollTop = scrollPositions.current[tab?.id || ""] ?? 0;
     });
   }
 
-  function omniForTab(id: string): string {
-    if (id === "browser.viewport") return "";
-    if (id === "browser.search") return searchQuery;
-    return tabUrl(id);
+  function activateTabId(id: string) {
+    if (id === activeTabId) return;
+    applyWorkspace(wsActivate(workspace, id));
   }
 
-  function activate(id: string) {
-    if (isExternalTab(id)) {
-      setActiveTab(id);
-      setSidePanel(null);
-      setOmnibox(externalUrlFor(id) || "");
-      focusPage();
-      return;
-    }
-    const s = REG.surfaces[id];
+  function navigateCurrentSurface(surface: string, query?: string) {
+    const s = REG.surfaces[surface];
     if (!s) return;
-    setActiveTab(id);
-    setSidePanel(null);
-    setTabs((t) => (t.includes(id) ? t : [...t, id]));
-    setOmnibox(omniForTab(id));
-    focusPage();
-  }
-
-  function pushNav(id: string) {
-    const next = history.slice(0, histIdx + 1);
-    next.push(id);
-    setHistory(next);
-    setHistIdx(next.length - 1);
-  }
-
-  function navigate(id: string, push = true) {
-    const s = REG.surfaces[id];
-    if (!s) return;
-    if (push) pushNav(id);
-    activate(id);
+    scrollPositions.current[activeTabId] = 0;
+    const next = pushLocation(workspace, activeTabId, { kind: "surface", id: surface }, query === undefined ? {} : { query });
+    applyWorkspace(next);
     announce("Opened " + s.label);
   }
 
+  function navigateSurface(surface: string) {
+    const s = REG.surfaces[surface];
+    if (!s) return;
+    const existing = findSurfaceTab(workspace, surface);
+    if (existing) { activateTabId(existing.id); return; }
+    const tab = makeSurfaceTab(surface);
+    const index = workspace.tabs.findIndex((item) => item.id === activeTabId);
+    const next = wsActivate(wsAddTab(workspace, tab, { index: index + 1 }), tab.id);
+    applyWorkspace(next);
+    announce("Opened " + s.label);
+  }
+
+  /** Backwards-compatible name used by the palette, menus and native commands. */
+  function navigate(surface: string) {
+    navigateSurface(surface);
+  }
+
   function openTab(id: string) {
-    if (id === activeTab) return;
-    pushNav(id);
-    activate(id);
-    announce("Opened " + tabLabel(id));
+    if (id === activeTabId) return;
+    const tab = tabs.find((item) => item.id === id);
+    if (!tab) return;
+    activateTabId(id);
+    announce("Opened " + wsTabLabel(tab));
   }
 
   function record(entry: Omit<HistoryEntry, "id" | "time"> & { time?: number }): void {
@@ -241,14 +384,32 @@ export default function App() {
     setHistoryEntries(next);
   }
 
-  function openExternal(url: string, options: { background?: boolean; query?: string; title?: string } = {}) {
-    const id = externalTabId(url);
-    setTabs((t) => (t.includes(id) ? t : [...t, id]));
+  /**
+   * Navigate a tab to a web URL. By default the current tab is reused, matching
+   * a browser. `newTab`/`background` are explicit user choices (Ctrl-click or a
+   * command) and are the only paths that create another tab.
+   */
+  function openExternal(url: string, options: { background?: boolean; newTab?: boolean; query?: string; title?: string } = {}) {
+    if (!/^https?:\/\//i.test(url)) { announce("Only http and https pages open in the browser"); return; }
+    const makeNew = !!options.background || !!options.newTab;
+    const location = { kind: "web" as const, url };
     setSidePanel(null);
-    if (!options.background) {
-      setActiveTab(id);
-      setOmnibox(url);
-      pushNav(id);
+    if (makeNew) {
+      const tab = makeWebTab(url, { title: options.title, query: options.query });
+      const index = workspace.tabs.findIndex((item) => item.id === activeTabId);
+      const added = wsAddTab(workspace, tab, { index: index + 1 });
+      if (options.background) {
+        setWorkspace(added);
+        setOmnibox(omniForTab(wsActiveTab(added)));
+      } else {
+        applyWorkspace(wsActivate(added, tab.id));
+      }
+    } else {
+      scrollPositions.current[activeTabId] = 0;
+      applyWorkspace(pushLocation(workspace, activeTabId, location, {
+        title: options.title,
+        query: options.query,
+      }));
     }
     record({
       kind: "open",
@@ -262,34 +423,32 @@ export default function App() {
   }
 
   function goBack() {
-    if (histIdx > 0) {
-      const idx = histIdx - 1;
-      setHistIdx(idx);
-      activate(history[idx]);
-      announce("Back");
-    } else announce("No previous page");
+    const next = wsGoBack(workspace, activeTabId);
+    if (!next) { announce("No previous page"); return; }
+    applyWorkspace(next);
+    announce("Back");
   }
 
   function goForward() {
-    if (histIdx < history.length - 1) {
-      const idx = histIdx + 1;
-      setHistIdx(idx);
-      activate(history[idx]);
-      announce("Forward");
-    } else announce("No forward page");
+    const next = wsGoForward(workspace, activeTabId);
+    if (!next) { announce("No forward page"); return; }
+    applyWorkspace(next);
+    announce("Forward");
   }
 
-  function goHome() { navigate("browser.viewport"); }
+  function goHome() { navigateCurrentSurface("browser.viewport"); }
 
-  // A new tab is the new-tab surface with an empty address bar and focus in it.
-  // Tabs are surfaces, so an existing browser tab is reused instead of cloned.
+  // A new tab is a fresh new-tab surface inserted after the active tab.
   function newTab() {
+    const tab = makeSurfaceTab("browser.viewport");
+    const index = workspace.tabs.findIndex((item) => item.id === activeTabId);
+    const next = wsActivate(wsAddTab(workspace, tab, { index: index + 1 }), tab.id);
     setSidePanel(null);
-    setActiveTab("browser.viewport");
-    setTabs((t) => (t.includes("browser.viewport") ? t : ["browser.viewport", ...t]));
-    setOmnibox("");
+    applyWorkspace(next);
+    setOmnibox(appUrlFor("browser.viewport"));
     announce("New tab");
     omniboxRef.current?.focus();
+    omniboxRef.current?.select();
   }
 
   function runSearch(query: string) {
@@ -303,21 +462,19 @@ export default function App() {
       return next;
     });
     record({ kind: "search", query: q, provider });
-    navigate("browser.search");
-    setOmnibox(q);
+    navigateCurrentSurface("browser.search", q);
     announce("Searching for " + q);
   }
 
   function closeTab(id: string) {
     if (tabs.length === 1) return;
-    const idx = tabs.indexOf(id);
-    const next = tabs.filter((t) => t !== id);
-    setTabs(next);
-    if (activeTab === id) {
-      const a = next[Math.min(Math.max(idx, 0), next.length - 1)];
-      setActiveTab(a);
-      setOmnibox(omniForTab(a));
+    const closing = tabs.find((tab) => tab.id === id);
+    if (closing?.location.kind === "web" && isTauriRuntime()) {
+      void invoke("webview_close", { label: webviewLabel(id) }).catch(() => {});
     }
+    const next = closeTabState(workspace, id);
+    setSelectedTabs((current) => current.filter((tabId) => tabId !== id));
+    applyWorkspace(next);
     announce("Tab closed");
   }
 
@@ -325,7 +482,8 @@ export default function App() {
     const s = REG.surfaces[id];
     if (!s) return;
     // Search and history are full pages so their real content has room.
-    if (id === "browser.search" || id === "browser.history") { navigate(id); return; }
+    if (id === "browser.search") { navigateCurrentSurface(id); return; }
+    if (id === "browser.history") { navigateSurface(id); return; }
     if (s.placement === "sidepanel") {
       // Only one expanded panel at a time: the left card is a different view,
       // but it should not compete with a right-side detail panel.
@@ -334,11 +492,15 @@ export default function App() {
       announce(s.label + " panel opened");
       return;
     }
-    navigate(id);
+    navigateSurface(id);
   }
 
   function reload() {
-    setReloadKey((k) => k + 1);
+    if (externalUrl && isTauriRuntime()) {
+      void invoke("webview_reload", { label: webviewLabel(activeTabId) }).catch(() => setReloadKey((k) => k + 1));
+    } else {
+      setReloadKey((k) => k + 1);
+    }
     setReloading(true);
     window.setTimeout(() => setReloading(false), 520);
     announce("Page reloaded");
@@ -354,8 +516,8 @@ export default function App() {
 
   function openBookmark(b: Bookmark) {
     if (b.url.startsWith("http")) { openExternal(b.url, { query: "" }); return; }
-    const surface = surfaceIdForUrl(b.url);
-    if (surface) { navigate(surface); return; }
+    const app = parseAppUrl(b.url);
+    if (app?.surface) { navigate(app.surface); return; }
     announce("Saved link: " + b.url);
   }
 
@@ -441,11 +603,13 @@ export default function App() {
     if (!q) return;
     setOmniFocus(false);
     setOmniPick(-1);
-    const norm = q.toLowerCase().replace(/^topos:\/\//, "").replace(/\/$/, "");
-    const bySlug = Object.keys(REG.surfaces).find((id) => urlFor(id).slice("topos://".length) === norm);
-    const byLabel = Object.keys(REG.surfaces).find((id) => REG.surfaces[id].label.toLowerCase() === q.toLowerCase());
-    const hit = bySlug || byLabel;
-    if (hit) { navigate(hit); return; }
+    const app = parseAppUrl(q);
+    if (app) {
+      if (app.surface === "browser.search") { runSearch(app.query || ""); return; }
+      if (app.surface === "browser.viewport") { goHome(); return; }
+      navigateSurface(app.surface);
+      return;
+    }
     if (/^https?:\/\//i.test(q)) { openExternal(q, { query: "" }); return; }
     runSearch(q);
   }
@@ -591,16 +755,26 @@ export default function App() {
   }
 
   function buildContext(target: HTMLElement | null, pick: PickedElement | null = picked): MenuContext {
-    const closest = (attr: string) => (target?.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr];
+    const closest = (attr: string): string | undefined => {
+      const el = target?.closest(`[data-${attr}]`) as HTMLElement | null;
+      if (!el) return undefined;
+      const key = attr.replace(/-([a-z])/g, (_match, letter: string) => letter.toUpperCase());
+      return (el.dataset as Record<string, string | undefined>)[key];
+    };
+    const tabId = closest("tab-id");
+    const targetTab = tabId ? tabs.find((tab) => tab.id === tabId) : undefined;
+    const groupId = closest("group");
+    const baseUrl = externalUrl || (activeSurface ? appUrlFor(activeSurface, searchQuery) : appUrlFor("browser.viewport"));
     return {
-      surface: activeTab,
+      surface: activeSurface || "browser.viewport",
       externalUrl,
-      selection: readSelection(typeof window.getSelection === "function" ? window.getSelection() : null, externalUrl || urlFor(activeTab)),
+      selection: readSelection(typeof window.getSelection === "function" ? window.getSelection() : null, baseUrl),
       target: target?.tagName.toLowerCase() || "body",
-      targetId: closest("tab") ? "tab:" + closest("tab")
-        : closest("tree") ? "surface:" + closest("tree")
-          : closest("ribbon") ? "surface:" + closest("ribbon")
-            : closest("tool") ? "tool:" + closest("tool") : undefined,
+      targetId: tabId ? "tab:" + tabId
+        : groupId ? "group:" + groupId
+          : closest("tree") ? "surface:" + closest("tree")
+            : closest("ribbon") ? "surface:" + closest("ribbon")
+              : closest("tool") ? "tool:" + closest("tool") : undefined,
       picked: pick ? { selector: pick.selector, token: pick.token } : null,
       ethosMode,
       recording: !!recording,
@@ -609,6 +783,10 @@ export default function App() {
       pluginItems,
       counts,
       surfaces: Object.entries(REG.surfaces).map(([id, s]) => ({ id, label: s.label })),
+      groups: workspace.groups.map((group) => ({ id: group.id, name: group.name, color: group.color })),
+      selectedTabIds: selectedTabs,
+      activeTabId,
+      tabGroupId: targetTab?.groupId ?? null,
     };
   }
 
@@ -641,6 +819,59 @@ export default function App() {
     announce("Ran macro " + m.label);
   }
 
+  function runPluginItem(item: MenuItem) {
+    const action = item.action;
+    if (!action) { announce("Plugin item has no declared action"); return; }
+    const permission = canUse(item.capability, ethosMode, grants, item.permission);
+    if (permission === "deny") { announce("Plugin action denied by Ethos"); return; }
+    const run = () => {
+      executePluginAction(action, {
+        command: (id) => runCommand(id),
+        openUrl: (url) => openExternal(url),
+        search: (query) => runSearch(query),
+        openSurface: (surface) => {
+          const app = parseAppUrl(surface);
+          openSurface(app ? app.surface : surface);
+        },
+        copy: copyText,
+        note: (text) => {
+          saveNote({
+            id: "n" + Date.now().toString(36),
+            title: text.slice(0, 48) || item.label,
+            body: text,
+            tags: ["plugin"],
+          });
+        },
+        script: (source) => {
+          const fn = new Function("topos", `"use strict";\n${source}`);
+          fn({
+            copy: copyText,
+            search: runSearch,
+            open: openExternal,
+            note: (text: string) => saveNote({
+              id: "n" + Date.now().toString(36), title: text.slice(0, 48) || "Plugin note", body: text, tags: ["plugin"],
+            }),
+          });
+          return "Plugin script ran";
+        },
+        selection: menu?.ctx.selection.text || "",
+        url: menu?.ctx.selection.url || externalUrl,
+      }).then((message) => announce(message)).catch((cause) => {
+        announce("Plugin action failed: " + (cause instanceof Error ? cause.message : String(cause)));
+      });
+    };
+    if (permission === "approval") {
+      setApproval({
+        title: "Plugin action: " + item.label,
+        before: "no change",
+        after: describePluginAction(action),
+        apply: run,
+      });
+      return;
+    }
+    run();
+  }
+
   function dispatch(item: MenuItem) {
     const sel = menu?.ctx.selection || { text: "", url: null };
     bump(item.id);
@@ -655,7 +886,7 @@ export default function App() {
       case "browser.copy": void copyText(sel.text); break;
       case "browser.copy-link": if (sel.url) void copyText(sel.url); break;
       case "browser.search": runSearch(sel.text); break;
-      case "browser.link-tab": if (sel.url) openExternal(sel.url); break;
+      case "browser.link-tab": if (sel.url) openExternal(sel.url, { newTab: true }); break;
       case "browser.link-popout": if (sel.url) openPopout(sel.url); break;
       case "browser.link-system":
         if (sel.url) void openUrl(sel.url).catch(() => announce("System browser unavailable"));
@@ -663,15 +894,34 @@ export default function App() {
       case "topos.note":
         saveNote({ id: "n" + Date.now().toString(36), title: sel.text.slice(0, 48) || "Selection", body: sel.text, tags: ["selection"] });
         openSurface("workspace.notes"); announce("Note saved from selection"); break;
-      case "topos.canvas":
-        window.dispatchEvent(new CustomEvent("topos:canvas-add", { detail: { text: sel.text } }));
-        openSurface("workspace.canvas"); announce("Selection added to canvas"); break;
+      case "topos.canvas": {
+        if (!sel.text) { announce("Select text first"); break; }
+        const node = appendTextNode(sel.text, "note");
+        window.dispatchEvent(new CustomEvent("topos:canvas-node", { detail: node }));
+        openSurface("workspace.canvas");
+        announce("Selection added to canvas");
+        break;
+      }
       case "topos.agent":
         window.dispatchEvent(new CustomEvent("topos:agent-prompt", { detail: { text: sel.text } }));
         openSurface("service.agent_host"); announce("Selection sent to agent"); break;
       case "topos.design": case "topos.theme": case "topos.bottombar": case "topos.sidebar":
+      case "topos.summary":
         runCommand(item.payload || ""); break;
       case "topos.extensions": setRegTab("menus"); openSurface("registry.tools"); break;
+      case "canvas.add.note": case "canvas.add.search": case "canvas.add.llm": case "canvas.add.input": {
+        const kind = (item.payload || "note") as NodeKind;
+        if (!sel.text) { announce("Select text first"); break; }
+        const node = appendTextNode(sel.text, kind);
+        window.dispatchEvent(new CustomEvent("topos:canvas-node", { detail: node }));
+        openSurface("workspace.canvas");
+        announce(`Added ${kind} node from selection`);
+        break;
+      }
+      case "window.snap.left": void snapWindow("left"); break;
+      case "window.snap.right": void snapWindow("right"); break;
+      case "window.maximize": winAction("maximize"); break;
+      case "window.minimize": winAction("minimize"); break;
       case "design.pick": setPickerOpen(true); break;
       case "design.selector": void copyText(picked?.selector || ""); break;
       case "design.token": {
@@ -706,11 +956,65 @@ export default function App() {
       case "tab.close": if (item.payload) closeTab(item.payload); break;
       case "tab.others": {
         const keep = item.payload;
-        if (keep && tabs.includes(keep)) {
-          setTabs([keep]);
-          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(omniForTab(keep)); }
+        const keepTab = keep ? tabs.find((tab) => tab.id === keep) : undefined;
+        if (keep && keepTab) {
+          for (const tab of tabs) {
+            if (tab.id !== keep && tab.location.kind === "web" && isTauriRuntime()) {
+              void invoke("webview_close", { label: webviewLabel(tab.id) }).catch(() => {});
+            }
+          }
+          const nav = { [keep]: workspace.nav[keep] || { entries: [locationKey(keepTab.location)], index: 0 } };
+          applyWorkspace({ ...workspace, tabs: [keepTab], nav, activeTabId: keep });
+          announce("Other tabs closed");
         }
-        announce("Other tabs closed"); break;
+        break;
+      }
+      case "tab.select.range": if (item.payload) setSelectedTabs([item.payload]); break;
+      case "tab.select.none": setSelectedTabs([]); announce("Tab selection cleared"); break;
+      case "tab.group.new": {
+        const ids = (item.payload || "").split(",").filter((id) => tabs.some((tab) => tab.id === id));
+        setGroupDialog({ mode: "create", tabIds: ids.length ? ids : [activeTabId], name: "" });
+        break;
+      }
+      case "tab.group.remove":
+        if (item.payload) {
+          setWorkspace((current) => patchTab(current, item.payload!, { groupId: null }));
+          announce("Tab removed from group");
+        }
+        break;
+      case "group.rename":
+        if (item.payload) {
+          const group = workspace.groups.find((g) => g.id === item.payload);
+          setGroupDialog({ mode: "rename", groupId: item.payload, tabIds: [], name: group?.name || "" });
+        }
+        break;
+      case "group.collapse":
+        if (item.payload) {
+          setWorkspace((current) => toggleGroupCollapsed(current, item.payload!));
+          announce("Group collapsed state changed");
+        }
+        break;
+      case "group.ungroup":
+        if (item.payload) {
+          setWorkspace((current) => removeGroup(current, item.payload!));
+          announce("Group ungrouped");
+        }
+        break;
+      case "group.close": {
+        const group = workspace.groups.find((g) => g.id === item.payload);
+        if (!group) break;
+        const doomed = tabs.filter((tab) => tab.groupId === group.id);
+        let next = workspace;
+        for (const tab of doomed) {
+          if (next.tabs.length <= 1) break;
+          if (tab.location.kind === "web" && isTauriRuntime()) {
+            void invoke("webview_close", { label: webviewLabel(tab.id) }).catch(() => {});
+          }
+          next = closeTabState(next, tab.id);
+        }
+        applyWorkspace(removeGroup(next, group.id));
+        announce("Group closed");
+        break;
       }
       default:
         if (item.id.startsWith("macro.run.")) {
@@ -718,9 +1022,15 @@ export default function App() {
           if (m) runMacro(m);
         } else if (item.id.startsWith("open.")) {
           openSurface(item.payload || "");
+        } else if (item.id.startsWith("tab.group.add.")) {
+          const groupId = item.id.slice("tab.group.add.".length);
+          const ids = (item.payload || "").split(",").filter(Boolean);
+          if (groupId && ids.length) {
+            setWorkspace((current) => assignGroup(current, ids, groupId));
+            announce("Tab added to group");
+          }
         } else if (item.id.startsWith("plugin.")) {
-          window.dispatchEvent(new CustomEvent("topos:plugin-action", { detail: { id: item.id, payload: item.payload } }));
-          announce("Plugin action: " + item.label);
+          runPluginItem(item);
         }
         break;
     }
@@ -743,6 +1053,8 @@ export default function App() {
         isMaximized: () => w.isMaximized(),
         startDragging: () => w.startDragging(),
         startResizeDragging: (direction: ResizeDirection) => w.startResizeDragging(direction),
+        setSize: (size: PhysicalSize) => w.setSize(size),
+        setPosition: (position: PhysicalPosition) => w.setPosition(position),
         onResized: (cb: () => void) => {
           const result = w.onResized(cb) as (() => void) | Promise<() => void>;
           if (typeof result === "function") return result;
@@ -763,6 +1075,8 @@ export default function App() {
         isMaximized: () => Promise.resolve(false),
         startDragging: unavailable("drag"),
         startResizeDragging: (_direction: Parameters<ReturnType<typeof getCurrentWindow>["startResizeDragging"]>[0]) => unavailable("resize")(),
+        setSize: (_size: PhysicalSize) => Promise.reject(new Error("setSize requires the desktop app")),
+        setPosition: (_position: PhysicalPosition) => Promise.reject(new Error("setPosition requires the desktop app")),
         onResized: (_cb: () => void) => () => {},
       };
     }
@@ -780,23 +1094,39 @@ export default function App() {
     void call.catch(() => announce(`Window action unavailable: ${action}`));
   }
 
+  /** Snap the frameless window to the left or right half of the current monitor. */
+  async function snapWindow(side: "left" | "right") {
+    try {
+      const monitor = await currentMonitor();
+      if (!monitor) throw new Error("no monitor");
+      const area = monitor.workArea || { position: monitor.position, size: monitor.size };
+      const width = Math.max(320, Math.floor(area.size.width / 2));
+      const height = Math.max(240, area.size.height);
+      await win.setSize(new PhysicalSize(width, height));
+      await win.setPosition(new PhysicalPosition(side === "left" ? area.position.x : area.position.x + width, area.position.y));
+      announce("Window snapped " + side);
+    } catch {
+      announce("Snapping requires the desktop app");
+    }
+  }
+
   // Programmatic native drag: the titlebar is one drag region; interactive
   // targets (buttons, links, tabs) keep their own behavior. No JS runs while
   // the window moves, so there is nothing to lag or displace.
   function titlebarMouseDown(e: ReactMouseEvent<HTMLElement>) {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement | null;
-    if (target?.closest?.("button, input, a, select, textarea, [role='tab']")) return;
+    if (target?.closest?.("button, input, a, select, textarea, [role='tab'], [role='button'], [data-no-drag], .ws-group")) return;
     e.preventDefault();
     win.startDragging().catch(() => {});
   }
 
   function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
-    if ((e.target as HTMLElement).closest?.("button, input, a, select, textarea, [role='tab']")) return;
+    if ((e.target as HTMLElement).closest?.("button, input, a, select, textarea, [role='tab'], [role='button'], [data-no-drag], .ws-group")) return;
     win.toggleMaximize().catch(() => {});
   }
 
-  function windowEdgeMouseDown(e: ReactMouseEvent<HTMLElement>, direction: "West" | "East" | "South") {
+  function windowEdgeMouseDown(e: ReactMouseEvent<HTMLElement>, direction: "North" | "South" | "East" | "West" | "NorthEast" | "NorthWest" | "SouthEast" | "SouthWest") {
     e.preventDefault();
     win.startResizeDragging(direction).catch(() => {});
   }
@@ -840,6 +1170,71 @@ export default function App() {
     );
   }
 
+  // ---- tab multi-select and groups ----
+  function tabGroupFor(tab: WorkspaceTab): TabGroup | undefined {
+    return tab.groupId ? workspace.groups.find((group) => group.id === tab.groupId) : undefined;
+  }
+
+  function onTabClick(e: ReactMouseEvent<HTMLElement>, tab: WorkspaceTab, index: number) {
+    if (e.ctrlKey || e.metaKey) {
+      setSelectedTabs((current) => current.includes(tab.id)
+        ? current.filter((id) => id !== tab.id)
+        : [...current, tab.id]);
+      setTabAnchor(index);
+      return;
+    }
+    if (e.shiftKey && tabAnchor >= 0) {
+      const start = Math.min(tabAnchor, index);
+      const end = Math.max(tabAnchor, index);
+      setSelectedTabs(tabs.slice(start, end + 1).map((item) => item.id));
+      return;
+    }
+    setSelectedTabs([]);
+    setTabAnchor(index);
+    activateTabId(tab.id);
+  }
+
+  function onTabContextMenu(e: ReactMouseEvent<HTMLElement>, tab: WorkspaceTab) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!selectedTabs.includes(tab.id)) setSelectedTabs([]);
+    openMenuAt(e.clientX, e.clientY, e.target as HTMLElement);
+  }
+
+  function submitGroupDialog(name: string) {
+    if (!groupDialog) return;
+    const nextName = name.trim() || "Group";
+    if (groupDialog.mode === "create") {
+      const color = GROUP_COLORS[workspace.groups.length % GROUP_COLORS.length];
+      setWorkspace((current) => createGroup(current, nextName, groupDialog.tabIds, color));
+      announce(`Grouped ${groupDialog.tabIds.length} tab${groupDialog.tabIds.length === 1 ? "" : "s"}`);
+    } else if (groupDialog.groupId) {
+      setWorkspace((current) => updateGroup(current, groupDialog.groupId!, { name: nextName }));
+      announce("Group renamed");
+    }
+    setGroupDialog(null);
+    setSelectedTabs([]);
+  }
+
+  function handlePageScroll() {
+    if (externalUrl) return;
+    const viewport = pageViewportRef.current;
+    if (!viewport) return;
+    scrollPositions.current[activeTabId] = viewport.scrollTop;
+    if (scrollTimer.current) window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      saveScrollMap(scrollPositions.current);
+      scrollTimer.current = null;
+    }, 250);
+  }
+
+  useEffect(() => () => {
+    if (scrollTimer.current) {
+      window.clearTimeout(scrollTimer.current);
+      saveScrollMap(scrollPositions.current);
+    }
+  }, []);
+
   function runCommand(id: string) {
     switch (id) {
       case "theme.toggle": cycleTheme(); break;
@@ -860,11 +1255,37 @@ export default function App() {
       case "design.open": openSurface("service.design"); break;
       case "extensions.open": setRegTab("menus"); openSurface("registry.tools"); break;
       case "note.new": openSurface("workspace.notes"); break;
+      case "ide.new-page": {
+        const existing = findSurfaceTab(workspace, "workspace.code");
+        if (existing) {
+          activateTabId(existing.id);
+          kvSet("ide.newPagePending", false);
+          window.setTimeout(() => window.dispatchEvent(new CustomEvent("topos:new-page")), 0);
+        } else {
+          kvSet("ide.newPagePending", true);
+          openSurface("workspace.code");
+        }
+        break;
+      }
       case "canvas.run": openSurface("workspace.canvas"); break;
       case "palette.open": togglePalette(); break;
       case "overlay.close": setPaletteOpen(false); break;
-      case "surface.next": { const i = tabs.indexOf(activeTab); openTab(tabs[(i + 1) % tabs.length]); break; }
-      case "surface.previous": { const i = tabs.indexOf(activeTab); openTab(tabs[(i - 1 + tabs.length) % tabs.length]); break; }
+      case "summary.toggle": if (summary) setSummaryOpen((open) => !open); else announce("Run a multi-word search to get a summary"); break;
+      case "window.snap.left": void snapWindow("left"); break;
+      case "window.snap.right": void snapWindow("right"); break;
+      case "window.snap.max": winAction("maximize"); break;
+      case "surface.next": {
+        const i = tabs.findIndex((tab) => tab.id === activeTabId);
+        const next = tabs[(i + 1) % tabs.length];
+        if (next) openTab(next.id);
+        break;
+      }
+      case "surface.previous": {
+        const i = tabs.findIndex((tab) => tab.id === activeTabId);
+        const next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) openTab(next.id);
+        break;
+      }
       default: break;
     }
   }
@@ -880,10 +1301,33 @@ export default function App() {
   function palData(): PalItem[] {
     return [
       { label: bottombarCollapsed ? "Show bottom bar" : "Collapse bottom bar", source: "command", action: () => collapseBottombar(!bottombarCollapsed) },
+      { label: "New tab", source: "command", key: "Ctrl+T", action: newTab },
+      { label: "Group selected tabs…", source: "command", key: "Ctrl+Shift+G", action: () => setGroupDialog({ mode: "create", tabIds: selectedTabs.length ? selectedTabs : [activeTabId], name: "" }) },
+      { label: "Toggle AI summary", source: "command", key: "Ctrl+Shift+I", action: () => runCommand("summary.toggle") },
+      { label: "Snap window left", source: "command", action: () => void snapWindow("left") },
+      { label: "Snap window right", source: "command", action: () => void snapWindow("right") },
       ...Object.entries(REG.commands).map(([id, c]) => ({ label: c.label, source: "command", key: c.key, action: () => runCommand(id) })),
       ...Object.entries(REG.surfaces).map(([id, s]) => ({ label: "Open " + s.label, source: "page", key: s.key, action: () => openSurface(id) })),
-      ...Object.keys(REG.nodes).map((id) => ({ label: "Add node " + REG.nodes[id].label, source: "node", action: () => navigate("workspace.canvas") })),
-      ...REG.chrome.bookmarks.map((b) => ({ label: b.label + " / " + b.url, source: "bookmark", action: () => { if (/^https?:\/\//i.test(b.url)) openExternal(b.url); else navigate("browser.viewport"); } })),
+      ...NODE_KINDS.map((kind) => ({
+        label: "Add " + NODE_DEFS[kind].label + " node",
+        source: "node",
+        action: () => {
+          const node = appendNode(kind);
+          window.dispatchEvent(new CustomEvent("topos:canvas-node", { detail: node }));
+          openSurface("workspace.canvas");
+          announce("Added " + NODE_DEFS[kind].label + " node");
+        },
+      })),
+      ...REG.chrome.bookmarks.map((b) => ({
+        label: b.label + " / " + b.url, source: "bookmark",
+        action: () => {
+          if (/^https?:\/\//i.test(b.url)) openExternal(b.url);
+          else {
+            const app = parseAppUrl(b.url);
+            if (app) navigate(app.surface);
+          }
+        },
+      })),
       ...Object.entries(REG.tools).map(([, t]) => ({ label: t.label, source: "tool", action: () => navigate("service.agent_host") })),
     ];
   }
@@ -909,9 +1353,11 @@ export default function App() {
       setPaletteOpen(false);
       setProfileOpen(false);
       if (approval) setApproval(null);
+      if (groupDialog) setGroupDialog(null);
       if (menu) setMenu(null);
       if (findOpen) setFindOpen(false);
       if (sidePanel) setSidePanel(null);
+      if (summaryOpen) setSummaryOpen(false);
       return;
     }
     if (paletteOpen) {
@@ -939,10 +1385,19 @@ export default function App() {
     }
     if (c && e.key === "Tab") {
       e.preventDefault();
-      const i = tabs.indexOf(activeTab);
-      openTab(tabs[e.shiftKey ? (i - 1 + tabs.length) % tabs.length : (i + 1) % tabs.length]);
+      const i = tabs.findIndex((tab) => tab.id === activeTabId);
+      const next = tabs[e.shiftKey ? (i - 1 + tabs.length) % tabs.length : (i + 1) % tabs.length];
+      if (next) openTab(next.id);
       return;
     }
+    if (c && e.altKey && e.key === "ArrowLeft") { e.preventDefault(); void snapWindow("left"); return; }
+    if (c && e.altKey && e.key === "ArrowRight") { e.preventDefault(); void snapWindow("right"); return; }
+    if (c && e.shiftKey && k === "g") {
+      e.preventDefault();
+      setGroupDialog({ mode: "create", tabIds: selectedTabs.length ? selectedTabs : [activeTabId], name: "" });
+      return;
+    }
+    if (c && e.shiftKey && k === "i") { e.preventDefault(); runCommand("summary.toggle"); return; }
     if (c && e.key === "ArrowLeft") { e.preventDefault(); goBack(); return; }
     if (c && e.key === "ArrowRight") { e.preventDefault(); goForward(); return; }
     if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); goBack(); return; }
@@ -955,6 +1410,7 @@ export default function App() {
     if (c && k === "/") { e.preventDefault(); focusOmni(); return; }
     if (c && e.altKey && k === "b") { e.preventDefault(); collapseBottombar(!bottombarCollapsed); return; }
     if (c && k === "b") { e.preventDefault(); pinBottombar(); return; }
+    if (c && e.altKey && k === "n") { e.preventDefault(); runCommand("ide.new-page"); return; }
     if (c && k === "n") { e.preventDefault(); openSurface("workspace.notes"); return; }
     if (c && k === "t") { e.preventDefault(); newTab(); return; }
   };
@@ -966,11 +1422,14 @@ export default function App() {
   }, []);
 
   // Native Tauri app/tray menu items forward their ids into the same command
-  // runner the palette and context menu use.
+  // runner the palette and context menu use. A ref keeps the listener on the
+  // latest workspace state instead of the state at mount.
+  const commandRef = useRef<(id: string) => void>(() => {});
+  commandRef.current = runCommand;
   useEffect(() => {
     function onNative(e: Event) {
       const id = String((e as CustomEvent<{ id?: string }>).detail?.id || "");
-      if (id) runCommand(id);
+      if (id) commandRef.current(id);
     }
     window.addEventListener("topos:native-menu", onNative);
     return () => window.removeEventListener("topos:native-menu", onNative);
@@ -980,11 +1439,13 @@ export default function App() {
     if (externalUrl) {
       return (
         <div className="page page-web">
-          <Browser key={externalUrl} initialUrl={externalUrl} />
+          <Browser key={activeTabId} tabId={activeTabId} initialUrl={externalUrl}
+            suspended={!!menu || paletteOpen || pickerOpen || profileOpen || !!approval || !!groupDialog || omniFocus}
+            onNativeError={announce} />
         </div>
       );
     }
-    switch (activeTab) {
+    switch (activeSurface) {
       case "browser.viewport":
         return (
           <div className="page page-home">
@@ -1005,7 +1466,11 @@ export default function App() {
               runId={searchRun}
               recentSearches={recentSearches}
               onRunSearch={runSearch}
-              onOpenResult={(result) => openExternal(result.url, { background: true, query: searchQuery, title: result.title })}
+              onOpenResult={(result, options) => openExternal(result.url, {
+                query: searchQuery,
+                title: result.title,
+                ...options,
+              })}
             />
           </div>
         );
@@ -1071,7 +1536,7 @@ export default function App() {
           <ExtensionsView regTab={regTab} setRegTab={setRegTab} grants={grants} onSetGrant={setGrantMode}
             onGrantCapability={grantCapability}
             manifests={manifests} onAddManifest={addManifestFromRaw} onRemoveManifest={removeManifest}
-            macros={macros} onRemoveMacro={removeMacro} /></div>;
+            macros={macros} onRemoveMacro={removeMacro} onRunPlugin={runPluginItem} /></div>;
       default:
         return (
           <div className="page page-home">
@@ -1114,31 +1579,82 @@ export default function App() {
       <a className="skip" href="#pageViewport">Skip to page content</a>
       <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
         <div className="win-edges" aria-hidden="true">
+          <div className="win-edge win-edge-top" onMouseDown={(e) => windowEdgeMouseDown(e, "North")} />
           <div className="win-edge win-edge-left" onMouseDown={(e) => windowEdgeMouseDown(e, "West")} />
           <div className="win-edge win-edge-right" onMouseDown={(e) => windowEdgeMouseDown(e, "East")} />
           <div className="win-edge win-edge-bottom" onMouseDown={(e) => windowEdgeMouseDown(e, "South")} />
+          <div className="win-edge win-edge-nw" onMouseDown={(e) => windowEdgeMouseDown(e, "NorthWest")} />
+          <div className="win-edge win-edge-ne" onMouseDown={(e) => windowEdgeMouseDown(e, "NorthEast")} />
+          <div className="win-edge win-edge-sw" onMouseDown={(e) => windowEdgeMouseDown(e, "SouthWest")} />
+          <div className="win-edge win-edge-se" onMouseDown={(e) => windowEdgeMouseDown(e, "SouthEast")} />
         </div>
         <header className="titlebar" onMouseDown={titlebarMouseDown} onDoubleClick={titlebarDoubleClick}>
           <div className="titlebar-left-actions">
-            <button className="title-brand" onClick={() => navigate("browser.viewport")} title="Topos home">topos</button>
+            <button className="title-brand" onClick={goHome} title="Topos home">topos</button>
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
             <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
           <div className="workspace-tabstrip">
-            <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs" ref={tabStripRef}>
-              {tabs.map((id) => {
-                const label = tabLabel(id);
+            <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs" aria-multiselectable="true" ref={tabStripRef}>
+              {tabs.map((tab, index) => {
+                const group = tabGroupFor(tab);
+                const label = wsTabLabel(tab);
+                const isActive = tab.id === activeTabId;
+                const isSelected = selectedTabs.includes(tab.id);
+                const groupStart = !!group && (index === 0 || tabs[index - 1]?.groupId !== tab.groupId);
+                const groupCount = group ? tabs.filter((item) => item.groupId === group.id).length : 0;
+                const groupColor = group ? (GROUP_COLOR_VALUES[group.color as keyof typeof GROUP_COLOR_VALUES] || GROUP_COLOR_VALUES.function) : undefined;
+                const hidden = !!group?.collapsed && !isActive && !isSelected;
                 return (
-                  <div key={id} className={"ws-tab" + (id === activeTab ? " active" : "")} role="tab" tabIndex={0} data-no-drag data-tab={id}
-                    aria-selected={id === activeTab} onClick={() => openTab(id)}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(id); } }}>
-                    <Icon name={tabIcon(id)} />
-                    <span className="tab-label">{label}</span>
-                    <button className="tab-close" aria-label={"Close " + label}
-                      onClick={(e) => { e.stopPropagation(); closeTab(id); }}><Icon name="close" /></button>
-                  </div>
+                  <Fragment key={tab.id}>
+                    {groupStart && group && (
+                      <span className={"ws-group" + (group.collapsed ? " collapsed" : "")} role="button" tabIndex={0}
+                        data-group={group.id} title={group.name + " · " + groupCount + " tabs · double-click to collapse"}
+                        style={{ "--group-color": groupColor } as CSSProperties}
+                        onClick={() => {
+                          const first = tabs.find((item) => item.groupId === group.id);
+                          if (first) activateTabId(first.id);
+                        }}
+                        onDoubleClick={(e) => { e.preventDefault(); setWorkspace((current) => toggleGroupCollapsed(current, group.id)); }}
+                        onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); openMenuAt(e.clientX, e.clientY, e.target as HTMLElement); }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setWorkspace((current) => toggleGroupCollapsed(current, group.id));
+                          }
+                        }}>
+                        <span className="ws-group-name">{group.name}</span>
+                        <span className="ws-group-count">{groupCount}</span>
+                      </span>
+                    )}
+                    {!hidden && (
+                      <div className={"ws-tab" + (isActive ? " active" : "") + (isSelected ? " selected" : "") + (group ? " grouped" : "")}
+                        role="tab" tabIndex={0} data-no-drag data-tab={locationKey(tab.location)} data-tab-id={tab.id}
+                        data-group={group?.id}
+                        style={group ? { "--group-color": groupColor } as CSSProperties : undefined}
+                        aria-selected={isActive || isSelected}
+                        onClick={(e) => onTabClick(e, tab, index)}
+                        onContextMenu={(e) => onTabContextMenu(e, tab)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(tab.id); }
+                        }}>
+                        <Icon name={wsTabIcon(tab)} />
+                        <span className="tab-label">{label}</span>
+                        {group && <span className="tab-group-dot" aria-hidden="true" />}
+                        <button className="tab-close" aria-label={"Close " + label}
+                          onClick={(e) => { e.stopPropagation(); closeTab(tab.id); }}><Icon name="close" /></button>
+                      </div>
+                    )}
+                  </Fragment>
                 );
               })}
+              {selectedTabs.length > 0 && (
+                <button className="tab-group-add" aria-label="Group selected tabs"
+                  title="Group the selected tabs"
+                  onClick={() => setGroupDialog({ mode: "create", tabIds: selectedTabs, name: "" })}>
+                  <Icon name="grid" /><span>Group {selectedTabs.length}</span>
+                </button>
+              )}
             </nav>
             <button className="tab-add" aria-label="New tab" title="New tab (Ctrl+T)" onClick={newTab} data-no-drag><Icon name="plus" /></button>
           </div>
@@ -1175,14 +1691,15 @@ export default function App() {
             </div>
             <div className="sidebar-tree">
               <div className="tree-section-label">Tabs</div>
-              {tabs.map((id) => {
-                const label = tabLabel(id);
+              {tabs.map((tab) => {
+                const label = wsTabLabel(tab);
+                const group = tabGroupFor(tab);
                 return (
-                  <div key={id} className={"tree-item" + (id === activeTab ? " active" : "")} data-tree={id} role="button" tabIndex={0}
-                    onClick={() => openTab(id)}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(id); } }}>
-                    <div className="tree-item-left"><Icon name={tabIcon(id)} /><span className="tree-item-name">{label}</span></div>
-                    <span className="tree-item-badge">{id === activeTab ? "active" : ""}</span>
+                  <div key={tab.id} className={"tree-item" + (tab.id === activeTabId ? " active" : "")} data-tree={locationKey(tab.location)} role="button" tabIndex={0}
+                    onClick={() => openTab(tab.id)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(tab.id); } }}>
+                    <div className="tree-item-left"><Icon name={wsTabIcon(tab)} /><span className="tree-item-name">{label}</span></div>
+                    <span className="tree-item-badge">{group ? group.name : (tab.id === activeTabId ? "active" : "")}</span>
                   </div>
                 );
               })}
@@ -1220,8 +1737,8 @@ export default function App() {
 
           <main className="browser-card" aria-label="Browser">
             <div className="nav-bar" role="toolbar" aria-label="Navigation">
-              <button className="nav-btn" id="navBack" aria-label="Back" title="Back (Alt+Left)" disabled={histIdx === 0} onClick={goBack}><Icon name="back" /></button>
-              <button className="nav-btn" id="navFwd" aria-label="Forward" title="Forward (Alt+Right)" disabled={histIdx >= history.length - 1} onClick={goForward}><Icon name="forward" /></button>
+              <button className="nav-btn" id="navBack" aria-label="Back" title="Back (Alt+Left)" disabled={!canGoBack(workspace, activeTabId)} onClick={goBack}><Icon name="back" /></button>
+              <button className="nav-btn" id="navFwd" aria-label="Forward" title="Forward (Alt+Right)" disabled={!canGoForward(workspace, activeTabId)} onClick={goForward}><Icon name="forward" /></button>
               <button className={"nav-btn" + (reloading ? " spin" : "")} id="navReload" aria-label="Reload" title="Reload (Ctrl+R)" onClick={reload}><Icon name="reload" /></button>
               <button className="nav-btn" id="navHome" aria-label="Home" title="Home (Alt+Home)" onClick={goHome}><Icon name="home" /></button>
               <div className="omni-wrap">
@@ -1241,7 +1758,7 @@ export default function App() {
                     value={omnibox}
                     onChange={(e) => { setOmnibox(e.target.value); setOmniPick(-1); setOmniFocus(true); }}
                     onFocus={(e) => { e.currentTarget.select(); setOmniFocus(true); setOmniPick(-1); }}
-                    onBlur={() => setOmniFocus(false)}
+                    onBlur={() => { setOmniFocus(false); setOmniPick(-1); setOmnibox(omniForTab(activeTabRecord)); }}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowDown" && omniSuggestions.length) {
                         e.preventDefault();
@@ -1255,9 +1772,15 @@ export default function App() {
                       } else if (e.key === "Escape") {
                         setOmniFocus(false);
                         setOmniPick(-1);
+                        e.currentTarget.blur();
                       }
                     }} />
                   <button type="button" className="mini" aria-label="Clear address bar" title="Clear" onClick={() => { setOmnibox(""); focusOmni(); }}><Icon name="close" /></button>
+                  {summary && (
+                    <button type="button" className={"mini" + (summaryOpen ? " on" : "")} aria-label="AI summary"
+                      aria-pressed={summaryOpen} title="AI summary of the current search"
+                      onClick={() => setSummaryOpen((open) => !open)}><Icon name="sparkles" /></button>
+                  )}
                   <span className="sep" aria-hidden="true"></span>
                   <button type="button" className={"mini" + (starOn ? " on" : "")} aria-label="Bookmark this page" aria-pressed={starOn} title="Bookmark (Ctrl+D)" onClick={toggleStar}><Icon name="star" /></button>
                   <button type="submit" className="mini" aria-label="Go" title="Go"><Icon name="forward" /></button>
@@ -1302,7 +1825,7 @@ export default function App() {
               </div>
             )}
 
-            <div className="page-viewport" id="pageViewport" ref={pageViewportRef} tabIndex={-1}>
+            <div className={"page-viewport" + (summaryOpen ? " with-summary" : "")} id="pageViewport" ref={pageViewportRef} tabIndex={-1} onScroll={handlePageScroll}>
               <div ref={pageContentRef}>{renderPage()}</div>
             </div>
           </main>
@@ -1318,12 +1841,52 @@ export default function App() {
               <div className="sp-body">
                 {sidePanel === "browser.bookmarks"
                   ? <SideBookmarksView bookmarks={bookmarks} onOpen={openBookmark} onRemove={removeSavedBookmark} />
-                  : <SideDownloadsView />}
+                  : <SideDownloadsView onOpen={(path, url) => {
+                    if (url && /^https?:/i.test(path)) { openExternal(url); return; }
+                    kvSet("ide.pending", path);
+                    openSurface("workspace.code");
+                    window.setTimeout(() => window.dispatchEvent(new CustomEvent("topos:open-file", { detail: { path } })), 0);
+                  }} />}
               </div>
             </aside>
           )}
 
           </div>
+
+          {summary && !externalUrl && (
+            <button className={"summary-handle" + (summaryOpen ? " open" : "")} aria-label="AI summary"
+              aria-expanded={summaryOpen} title="AI summary of the current search"
+              onClick={() => setSummaryOpen((open) => !open)}>
+              <Icon name="sparkles" /><span>AI</span>
+            </button>
+          )}
+          {summary && (
+            <>
+              <aside className={"summary-pane" + (summaryOpen ? " open" : "")} aria-label="AI summary pane" aria-hidden={!summaryOpen}>
+                <div className="summary-head">
+                  <span className="cap">AI summary</span>
+                  <button aria-label="Collapse AI summary" onClick={() => setSummaryOpen(false)}><Icon name="chevronRight" /></button>
+                </div>
+                <h3>{summary.query}</h3>
+                <p className="summary-text">{summary.text}</p>
+                {summary.bullets.length > 0 && (
+                  <div className="summary-points">
+                    <span className="cap">Key results</span>
+                    {summary.bullets.map((bullet, index) => <span key={index}>{bullet}</span>)}
+                  </div>
+                )}
+                <div className="summary-sources">
+                  <span className="cap">Sources</span>
+                  {summary.sources.map((source) => (
+                    <button key={source.url} onClick={() => openExternal(source.url, { query: summary.query, title: source.title, newTab: true })}>
+                      <b>{source.title}</b><span>{source.engine}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="summary-note">Extractive summary of the results. Check the sources before relying on it.</p>
+              </aside>
+            </>
+          )}
 
           <div className={"bottombar" + (bottombarPinned ? " pinned" : "") + (bottombarCollapsed ? " collapsed" : "")} aria-label="Bottom tool and status bar" aria-hidden={bottombarCollapsed}>
             <div className="bb-peek">
@@ -1412,12 +1975,33 @@ export default function App() {
 
       {menu && (
         <ContextMenu x={menu.x} y={menu.y} items={menuItems}
-          title={"Context · " + labelFor(menu.ctx.surface)}
+          title={"Context · " + (externalUrl ? hostOf(externalUrl) : labelFor(menu.ctx.surface))}
           onSelect={dispatch} onClose={() => setMenu(null)} />
       )}
 
       {pickerOpen && (
         <ElementPicker tokens={pickerTokens} onPick={handlePick} onCancel={() => setPickerOpen(false)} />
+      )}
+
+      {groupDialog && (
+        <div className="approve-scrim" onClick={(e) => { if (e.target === e.currentTarget) setGroupDialog(null); }}>
+          <form className="approve-card group-dialog" role="dialog" aria-modal="true" aria-label="Tab group name"
+            onSubmit={(e) => { e.preventDefault(); submitGroupDialog(groupDialog.name); }}>
+            <h3>{groupDialog.mode === "create" ? "New tab group" : "Rename tab group"}</h3>
+            <p>{groupDialog.mode === "create"
+              ? `Group ${groupDialog.tabIds.length} selected tab${groupDialog.tabIds.length === 1 ? "" : "s"}.`
+              : "The group keeps its tabs and color."}</p>
+            <input autoFocus aria-label="Group name" placeholder="Research"
+              value={groupDialog.name}
+              onChange={(e) => setGroupDialog({ ...groupDialog, name: e.target.value })} />
+            <div className="approve-actions">
+              <button type="button" onClick={() => setGroupDialog(null)}>Cancel</button>
+              <button type="submit" className="primary" disabled={!groupDialog.name.trim()}>
+                {groupDialog.mode === "create" ? "Create group" : "Rename"}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       {approval && (

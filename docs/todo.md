@@ -74,6 +74,34 @@ gate failing.
 - [x] Keep only `README.md`, `AGENTS.md` and build inputs at the repository root.
 - [x] Update the engine, runbook, research links and spine sources to the `docs/` paths.
 
+## Next — observed defects after 0.3.0
+
+Source: `Z:\Vaults\luxdev\20261127_topos_todo.md`. Status: implemented on 2026-11-28 under
+[`changes/change.browser.workspace.1.md`](changes/change.browser.workspace.1.md). The five defects
+at the end of the list were fixed first; the browser engine moved from iframes to native child
+webviews. Evidence: `bun run test` (286 tests), `bun run build`, `bun run validate` 40/0,
+`bun run emit:check`, `cargo test --lib` 10 passed / 1 ignored.
+
+- [x] Sites fail to load in the app and return "url refused to connect". Failed: youtube, https://www.geeksforgeeks.org/, https://support.microsoft.com. Loaded: wikipedia, https://animalfact.com/turtle/.
+- [x] On webpages, the URL loads as a subheader under the header / frame. The URL should appear only in the search bar, always showing the full URL of the search result, website, or app page (`tops://page/sub-page`).
+- [x] Clicking a link in search results should load the page in the current tab, and open a new tab only when the user uses a hotkey or another command.
+- [x] Add the ability to multi-select tabs and add the selection to a group.
+- [x] Group management controls need to be added to the context menu in addition to wherever they are now.
+- [x] The option to add items to the canvas must actually add those items to the canvas.
+- [x] Canvas nodes must match their label in both the UI and their effect. The LLM node must call an LLM and must accept a prompt, system prompt, soul, and similar inputs, all optional and variable-based.
+- [x] The canvas UI must follow https://github.com/agnamo-labs/canvas-template for function, interactivity, and features. The engine must be created uniquely for Topos, and the design and styling must stay Topos-aligned.
+- [x] Many searches return only a few results (for example, "amazon" returned 13 links).
+- [x] Add an "AI summary" style result that always appears at the top of search results for queries longer than one word, and also appears on the right side of the window in a collapsible pane that pops out from the right edge.
+- [x] There must be an option for adding new pages within the IDE.
+- [x] The IDE must include Prettier formatting by default.
+- [x] The Topos header (above the top of the search bar) must work as a drag surface for moving the app window around the screen, and for resizing and snapping the window to the frame.
+- [x] The Design sub-page inside Settings needs to have all of its features and functions merged into the main Design page. There must be only one Design page.
+- [x] Find in page counts matches in the page text and does not move to them. The count should stay, and the first match should scroll into view.
+- [x] The downloads panel never records a file and stays on an empty state. Files opened through the desktop bridge should appear in that list.
+- [x] Open tabs, the active page, and scroll position are dropped when the app closes. The workspace should restore on the next launch.
+- [x] Back and forward follow one window history, not the tab you are in. Each tab should keep its own back and forward stack.
+- [x] An added extension manifest is listed and does not run. A registered plugin should be able to perform its declared action.
+
 ## Rules
 
 - Never mark an item done on a green typecheck alone; the definition of success requires all gates.
