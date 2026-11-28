@@ -66,7 +66,7 @@ gate failing.
 - [x] Resolve every spine surface, node, tool and command id in the design registry.
 - [x] Add Windows ARM64 to the release workflow.
 - [x] Tag `v0.3.0` locally from the final release commit.
-- [ ] Push the tag and publish the GitHub release.
+- [x] Push the tag and publish the GitHub release.
 
 ## G6 - Repository layout
 

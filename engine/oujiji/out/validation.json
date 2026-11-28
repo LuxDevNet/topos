@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 41 lines, 0 headings",
+      "message": "docs/changelog.csv: 42 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]

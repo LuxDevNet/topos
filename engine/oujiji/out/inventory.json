@@ -12401,7 +12401,7 @@
     {
       "path": "docs/HANDOFF.md",
       "title": "HANDOFF - Topos 0.3.0",
-      "lines": 117,
+      "lines": 124,
       "headings": [
         "HANDOFF - Topos 0.3.0",
         "Current state",
@@ -12544,7 +12544,7 @@
     {
       "path": "docs/changelog.csv",
       "title": "changelog.csv",
-      "lines": 41,
+      "lines": 42,
       "headings": [],
       "todo": 0,
       "links": []

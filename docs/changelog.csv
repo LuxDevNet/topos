@@ -38,3 +38,4 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-27,Moved the handoff to docs and relocated the improve skill pack to lux-pack
 2026-11-27,Added Windows ARM64 to the release workflow and validated the Rust note path guard
 2026-11-27,Moved root plans questions issues changelog and notes into docs and kept only entry files and build inputs at the root
+2026-11-28,Published v0.3.0 for Windows x64 Windows ARM64 and Linux x64 and verified all published checksums

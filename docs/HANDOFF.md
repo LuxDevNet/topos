@@ -88,29 +88,36 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 | `bun run emit:check` | 0 drift, 9 derived files |
 | `cd src-tauri && cargo test --lib` | 5 passed, 0 failed, 1 ignored |
 | `bun tauri build` | Windows ARM64 NSIS + MSI built |
+| GitHub Actions `release` | windows-x64, windows-arm64, linux-x64 and publish all succeeded; all six published assets verified |
 | `node scripts/release-smoke.mjs` / `--check` | report at `docs/release/smoke-0.3.0.json`: 9/9 ribbon surfaces, three rapid Canvas adds with unique ids, zero raw console errors; hover 28 -> 28, explicit open 28 -> 192; graph/node JSON; history; mocked Tauri search result |
 
 ## Release artifacts
 
-- `releases/topos_0.3.0_arm64-setup.exe` - 1,849,788 bytes - `6F49DA4D9C88CF3A627DBFE2DCCE61A76935468C07EC55245187497211AAFE46`
-- `releases/topos_0.3.0_arm64_en-US.msi` - 2,813,952 bytes - `DFA2E4D519D799698B37A61F2BA4AD565822A4665030C3C4971A0AC9DC6379C8`
-- `releases/SHA256SUMS.txt` covers the archived 0.1.0, 0.2.0, 0.2.1 and 0.3.0 artifacts.
+Published at https://github.com/LuxDevNet/topos/releases/tag/v0.3.0. The CI release job built all three platforms:
+
+- Windows x64: `topos_0.3.0_x64-setup.exe` (2,063,203 bytes) and `topos_0.3.0_x64_en-US.msi` (2,936,832 bytes)
+- Windows ARM64: `topos_0.3.0_arm64-setup.exe` (1,861,766 bytes) and `topos_0.3.0_arm64_en-US.msi` (2,830,336 bytes)
+- Linux x64: `topos_0.3.0_amd64.AppImage` (83,925,496 bytes) and `topos_0.3.0_amd64.deb` (3,367,396 bytes)
+- `SHA256SUMS.txt` covers all six assets; all downloaded assets verified against it.
+
+The local `releases/` folder retains the pre-publication ARM64 build:
+`topos_0.3.0_arm64-setup.exe` (1,849,788 bytes) and `topos_0.3.0_arm64_en-US.msi` (2,813,952 bytes). The CI assets above are authoritative.
 
 ## Open boundaries
 
 - F1-F5 and C1-C5 are proposals only. They are not part of the 0.3.0 release.
 - 289 coverage-matrix rows remain untested and 12 are planned; ISS-008 stays open.
 - Rust command tests cover `tests::sanitizes_note_titles` only; the remaining Tauri commands still need argument-validation tests (ISS-007).
-- The ARM64 CI job is configured but has not been executed on GitHub; the local ARM64 build is the evidence for this pass.
+- The release workflow executed successfully for Windows x64, Windows ARM64, Linux x64 and publish; all six published assets verified against `SHA256SUMS.txt`.
 - Installers are unsigned and may trigger SmartScreen.
 - Content-level Borders cards were not restored; the flat frame remains the current design decision.
 - Topos is not browser-grade; the engine and capability gaps remain tracked as ISS-012.
-- The release is tagged locally; it has not been pushed or published.
+- The `v0.3.0` tag and `main` are pushed; the GitHub release is published at https://github.com/LuxDevNet/topos/releases/tag/v0.3.0.
 
 ## Next safe step
 
-Push the `v0.3.0` tag and run the release workflow, then verify the published assets against `SHA256SUMS.txt`. After that, take F4 (session restore) as the first post-release feature because it is small, user-visible and independent of the browser-engine decision.
+Take F4 (session restore) as the first post-release feature because it is small, user-visible and independent of the browser-engine decision.
 
 ## Compact state
 
-Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 226 tests, 226/226 enabled and 8/8 probes (218 unlinked), validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, reproducible headless smoke report clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.
+Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 226 tests, 226/226 enabled and 8/8 probes (218 unlinked), validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, all-platform release published and checksums verified, reproducible headless smoke report clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: implement F4 session restore.

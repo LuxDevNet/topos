@@ -56,9 +56,9 @@ Installers land in `src-tauri/target/release/bundle/`:
 - Windows ARM64: `nsis/topos_0.3.0_arm64-setup.exe`
 - Linux x64: `appimage/topos_0.3.0_amd64.AppImage` and `deb/topos_0.3.0_amd64.deb`
 
-Release copies are kept in `releases/` and published on GitHub Releases. The `release` workflow
-builds Windows x64 and Linux x64 from a `v*` tag; the Windows ARM64 installer is built on the ARM64
-development host.
+The `release` workflow builds Windows x64, Windows ARM64 and Linux x64 from a `v*` tag and
+publishes the installers plus `SHA256SUMS.txt` on GitHub Releases. The 0.3.0 release is at
+https://github.com/LuxDevNet/topos/releases/tag/v0.3.0. Local copies remain under `releases/`.
 
 ## Data
 
