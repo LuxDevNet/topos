@@ -100,8 +100,8 @@ jobs:
             Topos ${{ github.ref_name }} - internal dogfooding build.
 
             ## Highlights
-            - **Clicks restored** - v0.2.0 shipped a full-window window-edge overlay that captured every pointer event, so the shell could not be clicked. The container is now click-through and only the six-pixel resize strips opt back in.
-            - **Regression guard** - a deterministic check reads `src/App.css` and fails if the full-window container can capture pointer events again. jsdom dispatches events straight at a target, so it could never have caught this class of bug.
+            - See `docs/HANDOFF.md` and `docs/changelog.csv` for the changes in this build.
+            - The release matrix builds Windows x64, Windows ARM64 and Linux x64.
 
             ## Installers
             - Windows x64: `topos_${{ steps.version.outputs.value }}_x64-setup.exe` (NSIS) and `topos_${{ steps.version.outputs.value }}_x64_en-US.msi`
