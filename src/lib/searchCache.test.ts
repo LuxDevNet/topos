@@ -28,7 +28,7 @@ describe("search result cache", () => {
     expect(readSearchCache(key)).toBeNull();
   });
 
-  it("expires entries after the TTL and drops them", () => {
+  it("test.search.cache.ttl: expires entries after the TTL and drops them", () => {
     const key = searchCacheKey("google", "i", "paris");
     writeSearchCache(key, results, 1_000);
     expect(readSearchCache(key, 1_000 + SEARCH_CACHE_TTL_MS)).toEqual(results);
@@ -36,7 +36,7 @@ describe("search result cache", () => {
     expect(readSearchCache(key, 1_000 + SEARCH_CACHE_TTL_MS + 2)).toBeNull();
   });
 
-  it("invalidates one provider or instance without touching the rest", () => {
+  it("test.search.cache.invalidation: invalidates one provider or instance without touching the rest", () => {
     const google = searchCacheKey("google", "a", "paris");
     const bing = searchCacheKey("bing", "a", "paris");
     writeSearchCache(google, results, 1);

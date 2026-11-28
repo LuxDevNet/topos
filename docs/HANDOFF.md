@@ -42,11 +42,11 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 
 ### Structure and release
 
-- Moved the handoff to `docs/HANDOFF.md`; root docs remain the repo's declared source documents under `runbook/contracts/docs-contract.md`.
-- Removed the duplicated `skill-packs/` tree from the product repo and registered the portable `improve` pack in `lux-pack/pools/improve`.
+- Added the handoff at `docs/HANDOFF.md` and removed the untracked root duplicate; root docs remain the repo's declared source documents under `runbook/contracts/docs-contract.md`.
+- Removed the untracked duplicate `skill-packs/` tree from the working tree; the portable `improve` pack now lives in `lux-pack/pools/improve`.
 - Synced the four missing bookmark icons into `design/registry.ludvig.json`; the design registry and runtime mirror are now deep-equal.
 - Added a spine id resolution test: every surface, node, tool and command in `spine/spine.json` resolves in the design registry.
-- Added a Rust note-title sanitization test and removed the `data_dir` parent `unwrap`.
+- Added the Rust `tests::sanitizes_note_titles` test and removed the `data_dir` parent `unwrap`.
 - Added a `windows-arm64` matrix entry with `aarch64-pc-windows-msvc` to `.github/workflows/release.yml`; installer upload paths now cover cross-target bundle output.
 - Rebuilt the Windows ARM64 NSIS and MSI installers from the final tree and archived them under `releases/` with `SHA256SUMS.txt`.
 
@@ -80,7 +80,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 
 | Command | Result |
 |---|---|
-| `npm run check` | build, 225 tests, 225/225 test validation, validate 40/0, oujiji pass, emit 0 drift |
+| `npm run check` | build, 225 tests, 225/225 enabled and 8/8 probes (217 unlinked), validate 40/0, oujiji pass, emit 0 drift |
 | `npm run test` | 30 files, 225 passed |
 | `npm run test:validate` | 225/225 enabled, 0 invalid, 8/8 probes, 217 unlinked tests |
 | `npm run validate` | 40 pass / 0 warn / 0 fail |
@@ -88,7 +88,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 | `npm run emit:check` | 0 drift, 9 derived files |
 | `cd src-tauri && cargo test --lib` | 5 passed, 0 failed, 1 ignored |
 | `npm run tauri build` | Windows ARM64 NSIS + MSI built |
-| Headless Edge smoke | no console errors; hover 28 -> 28, explicit open 28 -> 192; all ribbon surfaces; Canvas graph/node JSON; unique ids; history; mock search result |
+| `node scripts/release-smoke.mjs` | report at `docs/release/smoke-0.3.0.json`: no console errors; hover 28 -> 28, explicit open 28 -> 192; all ribbon surfaces; Canvas graph/node JSON; unique ids; history; mocked Tauri search result |
 
 ## Release artifacts
 
@@ -100,7 +100,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 
 - F1-F5 and C1-C5 are proposals only. They are not part of the 0.3.0 release.
 - 289 coverage-matrix rows remain untested and 12 are planned; ISS-008 stays open.
-- Rust command tests cover the note-title path guard only; the remaining Tauri commands still need argument-validation tests (ISS-007).
+- Rust command tests cover `tests::sanitizes_note_titles` only; the remaining Tauri commands still need argument-validation tests (ISS-007).
 - The ARM64 CI job is configured but has not been executed on GitHub; the local ARM64 build is the evidence for this pass.
 - Installers are unsigned and may trigger SmartScreen.
 - Content-level Borders cards were not restored; the flat frame remains the current design decision.

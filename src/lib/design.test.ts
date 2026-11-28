@@ -9,12 +9,12 @@ describe("registry spine helpers", () => {
     localStorage.clear();
   });
 
-  it("keeps the design registry and runtime mirror byte-equivalent", () => {
+  it("test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent", () => {
     const design = JSON.parse(readFileSync(resolve(process.cwd(), "design/registry.ludvig.json"), "utf8"));
     expect(design).toEqual(REG);
   });
 
-  it("resolves every spine id in the design registry", () => {
+  it("test.spine.ids.resolve: resolves every spine id in the design registry", () => {
     const spine = JSON.parse(readFileSync(resolve(process.cwd(), "spine/spine.json"), "utf8"));
     for (const id of spine.surfaceIds) expect(REG.surfaces[id], `surface ${id}`).toBeTruthy();
     for (const id of spine.nodeIds) expect(REG.nodes[id], `node ${id}`).toBeTruthy();

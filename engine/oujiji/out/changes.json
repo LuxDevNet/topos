@@ -4175,14 +4175,14 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/lib/design.test.ts:registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
-      "detail": "tests src/lib/design.test.ts:registry spine helpers > keeps the design registry and runtime mirror byte-equivalent is new"
+      "id": "src/lib/design.test.ts:registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent is new"
     },
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/lib/design.test.ts:registry spine helpers > resolves every spine id in the design registry",
-      "detail": "tests src/lib/design.test.ts:registry spine helpers > resolves every spine id in the design registry is new"
+      "id": "src/lib/design.test.ts:registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry is new"
     },
     {
       "kind": "added",
@@ -4235,14 +4235,14 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/lib/history.test.ts:history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
-      "detail": "tests src/lib/history.test.ts:history store and grouping > keeps a renamed topic stable when a related search changes its keywords is new"
+      "id": "src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names is new"
     },
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names",
-      "detail": "tests src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names is new"
+      "id": "src/lib/history.test.ts:history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords is new"
     },
     {
       "kind": "added",
@@ -4283,18 +4283,6 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/lib/searchCache.test.ts:search result cache > expires entries after the TTL and drops them",
-      "detail": "tests src/lib/searchCache.test.ts:search result cache > expires entries after the TTL and drops them is new"
-    },
-    {
-      "kind": "added",
-      "domain": "tests",
-      "id": "src/lib/searchCache.test.ts:search result cache > invalidates one provider or instance without touching the rest",
-      "detail": "tests src/lib/searchCache.test.ts:search result cache > invalidates one provider or instance without touching the rest is new"
-    },
-    {
-      "kind": "added",
-      "domain": "tests",
       "id": "src/lib/searchCache.test.ts:search result cache > keys by provider, instance and normalized query",
       "detail": "tests src/lib/searchCache.test.ts:search result cache > keys by provider, instance and normalized query is new"
     },
@@ -4303,6 +4291,18 @@
       "domain": "tests",
       "id": "src/lib/searchCache.test.ts:search result cache > round-trips results and clears",
       "detail": "tests src/lib/searchCache.test.ts:search result cache > round-trips results and clears is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > test.search.cache.invalidation: invalidates one provider or instance without touching the rest",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > test.search.cache.invalidation: invalidates one provider or instance without touching the rest is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > test.search.cache.ttl: expires entries after the TTL and drops them is new"
     },
     {
       "kind": "added",

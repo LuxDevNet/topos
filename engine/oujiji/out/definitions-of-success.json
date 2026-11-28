@@ -1377,14 +1377,14 @@
     {
       "id": "test:src/lib/design.test.ts:12",
       "source": "test",
-      "statement": "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "statement": "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
       "file": "src/lib/design.test.ts",
       "line": 12
     },
     {
       "id": "test:src/lib/design.test.ts:17",
       "source": "test",
-      "statement": "registry spine helpers > resolves every spine id in the design registry",
+      "statement": "registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry",
       "file": "src/lib/design.test.ts",
       "line": 17
     },
@@ -1643,7 +1643,7 @@
     {
       "id": "test:src/lib/history.test.ts:62",
       "source": "test",
-      "statement": "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "statement": "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "file": "src/lib/history.test.ts",
       "line": 62
     },
@@ -1804,14 +1804,14 @@
     {
       "id": "test:src/lib/searchCache.test.ts:31",
       "source": "test",
-      "statement": "search result cache > expires entries after the TTL and drops them",
+      "statement": "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "file": "src/lib/searchCache.test.ts",
       "line": 31
     },
     {
       "id": "test:src/lib/searchCache.test.ts:39",
       "source": "test",
-      "statement": "search result cache > invalidates one provider or instance without touching the rest",
+      "statement": "search result cache > test.search.cache.invalidation: invalidates one provider or instance without touching the rest",
       "file": "src/lib/searchCache.test.ts",
       "line": 39
     },

@@ -17,6 +17,7 @@
     "design/theme.sand.ludvig.json",
     "design/theme.sky.ludvig.json",
     "docs/HANDOFF.md",
+    "docs/release/smoke-0.3.0.json",
     "engine/oujiji/config.json",
     "engine/oujiji/out/changes.json",
     "engine/oujiji/out/definitions-of-success.json",
@@ -38,6 +39,7 @@
     "runbook/changes/change.shell.workspace.overhaul.1.json",
     "runbook/changes/feature.shell.flattened.workspace.json",
     "runbook/changes/feature.shell.workspace.overhaul.json",
+    "scripts/release-smoke.mjs",
     "src-tauri/Cargo.lock",
     "src-tauri/Cargo.toml",
     "src-tauri/src/lib.rs",
@@ -115,9 +117,10 @@
     "test.canvas.unique-ids",
     "test.history.topic.stable",
     "test.search.cache.ttl",
+    "test.search.cache.invalidation",
     "test.design.registry-sync",
     "test.spine.ids.resolve",
-    "test.rust.note-title-guard"
+    "tests::sanitizes_note_titles"
   ],
   "success": {
     "assertions": [

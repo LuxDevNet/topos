@@ -59,7 +59,7 @@ describe("history store and grouping", () => {
     expect(rust.entryIds).toEqual(["3"]);
   });
 
-  it("keeps a renamed topic stable when a related search changes its keywords", () => {
+  it("test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords", () => {
     const topics = deriveTopics(entries);
     const paris = topics.find((t) => t.keywords.includes("paris"))!;
     const later = [...entries, entry({ id: "5", query: "Paris restaurants", time: t0 + hour })];

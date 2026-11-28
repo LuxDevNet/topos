@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-11-28T06:19:31.959Z",
+  "url": "http://localhost:1420/",
+  "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "title": "topos",
+  "ribbon": [
+    "Downloads",
+    "Notes",
+    "Canvas",
+    "Code",
+    "Agent",
+    "Brain",
+    "Settings",
+    "Design",
+    "Extensions",
+    "Toggle bottom toolbar"
+  ],
+  "barClosedHeight": 28,
+  "barHoverHeight": 28,
+  "barPinned": {
+    "pinned": true,
+    "height": 192
+  },
+  "surfaceChecks": {
+    "Notes": {
+      "clicked": true,
+      "active": "workspace.notes"
+    },
+    "Canvas": {
+      "clicked": true,
+      "active": "workspace.canvas"
+    },
+    "Code": {
+      "clicked": true,
+      "active": "workspace.code"
+    },
+    "Agent": {
+      "clicked": true,
+      "active": "service.agent_host"
+    },
+    "Brain": {
+      "clicked": true,
+      "active": "service.memory"
+    },
+    "Settings": {
+      "clicked": true,
+      "active": "service.policy"
+    },
+    "Design": {
+      "clicked": true,
+      "active": "service.design"
+    },
+    "Extensions": {
+      "clicked": true,
+      "active": "registry.tools"
+    }
+  },
+  "canvas": {
+    "added": true,
+    "json": true,
+    "graph": "{\n  \"nodes\": [\n    {\n      \"id\": \"n1\",\n      \"kind\": \"input\",\n      \"label\": \"Question\",\n      \"x\": 60,\n      \"y\": 80,\n      \"value\": \"What is the capital of France?\"\n    },\n    {\n      \"id\": \"n2\",\n      \"kind\": \"search\",\n      \"label\": \"Search\",\n      \"x\": 280,\n      \"y\": 80,\n      \"value\": \"\"\n    },\n    {\n      \"id\": \"n3\",\n      \"kind\": \"code\",\n      \"label\": \"Format\",\n      \"x\": 500,\n      \"y\": 80,\n      \"value\": \"return input.slice(0, 500);\"\n    },\n    {\n      \"id\": \"n4\",\n      \"kind\": \"output\",\n      \"label\": \"Result\",\n      \"x\": 720,\n      \"y\": 80,\n      \"value\": \"\"\n    },\n    {\n      \"id\": \"n-c24eedc8-663f-492c-be74-53a3ee87ecb2\",\n      \"kind\": \"note\",\n      \"label\": \"note\",\n      \"x\": 486,\n      \"y\": 176,\n      \"value\": \"\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"e1\",\n      \"from\": \"n1\",\n      \"to\": \"n2\"\n    },\n    {\n      \"id\": \"e2\",\n      \"from\": \"n2\",\n      \"to\": \"n3\"\n    },\n    {\n      \"id\": \"e3\",\n      \"from\": \"n3\",\n      \"to\": \"n4\"\n    }\n  ]\n}",
+    "node": "{\n  \"id\": \"n-c24eedc8-663f-492c-be74-53a3ee87ecb2\",\n  \"kind\": \"note\",\n  \"label\": \"note\",\n  \"x\": 486,\n  \"y\": 176,\n  \"value\": \"\"\n}"
+  },
+  "bottomHistory": {
+    "active": "browser.history",
+    "visible": true
+  },
+  "homeInput": true,
+  "search": {
+    "active": "browser.search",
+    "results": [
+      "Smoke result"
+    ],
+    "error": ""
+  },
+  "errors": [],
+  "verdict": "pass",
+  "failures": []
+}

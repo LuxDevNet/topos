@@ -493,15 +493,15 @@
     },
     {
       "file": "src/lib/design.test.ts",
-      "title": "keeps the design registry and runtime mirror byte-equivalent"
-    },
-    {
-      "file": "src/lib/design.test.ts",
       "title": "maps registry ids to stable urls and labels"
     },
     {
       "file": "src/lib/design.test.ts",
-      "title": "resolves every spine id in the design registry"
+      "title": "test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "test.spine.ids.resolve: resolves every spine id in the design registry"
     },
     {
       "file": "src/lib/design.test.ts",
@@ -633,11 +633,11 @@
     },
     {
       "file": "src/lib/history.test.ts",
-      "title": "keeps a renamed topic stable when a related search changes its keywords"
+      "title": "persists projects, active project and topic names"
     },
     {
       "file": "src/lib/history.test.ts",
-      "title": "persists projects, active project and topic names"
+      "title": "test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords"
     },
     {
       "file": "src/lib/history.test.ts",
@@ -717,19 +717,19 @@
     },
     {
       "file": "src/lib/searchCache.test.ts",
-      "title": "expires entries after the TTL and drops them"
-    },
-    {
-      "file": "src/lib/searchCache.test.ts",
-      "title": "invalidates one provider or instance without touching the rest"
-    },
-    {
-      "file": "src/lib/searchCache.test.ts",
       "title": "keys by provider, instance and normalized query"
     },
     {
       "file": "src/lib/searchCache.test.ts",
       "title": "round-trips results and clears"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "test.search.cache.invalidation: invalidates one provider or instance without touching the rest"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "test.search.cache.ttl: expires entries after the TTL and drops them"
     },
     {
       "file": "src/lib/searchLayout.test.ts",
