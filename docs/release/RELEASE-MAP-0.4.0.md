@@ -8,7 +8,7 @@
 - Previous live release: `Topos v0.3.0`, tag `v0.3.0`, commit `22ea0dd6b48909215f6b0791d96e92af76c3ef49`
 - Workspace state at release preparation: clean on `main`, ahead of `origin/main` by one release commit
 - Source checkout: `Z:\luxdev\dev\003 Tier Three Projects\topos` (mapped drive)
-- Packaging worktree: `C:\release-staging\topos-0.4.0` (local NTFS, detached at the source commit)
+- Packaging worktree: `C:\release-staging\topos-0.4.0` (local NTFS, detached at the source commit; removed after evidence capture)
 
 ## Version
 
@@ -30,7 +30,7 @@
 
 ### Windows ARM64
 
-- Artifact: `C:\release-staging\topos-0.4.0\src-tauri\target\release\bundle\nsis\topos_0.4.0_arm64-setup.exe`
+- Artifact: `C:\release-staging\local-artifacts-0.4.0\topos_0.4.0_arm64-setup.exe`
 - Size: 2.34 MiB
 - SHA-256: `58DBAEC4E5766C238831A99824625F4F710E2584EAD565AF3E9EF354F18BA3BC`
 - Silent install: exit code 0, selected directory `C:\release-staging\topos-0.4.0-install`
@@ -42,7 +42,7 @@
 
 ### Windows x64
 
-- Artifact: `C:\release-staging\topos-0.4.0\src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis\topos_0.4.0_x64-setup.exe`
+- Artifact: `C:\release-staging\local-artifacts-0.4.0\topos_0.4.0_x64-setup.exe`
 - Size: 2.54 MiB
 - SHA-256: `01987EE38A9E0F59A705E17392FF1C100B55BA5C4548EE1E39B4A10711B73DC1`
 - Silent install: exit code 0, selected directory `C:\release-staging\topos-0.4.0-install-x64`
