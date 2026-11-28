@@ -13664,7 +13664,7 @@
     {
       "path": "todo.md",
       "title": "Todo",
-      "lines": 74,
+      "lines": 75,
       "headings": [
         "Todo",
         "G0 — Authority",
@@ -16629,18 +16629,18 @@
       "line": 4
     },
     {
-      "id": "todo.md:72",
+      "id": "todo.md:73",
       "source": "doc",
       "statement": "Never mark an item done on a green typecheck alone; the definition of success requires all gates.",
       "file": "todo.md",
-      "line": 72
+      "line": 73
     },
     {
-      "id": "todo.md:73",
+      "id": "todo.md:74",
       "source": "doc",
       "statement": "Do not widen file scope without a change contract.",
       "file": "todo.md",
-      "line": 73
+      "line": 74
     },
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:104",
