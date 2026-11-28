@@ -398,36 +398,46 @@ fn list_notes() -> Vec<Note> {
     out
 }
 
+fn safe_note_name(title: &str) -> String {
+    let safe: String = title.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
+    if safe.is_empty() { "untitled".to_string() } else { safe }
+}
+
 #[tauri::command]
 fn save_note(title: String, body: String) -> Result<String, String> {
-    let safe: String = title.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-    let name = if safe.is_empty() { "untitled".to_string() } else { safe };
+    let name = safe_note_name(&title);
     fs::write(notes_dir().join(format!("{}.md", name)), &body).map_err(|e| e.to_string())?;
     Ok(name)
 }
 
 #[tauri::command]
 fn load_note(title: String) -> Result<String, String> {
-    let safe: String = title.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-    fs::read_to_string(notes_dir().join(format!("{}.md", safe))).map_err(|e| e.to_string())
+    fs::read_to_string(notes_dir().join(format!("{}.md", safe_note_name(&title)))).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn delete_note(title: String) -> Result<(), String> {
-    let safe: String = title.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-    let path = notes_dir().join(format!("{}.md", safe));
+    let path = notes_dir().join(format!("{}.md", safe_note_name(&title)));
     if path.exists() { fs::remove_file(&path).map_err(|e| e.to_string())?; }
     Ok(())
 }
 
 #[tauri::command]
 fn data_dir() -> String {
-    notes_dir().parent().unwrap().to_string_lossy().to_string()
+    notes_dir().parent().map(|p| p.to_string_lossy().to_string()).unwrap_or_default()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sanitizes_note_titles() {
+        assert_eq!(safe_note_name("../../etc/passwd"), "______etc_passwd");
+        assert_eq!(safe_note_name(""), "untitled");
+        assert_eq!(safe_note_name("a b/c"), "a_b_c");
+        assert_eq!(safe_note_name("release-notes_1"), "release-notes_1");
+    }
 
     #[test]
     fn parses_duckduckgo_html() {

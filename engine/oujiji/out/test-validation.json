@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 155,
-    "enabled": 155,
+    "tests": 225,
+    "enabled": 225,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 147
+    "unlinkedTests": 217
   },
   "probes": [
     {
@@ -396,6 +396,30 @@
       "title": "warns on unresolved relative doc links and unreferenced tokens"
     },
     {
+      "file": "src/ContextGraph.test.tsx",
+      "title": "renders nodes and links and reports selection"
+    },
+    {
+      "file": "src/ContextGraph.test.tsx",
+      "title": "test.brain.graph: offers orbit, full-screen, zoom and graph settings controls"
+    },
+    {
+      "file": "src/PageTools.test.tsx",
+      "title": "falls back inline when the shell host is absent"
+    },
+    {
+      "file": "src/PageTools.test.tsx",
+      "title": "moves the toolbar into the shell sub-menu when the host exists"
+    },
+    {
+      "file": "src/ProfileMenu.test.tsx",
+      "title": "reports theme, opacity, provider, layout and design changes"
+    },
+    {
+      "file": "src/ProfileMenu.test.tsx",
+      "title": "stays closed until opened"
+    },
+    {
       "file": "src/lib/agent.test.ts",
       "title": "clamps step limits and tolerates malformed tool arguments"
     },
@@ -412,6 +436,50 @@
       "title": "sends an OpenAI-compatible request through the Rust proxy"
     },
     {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "adds, removes and toggles a starred page without duplicates"
+    },
+    {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "describes the current surface or external URL for starring"
+    },
+    {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "seeds the fixed registry list once and persists it"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "adds, pins, removes and persists memory facts"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "builds a bounded context digest from enabled sources"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "builds a deterministic 3D graph with memory and keyword links"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "drops disabled context groups"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists a brain profile and counts memory kinds"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists clamped graph appearance settings"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists context toggles with defaults"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "projects nodes in 3D and responds to rotation and zoom"
+    },
+    {
       "file": "src/lib/design.test.ts",
       "title": "applies every theme token and clears background images"
     },
@@ -421,11 +489,19 @@
     },
     {
       "file": "src/lib/design.test.ts",
-      "title": "exposes the three ludvig themes in launch order"
+      "title": "exposes the nine ludvig themes in launch order"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "keeps the design registry and runtime mirror byte-equivalent"
     },
     {
       "file": "src/lib/design.test.ts",
       "title": "maps registry ids to stable urls and labels"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "resolves every spine id in the design registry"
     },
     {
       "file": "src/lib/design.test.ts",
@@ -437,7 +513,7 @@
     },
     {
       "file": "src/lib/designCustom.test.ts",
-      "title": "applies saturation and opacity deterministically"
+      "title": "applies saturation and whole-app opacity deterministically"
     },
     {
       "file": "src/lib/designCustom.test.ts",
@@ -528,6 +604,46 @@
       "title": "round-trips a saved graph"
     },
     {
+      "file": "src/lib/history.test.ts",
+      "title": "appends newest first, persists, and clears"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "builds projects from notes and a canvas"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "clusters query words locally inside a time window"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "extracts hosts and ignores malformed URLs"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "filters across query, url, host, provider and project"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "formats date keys and clock times"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "groups by date, site, project and renamed topic"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "keeps a renamed topic stable when a related search changes its keywords"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "persists projects, active project and topic names"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "tokenizes queries without stopwords or numbers"
+    },
+    {
       "file": "src/lib/menu.test.ts",
       "title": "adds tab actions only for tab targets and promotes frequent items"
     },
@@ -580,6 +696,54 @@
       "title": "validates plugin manifests and strips invalid items"
     },
     {
+      "file": "src/lib/panels.test.ts",
+      "title": "clamps, rounds and falls back to the default"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "computes drag widths from the pointer delta"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "loads the default when storage is empty and clamps corrupt values"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "persists each side independently"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "steps with arrow keys in the direction the separator moves"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "expires entries after the TTL and drops them"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "invalidates one provider or instance without touching the rest"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "keys by provider, instance and normalized query"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "round-trips results and clears"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "defaults to cards and keeps classic as an explicit backup"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "rejects unknown stored values"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "round-trips a chosen layout"
+    },
+    {
       "file": "src/lib/storage.test.ts",
       "title": "escapes HTML before inserting highlight markup"
     },
@@ -606,6 +770,18 @@
     {
       "file": "src/lib/storage.test.ts",
       "title": "survives corrupt note storage"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "keeps surface tabs on registry labels and urls"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "round-trips external URLs through the ext: id"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "survives malformed external ids"
     },
     {
       "file": "src/lib/tools.test.ts",
@@ -677,6 +853,74 @@
     },
     {
       "file": "src/shell.test.tsx",
+      "title": "test.bottombar.explicit-open: the peek row opens and closes the bar on click"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.hover-no-reflow: hover never changes the bar height"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.layout.fullbleed: the central pane reaches the window edges"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.omnibox.suggestions: typing suggests prior queries and known hosts"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.page-tools.submenu: page-specific tools render under the address bar"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.keyboard: arrow keys step the width and Home restores the default"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.persist: the right separator resizes the side panel"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.search.result.backgrouptab: a result opens a background tab and the search stays"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
+    },
+    {
+      "file": "src/shell.test.tsx",
       "title": "test.window.controls.invoke: corner buttons call the matching window API"
     },
     {
@@ -717,7 +961,7 @@
     },
     {
       "file": "src/shell.test.tsx",
-      "title": "test.window.scale.adapts: the A+ control raises --ui-scale"
+      "title": "test.window.scale.adapts: the settings A+ control raises --ui-scale"
     },
     {
       "file": "src/ui.test.tsx",
@@ -737,6 +981,10 @@
     },
     {
       "file": "src/ui.test.tsx",
+      "title": "groups, filters and re-runs saved history"
+    },
+    {
+      "file": "src/ui.test.tsx",
       "title": "navigates context menu submenus and closes on Escape"
     },
     {
@@ -749,15 +997,47 @@
     },
     {
       "file": "src/ui.test.tsx",
-      "title": "opens, edits and saves code files through the native bridge"
-    },
-    {
-      "file": "src/ui.test.tsx",
-      "title": "renders agent search results and honors provider changes"
-    },
-    {
-      "file": "src/ui.test.tsx",
       "title": "renders icons for known and unknown names"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "renders results without a second search chrome"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "shows a search empty state without its own chrome"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.agent.brain: renders the research workspace and manages brain memory"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.brain.page: shows real or empty chrome instead of fixed samples"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.inspector: collapses the inspector and shows graph JSON"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.json-modes: a selected node does not replace graph JSON"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.unique-ids: rapid creation never reuses a node id"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.code.ide: opens, edits and saves code files through the native bridge"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.extensions.views: filters, groups and switches table/card views"
     }
   ]
 }

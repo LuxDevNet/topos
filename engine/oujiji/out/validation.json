@@ -50,7 +50,7 @@
     {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 102 lines, 11 headings",
+      "message": "README.md: 131 lines, 13 headings",
       "evidence": [
         "README.md"
       ]
@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.changelog.csv",
       "status": "pass",
-      "message": "changelog.csv: 20 lines, 0 headings",
+      "message": "changelog.csv: 40 lines, 0 headings",
       "evidence": [
         "changelog.csv"
       ]
@@ -66,7 +66,7 @@
     {
       "id": "doc.ok.issues.md",
       "status": "pass",
-      "message": "issues.md: 31 lines, 2 headings",
+      "message": "issues.md: 33 lines, 2 headings",
       "evidence": [
         "issues.md"
       ]
@@ -90,7 +90,7 @@
     {
       "id": "doc.ok.todo.md",
       "status": "pass",
-      "message": "todo.md: 66 lines, 9 headings",
+      "message": "todo.md: 74 lines, 10 headings",
       "evidence": [
         "todo.md"
       ]
@@ -128,16 +128,28 @@
     {
       "id": "ludvig.present",
       "status": "pass",
-      "message": "9 ludvig blob(s) found",
+      "message": "21 ludvig blob(s) found",
       "evidence": [
         "design/theme.deep.ludvig.json",
+        "design/theme.ember.ludvig.json",
+        "design/theme.forest.ludvig.json",
+        "design/theme.ink.ludvig.json",
         "design/theme.ludvig.json",
+        "design/theme.plum.ludvig.json",
         "design/theme.roses.ludvig.json",
+        "design/theme.sand.ludvig.json",
+        "design/theme.sky.ludvig.json",
         "ludvig/layout.json",
         "ludvig/ludvig.json",
         "ludvig/themes/theme.json",
         "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.ember.json",
+        "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.ink.json",
+        "src/assets/design/theme.plum.json",
         "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.sand.json",
+        "src/assets/design/theme.sky.json",
         "src/assets/design/theme.wash.json"
       ]
     },
@@ -148,9 +160,45 @@
       "evidence": []
     },
     {
+      "id": "ludvig.theme.ember",
+      "status": "pass",
+      "message": "Theme ember is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.forest",
+      "status": "pass",
+      "message": "Theme forest is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.ink",
+      "status": "pass",
+      "message": "Theme ink is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.plum",
+      "status": "pass",
+      "message": "Theme plum is defined",
+      "evidence": []
+    },
+    {
       "id": "ludvig.theme.roses",
       "status": "pass",
       "message": "Theme roses is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.sand",
+      "status": "pass",
+      "message": "Theme sand is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.sky",
+      "status": "pass",
+      "message": "Theme sky is defined",
       "evidence": []
     },
     {
@@ -162,13 +210,13 @@
     {
       "id": "ludvig.tokens",
       "status": "pass",
-      "message": "246 ludvig tokens discovered and referenced",
+      "message": "738 ludvig tokens discovered and referenced",
       "evidence": []
     },
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "29 change contract(s) parse",
+      "message": "34 change contract(s) parse",
       "evidence": []
     },
     {
@@ -198,18 +246,30 @@
     {
       "id": "spine.present",
       "status": "pass",
-      "message": "11 spine blob(s) found",
+      "message": "23 spine blob(s) found",
       "evidence": [
         "design/preview.html",
         "design/registry.ludvig.json",
         "design/theme.deep.ludvig.json",
+        "design/theme.ember.ludvig.json",
+        "design/theme.forest.ludvig.json",
+        "design/theme.ink.ludvig.json",
         "design/theme.ludvig.json",
+        "design/theme.plum.ludvig.json",
         "design/theme.roses.ludvig.json",
+        "design/theme.sand.ludvig.json",
+        "design/theme.sky.ludvig.json",
         "spine/spine.json",
         "spine/spine.yaml",
         "src/assets/design/registry.json",
         "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.ember.json",
+        "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.ink.json",
+        "src/assets/design/theme.plum.json",
         "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.sand.json",
+        "src/assets/design/theme.sky.json",
         "src/assets/design/theme.wash.json"
       ]
     },
@@ -246,7 +306,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "165 deterministic tests discovered",
+      "message": "235 deterministic tests discovered",
       "evidence": []
     },
     {
@@ -257,7 +317,7 @@
     }
   ],
   "counts": {
-    "pass": 34,
+    "pass": 40,
     "warn": 0,
     "fail": 0
   }

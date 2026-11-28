@@ -80,8 +80,10 @@ describe("ludvig design customization", () => {
     expect(document.documentElement.style.getPropertyValue("--bg-image")).toBe('url("https://x.test/a.pngonload=x")');
   });
 
-  it("applies saturation and opacity deterministically", () => {
+  it("applies saturation and whole-app opacity deterministically", () => {
     applyDesign({ ...DEFAULT_DESIGN, saturation: 0.5, opacity: 0.5 });
-    expect(document.documentElement.style.getPropertyValue("--card-bg")).toMatch(/color-mix/);
+    expect(document.documentElement.style.getPropertyValue("--app-opacity")).toBe("0.5");
+    expect(document.documentElement.style.getPropertyValue("--card-bg")).not.toMatch(/color-mix/);
+    expect(document.documentElement.style.backgroundColor).toBe("transparent");
   });
 });

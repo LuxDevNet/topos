@@ -128,6 +128,14 @@
     "status": "untested"
   },
   {
+    "id": "browser.history",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "browser.link-popout",
     "kind": "command",
     "source": "src/App.tsx",
@@ -196,16 +204,16 @@
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.search",
     "kind": "command",
     "source": "src/lib/menu.ts",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.viewport",
@@ -252,7 +260,7 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
@@ -476,6 +484,8 @@
     "kind": "command",
     "source": "engine/oujiji/src/emit.ts",
     "tests": [
+      "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
       "oujiji engine emitter > emits parseable, sorted, timestamp-free JSON",
       "oujiji engine emitter > targets exactly engine/oujiji/spec.json",
@@ -736,7 +746,8 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search finds saved notes",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -930,13 +941,18 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -945,7 +961,14 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
@@ -1189,6 +1212,14 @@
     "tests": [],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "tab.new",
+    "kind": "command",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "tab.others",
@@ -1440,7 +1471,9 @@
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
-      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount"
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
     ],
     "covered": true,
     "status": "covered"
@@ -1453,7 +1486,9 @@
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
-      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount"
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
     ],
     "covered": true,
     "status": "covered"
@@ -1463,38 +1498,73 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.downloads",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.history",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Topos surfaces > groups, filters and re-runs saved history",
+      "history store and grouping > appends newest first, persists, and clears",
+      "history store and grouping > builds projects from notes and a canvas",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > extracts hosts and ignores malformed URLs",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "history store and grouping > formats date keys and clock times",
+      "history store and grouping > groups by date, site, project and renamed topic",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "history store and grouping > persists projects, active project and topic names",
+      "history store and grouping > tokenizes queries without stopwords or numbers"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.history",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Topos surfaces > groups, filters and re-runs saved history",
+      "history store and grouping > appends newest first, persists, and clears",
+      "history store and grouping > builds projects from notes and a canvas",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > extracts hosts and ignores malformed URLs",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "history store and grouping > formats date keys and clock times",
+      "history store and grouping > groups by date, site, project and renamed topic",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "history store and grouping > persists projects, active project and topic names",
+      "history store and grouping > tokenizes queries without stopwords or numbers"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.page",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
+    "tests": [
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "page tools portal > falls back inline when the shell host is absent",
+      "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "saved bookmark store > adds, removes and toggles a starred page without duplicates"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -1502,7 +1572,14 @@
     "id": "browser.page",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
+    "tests": [
+      "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "page tools portal > falls back inline when the shell host is absent",
+      "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "saved bookmark store > adds, removes and toggles a starred page without duplicates"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -1511,13 +1588,18 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -1526,7 +1608,14 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
@@ -1536,13 +1625,18 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -1551,7 +1645,14 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
@@ -1561,7 +1662,8 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "Topos surfaces > navigates from new tab and changes ethos mode in settings"
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
     "status": "covered"
@@ -1571,7 +1673,8 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "Topos surfaces > navigates from new tab and changes ethos mode in settings"
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
     "status": "covered"
@@ -1601,7 +1704,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
@@ -1612,7 +1715,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
@@ -1719,16 +1822,16 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "planned"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "flow.transform",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "planned"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "http.request",
@@ -1776,17 +1879,37 @@
     "id": "memory.read",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
-    "covered": false,
-    "status": "planned"
+    "tests": [
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > builds a bounded context digest from enabled sources",
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > drops disabled context groups",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "memory.read",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
-    "covered": false,
-    "status": "planned"
+    "tests": [
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > builds a bounded context digest from enabled sources",
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > drops disabled context groups",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "model.call",
@@ -1948,7 +2071,9 @@
     "id": "registry.tools",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
+    "tests": [
+      "Topos surfaces > test.extensions.views: filters, groups and switches table/card views"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -1956,7 +2081,9 @@
     "id": "registry.tools",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
+    "tests": [
+      "Topos surfaces > test.extensions.views: filters, groups and switches table/card views"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -1985,13 +2112,18 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2000,7 +2132,14 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
@@ -2010,13 +2149,18 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2025,7 +2169,14 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
@@ -2035,7 +2186,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2049,7 +2200,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2066,14 +2217,17 @@
       "Topos surfaces > edits ludvig tokens from the design surface",
       "context menu helpers > promotes picked design actions and respects approval grants",
       "ludvig design customization > applies design knobs idempotently from the baseline theme",
-      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > parses and normalizes colors",
       "ludvig design customization > returns a clean default and persists a round trip",
-      "oujiji scanners > treats design/reference samples as reference material, not blobs"
+      "oujiji scanners > treats design/reference samples as reference material, not blobs",
+      "profile menu > reports theme, opacity, provider, layout and design changes",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "registry spine helpers > resolves every spine id in the design registry"
     ],
     "covered": true,
     "status": "covered"
@@ -2086,14 +2240,17 @@
       "Topos surfaces > edits ludvig tokens from the design surface",
       "context menu helpers > promotes picked design actions and respects approval grants",
       "ludvig design customization > applies design knobs idempotently from the baseline theme",
-      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > parses and normalizes colors",
       "ludvig design customization > returns a clean default and persists a round trip",
-      "oujiji scanners > treats design/reference samples as reference material, not blobs"
+      "oujiji scanners > treats design/reference samples as reference material, not blobs",
+      "profile menu > reports theme, opacity, provider, layout and design changes",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "registry spine helpers > resolves every spine id in the design registry"
     ],
     "covered": true,
     "status": "covered"
@@ -2102,24 +2259,51 @@
     "id": "service.memory",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > builds a bounded context digest from enabled sources",
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > drops disabled context groups",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "service.memory",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > builds a bounded context digest from enabled sources",
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > drops disabled context groups",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "service.policy",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "brain memory and context > persists clamped graph appearance settings",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
@@ -2134,7 +2318,10 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "brain memory and context > persists clamped graph appearance settings",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
@@ -2166,6 +2353,10 @@
     "source": "design/registry.ludvig.json",
     "tests": [
       "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "canvas engine > captures node errors without throwing",
       "canvas engine > continues downstream after a node error",
       "canvas engine > emits events per node and supports log()",
@@ -2178,7 +2369,8 @@
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
       "canvas graph storage > round-trips a saved graph",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values"
+      "default tools > node map search finds canvas nodes and truncates values",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -2189,6 +2381,10 @@
     "source": "src/assets/design/registry.json",
     "tests": [
       "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "canvas engine > captures node errors without throwing",
       "canvas engine > continues downstream after a node error",
       "canvas engine > emits events per node and supports log()",
@@ -2201,7 +2397,8 @@
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
       "canvas graph storage > round-trips a saved graph",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values"
+      "default tools > node map search finds canvas nodes and truncates values",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -2211,7 +2408,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
@@ -2222,7 +2419,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
@@ -2241,7 +2438,8 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search finds saved notes",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -2259,7 +2457,8 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search finds saved notes",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -2336,7 +2535,8 @@
       "canvas engine > resolves note nodes through the injected note source",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
-      "oujiji validation > warns on unresolved relative doc links and unreferenced tokens"
+      "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
+      "registry spine helpers > resolves every spine id in the design registry"
     ],
     "covered": true,
     "status": "covered"
@@ -2466,9 +2666,11 @@
     "id": "engine/oujiji/src/emit-ludvig.ts#exists",
     "kind": "function",
     "source": "engine/oujiji/src/emit-ludvig.ts",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "page tools portal > moves the toolbar into the shell sub-menu when the host exists"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "engine/oujiji/src/emit-ludvig.ts#parseJson",
@@ -2483,9 +2685,12 @@
     "kind": "function",
     "source": "engine/oujiji/src/emit-ludvig.ts",
     "tests": [
+      "3D context graph > renders nodes and links and reports selection",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
     ],
     "covered": true,
@@ -2496,7 +2701,7 @@
     "kind": "function",
     "source": "engine/oujiji/src/emit-spine.test.ts",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
       "search provider settings and IPC > reads and writes files through the native bridge"
@@ -2700,7 +2905,17 @@
     "kind": "function",
     "source": "engine/oujiji/src/scan.ts",
     "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
       "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > builds a bounded context digest from enabled sources",
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > drops disabled context groups",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
       "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
       "context menu helpers > builds a css selector and matches theme tokens",
       "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
@@ -2910,7 +3125,8 @@
     "kind": "function",
     "source": "engine/oujiji/src/validate.ts",
     "tests": [
-      "context menu helpers > validates plugin manifests and strips invalid items"
+      "context menu helpers > validates plugin manifests and strips invalid items",
+      "search result cache > invalidates one provider or instance without touching the rest"
     ],
     "covered": true,
     "status": "covered"
@@ -3108,15 +3324,33 @@
     "source": "src-tauri/src/lib.rs",
     "tests": [
       "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > groups, filters and re-runs saved history",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
       "default tools > node map search finds canvas nodes and truncates values",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "test validator > passes a probe whose expected value matches its real run result"
     ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#safe_note_name",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
     "covered": true,
     "status": "covered"
   },
@@ -3200,11 +3434,13 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [
+      "brain memory and context > persists clamped graph appearance settings",
       "context menu helpers > promotes picked design actions and respects approval grants",
       "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
       "docs emitter > keeps the changelog header and rows and appends its key once",
+      "history store and grouping > appends newest first, persists, and clears",
       "ludvig design customization > applies design knobs idempotently from the baseline theme",
-      "ludvig design customization > applies saturation and opacity deterministically",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
       "registry spine helpers > applies every theme token and clears background images",
       "registry spine helpers > applies optional per-surface token overrides"
@@ -3239,6 +3475,22 @@
     "status": "covered"
   },
   {
+    "id": "src/App.tsx#applyOmniSuggestion",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#beginPanelResize",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#buildContext",
     "kind": "function",
     "source": "src/App.tsx",
@@ -3248,6 +3500,46 @@
   },
   {
     "id": "src/App.tsx#bump",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#changeLayout",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#changeOpacity",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#changeProvider",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#changeTheme",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#clearHistoryLog",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -3279,6 +3571,14 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#createProject",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/App.tsx#cycleTheme",
     "kind": "function",
     "source": "src/App.tsx",
@@ -3306,6 +3606,14 @@
   },
   {
     "id": "src/App.tsx#focusOmni",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#focusPage",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -3351,8 +3659,8 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#handlePick",
@@ -3374,7 +3682,34 @@
     "status": "covered"
   },
   {
+    "id": "src/App.tsx#newTab",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
+      "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#omniForTab",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#onNative",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#openBookmark",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -3398,6 +3733,14 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#openHistoryEntry",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#openMenuAt",
     "kind": "function",
     "source": "src/App.tsx",
@@ -3414,7 +3757,31 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#openTab",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#palData",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#panelKeyDown",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#panelResizer",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -3430,6 +3797,25 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#pushNav",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#record",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "default tools > scheduled search records a schedule with a default cron",
+      "oujiji scanners > does not throw on malformed blobs and records the parse error"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/App.tsx#reload",
     "kind": "function",
     "source": "src/App.tsx",
@@ -3442,16 +3828,40 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#removeManifest",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#removeSavedBookmark",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#renameProject",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#renameTopic",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#renderPage",
@@ -3468,6 +3878,14 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#resetBookmarks",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#revertDesign",
@@ -3495,6 +3913,14 @@
   },
   {
     "id": "src/App.tsx#runSearch",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#selectProject",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -3546,8 +3972,8 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#toggleFind",
@@ -3562,8 +3988,8 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#togglePalette",
@@ -3614,6 +4040,101 @@
     "status": "untested"
   },
   {
+    "id": "src/ContextGraph.tsx#ContextGraph",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ContextGraph.tsx#centerOn",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#endDrag",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#fitView",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#linkVisible",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#moveDrag",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#onKey",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#onWheel",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#resetView",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#startDrag",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [
+      "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ContextGraph.tsx#update",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "oujiji emit framework > treats an empty existing file as an update, not a create"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/ContextMenu.tsx#ContextMenu",
     "kind": "function",
     "source": "src/ContextMenu.tsx",
@@ -3641,7 +4162,13 @@
     "id": "src/ContextMenu.tsx#move",
     "kind": "function",
     "source": "src/ContextMenu.tsx",
-    "tests": [],
+    "tests": [
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "saved bookmark store > adds, removes and toggles a starred page without duplicates",
+      "workspace panel widths > steps with arrow keys in the direction the separator moves"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -3728,20 +4255,44 @@
     "status": "covered"
   },
   {
+    "id": "src/PageTools.test.tsx#render",
+    "kind": "function",
+    "source": "src/PageTools.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageTools.tsx#PageTools",
+    "kind": "function",
+    "source": "src/PageTools.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/PageViews.tsx#ExtensionsView",
     "kind": "function",
     "source": "src/PageViews.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/PageViews.tsx#MemoryView",
     "kind": "function",
     "source": "src/PageViews.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/PageViews.tsx#NewTabView",
@@ -3780,16 +4331,59 @@
     "kind": "function",
     "source": "src/PageViews.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
-    "id": "src/PageViews.tsx#SideHistoryView",
+    "id": "src/PageViews.tsx#addManifest",
     "kind": "function",
     "source": "src/PageViews.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ProfileMenu.test.tsx#change",
+    "kind": "function",
+    "source": "src/ProfileMenu.test.tsx",
+    "tests": [
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
+      "Topos surfaces > navigates from new tab and changes ethos mode in settings",
+      "docs emitter > keeps the changelog header and rows and appends its key once",
+      "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "oujiji validation > fails when a change contract is not valid JSON",
+      "profile menu > reports theme, opacity, provider, layout and design changes",
+      "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ProfileMenu.test.tsx#render",
+    "kind": "function",
+    "source": "src/ProfileMenu.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ProfileMenu.tsx#ProfileMenu",
+    "kind": "function",
+    "source": "src/ProfileMenu.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/lib/agent.test.ts#completion",
@@ -3820,6 +4414,242 @@
     "kind": "function",
     "source": "src/lib/agent.ts",
     "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#addBookmark",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#bookmarkFromRegistry",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#currentBookmarkEntry",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#hasBookmark",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#idFor",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#loadBookmarks",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#removeBookmark",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#saveBookmarks",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/bookmarks.ts#toggleBookmark",
+    "kind": "function",
+    "source": "src/lib/bookmarks.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#addMemory",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#buildBrainGraph",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#contextDigest",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#hash",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brain.ts#loadContext",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#loadGraphSettings",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#loadMemory",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#loadProfile",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#makeMemory",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#memoryKindCounts",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#projectBrainNode",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#removeMemory",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#ringPosition",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brain.ts#saveContext",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#saveGraphSettings",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#saveMemory",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#saveProfile",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#shared",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brain.ts#toggleMemoryPin",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brain.ts#words",
+    "kind": "function",
+    "source": "src/lib/brain.ts",
+    "tests": [
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "history store and grouping > tokenizes queries without stopwords or numbers"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -3961,7 +4791,7 @@
       "canvas engine > joins multiple incoming edges in stable edge order",
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
-      "registry spine helpers > exposes the three ludvig themes in launch order",
+      "registry spine helpers > exposes the nine ludvig themes in launch order",
       "test validator > produces a byte-stable report regardless of probe order"
     ],
     "covered": true,
@@ -4019,6 +4849,206 @@
     "id": "src/lib/graph.ts#saveGraph",
     "kind": "function",
     "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.test.ts#entry",
+    "kind": "function",
+    "source": "src/lib/history.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#appendHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#capitalize",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/history.ts#clearHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#dateKey",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#dateLabel",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#deriveTopics",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#filterHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#formatHistoryTime",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#groupHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#hostOf",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#linkCanvas",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#linkCanvasToActiveProject",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/history.ts#linkNote",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#linkNoteToActiveProject",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/history.ts#loadActiveProjectId",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#loadHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#loadProjects",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#loadTopicNames",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#newProject",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#queryKeywords",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#saveActiveProjectId",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#saveHistory",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/history.ts#saveProjects",
+    "kind": "function",
+    "source": "src/lib/history.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/history.ts#saveTopicNames",
+    "kind": "function",
+    "source": "src/lib/history.ts",
     "tests": [],
     "covered": true,
     "status": "covered"
@@ -4143,6 +5173,118 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/panels.ts#clampPanel",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/panels.ts#dragPanelWidth",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/panels.ts#loadPanelWidth",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/panels.ts#savePanelWidth",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/panels.ts#stepPanelWidth",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/panels.ts#storageKey",
+    "kind": "function",
+    "source": "src/lib/panels.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/searchCache.ts#clearSearchCache",
+    "kind": "function",
+    "source": "src/lib/searchCache.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchCache.ts#invalidateSearchCache",
+    "kind": "function",
+    "source": "src/lib/searchCache.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchCache.ts#readSearchCache",
+    "kind": "function",
+    "source": "src/lib/searchCache.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchCache.ts#searchCacheKey",
+    "kind": "function",
+    "source": "src/lib/searchCache.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchCache.ts#writeSearchCache",
+    "kind": "function",
+    "source": "src/lib/searchCache.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchLayout.ts#isSearchLayout",
+    "kind": "function",
+    "source": "src/lib/searchLayout.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchLayout.ts#loadSearchLayout",
+    "kind": "function",
+    "source": "src/lib/searchLayout.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchLayout.ts#saveSearchLayout",
+    "kind": "function",
+    "source": "src/lib/searchLayout.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/storage.ts#deleteNote",
     "kind": "function",
     "source": "src/lib/storage.ts",
@@ -4224,6 +5366,62 @@
     "tests": [
       "search provider settings and IPC > reads and writes files through the native bridge"
     ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#externalTabId",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#externalUrlFor",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#isExternalTab",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#surfaceIdForUrl",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#tabIcon",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#tabLabel",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tabs.ts#tabUrl",
+    "kind": "function",
+    "source": "src/lib/tabs.ts",
+    "tests": [],
     "covered": true,
     "status": "covered"
   },
@@ -4312,7 +5510,7 @@
     "kind": "function",
     "source": "src/modules/Agent.tsx",
     "tests": [
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -4322,7 +5520,31 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Agent.tsx#addDraftMemory",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Agent.tsx#forget",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/modules/Agent.tsx#loadSettings",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Agent.tsx#newThread",
     "kind": "function",
     "source": "src/modules/Agent.tsx",
     "tests": [],
@@ -4348,6 +5570,50 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Agent.tsx#pin",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [
+      "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "history store and grouping > appends newest first, persists, and clears",
+      "history store and grouping > builds projects from notes and a canvas",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > extracts hosts and ignores malformed URLs",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "history store and grouping > formats date keys and clock times",
+      "history store and grouping > groups by date, site, project and renamed topic",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "history store and grouping > persists projects, active project and topic names",
+      "history store and grouping > tokenizes queries without stopwords or numbers",
+      "registry spine helpers > applies every theme token and clears background images",
+      "registry spine helpers > applies optional per-surface token overrides",
+      "registry spine helpers > exposes the nine ludvig themes in launch order",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "registry spine helpers > maps registry ids to stable urls and labels",
+      "registry spine helpers > resolves every spine id in the design registry",
+      "registry spine helpers > walks nested -- tokens and ignores empty or non-string values",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "spine emitter > emits a marked YAML file containing each derived id exactly once",
+      "spine emitter > invents no ids that are absent from the authority",
+      "spine emitter > produces byte-identical output on repeated generation",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Agent.tsx#remember",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [
+      "search provider settings and IPC > defaults to Google and remembers a valid provider"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Agent.tsx#send",
     "kind": "function",
     "source": "src/modules/Agent.tsx",
@@ -4356,6 +5622,111 @@
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/modules/Agent.tsx#togglePref",
+    "kind": "function",
+    "source": "src/modules/Agent.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#BrainView",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#add",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "saved bookmark store > adds, removes and toggles a starred page without duplicates"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Brain.tsx#dayLabel",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#forget",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#memoryCard",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#pin",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [
+      "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "history store and grouping > appends newest first, persists, and clears",
+      "history store and grouping > builds projects from notes and a canvas",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > extracts hosts and ignores malformed URLs",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "history store and grouping > formats date keys and clock times",
+      "history store and grouping > groups by date, site, project and renamed topic",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "history store and grouping > persists projects, active project and topic names",
+      "history store and grouping > tokenizes queries without stopwords or numbers",
+      "registry spine helpers > applies every theme token and clears background images",
+      "registry spine helpers > applies optional per-surface token overrides",
+      "registry spine helpers > exposes the nine ludvig themes in launch order",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "registry spine helpers > maps registry ids to stable urls and labels",
+      "registry spine helpers > resolves every spine id in the design registry",
+      "registry spine helpers > walks nested -- tokens and ignores empty or non-string values",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "spine emitter > emits a marked YAML file containing each derived id exactly once",
+      "spine emitter > invents no ids that are absent from the authority",
+      "spine emitter > produces byte-identical output on repeated generation",
+      "spine emitter > throws with the input path when the registry is missing or unparseable"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Brain.tsx#togglePref",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Brain.tsx#updateProfile",
+    "kind": "function",
+    "source": "src/modules/Brain.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/modules/Browser.tsx#Browser",
@@ -4406,6 +5777,10 @@
     "source": "src/modules/Canvas.tsx",
     "tests": [
       "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "canvas engine > captures node errors without throwing",
       "canvas engine > continues downstream after a node error",
       "canvas engine > emits events per node and supports log()",
@@ -4418,13 +5793,22 @@
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
       "canvas graph storage > round-trips a saved graph",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values"
+      "default tools > node map search finds canvas nodes and truncates values",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#addNode",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#canvasPoint",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -4448,7 +5832,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#onAdd",
+    "id": "src/modules/Canvas.tsx#endPointer",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -4456,12 +5840,28 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#onPointerDown",
+    "id": "src/modules/Canvas.tsx#fitView",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#nextId",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#onAdd",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#onPointerMove",
@@ -4472,7 +5872,15 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#onPointerUp",
+    "id": "src/modules/Canvas.tsx#onWheel",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#resetView",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -4485,12 +5893,14 @@
     "source": "src/modules/Canvas.tsx",
     "tests": [
       "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > groups, filters and re-runs saved history",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
       "default tools > node map search finds canvas nodes and truncates values",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "test validator > passes a probe whose expected value matches its real run result"
     ],
@@ -4498,7 +5908,55 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Canvas.tsx#screenToWorld",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#spawnPoint",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#startNodeDrag",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#startPan",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/modules/Canvas.tsx#updateNode",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#zoomBy",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#zoomCenter",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -4510,11 +5968,19 @@
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [
-      "Topos surfaces > opens, edits and saves code files through the native bridge",
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.tsx#closeTab",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/modules/Code.tsx#edit",
@@ -4522,10 +5988,26 @@
     "source": "src/modules/Code.tsx",
     "tests": [
       "Topos surfaces > edits ludvig tokens from the design surface",
-      "Topos surfaces > opens, edits and saves code files through the native bridge"
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge"
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.tsx#languageFor",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#loadRecent",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/modules/Code.tsx#openFile",
@@ -4536,9 +6018,79 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Code.tsx#openPath",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#remember",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [
+      "search provider settings and IPC > defaults to Google and remembers a valid provider"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Code.tsx#saveFile",
     "kind": "function",
     "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#segments",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#syncScroll",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#trackCursor",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/History.tsx#HistoryView",
+    "kind": "function",
+    "source": "src/modules/History.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/History.tsx#create",
+    "kind": "function",
+    "source": "src/modules/History.tsx",
+    "tests": [
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "oujiji emit framework > treats an empty existing file as an update, not a create"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/History.tsx#renameGroup",
+    "kind": "function",
+    "source": "src/modules/History.tsx",
     "tests": [],
     "covered": false,
     "status": "untested"
@@ -4556,7 +6108,8 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search finds saved notes",
+      "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
     "status": "covered"
@@ -4601,12 +6154,23 @@
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "brain memory and context > persists a brain profile and counts memory kinds",
+      "brain memory and context > persists clamped graph appearance settings",
+      "brain memory and context > persists context toggles with defaults",
       "context menu helpers > persists macros",
       "context menu helpers > persists plugin manifests and ignores malformed ones",
       "ethos grants > persists grants and ignores malformed storage",
+      "history store and grouping > appends newest first, persists, and clears",
+      "history store and grouping > persists projects, active project and topic names",
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > returns a clean default and persists a round trip",
-      "search provider settings and IPC > persists schedules"
+      "saved bookmark store > seeds the fixed registry list once and persists it",
+      "search provider settings and IPC > persists schedules",
+      "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
+      "test.panels.resize.persist: the right separator resizes the side panel",
+      "workspace panel widths > persists each side independently"
     ],
     "covered": true,
     "status": "covered"
@@ -4615,7 +6179,11 @@
     "id": "src/modules/Notes.tsx#remove",
     "kind": "function",
     "source": "src/modules/Notes.tsx",
-    "tests": [],
+    "tests": [
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "brain memory and context > adds, pins, removes and persists memory facts",
+      "saved bookmark store > adds, removes and toggles a starred page without duplicates"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -4632,13 +6200,18 @@
     "kind": "function",
     "source": "src/modules/Search.tsx",
     "tests": [
+      "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
       "Topos surfaces > creates notes, previews markdown and searches them",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > shows a search empty state without its own chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
       "default tools > node map search finds canvas nodes and truncates values",
       "default tools > notes highlight search finds saved notes",
       "default tools > scheduled search records a schedule with a default cron",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -4647,31 +6220,52 @@
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "search provider settings and IPC > persists schedules",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "search provider settings and IPC > wraps Rust failures with a stable message"
+      "search provider settings and IPC > wraps Rust failures with a stable message",
+      "search result cache > expires entries after the TTL and drops them",
+      "search result cache > invalidates one provider or instance without touching the rest",
+      "search result cache > keys by provider, instance and normalized query",
+      "search result cache > round-trips results and clears",
+      "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "search result layouts > rejects unknown stored values",
+      "search result layouts > round-trips a chosen layout"
     ],
     "covered": true,
     "status": "covered"
   },
   {
-    "id": "src/modules/Search.tsx#run",
+    "id": "src/modules/Search.tsx#renderResults",
     "kind": "function",
     "source": "src/modules/Search.tsx",
-    "tests": [
-      "Topos surfaces > adds canvas nodes and runs the default workflow",
-      "canvas engine > runs a chained workflow and returns the final output",
-      "canvas engine > runs cyclic nodes once and still emits events for them",
-      "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "ethos grants > maps grant modes to runtime permissions",
-      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
-      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
-      "test validator > passes a probe whose expected value matches its real run result"
-    ],
-    "covered": true,
-    "status": "covered"
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Search.tsx#renderTitle",
+    "kind": "function",
+    "source": "src/modules/Search.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Search.tsx#retry",
+    "kind": "function",
+    "source": "src/modules/Search.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/shell.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#changeValue",
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [],
@@ -4683,8 +6277,9 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
-      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
-      "test.window.edges.pointerevents: the edge container never captures clicks"
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
     ],
     "covered": true,
     "status": "covered"
@@ -4733,6 +6328,22 @@
     "status": "covered"
   },
   {
+    "id": "src/shell.test.tsx#rule",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/shell.test.tsx#settle",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/shell.test.tsx#type",
     "kind": "function",
     "source": "src/shell.test.tsx",
@@ -4766,7 +6377,8 @@
       "default tools > exposes the expected tool set, all enabled",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",
-      "ludvig design customization > applies saturation and opacity deterministically",
+      "history store and grouping > clusters query words locally inside a time window",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
@@ -4776,9 +6388,11 @@
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
       "oujiji validation > merges config with defaults deterministically",
+      "page tools portal > falls back inline when the shell host is absent",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
-      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "workspace panel widths > clamps, rounds and falls back to the default"
     ],
     "covered": true,
     "status": "covered"
@@ -4796,8 +6410,9 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
-      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
-      "test.window.edges.pointerevents: the edge container never captures clicks"
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize"
     ],
     "covered": true,
     "status": "covered"
@@ -4807,11 +6422,17 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "docs emitter > keeps the changelog header and rows and appends its key once",
+      "history store and grouping > formats date keys and clock times",
+      "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "oujiji engine emitter > merges config keys into domains",
-      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry"
+      "search result cache > keys by provider, instance and normalized query",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
+      "workspace panel widths > steps with arrow keys in the direction the separator moves"
     ],
     "covered": true,
     "status": "covered"
@@ -4821,9 +6442,12 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "3D context graph > renders nodes and links and reports selection",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
-      "Topos surfaces > renders agent search results and honors provider changes",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
     ],
     "covered": true,

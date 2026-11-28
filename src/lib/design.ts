@@ -4,6 +4,12 @@ import registryJson from "../assets/design/registry.json";
 import washJson from "../assets/design/theme.wash.json";
 import deepJson from "../assets/design/theme.deep.json";
 import rosesJson from "../assets/design/theme.roses.json";
+import forestJson from "../assets/design/theme.forest.json";
+import inkJson from "../assets/design/theme.ink.json";
+import plumJson from "../assets/design/theme.plum.json";
+import sandJson from "../assets/design/theme.sand.json";
+import skyJson from "../assets/design/theme.sky.json";
+import emberJson from "../assets/design/theme.ember.json";
 
 export interface Surface {
   label: string;
@@ -37,14 +43,37 @@ export interface Registry {
 
 export const REG = registryJson as unknown as Registry;
 
-export type ThemeName = "wash" | "deep" | "roses";
-// Deep teal is the default so the app reads as teal on first launch.
-export const THEME_ORDER: ThemeName[] = ["deep", "wash", "roses"];
+export type ThemeName =
+  | "wash" | "deep" | "roses"
+  | "forest" | "ink" | "plum" | "sand" | "sky" | "ember";
+// Deep teal is the default so the app reads as teal on first launch. Dark
+// moods lead, then the light themes, so Ctrl+Shift+E sweeps coherently.
+export const THEME_ORDER: ThemeName[] = [
+  "deep", "forest", "ink", "plum", "ember", "wash", "sand", "sky", "roses",
+];
+
+export const THEME_LABELS: Record<ThemeName, string> = {
+  deep: "Deep teal",
+  forest: "Forest canopy",
+  ink: "Ink navy",
+  plum: "Plum dusk",
+  ember: "Ember hearth",
+  wash: "Washed teal",
+  sand: "Sand paper",
+  sky: "Sky daylight",
+  roses: "Dusty rose",
+};
 
 const blobs: Record<ThemeName, any> = {
   wash: washJson,
   deep: deepJson,
   roses: rosesJson,
+  forest: forestJson,
+  ink: inkJson,
+  plum: plumJson,
+  sand: sandJson,
+  sky: skyJson,
+  ember: emberJson,
 };
 
 const SLUGS: Record<string, string> = {

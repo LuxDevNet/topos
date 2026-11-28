@@ -35,12 +35,13 @@ export function setSearchProvider(p: SearchProvider): void {
 
 export async function webSearch(query: string, limit = 10): Promise<SearchResult[]> {
   try {
-    return await invoke<SearchResult[]>("web_search", {
+    const results = await invoke<SearchResult[]>("web_search", {
       query,
       instance: searxInstance(),
       provider: searchProvider(),
       limit,
     });
+    return Array.isArray(results) ? results : [];
   } catch (e) {
     throw new Error(`search failed: ${e}`);
   }

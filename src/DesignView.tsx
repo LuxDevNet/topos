@@ -1,28 +1,31 @@
 import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { THEME_ORDER } from "./lib/design";
+import { THEME_LABELS, THEME_ORDER } from "./lib/design";
+import { SEARCH_LAYOUTS, type SearchLayout } from "./lib/searchLayout";
 import {
   FONT_PRESETS, BG_PRESETS, themeTokens, isColor, toHex,
   DEFAULT_DESIGN, type DesignSettings,
 } from "./lib/designCustom";
 
-const THEME_LABELS: Record<string, string> = {
-  deep: "Deep teal",
-  wash: "Washed teal",
-  roses: "Dusty rose",
-};
-
 const THEME_SWATCHES: Record<string, string[]> = {
   deep: ["#0f2324", "#162c2d", "#84c4ba"],
   wash: ["#cbdedb", "#f4f8f7", "#2b585e"],
   roses: ["#e6e0e3", "#f7f2f4", "#7c5465"],
+  forest: ["#101d16", "#17281e", "#8ec9a1"],
+  ink: ["#0b1118", "#121a24", "#8fb8d8"],
+  plum: ["#1a111d", "#241726", "#c9a0d6"],
+  sand: ["#e8e0d2", "#faf6ee", "#8a6a3a"],
+  sky: ["#d9e6ef", "#f4f9fc", "#2f6079"],
+  ember: ["#1d1410", "#271b15", "#d9a06b"],
 };
 
-export default function DesignView({ settings, onChange, onReset, focusToken }: {
+export default function DesignView({ settings, onChange, onReset, focusToken, searchLayout, onSearchLayout }: {
   settings: DesignSettings;
   onChange: (s: DesignSettings) => void;
   onReset: () => void;
   focusToken?: string;
+  searchLayout: SearchLayout;
+  onSearchLayout: (layout: SearchLayout) => void;
 }) {
   const [query, setQuery] = useState("");
   const [showTokens, setShowTokens] = useState(false);
@@ -83,7 +86,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
               onChange={(e) => set({ saturation: Number(e.target.value) })} />
           </label>
           <label className="slider-row">
-            <span>Surface opacity <b>{Math.round(settings.opacity * 100)}%</b></span>
+            <span>App opacity <b>{Math.round(settings.opacity * 100)}%</b></span>
             <input type="range" min="0.35" max="1" step="0.05" value={settings.opacity}
               onChange={(e) => set({ opacity: Number(e.target.value) })} />
           </label>
@@ -140,9 +143,22 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
         </section>
       </div>
 
+      <section className="design-section">
+        <div className="design-title"><span className="cap">05 · Search results</span><span className="mut">also switchable on the search page</span></div>
+        <div className="layout-cards">
+          {SEARCH_LAYOUTS.map((option) => (
+            <button type="button" key={option.id} className="layout-card" aria-pressed={searchLayout === option.id}
+              onClick={() => onSearchLayout(option.id)}>
+              <b>{option.label}</b>
+              <span>{option.hint}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="design-section tokens-section">
         <button className="design-title token-toggle" onClick={() => setShowTokens((v) => !v)} aria-expanded={showTokens}>
-          <span className="cap">05 · Registry tokens</span>
+          <span className="cap">06 · Registry tokens</span>
           <span className="mut">{Object.keys(settings.tokens).length} overridden · {showTokens ? "hide" : "edit all"}</span>
           <Icon name={showTokens ? "chevronUp" : "chevronDown"} />
         </button>

@@ -27,7 +27,7 @@ gate failing.
 - [x] Include `engine/**/*.test.ts` and `src/**/*.test.tsx` in `vitest.config.ts`.
 - [x] Run Oujiji scanners under Vitest with fixed fixtures.
 - [x] Add a test-validator with explicit outcome probes, quality checks and a mutation trap (ISS-011).
-- [ ] Add Rust unit tests for Tauri command argument validation (ISS-007).
+- [ ] Add Rust unit tests for Tauri command argument validation (ISS-007). Note title path sanitization is covered; the remaining commands are still open.
 - [ ] Close remaining coverage-matrix gaps (ISS-008).
 
 ## G3 — Engine and gates
@@ -58,6 +58,15 @@ gate failing.
 - [ ] Single-path theme migration (ISS-004).
 - [ ] Target OS/distribution decision and Chromium patch ownership from `PLAN.md`.
 - [ ] Public audience and monetization decision.
+
+## G5 �?" Release readiness 0.3.0
+
+- [x] Close the five handoff bugs (B1�?"B5) with deterministic tests.
+- [x] Keep `design/registry.ludvig.json` equal to the runtime mirror.
+- [x] Resolve every spine surface, node, tool and command id in the design registry.
+- [x] Add Windows ARM64 to the release workflow.
+- [x] Tag `v0.3.0` locally from the final release commit.
+- [ ] Push the tag and publish the GitHub release.
 
 ## Rules
 

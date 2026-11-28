@@ -1,0 +1,116 @@
+# HANDOFF - Topos 0.3.0
+
+- **Date:** 2026-11-27
+- **Product root:** `Z:\luxdev\dev\003 Tier Three Projects\topos`
+- **Version / commit:** `0.3.0` / release commit tagged `v0.3.0` on top of base `fa13cc8`
+- **Scope:** whole product - shell, search, history, bookmarks, agent, Brain, notes, canvas, code IDE, settings, extensions, docs, Ludvig, spine and release surfaces
+- **Proposal source:** `<lux-pack>/pools/improve/skills/improve/examples/topos-2026-11-27.json`
+- **Skill pack:** `<lux-pack>/pools/improve` (moved out of the product tree)
+- **Improvement skill:** `improve` - evidence-first product review; 5 features, 5 customizations, 5 bug fixes; validated proposal plus handoff.
+
+## Current state
+
+Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 release candidate contains:
+
+- full-bleed frame; sidebars and side panel are flush frame regions with hairline dividers
+- persisted resizable left/right panels
+- titlebar `+` new tab; active-tab auto-scroll
+- single omnibox with inline provider, suggestions and a home page input that keeps focus on the home page
+- search results with Cards, Compact, Magazine, Split, Reader and Classic layouts; results open in background `ext:` tabs
+- saved history with date/site/project/local-topic grouping, filter, re-run and project links
+- one persisted bookmark store seeded from the registry
+- profile menu for theme, opacity, provider and layout; Design page for tokens
+- nine themes and whole-app opacity
+- Code IDE (explorer, tabs, breadcrumbs, line numbers, minimap, status bar)
+- Agent research thread with sources, research trail, related questions and a Brain rail
+- Brain page with profile summary, top topics, memory cards, timeline, contacts/objects summaries, context toggles and a 3D graph with orbit/pan/zoom/full-screen/fit and adjustable node size, link length, link tension, labels and link types
+- full Settings page with General, Search, Appearance, Privacy & data and Advanced
+- Extensions page with Modules/Nodes/Tools/Commands/Menus, table/card views, filters and group-by group/type/permission
+- infinite Canvas with pan/zoom/fit/reset, viewport-centered node creation, collapsible inspector and separate Graph/Node JSON
+- page-specific tools in a shell sub-menu under the address bar
+- bottom bar as a layout row; explicit click opens it, hover does not reflow the workspace
+
+## Completed in 0.3.0
+
+### Handoff bug fixes
+
+- **B1 - bottom bar hover reflow.** Removed `:hover` and `:focus-within` from the height rule; added an explicit expand/collapse control. Regression tests: `test.bottombar.hover-no-reflow`, `test.bottombar.explicit-open`.
+- **B2 - Canvas graph/node JSON.** The inspector now has separate `Graph JSON` and `Node JSON` tabs; selecting a node no longer replaces the graph payload. Regression test: `test.canvas.json-modes`.
+- **B3 - Canvas id collisions.** Node and edge ids use `crypto.randomUUID()` with a monotonic fallback. Regression test: `test.canvas.unique-ids`.
+- **B4 - history topic renames.** Topic ids are anchored to the cluster's earliest entry and retain the old keyword key only for migration. Regression test: `test.history.topic.stable`.
+- **B5 - search cache freshness.** The in-memory cache now expires after 60 seconds and invalidates by provider/instance on retry or provider change. Regression tests: `test.search.cache.ttl`, `test.search.cache.invalidation`.
+
+### Structure and release
+
+- Moved the handoff to `docs/HANDOFF.md`; root docs remain the repo's declared source documents under `runbook/contracts/docs-contract.md`.
+- Removed the duplicated `skill-packs/` tree from the product repo and registered the portable `improve` pack in `lux-pack/pools/improve`.
+- Synced the four missing bookmark icons into `design/registry.ludvig.json`; the design registry and runtime mirror are now deep-equal.
+- Added a spine id resolution test: every surface, node, tool and command in `spine/spine.json` resolves in the design registry.
+- Added a Rust note-title sanitization test and removed the `data_dir` parent `unwrap`.
+- Added a `windows-arm64` matrix entry with `aarch64-pc-windows-msvc` to `.github/workflows/release.yml`; installer upload paths now cover cross-target bundle output.
+- Rebuilt the Windows ARM64 NSIS and MSI installers from the final tree and archived them under `releases/` with `SHA256SUMS.txt`.
+
+## The 15 outcomes
+
+### 5 new features (proposed, not implemented)
+
+1. **F1 - Dual-pane workspace.** Draggable center split with independent surfaces and persisted state.
+2. **F2 - Research notebooks.** Turn an agent answer or result set into a cited note tied to a project.
+3. **F3 - Universal local search.** One grouped local search across notes, history, bookmarks, canvas nodes, memories and projects.
+4. **F4 - Session restore and tab groups.** Persist tabs, active surface, split and scroll state; save named tab groups.
+5. **F5 - Offline snapshots and reader mode.** Capture a result's title, host, URL, text and timestamp; read it offline.
+
+### 5 customizations (proposed, not implemented)
+
+1. **C1 - Workspace layout presets.** Named Browse/Research/Code/Review layouts controlling panel visibility, dock, pinned bottom bar and peek actions.
+2. **C2 - Keyboard shortcut remapping.** Rebind commands over the registry with conflict detection and reset.
+3. **C3 - Per-surface density and typography.** Independent scale/font controls for IDE, History, Search and Brain.
+4. **C4 - Brain graph presets.** Named graph appearances for node size, link length, tension, labels and link types.
+5. **C5 - Search behavior and result metadata.** Per-layout metadata visibility and open-target choice.
+
+### 5 bug fixes (closed)
+
+1. **B1 - bottom bar hover reflow.** Closed. `src/App.css`, `src/App.tsx`, `src/shell.test.tsx`.
+2. **B2 - Canvas Graph JSON showed node JSON.** Closed. `src/modules/Canvas.tsx`, `src/ui.test.tsx`.
+3. **B3 - Canvas node/edge id collisions.** Closed. `src/modules/Canvas.tsx`, `src/ui.test.tsx`.
+4. **B4 - history topic renames were fragile.** Closed. `src/lib/history.ts`, `src/lib/history.test.ts`.
+5. **B5 - search cache had no freshness policy.** Closed. `src/lib/searchCache.ts`, `src/lib/searchCache.test.ts`.
+
+## Verification
+
+| Command | Result |
+|---|---|
+| `npm run check` | build, 225 tests, 225/225 test validation, validate 40/0, oujiji pass, emit 0 drift |
+| `npm run test` | 30 files, 225 passed |
+| `npm run test:validate` | 225/225 enabled, 0 invalid, 8/8 probes, 217 unlinked tests |
+| `npm run validate` | 40 pass / 0 warn / 0 fail |
+| `npm run oujiji` | 440 functions, 76 features, 235 tests, 770 changes, 289 untested, 12 planned |
+| `npm run emit:check` | 0 drift, 9 derived files |
+| `cd src-tauri && cargo test --lib` | 5 passed, 0 failed, 1 ignored |
+| `npm run tauri build` | Windows ARM64 NSIS + MSI built |
+| Headless Edge smoke | no console errors; hover 28 -> 28, explicit open 28 -> 192; all ribbon surfaces; Canvas graph/node JSON; unique ids; history; mock search result |
+
+## Release artifacts
+
+- `releases/topos_0.3.0_arm64-setup.exe` - 1,849,788 bytes - `6F49DA4D9C88CF3A627DBFE2DCCE61A76935468C07EC55245187497211AAFE46`
+- `releases/topos_0.3.0_arm64_en-US.msi` - 2,813,952 bytes - `DFA2E4D519D799698B37A61F2BA4AD565822A4665030C3C4971A0AC9DC6379C8`
+- `releases/SHA256SUMS.txt` covers the archived 0.1.0, 0.2.0, 0.2.1 and 0.3.0 artifacts.
+
+## Open boundaries
+
+- F1-F5 and C1-C5 are proposals only. They are not part of the 0.3.0 release.
+- 289 coverage-matrix rows remain untested and 12 are planned; ISS-008 stays open.
+- Rust command tests cover the note-title path guard only; the remaining Tauri commands still need argument-validation tests (ISS-007).
+- The ARM64 CI job is configured but has not been executed on GitHub; the local ARM64 build is the evidence for this pass.
+- Installers are unsigned and may trigger SmartScreen.
+- Content-level Borders cards were not restored; the flat frame remains the current design decision.
+- Topos is not browser-grade; the engine and capability gaps remain tracked as ISS-012.
+- The release is tagged locally; it has not been pushed or published.
+
+## Next safe step
+
+Push the `v0.3.0` tag and run the release workflow, then verify the published assets against `SHA256SUMS.txt`. After that, take F4 (session restore) as the first post-release feature because it is small, user-visible and independent of the browser-engine decision.
+
+## Compact state
+
+Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 225 tests, 225/225 test validation, validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, headless smoke clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.

@@ -17,3 +17,23 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-23,Released v0.2.0 with x64 Windows and Linux installers
 2026-11-23,Separated the Kumo extension from the Topos spine and closed ISS-010
 2026-11-23,Fixed the v0.2.0 window-edge overlay that blocked every click and released v0.2.1
+2026-11-26,Full-bleed workspace with resizable panels a + tab control one omnibox search layouts nine themes and whole-app opacity
+2026-11-26,Flattened the frame added the profile menu saved history and bookmarks moved toolbars and opened results in background tabs
+2026-11-26,Made the canvas a true infinite world with background pan wheel zoom fit reset and viewport-centered nodes
+2026-11-27,Blended the frame chrome added page tools sub-menus rebuilt Code as an IDE and redesigned the research agent around a local Brain and 3D context graph
+2026-11-27,Released v0.3.0 with the flattened workspace review changes
+2026-11-27,Fixed the left ribbon bottom-toolbar toggle so it clears the bottom bar with a 4px gap
+2026-11-27,Fixed the home omnibox flex growth reserved bottom-bar clearance on IDE and agent pages scrolled active tabs into view and added a search empty state
+2026-11-27,Removed the Search ribbon icon and trimmed the research page; made the 3D graph zoomable with pan full screen fit and appearance controls
+2026-11-27,Upgraded Brain memory cards timeline profile and contact/object summaries and rebuilt Settings and Extensions
+2026-11-27,Collapsed the Canvas inspector with graph JSON and moved the bottom bar into frame layout so its toggle rises with it
+2026-11-27,Rebuilt v0.3.0 with the final UI review fixes
+2026-11-27,Cleared the omnibox preset on home and search surfaces selected all on focus added a search retry and removed the header/status accessibility chrome in favor of Settings
+2026-11-27,Gave the home page its own omnibox-styled input so clicking home search no longer jumps focus into the titlebar address bar
+2026-11-27,Added HANDOFF with 15 evidence-backed outcomes and packaged the portable improve skill pack
+2026-11-27,Fixed bottom bar hover reflow with an explicit open control and a CSS regression guard
+2026-11-27,Separated Canvas graph and node JSON and made node and edge ids collision-proof
+2026-11-27,Stabilized history topic renames with entry-anchored ids and added search cache TTL invalidation
+2026-11-27,Synced the Ludvig design registry with the runtime mirror and added spine id resolution tests
+2026-11-27,Moved the handoff to docs and relocated the improve skill pack to lux-pack
+2026-11-27,Added Windows ARM64 to the release workflow and validated the Rust note path guard

@@ -18,7 +18,7 @@
     "ludvig/layout.json",
     "ludvig/themes/theme.json"
   ],
-  "themes": ["deep", "wash", "roses"],
+  "themes": ["deep", "wash", "roses", "forest", "ink", "plum", "sand", "sky", "ember"],
   "surfaces": [
     "browser.viewport",
     "workspace.notes",

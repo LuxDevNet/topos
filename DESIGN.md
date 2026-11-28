@@ -10,9 +10,15 @@ Status: design only. No application source changed by this document.
 |---|---|
 | `design/preview.html` | Interactive v5 prototype (Borders frame + browser chrome, registry-driven). |
 | `design/registry.ludvig.json` | Spine: driver, shell slots, surfaces, nodes, tools, commands, policy, motion, delight. |
-| `design/theme.ludvig.json` | Default deeper-teal theme (Ludvig blob). |
+| `design/theme.ludvig.json` | Default washed-teal theme (Ludvig blob; the `wash` variant). |
 | `design/theme.deep.ludvig.json` | Dark deeper-teal alternate. |
 | `design/theme.roses.ludvig.json` | Dusty-rose alternate. |
+| `design/theme.forest.ludvig.json` | Forest-canopy dark green alternate. |
+| `design/theme.ink.ludvig.json` | Ink-navy dark blue alternate. |
+| `design/theme.plum.ludvig.json` | Plum-dusk dark violet alternate. |
+| `design/theme.sand.ludvig.json` | Sand-paper light warm alternate. |
+| `design/theme.sky.ludvig.json` | Sky-daylight light cool alternate. |
+| `design/theme.ember.ludvig.json` | Ember-hearth dark warm alternate. |
 | `design/fonts/BlueOcean.ttf` | Wordmark/logo + terminal/log font. |
 | `design/reference/grotesk-font-json.json` | Font family reference (why Schibsted Grotesk). |
 | `C:\Users\gabri\Downloads\obsidian-html.html` | Primary visual driver — Borders theme export (chrome, spacing, icon language). |
@@ -21,7 +27,9 @@ Status: design only. No application source changed by this document.
 
 ## 1. Visual driver fidelity (Borders)
 
-- **Frame:** `--frame-bg` flat background, `0 8px 8px 0` outer padding, 40px titlebar, 38px ribbon, bordered cards with `--card-radius:12px` / `--tile-radius:9px`.
+- **Frame:** `--frame-bg` flat background. The frame is full-bleed: no outer padding, the central browser card has no border or radius, and the page viewport shares the frame background. Sidebars and the side panel are flush frame regions with hairline dividers, not rounded cards. Page content has no page-head strip, no card-in-card panels, and the home page has no shortcut tiles or stat cards.
+- **Panel widths:** the left sidebar card and right side panel expose drag separators (`role="separator"`) with `ArrowLeft`/`ArrowRight` stepping and `Home` to reset; widths persist per side.
+- **App opacity:** one `--app-opacity` multiplier on `#root` fades the whole app (chrome, panels, overlays, text) rather than selected surface tokens. The Tauri window is transparent so the desktop shows through.
 - **Icon language:** Lucide 24×24 inline SVG, `stroke-width:1.75`, `fill:none`, round caps — the exact icon set in `obsidian-html.html` (folder, grid, search, bookmark, document, code brackets, clock, download, bot, brain, settings, box). No letter glyphs. Icons are looked up from `surface.icon` (a stable id) rendered through one `icon()` function.
 - **Fonts:**
   - Wordmark/logo: **Blue Ocean** (`@font-face` from `fonts/BlueOcean.ttf`).
@@ -29,19 +37,43 @@ Status: design only. No application source changed by this document.
   - UI/body: **Instrument Sans** (the secondary reference's pairing).
   - Code/mono: **Cascadia Code**, JetBrains Mono fallback.
   - Logs/terminal: **Blue Ocean**.
-- **Palette:** deeper washed teal, low saturation, no neon. Default `--function:#2b585e`, frame `#cbdedb`, soft accent `#d5e9e4`. Dark alternate accent `#84c4ba`. Rose alternate `#7c5465`.
+- **Palette:** deeper washed teal, low saturation, no neon. Default `--function:#2b585e`, frame `#cbdedb`, soft accent `#d5e9e4`. Nine presets ship: deep teal, forest canopy, ink navy, plum dusk, ember hearth, washed teal, sand paper, sky daylight, dusty rose.
 
 ## 2. Browser-first chrome (the whole point)
 
 This is a browser with a workspace inside it, not a tool-selection dashboard.
 
-- **Tab strip** — workspace tabs in the titlebar (New Tab, Notes, Canvas, Agent), clickable, closable, keyboard `Ctrl+Tab` / `Ctrl+Shift+Tab`.
+- **Tab strip** — workspace tabs in the titlebar (New Tab, Notes, Canvas, Agent), clickable, closable, keyboard `Ctrl+Tab` / `Ctrl+Shift+Tab`. Opening a search result adds a background `ext:` tab named after its host, so the search page stays in the center. The `+` control at the end of the strip (`Ctrl+T`) opens a new tab and focuses the omnibox.
 - **Navigation toolbar** — back, forward, reload, home, then the omnibox.
-- **Omnibox** — the primary, obvious search. Accepts `topos://` addresses, plain search terms (open the search side panel), and `https://` URLs. Shortcuts `Ctrl+L` / `Ctrl+/`. Bookmark star + go button inline.
-- **Bookmarks bar** — hidden by default under navigation, from `chrome.bookmarks`; `Ctrl+Alt+M` or the command palette shows or hides it and the choice persists; starring a page inserts a chip when the bar is shown; `Ctrl+D`.
-- **Page viewport** — a real scrollable page area with `topos://` pages (New Tab, Notes, Canvas, Code, Agent, Memory, Settings, Extensions) and side-panel pages (Search, History, Bookmarks, Downloads).
+- **Omnibox** — the primary, obvious search and the home search bar. The New Tab page renders the same omnibox styling with its own input, so clicking it keeps focus on the home page; submitting it opens the search page with the query. The titlebar omnibox starts empty on home, shows the active query on the search surface, and selects all on focus. The search provider is an inline, borderless select inside the bar. Typing suggests prior queries and known hosts from saved history. Accepts `topos://` addresses, plain search terms (open the search page), and `https://` URLs. Shortcuts `Ctrl+L` / `Ctrl+/`. Bookmark star + go button inline.
+- **Profile menu** — the top-right profile icon opens theme, whole-app opacity, provider, search layout and a link to the Design token editor. The Design page remains the token editor.
+- **Bottom toolbar** — history, bookmarks, the search-layout pills and live status sit in the bottom frame bar. The bar is a layout row, not an overlay, so its expansion shrinks the workspace body and the left-ribbon toggle rises with it. The ribbon omits the home globe, search, history and bookmarks.
+- **Accessibility** — high contrast, reduced motion and text scaling live in Settings. There is no accessibility button in the header and no A11Y readout in the status bar.
+- **Bookmarks bar** — hidden by default under navigation, from one persisted bookmark store seeded by `chrome.bookmarks`; `Ctrl+Alt+M` or the command palette shows or hides it and the choice persists; starring a page adds it to the same store; `Ctrl+D`.
+- **Page viewport** — a real scrollable page area with `topos://` pages (New Tab, Search, History, Notes, Canvas, Code, Agent, Memory, Settings, Extensions) and side-panel pages (Bookmarks, Downloads). Search results default to the Cards layout; Compact, Magazine, Split view, Reader and the original Classic list are selectable from the bottom toolbar, profile menu or Design and persist.
 - **Find in page** — `Ctrl+F`, live match count.
-- **Left panel** — the original sidebar behaves as an auto-hiding status/tool bar: **bottom bar** peeks at 28px with live status (run state, A11Y, nodes, tokens, wall clock) and springs open to 154px on hover/focus or when pinned (`Ctrl+B`), with grouped surfaces + tools and a filter. The collapsible sidebar card is secondary (`Ctrl+Shift+B`).
+- **Left panel** — the original sidebar behaves as an auto-hiding status/tool bar: **bottom bar** peeks at 28px with live status (run state, real node/history/note counts) and springs open on hover/focus or when pinned (`Ctrl+B`), with grouped surfaces + tools and a filter. The collapsible sidebar card is secondary (`Ctrl+Shift+B`), and its bottom edge carries the bottom-toolbar toggle.
+
+## 2.1 Saved history, projects and topics
+
+- **Saved log** — every search and every opened result appends query, URL, host, provider, time and the active project id to `topos.history.log.v1` (capped at 500). The old session surface stack is gone.
+- **Grouping and filter** — the History page groups by date, site, project and locally derived topic, filters across every stored field, and offers **Run again** for saved searches and **Open** for saved results.
+- **Projects** — a project is a named set of notes, one canvas and the searches recorded while it is active. Saving a note while a project is active links it; opening the canvas links it; searches carry the project id.
+- **Topics** — query words are clustered locally inside a two-hour window. No model or network call labels history. A cluster can be renamed; names persist in `topos.history.topicNames.v1`.
+- **Real chrome** — Downloads is an honest empty state until a real download exists; Memory counts notes, canvas nodes, history, projects and bookmarks; the bottom bar reports real node/history/note counts instead of fixed samples.
+
+## 2.2 Infinite canvas
+
+The Canvas surface is a world, not a fixed box. `.canvas` is the viewport; `.canvas-world` carries `translate(pan.x, pan.y) scale(zoom)`. Dragging the background pans, the wheel zooms around the pointer, the dot grid follows the pan/zoom, **Fit** frames the graph and **100%** resets. Nodes spawn at the viewport center in world coordinates, so the canvas has no fixed bounds; edges are drawn in screen space so they never clip.
+
+## 2.3 Page tools, IDE and the Brain
+
+- **Page tools sub-menu** — modules render their toolbar through `PageTools`, which portals into `#pageToolsHost` under the address bar. Standalone module renders fall back inline. Code, Canvas, Notes and Agent use the sub-menu; pages without tools render no empty row.
+- **Code IDE** — `.ide` is a full-height grid: activity rail, explorer with open editors and recent files, tabs, breadcrumbs, line-number gutter, code textarea, minimap and a status bar with Ln/Col, language and dirty state. The Code page uses `page-ide` (no page padding).
+- **Research agent** — one thread per question: question block, answer, source cards, research trail and related questions. Settings are a flat drawer; the composer is the only bottom bar. `Remember` writes an answer into Brain memory.
+- **Brain** — memory facts and context toggles live in `src/lib/brain.ts` (`topos.brain.memory.v1`, `topos.brain.context.v1`, `topos.brain.profile.v1`, `topos.graph.settings.v1`). The Agent rail shows the compact graph and memory; the Brain page is the full manager with an editable profile, top topics, memory cards/timeline, contacts/objects summaries and source toggles. The graph is a deterministic 3D projection of notes, canvas nodes, history sites, bookmarks and memories with keyword bridges; it supports orbit, pan, wheel zoom, full screen, fit and adjustable node size, link length, link tension, labels and link-type visibility. No model labels it.
+- **Settings and Extensions** — Settings is a full page with General, Search, Appearance, Privacy and Advanced tabs. Extensions presents registry modules, nodes, tools, commands and plugin menus in table or card view with filters and group-by group/type/permission.
+- **Canvas inspector** — the right inspector collapses from page tools; JSON view shows the selected node or the whole graph.
 
 ## 3. Registry-driven architecture
 
@@ -68,7 +100,7 @@ Naming: Greek names are filesystem/internal aliases only; visible chrome uses pl
 - Partial surface/node overrides apply over the active theme.
 - `codexTheme` mirrors the palette for code surfaces.
 
-Theme cycling applies the full blob to `:root`; the default theme has no hardcoded surface accent overrides, so `--function` changes across wash → deep → roses.
+Theme cycling applies the full blob to `:root`; the default theme has no hardcoded surface accent overrides, so `--function` changes across the nine-theme order (deep → forest → ink → plum → ember → wash → sand → sky → roses).
 
 ## 5. Spring padding (signature motion)
 

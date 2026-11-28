@@ -12,7 +12,13 @@
   "schema": 1,
   "themes": [
     "deep",
+    "ember",
+    "forest",
+    "ink",
+    "plum",
     "roses",
+    "sand",
+    "sky",
     "wash"
   ],
   "tokenGroups": [

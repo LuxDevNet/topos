@@ -7,7 +7,13 @@
   "themeVariants": {
     "wash": "theme.ludvig.json",
     "deep": "theme.deep.ludvig.json",
-    "roses": "theme.roses.ludvig.json"
+    "roses": "theme.roses.ludvig.json",
+    "forest": "theme.forest.ludvig.json",
+    "ink": "theme.ink.ludvig.json",
+    "plum": "theme.plum.ludvig.json",
+    "sand": "theme.sand.ludvig.json",
+    "sky": "theme.sky.ludvig.json",
+    "ember": "theme.ember.ludvig.json"
   },
   "driver": {
     "reference": "obsidian-html.html",
@@ -184,7 +190,7 @@
       "label": "History",
       "glyph": "HI",
       "group": "Browse",
-      "placement": "sidepanel",
+      "placement": "tab",
       "key": "Ctrl+3",
       "entry": "modules/history",
       "capabilities": [
@@ -334,7 +340,7 @@
       "icon": "bot"
     },
     "service.memory": {
-      "label": "Memory",
+      "label": "Brain",
       "glyph": "ME",
       "group": "System",
       "placement": "tab",

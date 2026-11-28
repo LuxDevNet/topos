@@ -202,20 +202,14 @@ export function themeTokens(name: ThemeName): Array<{ key: string; value: string
   return out;
 }
 
-const SURFACE_TOKENS = [
-  "--frame-bg", "--frame-bg-subtle", "--card-bg", "--card-bg-elevated",
-  "--card-bg-hover", "--active-tab-bg", "--sidebar-active-bg", "--sidebar-hover-bg",
-  "--menu", "--surface",
-];
-
 /** Apply every customization knob to the document. Idempotent: always starts from the theme. */
 export function applyDesign(s: DesignSettings): void {
   const root = document.documentElement;
   applyTheme(s.theme);
 
-  // Keep a solid backdrop behind translucent surfaces.
-  const solidFrame = root.style.getPropertyValue("--frame-bg").trim() || "#0f2324";
-  root.style.backgroundColor = solidFrame;
+  // The frame paints its own solid backdrop; the document stays transparent so
+  // --app-opacity can reveal the desktop instead of a second solid layer.
+  root.style.backgroundColor = "transparent";
 
   if (s.saturation !== 1) {
     themeTokens(s.theme).forEach(({ key, value }) => {
@@ -223,12 +217,9 @@ export function applyDesign(s: DesignSettings): void {
     });
   }
 
-  if (s.opacity < 1) {
-    SURFACE_TOKENS.forEach((key) => {
-      const v = root.style.getPropertyValue(key).trim();
-      if (v) root.style.setProperty(key, `color-mix(in srgb, ${v} ${Math.round(s.opacity * 100)}%, transparent)`);
-    });
-  }
+  // Opacity is a property of the whole app (#root), not of singled-out surface
+  // tokens, so panels, chrome, overlays and text fade together.
+  root.style.setProperty("--app-opacity", String(s.opacity));
 
   // Explicit per-token edits win over the derived values above.
   Object.entries(s.tokens).forEach(([key, value]) => {

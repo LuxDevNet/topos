@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it, expect, beforeEach } from "vitest";
 import { REG, THEME_ORDER, applyTheme, labelFor, surfaceOverride, themeBlob, urlFor, walkTokens } from "./design";
 
@@ -5,6 +7,19 @@ describe("registry spine helpers", () => {
   beforeEach(() => {
     document.documentElement.style.cssText = "";
     localStorage.clear();
+  });
+
+  it("keeps the design registry and runtime mirror byte-equivalent", () => {
+    const design = JSON.parse(readFileSync(resolve(process.cwd(), "design/registry.ludvig.json"), "utf8"));
+    expect(design).toEqual(REG);
+  });
+
+  it("resolves every spine id in the design registry", () => {
+    const spine = JSON.parse(readFileSync(resolve(process.cwd(), "spine/spine.json"), "utf8"));
+    for (const id of spine.surfaceIds) expect(REG.surfaces[id], `surface ${id}`).toBeTruthy();
+    for (const id of spine.nodeIds) expect(REG.nodes[id], `node ${id}`).toBeTruthy();
+    for (const id of spine.toolIds) expect(REG.tools[id], `tool ${id}`).toBeTruthy();
+    for (const id of spine.commandIds) expect(REG.commands[id], `command ${id}`).toBeTruthy();
   });
 
   it("maps registry ids to stable urls and labels", () => {
@@ -22,8 +37,8 @@ describe("registry spine helpers", () => {
     expect(walkTokens(null, () => {})).toBeUndefined();
   });
 
-  it("exposes the three ludvig themes in launch order", () => {
-    expect(THEME_ORDER).toEqual(["deep", "wash", "roses"]);
+  it("exposes the nine ludvig themes in launch order", () => {
+    expect(THEME_ORDER).toEqual(["deep", "forest", "ink", "plum", "ember", "wash", "sand", "sky", "roses"]);
     for (const name of THEME_ORDER) {
       expect(themeBlob(name).theme.base["--frame-bg"]).toBeTruthy();
     }

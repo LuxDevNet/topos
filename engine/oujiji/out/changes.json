@@ -11,6 +11,156 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#safe_note_name",
+      "detail": "functions src-tauri/src/lib.rs#safe_note_name is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
+      "detail": "functions src-tauri/src/lib.rs#sanitizes_note_titles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#applyOmniSuggestion",
+      "detail": "functions src/App.tsx#applyOmniSuggestion is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#beginPanelResize",
+      "detail": "functions src/App.tsx#beginPanelResize is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#changeLayout",
+      "detail": "functions src/App.tsx#changeLayout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#changeOpacity",
+      "detail": "functions src/App.tsx#changeOpacity is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#changeProvider",
+      "detail": "functions src/App.tsx#changeProvider is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#changeTheme",
+      "detail": "functions src/App.tsx#changeTheme is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#clearHistoryLog",
+      "detail": "functions src/App.tsx#clearHistoryLog is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#createProject",
+      "detail": "functions src/App.tsx#createProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#focusPage",
+      "detail": "functions src/App.tsx#focusPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#newTab",
+      "detail": "functions src/App.tsx#newTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#omniForTab",
+      "detail": "functions src/App.tsx#omniForTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#openBookmark",
+      "detail": "functions src/App.tsx#openBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#openHistoryEntry",
+      "detail": "functions src/App.tsx#openHistoryEntry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#openTab",
+      "detail": "functions src/App.tsx#openTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#panelKeyDown",
+      "detail": "functions src/App.tsx#panelKeyDown is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#panelResizer",
+      "detail": "functions src/App.tsx#panelResizer is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#pushNav",
+      "detail": "functions src/App.tsx#pushNav is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#record",
+      "detail": "functions src/App.tsx#record is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#removeSavedBookmark",
+      "detail": "functions src/App.tsx#removeSavedBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#renameProject",
+      "detail": "functions src/App.tsx#renameProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#renameTopic",
+      "detail": "functions src/App.tsx#renameTopic is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#resetBookmarks",
+      "detail": "functions src/App.tsx#resetBookmarks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#selectProject",
+      "detail": "functions src/App.tsx#selectProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#titlebarMouseDown",
       "detail": "functions src/App.tsx#titlebarMouseDown is new"
     },
@@ -29,8 +179,806 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/ContextGraph.tsx#ContextGraph",
+      "detail": "functions src/ContextGraph.tsx#ContextGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#centerOn",
+      "detail": "functions src/ContextGraph.tsx#centerOn is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#endDrag",
+      "detail": "functions src/ContextGraph.tsx#endDrag is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#fitView",
+      "detail": "functions src/ContextGraph.tsx#fitView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#linkVisible",
+      "detail": "functions src/ContextGraph.tsx#linkVisible is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#moveDrag",
+      "detail": "functions src/ContextGraph.tsx#moveDrag is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#onKey",
+      "detail": "functions src/ContextGraph.tsx#onKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#onWheel",
+      "detail": "functions src/ContextGraph.tsx#onWheel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#resetView",
+      "detail": "functions src/ContextGraph.tsx#resetView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#startDrag",
+      "detail": "functions src/ContextGraph.tsx#startDrag is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#update",
+      "detail": "functions src/ContextGraph.tsx#update is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageTools.test.tsx#render",
+      "detail": "functions src/PageTools.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageTools.tsx#PageTools",
+      "detail": "functions src/PageTools.tsx#PageTools is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageViews.tsx#addManifest",
+      "detail": "functions src/PageViews.tsx#addManifest is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ProfileMenu.test.tsx#change",
+      "detail": "functions src/ProfileMenu.test.tsx#change is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ProfileMenu.test.tsx#render",
+      "detail": "functions src/ProfileMenu.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ProfileMenu.tsx#ProfileMenu",
+      "detail": "functions src/ProfileMenu.tsx#ProfileMenu is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#addBookmark",
+      "detail": "functions src/lib/bookmarks.ts#addBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#bookmarkFromRegistry",
+      "detail": "functions src/lib/bookmarks.ts#bookmarkFromRegistry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#currentBookmarkEntry",
+      "detail": "functions src/lib/bookmarks.ts#currentBookmarkEntry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#hasBookmark",
+      "detail": "functions src/lib/bookmarks.ts#hasBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#idFor",
+      "detail": "functions src/lib/bookmarks.ts#idFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#loadBookmarks",
+      "detail": "functions src/lib/bookmarks.ts#loadBookmarks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#removeBookmark",
+      "detail": "functions src/lib/bookmarks.ts#removeBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#saveBookmarks",
+      "detail": "functions src/lib/bookmarks.ts#saveBookmarks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/bookmarks.ts#toggleBookmark",
+      "detail": "functions src/lib/bookmarks.ts#toggleBookmark is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#addMemory",
+      "detail": "functions src/lib/brain.ts#addMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#buildBrainGraph",
+      "detail": "functions src/lib/brain.ts#buildBrainGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#contextDigest",
+      "detail": "functions src/lib/brain.ts#contextDigest is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#hash",
+      "detail": "functions src/lib/brain.ts#hash is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#loadContext",
+      "detail": "functions src/lib/brain.ts#loadContext is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#loadGraphSettings",
+      "detail": "functions src/lib/brain.ts#loadGraphSettings is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#loadMemory",
+      "detail": "functions src/lib/brain.ts#loadMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#loadProfile",
+      "detail": "functions src/lib/brain.ts#loadProfile is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#makeMemory",
+      "detail": "functions src/lib/brain.ts#makeMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#memoryKindCounts",
+      "detail": "functions src/lib/brain.ts#memoryKindCounts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#projectBrainNode",
+      "detail": "functions src/lib/brain.ts#projectBrainNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#removeMemory",
+      "detail": "functions src/lib/brain.ts#removeMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#ringPosition",
+      "detail": "functions src/lib/brain.ts#ringPosition is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#saveContext",
+      "detail": "functions src/lib/brain.ts#saveContext is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#saveGraphSettings",
+      "detail": "functions src/lib/brain.ts#saveGraphSettings is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#saveMemory",
+      "detail": "functions src/lib/brain.ts#saveMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#saveProfile",
+      "detail": "functions src/lib/brain.ts#saveProfile is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#shared",
+      "detail": "functions src/lib/brain.ts#shared is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#toggleMemoryPin",
+      "detail": "functions src/lib/brain.ts#toggleMemoryPin is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brain.ts#words",
+      "detail": "functions src/lib/brain.ts#words is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.test.ts#entry",
+      "detail": "functions src/lib/history.test.ts#entry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#appendHistory",
+      "detail": "functions src/lib/history.ts#appendHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#capitalize",
+      "detail": "functions src/lib/history.ts#capitalize is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#clearHistory",
+      "detail": "functions src/lib/history.ts#clearHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#dateKey",
+      "detail": "functions src/lib/history.ts#dateKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#dateLabel",
+      "detail": "functions src/lib/history.ts#dateLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#deriveTopics",
+      "detail": "functions src/lib/history.ts#deriveTopics is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#filterHistory",
+      "detail": "functions src/lib/history.ts#filterHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#formatHistoryTime",
+      "detail": "functions src/lib/history.ts#formatHistoryTime is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#groupHistory",
+      "detail": "functions src/lib/history.ts#groupHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#hostOf",
+      "detail": "functions src/lib/history.ts#hostOf is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#linkCanvas",
+      "detail": "functions src/lib/history.ts#linkCanvas is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#linkCanvasToActiveProject",
+      "detail": "functions src/lib/history.ts#linkCanvasToActiveProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#linkNote",
+      "detail": "functions src/lib/history.ts#linkNote is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#linkNoteToActiveProject",
+      "detail": "functions src/lib/history.ts#linkNoteToActiveProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#loadActiveProjectId",
+      "detail": "functions src/lib/history.ts#loadActiveProjectId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#loadHistory",
+      "detail": "functions src/lib/history.ts#loadHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#loadProjects",
+      "detail": "functions src/lib/history.ts#loadProjects is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#loadTopicNames",
+      "detail": "functions src/lib/history.ts#loadTopicNames is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#newProject",
+      "detail": "functions src/lib/history.ts#newProject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#queryKeywords",
+      "detail": "functions src/lib/history.ts#queryKeywords is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#saveActiveProjectId",
+      "detail": "functions src/lib/history.ts#saveActiveProjectId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#saveHistory",
+      "detail": "functions src/lib/history.ts#saveHistory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#saveProjects",
+      "detail": "functions src/lib/history.ts#saveProjects is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/history.ts#saveTopicNames",
+      "detail": "functions src/lib/history.ts#saveTopicNames is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#clampPanel",
+      "detail": "functions src/lib/panels.ts#clampPanel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#dragPanelWidth",
+      "detail": "functions src/lib/panels.ts#dragPanelWidth is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#loadPanelWidth",
+      "detail": "functions src/lib/panels.ts#loadPanelWidth is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#savePanelWidth",
+      "detail": "functions src/lib/panels.ts#savePanelWidth is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#stepPanelWidth",
+      "detail": "functions src/lib/panels.ts#stepPanelWidth is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/panels.ts#storageKey",
+      "detail": "functions src/lib/panels.ts#storageKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchCache.ts#clearSearchCache",
+      "detail": "functions src/lib/searchCache.ts#clearSearchCache is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchCache.ts#invalidateSearchCache",
+      "detail": "functions src/lib/searchCache.ts#invalidateSearchCache is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchCache.ts#readSearchCache",
+      "detail": "functions src/lib/searchCache.ts#readSearchCache is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchCache.ts#searchCacheKey",
+      "detail": "functions src/lib/searchCache.ts#searchCacheKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchCache.ts#writeSearchCache",
+      "detail": "functions src/lib/searchCache.ts#writeSearchCache is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchLayout.ts#isSearchLayout",
+      "detail": "functions src/lib/searchLayout.ts#isSearchLayout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchLayout.ts#loadSearchLayout",
+      "detail": "functions src/lib/searchLayout.ts#loadSearchLayout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchLayout.ts#saveSearchLayout",
+      "detail": "functions src/lib/searchLayout.ts#saveSearchLayout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#externalTabId",
+      "detail": "functions src/lib/tabs.ts#externalTabId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#externalUrlFor",
+      "detail": "functions src/lib/tabs.ts#externalUrlFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#isExternalTab",
+      "detail": "functions src/lib/tabs.ts#isExternalTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#surfaceIdForUrl",
+      "detail": "functions src/lib/tabs.ts#surfaceIdForUrl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#tabIcon",
+      "detail": "functions src/lib/tabs.ts#tabIcon is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#tabLabel",
+      "detail": "functions src/lib/tabs.ts#tabLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tabs.ts#tabUrl",
+      "detail": "functions src/lib/tabs.ts#tabUrl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#addDraftMemory",
+      "detail": "functions src/modules/Agent.tsx#addDraftMemory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#forget",
+      "detail": "functions src/modules/Agent.tsx#forget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#newThread",
+      "detail": "functions src/modules/Agent.tsx#newThread is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#pin",
+      "detail": "functions src/modules/Agent.tsx#pin is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#remember",
+      "detail": "functions src/modules/Agent.tsx#remember is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Agent.tsx#togglePref",
+      "detail": "functions src/modules/Agent.tsx#togglePref is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#BrainView",
+      "detail": "functions src/modules/Brain.tsx#BrainView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#add",
+      "detail": "functions src/modules/Brain.tsx#add is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#dayLabel",
+      "detail": "functions src/modules/Brain.tsx#dayLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#forget",
+      "detail": "functions src/modules/Brain.tsx#forget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#memoryCard",
+      "detail": "functions src/modules/Brain.tsx#memoryCard is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#pin",
+      "detail": "functions src/modules/Brain.tsx#pin is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#togglePref",
+      "detail": "functions src/modules/Brain.tsx#togglePref is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Brain.tsx#updateProfile",
+      "detail": "functions src/modules/Brain.tsx#updateProfile is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#canvasPoint",
+      "detail": "functions src/modules/Canvas.tsx#canvasPoint is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#endPointer",
+      "detail": "functions src/modules/Canvas.tsx#endPointer is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#fitView",
+      "detail": "functions src/modules/Canvas.tsx#fitView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#nextId",
+      "detail": "functions src/modules/Canvas.tsx#nextId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onWheel",
+      "detail": "functions src/modules/Canvas.tsx#onWheel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#resetView",
+      "detail": "functions src/modules/Canvas.tsx#resetView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#screenToWorld",
+      "detail": "functions src/modules/Canvas.tsx#screenToWorld is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#spawnPoint",
+      "detail": "functions src/modules/Canvas.tsx#spawnPoint is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startNodeDrag",
+      "detail": "functions src/modules/Canvas.tsx#startNodeDrag is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startPan",
+      "detail": "functions src/modules/Canvas.tsx#startPan is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#zoomBy",
+      "detail": "functions src/modules/Canvas.tsx#zoomBy is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#zoomCenter",
+      "detail": "functions src/modules/Canvas.tsx#zoomCenter is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#closeTab",
+      "detail": "functions src/modules/Code.tsx#closeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#languageFor",
+      "detail": "functions src/modules/Code.tsx#languageFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#loadRecent",
+      "detail": "functions src/modules/Code.tsx#loadRecent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#openPath",
+      "detail": "functions src/modules/Code.tsx#openPath is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#remember",
+      "detail": "functions src/modules/Code.tsx#remember is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#segments",
+      "detail": "functions src/modules/Code.tsx#segments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#syncScroll",
+      "detail": "functions src/modules/Code.tsx#syncScroll is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#trackCursor",
+      "detail": "functions src/modules/Code.tsx#trackCursor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/History.tsx#HistoryView",
+      "detail": "functions src/modules/History.tsx#HistoryView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/History.tsx#create",
+      "detail": "functions src/modules/History.tsx#create is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/History.tsx#renameGroup",
+      "detail": "functions src/modules/History.tsx#renameGroup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.tsx#renderResults",
+      "detail": "functions src/modules/Search.tsx#renderResults is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.tsx#renderTitle",
+      "detail": "functions src/modules/Search.tsx#renderTitle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.tsx#retry",
+      "detail": "functions src/modules/Search.tsx#retry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/shell.test.tsx#byLabel",
       "detail": "functions src/shell.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#changeValue",
+      "detail": "functions src/shell.test.tsx#changeValue is new"
     },
     {
       "kind": "added",
@@ -71,6 +1019,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/shell.test.tsx#settle",
+      "detail": "functions src/shell.test.tsx#settle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/shell.test.tsx#type",
       "detail": "functions src/shell.test.tsx#type is new"
     },
@@ -85,6 +1039,36 @@
       "domain": "functions",
       "id": "src/App.tsx#titlebarDrag",
       "detail": "functions src/App.tsx#titlebarDrag disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/PageViews.tsx#SideHistoryView",
+      "detail": "functions src/PageViews.tsx#SideHistoryView disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onPointerDown",
+      "detail": "functions src/modules/Canvas.tsx#onPointerDown disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onPointerUp",
+      "detail": "functions src/modules/Canvas.tsx#onPointerUp disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Search.tsx#run",
+      "detail": "functions src/modules/Search.tsx#run disappeared"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "browser.history@src/App.tsx",
+      "detail": "commands browser.history@src/App.tsx is new"
     },
     {
       "kind": "added",
@@ -106,9 +1090,2901 @@
     },
     {
       "kind": "added",
+      "domain": "commands",
+      "id": "tab.new@src/App.tsx",
+      "detail": "commands tab.new@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--accent-highlight=#c9a9b8",
+      "detail": "tokens design/theme.ember.ludvig.json:--accent-highlight=#c9a9b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--accent-sage=#d9a06b",
+      "detail": "tokens design/theme.ember.ludvig.json:--accent-sage=#d9a06b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--accent-soft=#2f2018",
+      "detail": "tokens design/theme.ember.ludvig.json:--accent-soft=#2f2018 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--active-tab-bg=#271b15",
+      "detail": "tokens design/theme.ember.ludvig.json:--active-tab-bg=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.ember.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.ember.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--background-one=#1d1410",
+      "detail": "tokens design/theme.ember.ludvig.json:--background-one=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--background-two=#271b15",
+      "detail": "tokens design/theme.ember.ludvig.json:--background-two=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.ember.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--body=#e5d2c5",
+      "detail": "tokens design/theme.ember.ludvig.json:--body=#e5d2c5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--border-color=rgba(217, 160, 107, 0.22)",
+      "detail": "tokens design/theme.ember.ludvig.json:--border-color=rgba(217, 160, 107, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--border-subtle=rgba(217, 160, 107, 0.11)",
+      "detail": "tokens design/theme.ember.ludvig.json:--border-subtle=rgba(217, 160, 107, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.ember.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--card-bg-elevated=#32221b",
+      "detail": "tokens design/theme.ember.ludvig.json:--card-bg-elevated=#32221b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--card-bg-hover=#3e2b22",
+      "detail": "tokens design/theme.ember.ludvig.json:--card-bg-hover=#3e2b22 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--card-bg=#271b15",
+      "detail": "tokens design/theme.ember.ludvig.json:--card-bg=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.ember.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.ember.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--danger=#d08c8c",
+      "detail": "tokens design/theme.ember.ludvig.json:--danger=#d08c8c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.ember.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.ember.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--frame-bg-subtle=#140d0a",
+      "detail": "tokens design/theme.ember.ludvig.json:--frame-bg-subtle=#140d0a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--frame-bg=#1d1410",
+      "detail": "tokens design/theme.ember.ludvig.json:--frame-bg=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--function=#d9a06b",
+      "detail": "tokens design/theme.ember.ludvig.json:--function=#d9a06b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--gradient-one=rgba(217, 160, 107, 0.05)",
+      "detail": "tokens design/theme.ember.ludvig.json:--gradient-one=rgba(217, 160, 107, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--gradient-two=rgba(201, 169, 184, 0.03)",
+      "detail": "tokens design/theme.ember.ludvig.json:--gradient-two=rgba(201, 169, 184, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.ember.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--headers=#f7e9df",
+      "detail": "tokens design/theme.ember.ludvig.json:--headers=#f7e9df is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--highlights=#c9a9b8",
+      "detail": "tokens design/theme.ember.ludvig.json:--highlights=#c9a9b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.ember.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.ember.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--menu=#201611",
+      "detail": "tokens design/theme.ember.ludvig.json:--menu=#201611 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--muted=#bfa593",
+      "detail": "tokens design/theme.ember.ludvig.json:--muted=#bfa593 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--on-highlight=#1d1410",
+      "detail": "tokens design/theme.ember.ludvig.json:--on-highlight=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--sidebar-active-bg=#302019",
+      "detail": "tokens design/theme.ember.ludvig.json:--sidebar-active-bg=#302019 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--sidebar-hover-bg=#241811",
+      "detail": "tokens design/theme.ember.ludvig.json:--sidebar-hover-bg=#241811 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--surface=#271b15",
+      "detail": "tokens design/theme.ember.ludvig.json:--surface=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--text-faint=#9c8271",
+      "detail": "tokens design/theme.ember.ludvig.json:--text-faint=#9c8271 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--text-muted=#bfa593",
+      "detail": "tokens design/theme.ember.ludvig.json:--text-muted=#bfa593 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ember.ludvig.json:--text-normal=#e5d2c5",
+      "detail": "tokens design/theme.ember.ludvig.json:--text-normal=#e5d2c5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--accent-highlight=#c2b6a0",
+      "detail": "tokens design/theme.forest.ludvig.json:--accent-highlight=#c2b6a0 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--accent-sage=#8ec9a1",
+      "detail": "tokens design/theme.forest.ludvig.json:--accent-sage=#8ec9a1 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--accent-soft=#183025",
+      "detail": "tokens design/theme.forest.ludvig.json:--accent-soft=#183025 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--active-tab-bg=#17281e",
+      "detail": "tokens design/theme.forest.ludvig.json:--active-tab-bg=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.forest.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.forest.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--background-one=#101d16",
+      "detail": "tokens design/theme.forest.ludvig.json:--background-one=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--background-two=#17281e",
+      "detail": "tokens design/theme.forest.ludvig.json:--background-two=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.forest.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--body=#cfe4d4",
+      "detail": "tokens design/theme.forest.ludvig.json:--body=#cfe4d4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--border-color=rgba(142, 201, 161, 0.22)",
+      "detail": "tokens design/theme.forest.ludvig.json:--border-color=rgba(142, 201, 161, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--border-subtle=rgba(142, 201, 161, 0.11)",
+      "detail": "tokens design/theme.forest.ludvig.json:--border-subtle=rgba(142, 201, 161, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.forest.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--card-bg-elevated=#1d3227",
+      "detail": "tokens design/theme.forest.ludvig.json:--card-bg-elevated=#1d3227 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--card-bg-hover=#24402f",
+      "detail": "tokens design/theme.forest.ludvig.json:--card-bg-hover=#24402f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--card-bg=#17281e",
+      "detail": "tokens design/theme.forest.ludvig.json:--card-bg=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.forest.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.forest.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--danger=#cc9292",
+      "detail": "tokens design/theme.forest.ludvig.json:--danger=#cc9292 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.forest.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.forest.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--frame-bg-subtle=#0a1410",
+      "detail": "tokens design/theme.forest.ludvig.json:--frame-bg-subtle=#0a1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--frame-bg=#101d16",
+      "detail": "tokens design/theme.forest.ludvig.json:--frame-bg=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--function=#8ec9a1",
+      "detail": "tokens design/theme.forest.ludvig.json:--function=#8ec9a1 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--gradient-one=rgba(142, 201, 161, 0.05)",
+      "detail": "tokens design/theme.forest.ludvig.json:--gradient-one=rgba(142, 201, 161, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--gradient-two=rgba(194, 182, 160, 0.03)",
+      "detail": "tokens design/theme.forest.ludvig.json:--gradient-two=rgba(194, 182, 160, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.forest.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--headers=#e7f5ea",
+      "detail": "tokens design/theme.forest.ludvig.json:--headers=#e7f5ea is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--highlights=#c2b6a0",
+      "detail": "tokens design/theme.forest.ludvig.json:--highlights=#c2b6a0 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.forest.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.forest.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--menu=#13241b",
+      "detail": "tokens design/theme.forest.ludvig.json:--menu=#13241b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--muted=#a0bda8",
+      "detail": "tokens design/theme.forest.ludvig.json:--muted=#a0bda8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--on-highlight=#101d16",
+      "detail": "tokens design/theme.forest.ludvig.json:--on-highlight=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--sidebar-active-bg=#1c3527",
+      "detail": "tokens design/theme.forest.ludvig.json:--sidebar-active-bg=#1c3527 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--sidebar-hover-bg=#15291f",
+      "detail": "tokens design/theme.forest.ludvig.json:--sidebar-hover-bg=#15291f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--surface=#17281e",
+      "detail": "tokens design/theme.forest.ludvig.json:--surface=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--text-faint=#7d9a85",
+      "detail": "tokens design/theme.forest.ludvig.json:--text-faint=#7d9a85 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--text-muted=#a0bda8",
+      "detail": "tokens design/theme.forest.ludvig.json:--text-muted=#a0bda8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.forest.ludvig.json:--text-normal=#cfe4d4",
+      "detail": "tokens design/theme.forest.ludvig.json:--text-normal=#cfe4d4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--accent-highlight=#b8a9c9",
+      "detail": "tokens design/theme.ink.ludvig.json:--accent-highlight=#b8a9c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--accent-sage=#8fb8d8",
+      "detail": "tokens design/theme.ink.ludvig.json:--accent-sage=#8fb8d8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--accent-soft=#16222e",
+      "detail": "tokens design/theme.ink.ludvig.json:--accent-soft=#16222e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--active-tab-bg=#121a24",
+      "detail": "tokens design/theme.ink.ludvig.json:--active-tab-bg=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.ink.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.ink.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--background-one=#0b1118",
+      "detail": "tokens design/theme.ink.ludvig.json:--background-one=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--background-two=#121a24",
+      "detail": "tokens design/theme.ink.ludvig.json:--background-two=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.ink.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--body=#c9d6e2",
+      "detail": "tokens design/theme.ink.ludvig.json:--body=#c9d6e2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--border-color=rgba(143, 184, 216, 0.22)",
+      "detail": "tokens design/theme.ink.ludvig.json:--border-color=rgba(143, 184, 216, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--border-subtle=rgba(143, 184, 216, 0.11)",
+      "detail": "tokens design/theme.ink.ludvig.json:--border-subtle=rgba(143, 184, 216, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.ink.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--card-bg-elevated=#18222e",
+      "detail": "tokens design/theme.ink.ludvig.json:--card-bg-elevated=#18222e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--card-bg-hover=#1e2b39",
+      "detail": "tokens design/theme.ink.ludvig.json:--card-bg-hover=#1e2b39 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--card-bg=#121a24",
+      "detail": "tokens design/theme.ink.ludvig.json:--card-bg=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.ink.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.ink.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--danger=#cf8f8f",
+      "detail": "tokens design/theme.ink.ludvig.json:--danger=#cf8f8f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.ink.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.ink.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--frame-bg-subtle=#070c12",
+      "detail": "tokens design/theme.ink.ludvig.json:--frame-bg-subtle=#070c12 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--frame-bg=#0b1118",
+      "detail": "tokens design/theme.ink.ludvig.json:--frame-bg=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--function=#8fb8d8",
+      "detail": "tokens design/theme.ink.ludvig.json:--function=#8fb8d8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--gradient-one=rgba(143, 184, 216, 0.05)",
+      "detail": "tokens design/theme.ink.ludvig.json:--gradient-one=rgba(143, 184, 216, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--gradient-two=rgba(184, 169, 201, 0.03)",
+      "detail": "tokens design/theme.ink.ludvig.json:--gradient-two=rgba(184, 169, 201, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.ink.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--headers=#e8f0f8",
+      "detail": "tokens design/theme.ink.ludvig.json:--headers=#e8f0f8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--highlights=#b8a9c9",
+      "detail": "tokens design/theme.ink.ludvig.json:--highlights=#b8a9c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.ink.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.ink.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--menu=#0e161f",
+      "detail": "tokens design/theme.ink.ludvig.json:--menu=#0e161f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--muted=#94a7b8",
+      "detail": "tokens design/theme.ink.ludvig.json:--muted=#94a7b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--on-highlight=#0b1118",
+      "detail": "tokens design/theme.ink.ludvig.json:--on-highlight=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--sidebar-active-bg=#17232f",
+      "detail": "tokens design/theme.ink.ludvig.json:--sidebar-active-bg=#17232f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--sidebar-hover-bg=#101923",
+      "detail": "tokens design/theme.ink.ludvig.json:--sidebar-hover-bg=#101923 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--surface=#121a24",
+      "detail": "tokens design/theme.ink.ludvig.json:--surface=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--text-faint=#748799",
+      "detail": "tokens design/theme.ink.ludvig.json:--text-faint=#748799 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--text-muted=#94a7b8",
+      "detail": "tokens design/theme.ink.ludvig.json:--text-muted=#94a7b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ink.ludvig.json:--text-normal=#c9d6e2",
+      "detail": "tokens design/theme.ink.ludvig.json:--text-normal=#c9d6e2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--accent-highlight=#e0c08f",
+      "detail": "tokens design/theme.plum.ludvig.json:--accent-highlight=#e0c08f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--accent-sage=#c9a0d6",
+      "detail": "tokens design/theme.plum.ludvig.json:--accent-sage=#c9a0d6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--accent-soft=#2a1b2e",
+      "detail": "tokens design/theme.plum.ludvig.json:--accent-soft=#2a1b2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--active-tab-bg=#241726",
+      "detail": "tokens design/theme.plum.ludvig.json:--active-tab-bg=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.plum.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.plum.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--background-one=#1a111d",
+      "detail": "tokens design/theme.plum.ludvig.json:--background-one=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--background-two=#241726",
+      "detail": "tokens design/theme.plum.ludvig.json:--background-two=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.plum.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--body=#e0cfe3",
+      "detail": "tokens design/theme.plum.ludvig.json:--body=#e0cfe3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--border-color=rgba(201, 160, 214, 0.22)",
+      "detail": "tokens design/theme.plum.ludvig.json:--border-color=rgba(201, 160, 214, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--border-subtle=rgba(201, 160, 214, 0.11)",
+      "detail": "tokens design/theme.plum.ludvig.json:--border-subtle=rgba(201, 160, 214, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.plum.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--card-bg-elevated=#2d1e30",
+      "detail": "tokens design/theme.plum.ludvig.json:--card-bg-elevated=#2d1e30 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--card-bg-hover=#38263b",
+      "detail": "tokens design/theme.plum.ludvig.json:--card-bg-hover=#38263b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--card-bg=#241726",
+      "detail": "tokens design/theme.plum.ludvig.json:--card-bg=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.plum.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.plum.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--danger=#d29393",
+      "detail": "tokens design/theme.plum.ludvig.json:--danger=#d29393 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.plum.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.plum.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--frame-bg-subtle=#120b15",
+      "detail": "tokens design/theme.plum.ludvig.json:--frame-bg-subtle=#120b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--frame-bg=#1a111d",
+      "detail": "tokens design/theme.plum.ludvig.json:--frame-bg=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--function=#c9a0d6",
+      "detail": "tokens design/theme.plum.ludvig.json:--function=#c9a0d6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--gradient-one=rgba(201, 160, 214, 0.05)",
+      "detail": "tokens design/theme.plum.ludvig.json:--gradient-one=rgba(201, 160, 214, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--gradient-two=rgba(224, 192, 143, 0.03)",
+      "detail": "tokens design/theme.plum.ludvig.json:--gradient-two=rgba(224, 192, 143, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.plum.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--headers=#f4e9f6",
+      "detail": "tokens design/theme.plum.ludvig.json:--headers=#f4e9f6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--highlights=#e0c08f",
+      "detail": "tokens design/theme.plum.ludvig.json:--highlights=#e0c08f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.plum.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.plum.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--menu=#1d1320",
+      "detail": "tokens design/theme.plum.ludvig.json:--menu=#1d1320 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--muted=#b6a0bb",
+      "detail": "tokens design/theme.plum.ludvig.json:--muted=#b6a0bb is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--on-highlight=#1a111d",
+      "detail": "tokens design/theme.plum.ludvig.json:--on-highlight=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--sidebar-active-bg=#2c1c30",
+      "detail": "tokens design/theme.plum.ludvig.json:--sidebar-active-bg=#2c1c30 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--sidebar-hover-bg=#211525",
+      "detail": "tokens design/theme.plum.ludvig.json:--sidebar-hover-bg=#211525 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--surface=#241726",
+      "detail": "tokens design/theme.plum.ludvig.json:--surface=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--text-faint=#937c99",
+      "detail": "tokens design/theme.plum.ludvig.json:--text-faint=#937c99 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--text-muted=#b6a0bb",
+      "detail": "tokens design/theme.plum.ludvig.json:--text-muted=#b6a0bb is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.plum.ludvig.json:--text-normal=#e0cfe3",
+      "detail": "tokens design/theme.plum.ludvig.json:--text-normal=#e0cfe3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--accent-highlight=#7a5a6a",
+      "detail": "tokens design/theme.sand.ludvig.json:--accent-highlight=#7a5a6a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--accent-sage=#8a6a3a",
+      "detail": "tokens design/theme.sand.ludvig.json:--accent-sage=#8a6a3a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--accent-soft=#efe3cd",
+      "detail": "tokens design/theme.sand.ludvig.json:--accent-soft=#efe3cd is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--active-tab-bg=#f2ead9",
+      "detail": "tokens design/theme.sand.ludvig.json:--active-tab-bg=#f2ead9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.sand.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.sand.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--background-one=#e8e0d2",
+      "detail": "tokens design/theme.sand.ludvig.json:--background-one=#e8e0d2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--background-two=#faf6ee",
+      "detail": "tokens design/theme.sand.ludvig.json:--background-two=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.sand.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--body=#4b3e2e",
+      "detail": "tokens design/theme.sand.ludvig.json:--body=#4b3e2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--border-color=rgba(138, 106, 58, 0.20)",
+      "detail": "tokens design/theme.sand.ludvig.json:--border-color=rgba(138, 106, 58, 0.20) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--border-subtle=rgba(138, 106, 58, 0.10)",
+      "detail": "tokens design/theme.sand.ludvig.json:--border-subtle=rgba(138, 106, 58, 0.10) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.sand.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--card-bg-elevated=#fdfaf4",
+      "detail": "tokens design/theme.sand.ludvig.json:--card-bg-elevated=#fdfaf4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--card-bg-hover=#fffdf8",
+      "detail": "tokens design/theme.sand.ludvig.json:--card-bg-hover=#fffdf8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--card-bg=#faf6ee",
+      "detail": "tokens design/theme.sand.ludvig.json:--card-bg=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.sand.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.sand.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--danger=#8a4f4f",
+      "detail": "tokens design/theme.sand.ludvig.json:--danger=#8a4f4f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.sand.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.sand.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--frame-bg-subtle=#d8cdb9",
+      "detail": "tokens design/theme.sand.ludvig.json:--frame-bg-subtle=#d8cdb9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--frame-bg=#e8e0d2",
+      "detail": "tokens design/theme.sand.ludvig.json:--frame-bg=#e8e0d2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--function=#8a6a3a",
+      "detail": "tokens design/theme.sand.ludvig.json:--function=#8a6a3a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--gradient-one=rgba(138, 106, 58, 0.04)",
+      "detail": "tokens design/theme.sand.ludvig.json:--gradient-one=rgba(138, 106, 58, 0.04) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--gradient-two=rgba(122, 90, 106, 0.02)",
+      "detail": "tokens design/theme.sand.ludvig.json:--gradient-two=rgba(122, 90, 106, 0.02) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.sand.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--headers=#3a2f22",
+      "detail": "tokens design/theme.sand.ludvig.json:--headers=#3a2f22 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--highlights=#7a5a6a",
+      "detail": "tokens design/theme.sand.ludvig.json:--highlights=#7a5a6a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.sand.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.sand.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--menu=#f0e8da",
+      "detail": "tokens design/theme.sand.ludvig.json:--menu=#f0e8da is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--muted=#7a6a54",
+      "detail": "tokens design/theme.sand.ludvig.json:--muted=#7a6a54 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--on-highlight=#ffffff",
+      "detail": "tokens design/theme.sand.ludvig.json:--on-highlight=#ffffff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--sidebar-active-bg=#ece0c9",
+      "detail": "tokens design/theme.sand.ludvig.json:--sidebar-active-bg=#ece0c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--sidebar-hover-bg=#f4ecdd",
+      "detail": "tokens design/theme.sand.ludvig.json:--sidebar-hover-bg=#f4ecdd is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--surface=#faf6ee",
+      "detail": "tokens design/theme.sand.ludvig.json:--surface=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-faint=#99876d",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-faint=#99876d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-muted=#7a6a54",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-muted=#7a6a54 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-normal=#4b3e2e",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-normal=#4b3e2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--accent-highlight=#6b5a7a",
+      "detail": "tokens design/theme.sky.ludvig.json:--accent-highlight=#6b5a7a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--accent-sage=#2f6079",
+      "detail": "tokens design/theme.sky.ludvig.json:--accent-sage=#2f6079 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--accent-soft=#dbeaf2",
+      "detail": "tokens design/theme.sky.ludvig.json:--accent-soft=#dbeaf2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--active-tab-bg=#e6eff6",
+      "detail": "tokens design/theme.sky.ludvig.json:--active-tab-bg=#e6eff6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.sky.ludvig.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--background-mode=flat",
+      "detail": "tokens design/theme.sky.ludvig.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--background-one=#d9e6ef",
+      "detail": "tokens design/theme.sky.ludvig.json:--background-one=#d9e6ef is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--background-two=#f4f9fc",
+      "detail": "tokens design/theme.sky.ludvig.json:--background-two=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.sky.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--body=#24414f",
+      "detail": "tokens design/theme.sky.ludvig.json:--body=#24414f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--border-color=rgba(47, 96, 121, 0.20)",
+      "detail": "tokens design/theme.sky.ludvig.json:--border-color=rgba(47, 96, 121, 0.20) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--border-subtle=rgba(47, 96, 121, 0.10)",
+      "detail": "tokens design/theme.sky.ludvig.json:--border-subtle=rgba(47, 96, 121, 0.10) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens design/theme.sky.ludvig.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--card-bg-elevated=#f9fcfe",
+      "detail": "tokens design/theme.sky.ludvig.json:--card-bg-elevated=#f9fcfe is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--card-bg-hover=#fcfdff",
+      "detail": "tokens design/theme.sky.ludvig.json:--card-bg-hover=#fcfdff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--card-bg=#f4f9fc",
+      "detail": "tokens design/theme.sky.ludvig.json:--card-bg=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens design/theme.sky.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--contrast=high",
+      "detail": "tokens design/theme.sky.ludvig.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--danger=#824f57",
+      "detail": "tokens design/theme.sky.ludvig.json:--danger=#824f57 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--density=compact",
+      "detail": "tokens design/theme.sky.ludvig.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--edges=hairline",
+      "detail": "tokens design/theme.sky.ludvig.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--frame-bg-subtle=#c6d8e4",
+      "detail": "tokens design/theme.sky.ludvig.json:--frame-bg-subtle=#c6d8e4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--frame-bg=#d9e6ef",
+      "detail": "tokens design/theme.sky.ludvig.json:--frame-bg=#d9e6ef is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--function=#2f6079",
+      "detail": "tokens design/theme.sky.ludvig.json:--function=#2f6079 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--gradient-one=rgba(47, 96, 121, 0.04)",
+      "detail": "tokens design/theme.sky.ludvig.json:--gradient-one=rgba(47, 96, 121, 0.04) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--gradient-two=rgba(107, 90, 122, 0.02)",
+      "detail": "tokens design/theme.sky.ludvig.json:--gradient-two=rgba(107, 90, 122, 0.02) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens design/theme.sky.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--headers=#17303f",
+      "detail": "tokens design/theme.sky.ludvig.json:--headers=#17303f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--highlights=#6b5a7a",
+      "detail": "tokens design/theme.sky.ludvig.json:--highlights=#6b5a7a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--intensity=quiet",
+      "detail": "tokens design/theme.sky.ludvig.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens design/theme.sky.ludvig.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--menu=#e3eef5",
+      "detail": "tokens design/theme.sky.ludvig.json:--menu=#e3eef5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--muted=#4f6b78",
+      "detail": "tokens design/theme.sky.ludvig.json:--muted=#4f6b78 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--on-highlight=#ffffff",
+      "detail": "tokens design/theme.sky.ludvig.json:--on-highlight=#ffffff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--sidebar-active-bg=#dceaf3",
+      "detail": "tokens design/theme.sky.ludvig.json:--sidebar-active-bg=#dceaf3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--sidebar-hover-bg=#e9f2f8",
+      "detail": "tokens design/theme.sky.ludvig.json:--sidebar-hover-bg=#e9f2f8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--surface=#f4f9fc",
+      "detail": "tokens design/theme.sky.ludvig.json:--surface=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-faint=#6d8895",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-faint=#6d8895 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-muted=#4f6b78",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-muted=#4f6b78 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-normal=#24414f",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-normal=#24414f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--accent-highlight=#c9a9b8",
+      "detail": "tokens src/assets/design/theme.ember.json:--accent-highlight=#c9a9b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--accent-sage=#d9a06b",
+      "detail": "tokens src/assets/design/theme.ember.json:--accent-sage=#d9a06b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--accent-soft=#2f2018",
+      "detail": "tokens src/assets/design/theme.ember.json:--accent-soft=#2f2018 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--active-tab-bg=#271b15",
+      "detail": "tokens src/assets/design/theme.ember.json:--active-tab-bg=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ember.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.ember.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--background-one=#1d1410",
+      "detail": "tokens src/assets/design/theme.ember.json:--background-one=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--background-two=#271b15",
+      "detail": "tokens src/assets/design/theme.ember.json:--background-two=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ember.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--body=#e5d2c5",
+      "detail": "tokens src/assets/design/theme.ember.json:--body=#e5d2c5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--border-color=rgba(217, 160, 107, 0.22)",
+      "detail": "tokens src/assets/design/theme.ember.json:--border-color=rgba(217, 160, 107, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--border-subtle=rgba(217, 160, 107, 0.11)",
+      "detail": "tokens src/assets/design/theme.ember.json:--border-subtle=rgba(217, 160, 107, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ember.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--card-bg-elevated=#32221b",
+      "detail": "tokens src/assets/design/theme.ember.json:--card-bg-elevated=#32221b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--card-bg-hover=#3e2b22",
+      "detail": "tokens src/assets/design/theme.ember.json:--card-bg-hover=#3e2b22 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--card-bg=#271b15",
+      "detail": "tokens src/assets/design/theme.ember.json:--card-bg=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.ember.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.ember.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--danger=#d08c8c",
+      "detail": "tokens src/assets/design/theme.ember.json:--danger=#d08c8c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.ember.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.ember.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--frame-bg-subtle=#140d0a",
+      "detail": "tokens src/assets/design/theme.ember.json:--frame-bg-subtle=#140d0a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--frame-bg=#1d1410",
+      "detail": "tokens src/assets/design/theme.ember.json:--frame-bg=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--function=#d9a06b",
+      "detail": "tokens src/assets/design/theme.ember.json:--function=#d9a06b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--gradient-one=rgba(217, 160, 107, 0.05)",
+      "detail": "tokens src/assets/design/theme.ember.json:--gradient-one=rgba(217, 160, 107, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--gradient-two=rgba(201, 169, 184, 0.03)",
+      "detail": "tokens src/assets/design/theme.ember.json:--gradient-two=rgba(201, 169, 184, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ember.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--headers=#f7e9df",
+      "detail": "tokens src/assets/design/theme.ember.json:--headers=#f7e9df is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--highlights=#c9a9b8",
+      "detail": "tokens src/assets/design/theme.ember.json:--highlights=#c9a9b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.ember.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.ember.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--menu=#201611",
+      "detail": "tokens src/assets/design/theme.ember.json:--menu=#201611 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--muted=#bfa593",
+      "detail": "tokens src/assets/design/theme.ember.json:--muted=#bfa593 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--on-highlight=#1d1410",
+      "detail": "tokens src/assets/design/theme.ember.json:--on-highlight=#1d1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--sidebar-active-bg=#302019",
+      "detail": "tokens src/assets/design/theme.ember.json:--sidebar-active-bg=#302019 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--sidebar-hover-bg=#241811",
+      "detail": "tokens src/assets/design/theme.ember.json:--sidebar-hover-bg=#241811 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--surface=#271b15",
+      "detail": "tokens src/assets/design/theme.ember.json:--surface=#271b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--text-faint=#9c8271",
+      "detail": "tokens src/assets/design/theme.ember.json:--text-faint=#9c8271 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--text-muted=#bfa593",
+      "detail": "tokens src/assets/design/theme.ember.json:--text-muted=#bfa593 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ember.json:--text-normal=#e5d2c5",
+      "detail": "tokens src/assets/design/theme.ember.json:--text-normal=#e5d2c5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--accent-highlight=#c2b6a0",
+      "detail": "tokens src/assets/design/theme.forest.json:--accent-highlight=#c2b6a0 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--accent-sage=#8ec9a1",
+      "detail": "tokens src/assets/design/theme.forest.json:--accent-sage=#8ec9a1 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--accent-soft=#183025",
+      "detail": "tokens src/assets/design/theme.forest.json:--accent-soft=#183025 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--active-tab-bg=#17281e",
+      "detail": "tokens src/assets/design/theme.forest.json:--active-tab-bg=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.forest.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.forest.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--background-one=#101d16",
+      "detail": "tokens src/assets/design/theme.forest.json:--background-one=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--background-two=#17281e",
+      "detail": "tokens src/assets/design/theme.forest.json:--background-two=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.forest.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--body=#cfe4d4",
+      "detail": "tokens src/assets/design/theme.forest.json:--body=#cfe4d4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--border-color=rgba(142, 201, 161, 0.22)",
+      "detail": "tokens src/assets/design/theme.forest.json:--border-color=rgba(142, 201, 161, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--border-subtle=rgba(142, 201, 161, 0.11)",
+      "detail": "tokens src/assets/design/theme.forest.json:--border-subtle=rgba(142, 201, 161, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.forest.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--card-bg-elevated=#1d3227",
+      "detail": "tokens src/assets/design/theme.forest.json:--card-bg-elevated=#1d3227 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--card-bg-hover=#24402f",
+      "detail": "tokens src/assets/design/theme.forest.json:--card-bg-hover=#24402f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--card-bg=#17281e",
+      "detail": "tokens src/assets/design/theme.forest.json:--card-bg=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.forest.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.forest.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--danger=#cc9292",
+      "detail": "tokens src/assets/design/theme.forest.json:--danger=#cc9292 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.forest.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.forest.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--frame-bg-subtle=#0a1410",
+      "detail": "tokens src/assets/design/theme.forest.json:--frame-bg-subtle=#0a1410 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--frame-bg=#101d16",
+      "detail": "tokens src/assets/design/theme.forest.json:--frame-bg=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--function=#8ec9a1",
+      "detail": "tokens src/assets/design/theme.forest.json:--function=#8ec9a1 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--gradient-one=rgba(142, 201, 161, 0.05)",
+      "detail": "tokens src/assets/design/theme.forest.json:--gradient-one=rgba(142, 201, 161, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--gradient-two=rgba(194, 182, 160, 0.03)",
+      "detail": "tokens src/assets/design/theme.forest.json:--gradient-two=rgba(194, 182, 160, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.forest.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--headers=#e7f5ea",
+      "detail": "tokens src/assets/design/theme.forest.json:--headers=#e7f5ea is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--highlights=#c2b6a0",
+      "detail": "tokens src/assets/design/theme.forest.json:--highlights=#c2b6a0 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.forest.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.forest.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--menu=#13241b",
+      "detail": "tokens src/assets/design/theme.forest.json:--menu=#13241b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--muted=#a0bda8",
+      "detail": "tokens src/assets/design/theme.forest.json:--muted=#a0bda8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--on-highlight=#101d16",
+      "detail": "tokens src/assets/design/theme.forest.json:--on-highlight=#101d16 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--sidebar-active-bg=#1c3527",
+      "detail": "tokens src/assets/design/theme.forest.json:--sidebar-active-bg=#1c3527 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--sidebar-hover-bg=#15291f",
+      "detail": "tokens src/assets/design/theme.forest.json:--sidebar-hover-bg=#15291f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--surface=#17281e",
+      "detail": "tokens src/assets/design/theme.forest.json:--surface=#17281e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--text-faint=#7d9a85",
+      "detail": "tokens src/assets/design/theme.forest.json:--text-faint=#7d9a85 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--text-muted=#a0bda8",
+      "detail": "tokens src/assets/design/theme.forest.json:--text-muted=#a0bda8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.forest.json:--text-normal=#cfe4d4",
+      "detail": "tokens src/assets/design/theme.forest.json:--text-normal=#cfe4d4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--accent-highlight=#b8a9c9",
+      "detail": "tokens src/assets/design/theme.ink.json:--accent-highlight=#b8a9c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--accent-sage=#8fb8d8",
+      "detail": "tokens src/assets/design/theme.ink.json:--accent-sage=#8fb8d8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--accent-soft=#16222e",
+      "detail": "tokens src/assets/design/theme.ink.json:--accent-soft=#16222e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--active-tab-bg=#121a24",
+      "detail": "tokens src/assets/design/theme.ink.json:--active-tab-bg=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ink.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.ink.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--background-one=#0b1118",
+      "detail": "tokens src/assets/design/theme.ink.json:--background-one=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--background-two=#121a24",
+      "detail": "tokens src/assets/design/theme.ink.json:--background-two=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ink.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--body=#c9d6e2",
+      "detail": "tokens src/assets/design/theme.ink.json:--body=#c9d6e2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--border-color=rgba(143, 184, 216, 0.22)",
+      "detail": "tokens src/assets/design/theme.ink.json:--border-color=rgba(143, 184, 216, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--border-subtle=rgba(143, 184, 216, 0.11)",
+      "detail": "tokens src/assets/design/theme.ink.json:--border-subtle=rgba(143, 184, 216, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ink.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--card-bg-elevated=#18222e",
+      "detail": "tokens src/assets/design/theme.ink.json:--card-bg-elevated=#18222e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--card-bg-hover=#1e2b39",
+      "detail": "tokens src/assets/design/theme.ink.json:--card-bg-hover=#1e2b39 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--card-bg=#121a24",
+      "detail": "tokens src/assets/design/theme.ink.json:--card-bg=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.ink.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.ink.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--danger=#cf8f8f",
+      "detail": "tokens src/assets/design/theme.ink.json:--danger=#cf8f8f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.ink.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.ink.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--frame-bg-subtle=#070c12",
+      "detail": "tokens src/assets/design/theme.ink.json:--frame-bg-subtle=#070c12 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--frame-bg=#0b1118",
+      "detail": "tokens src/assets/design/theme.ink.json:--frame-bg=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--function=#8fb8d8",
+      "detail": "tokens src/assets/design/theme.ink.json:--function=#8fb8d8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--gradient-one=rgba(143, 184, 216, 0.05)",
+      "detail": "tokens src/assets/design/theme.ink.json:--gradient-one=rgba(143, 184, 216, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--gradient-two=rgba(184, 169, 201, 0.03)",
+      "detail": "tokens src/assets/design/theme.ink.json:--gradient-two=rgba(184, 169, 201, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.ink.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--headers=#e8f0f8",
+      "detail": "tokens src/assets/design/theme.ink.json:--headers=#e8f0f8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--highlights=#b8a9c9",
+      "detail": "tokens src/assets/design/theme.ink.json:--highlights=#b8a9c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.ink.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.ink.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--menu=#0e161f",
+      "detail": "tokens src/assets/design/theme.ink.json:--menu=#0e161f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--muted=#94a7b8",
+      "detail": "tokens src/assets/design/theme.ink.json:--muted=#94a7b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--on-highlight=#0b1118",
+      "detail": "tokens src/assets/design/theme.ink.json:--on-highlight=#0b1118 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--sidebar-active-bg=#17232f",
+      "detail": "tokens src/assets/design/theme.ink.json:--sidebar-active-bg=#17232f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--sidebar-hover-bg=#101923",
+      "detail": "tokens src/assets/design/theme.ink.json:--sidebar-hover-bg=#101923 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--surface=#121a24",
+      "detail": "tokens src/assets/design/theme.ink.json:--surface=#121a24 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--text-faint=#748799",
+      "detail": "tokens src/assets/design/theme.ink.json:--text-faint=#748799 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--text-muted=#94a7b8",
+      "detail": "tokens src/assets/design/theme.ink.json:--text-muted=#94a7b8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.ink.json:--text-normal=#c9d6e2",
+      "detail": "tokens src/assets/design/theme.ink.json:--text-normal=#c9d6e2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--accent-highlight=#e0c08f",
+      "detail": "tokens src/assets/design/theme.plum.json:--accent-highlight=#e0c08f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--accent-sage=#c9a0d6",
+      "detail": "tokens src/assets/design/theme.plum.json:--accent-sage=#c9a0d6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--accent-soft=#2a1b2e",
+      "detail": "tokens src/assets/design/theme.plum.json:--accent-soft=#2a1b2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--active-tab-bg=#241726",
+      "detail": "tokens src/assets/design/theme.plum.json:--active-tab-bg=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.plum.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.plum.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--background-one=#1a111d",
+      "detail": "tokens src/assets/design/theme.plum.json:--background-one=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--background-two=#241726",
+      "detail": "tokens src/assets/design/theme.plum.json:--background-two=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.plum.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--body=#e0cfe3",
+      "detail": "tokens src/assets/design/theme.plum.json:--body=#e0cfe3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--border-color=rgba(201, 160, 214, 0.22)",
+      "detail": "tokens src/assets/design/theme.plum.json:--border-color=rgba(201, 160, 214, 0.22) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--border-subtle=rgba(201, 160, 214, 0.11)",
+      "detail": "tokens src/assets/design/theme.plum.json:--border-subtle=rgba(201, 160, 214, 0.11) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.plum.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--card-bg-elevated=#2d1e30",
+      "detail": "tokens src/assets/design/theme.plum.json:--card-bg-elevated=#2d1e30 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--card-bg-hover=#38263b",
+      "detail": "tokens src/assets/design/theme.plum.json:--card-bg-hover=#38263b is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--card-bg=#241726",
+      "detail": "tokens src/assets/design/theme.plum.json:--card-bg=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.plum.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.plum.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--danger=#d29393",
+      "detail": "tokens src/assets/design/theme.plum.json:--danger=#d29393 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.plum.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.plum.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--frame-bg-subtle=#120b15",
+      "detail": "tokens src/assets/design/theme.plum.json:--frame-bg-subtle=#120b15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--frame-bg=#1a111d",
+      "detail": "tokens src/assets/design/theme.plum.json:--frame-bg=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--function=#c9a0d6",
+      "detail": "tokens src/assets/design/theme.plum.json:--function=#c9a0d6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--gradient-one=rgba(201, 160, 214, 0.05)",
+      "detail": "tokens src/assets/design/theme.plum.json:--gradient-one=rgba(201, 160, 214, 0.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--gradient-two=rgba(224, 192, 143, 0.03)",
+      "detail": "tokens src/assets/design/theme.plum.json:--gradient-two=rgba(224, 192, 143, 0.03) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.plum.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--headers=#f4e9f6",
+      "detail": "tokens src/assets/design/theme.plum.json:--headers=#f4e9f6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--highlights=#e0c08f",
+      "detail": "tokens src/assets/design/theme.plum.json:--highlights=#e0c08f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.plum.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.plum.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--menu=#1d1320",
+      "detail": "tokens src/assets/design/theme.plum.json:--menu=#1d1320 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--muted=#b6a0bb",
+      "detail": "tokens src/assets/design/theme.plum.json:--muted=#b6a0bb is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--on-highlight=#1a111d",
+      "detail": "tokens src/assets/design/theme.plum.json:--on-highlight=#1a111d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--sidebar-active-bg=#2c1c30",
+      "detail": "tokens src/assets/design/theme.plum.json:--sidebar-active-bg=#2c1c30 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--sidebar-hover-bg=#211525",
+      "detail": "tokens src/assets/design/theme.plum.json:--sidebar-hover-bg=#211525 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--surface=#241726",
+      "detail": "tokens src/assets/design/theme.plum.json:--surface=#241726 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--text-faint=#937c99",
+      "detail": "tokens src/assets/design/theme.plum.json:--text-faint=#937c99 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--text-muted=#b6a0bb",
+      "detail": "tokens src/assets/design/theme.plum.json:--text-muted=#b6a0bb is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.plum.json:--text-normal=#e0cfe3",
+      "detail": "tokens src/assets/design/theme.plum.json:--text-normal=#e0cfe3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--accent-highlight=#7a5a6a",
+      "detail": "tokens src/assets/design/theme.sand.json:--accent-highlight=#7a5a6a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--accent-sage=#8a6a3a",
+      "detail": "tokens src/assets/design/theme.sand.json:--accent-sage=#8a6a3a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--accent-soft=#efe3cd",
+      "detail": "tokens src/assets/design/theme.sand.json:--accent-soft=#efe3cd is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--active-tab-bg=#f2ead9",
+      "detail": "tokens src/assets/design/theme.sand.json:--active-tab-bg=#f2ead9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sand.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.sand.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--background-one=#e8e0d2",
+      "detail": "tokens src/assets/design/theme.sand.json:--background-one=#e8e0d2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--background-two=#faf6ee",
+      "detail": "tokens src/assets/design/theme.sand.json:--background-two=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sand.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--body=#4b3e2e",
+      "detail": "tokens src/assets/design/theme.sand.json:--body=#4b3e2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--border-color=rgba(138, 106, 58, 0.20)",
+      "detail": "tokens src/assets/design/theme.sand.json:--border-color=rgba(138, 106, 58, 0.20) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--border-subtle=rgba(138, 106, 58, 0.10)",
+      "detail": "tokens src/assets/design/theme.sand.json:--border-subtle=rgba(138, 106, 58, 0.10) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sand.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--card-bg-elevated=#fdfaf4",
+      "detail": "tokens src/assets/design/theme.sand.json:--card-bg-elevated=#fdfaf4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--card-bg-hover=#fffdf8",
+      "detail": "tokens src/assets/design/theme.sand.json:--card-bg-hover=#fffdf8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--card-bg=#faf6ee",
+      "detail": "tokens src/assets/design/theme.sand.json:--card-bg=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.sand.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.sand.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--danger=#8a4f4f",
+      "detail": "tokens src/assets/design/theme.sand.json:--danger=#8a4f4f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.sand.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.sand.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--frame-bg-subtle=#d8cdb9",
+      "detail": "tokens src/assets/design/theme.sand.json:--frame-bg-subtle=#d8cdb9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--frame-bg=#e8e0d2",
+      "detail": "tokens src/assets/design/theme.sand.json:--frame-bg=#e8e0d2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--function=#8a6a3a",
+      "detail": "tokens src/assets/design/theme.sand.json:--function=#8a6a3a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--gradient-one=rgba(138, 106, 58, 0.04)",
+      "detail": "tokens src/assets/design/theme.sand.json:--gradient-one=rgba(138, 106, 58, 0.04) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--gradient-two=rgba(122, 90, 106, 0.02)",
+      "detail": "tokens src/assets/design/theme.sand.json:--gradient-two=rgba(122, 90, 106, 0.02) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sand.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--headers=#3a2f22",
+      "detail": "tokens src/assets/design/theme.sand.json:--headers=#3a2f22 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--highlights=#7a5a6a",
+      "detail": "tokens src/assets/design/theme.sand.json:--highlights=#7a5a6a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.sand.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.sand.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--menu=#f0e8da",
+      "detail": "tokens src/assets/design/theme.sand.json:--menu=#f0e8da is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--muted=#7a6a54",
+      "detail": "tokens src/assets/design/theme.sand.json:--muted=#7a6a54 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--on-highlight=#ffffff",
+      "detail": "tokens src/assets/design/theme.sand.json:--on-highlight=#ffffff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--sidebar-active-bg=#ece0c9",
+      "detail": "tokens src/assets/design/theme.sand.json:--sidebar-active-bg=#ece0c9 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--sidebar-hover-bg=#f4ecdd",
+      "detail": "tokens src/assets/design/theme.sand.json:--sidebar-hover-bg=#f4ecdd is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--surface=#faf6ee",
+      "detail": "tokens src/assets/design/theme.sand.json:--surface=#faf6ee is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-faint=#99876d",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-faint=#99876d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-muted=#7a6a54",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-muted=#7a6a54 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-normal=#4b3e2e",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-normal=#4b3e2e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--accent-highlight=#6b5a7a",
+      "detail": "tokens src/assets/design/theme.sky.json:--accent-highlight=#6b5a7a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--accent-sage=#2f6079",
+      "detail": "tokens src/assets/design/theme.sky.json:--accent-sage=#2f6079 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--accent-soft=#dbeaf2",
+      "detail": "tokens src/assets/design/theme.sky.json:--accent-soft=#dbeaf2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--active-tab-bg=#e6eff6",
+      "detail": "tokens src/assets/design/theme.sky.json:--active-tab-bg=#e6eff6 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--alternative-font=\"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sky.json:--alternative-font=\"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.sky.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--background-one=#d9e6ef",
+      "detail": "tokens src/assets/design/theme.sky.json:--background-one=#d9e6ef is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--background-two=#f4f9fc",
+      "detail": "tokens src/assets/design/theme.sky.json:--background-two=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sky.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--body=#24414f",
+      "detail": "tokens src/assets/design/theme.sky.json:--body=#24414f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--border-color=rgba(47, 96, 121, 0.20)",
+      "detail": "tokens src/assets/design/theme.sky.json:--border-color=rgba(47, 96, 121, 0.20) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--border-subtle=rgba(47, 96, 121, 0.10)",
+      "detail": "tokens src/assets/design/theme.sky.json:--border-subtle=rgba(47, 96, 121, 0.10) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sky.json:--brand-font=\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--card-bg-elevated=#f9fcfe",
+      "detail": "tokens src/assets/design/theme.sky.json:--card-bg-elevated=#f9fcfe is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--card-bg-hover=#fcfdff",
+      "detail": "tokens src/assets/design/theme.sky.json:--card-bg-hover=#fcfdff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--card-bg=#f4f9fc",
+      "detail": "tokens src/assets/design/theme.sky.json:--card-bg=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/theme.sky.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.sky.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--danger=#824f57",
+      "detail": "tokens src/assets/design/theme.sky.json:--danger=#824f57 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.sky.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.sky.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--frame-bg-subtle=#c6d8e4",
+      "detail": "tokens src/assets/design/theme.sky.json:--frame-bg-subtle=#c6d8e4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--frame-bg=#d9e6ef",
+      "detail": "tokens src/assets/design/theme.sky.json:--frame-bg=#d9e6ef is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--function=#2f6079",
+      "detail": "tokens src/assets/design/theme.sky.json:--function=#2f6079 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--gradient-one=rgba(47, 96, 121, 0.04)",
+      "detail": "tokens src/assets/design/theme.sky.json:--gradient-one=rgba(47, 96, 121, 0.04) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--gradient-two=rgba(107, 90, 122, 0.02)",
+      "detail": "tokens src/assets/design/theme.sky.json:--gradient-two=rgba(107, 90, 122, 0.02) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/theme.sky.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--headers=#17303f",
+      "detail": "tokens src/assets/design/theme.sky.json:--headers=#17303f is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--highlights=#6b5a7a",
+      "detail": "tokens src/assets/design/theme.sky.json:--highlights=#6b5a7a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.sky.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/theme.sky.json:--log-font=\"Blue Ocean\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--menu=#e3eef5",
+      "detail": "tokens src/assets/design/theme.sky.json:--menu=#e3eef5 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--muted=#4f6b78",
+      "detail": "tokens src/assets/design/theme.sky.json:--muted=#4f6b78 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--on-highlight=#ffffff",
+      "detail": "tokens src/assets/design/theme.sky.json:--on-highlight=#ffffff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--sidebar-active-bg=#dceaf3",
+      "detail": "tokens src/assets/design/theme.sky.json:--sidebar-active-bg=#dceaf3 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--sidebar-hover-bg=#e9f2f8",
+      "detail": "tokens src/assets/design/theme.sky.json:--sidebar-hover-bg=#e9f2f8 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--surface=#f4f9fc",
+      "detail": "tokens src/assets/design/theme.sky.json:--surface=#f4f9fc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-faint=#6d8895",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-faint=#6d8895 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-muted=#4f6b78",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-muted=#4f6b78 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-normal=#24414f",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-normal=#24414f is new"
+    },
+    {
+      "kind": "added",
       "domain": "docs",
       "id": "branch-summary-no5.md",
       "detail": "docs branch-summary-no5.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/HANDOFF.md",
+      "detail": "docs docs/HANDOFF.md is new"
     },
     {
       "kind": "added",
@@ -191,6 +4067,282 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > renders nodes and links and reports selection",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > renders nodes and links and reports selection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageTools.test.tsx:page tools portal > falls back inline when the shell host is absent",
+      "detail": "tests src/PageTools.test.tsx:page tools portal > falls back inline when the shell host is absent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageTools.test.tsx:page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "detail": "tests src/PageTools.test.tsx:page tools portal > moves the toolbar into the shell sub-menu when the host exists is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ProfileMenu.test.tsx:profile menu > reports theme, opacity, provider, layout and design changes",
+      "detail": "tests src/ProfileMenu.test.tsx:profile menu > reports theme, opacity, provider, layout and design changes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ProfileMenu.test.tsx:profile menu > stays closed until opened",
+      "detail": "tests src/ProfileMenu.test.tsx:profile menu > stays closed until opened is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/bookmarks.test.ts:saved bookmark store > adds, removes and toggles a starred page without duplicates",
+      "detail": "tests src/lib/bookmarks.test.ts:saved bookmark store > adds, removes and toggles a starred page without duplicates is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/bookmarks.test.ts:saved bookmark store > describes the current surface or external URL for starring",
+      "detail": "tests src/lib/bookmarks.test.ts:saved bookmark store > describes the current surface or external URL for starring is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/bookmarks.test.ts:saved bookmark store > seeds the fixed registry list once and persists it",
+      "detail": "tests src/lib/bookmarks.test.ts:saved bookmark store > seeds the fixed registry list once and persists it is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > adds, pins, removes and persists memory facts",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > adds, pins, removes and persists memory facts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > builds a bounded context digest from enabled sources",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > builds a bounded context digest from enabled sources is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > builds a deterministic 3D graph with memory and keyword links is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > drops disabled context groups",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > drops disabled context groups is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > persists a brain profile and counts memory kinds",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > persists a brain profile and counts memory kinds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > persists clamped graph appearance settings",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > persists clamped graph appearance settings is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > persists context toggles with defaults",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > persists context toggles with defaults is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > projects nodes in 3D and responds to rotation and zoom is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/design.test.ts:registry spine helpers > exposes the nine ludvig themes in launch order",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > exposes the nine ludvig themes in launch order is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/design.test.ts:registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > keeps the design registry and runtime mirror byte-equivalent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/design.test.ts:registry spine helpers > resolves every spine id in the design registry",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > resolves every spine id in the design registry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/designCustom.test.ts:ludvig design customization > applies saturation and whole-app opacity deterministically",
+      "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > applies saturation and whole-app opacity deterministically is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > appends newest first, persists, and clears",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > appends newest first, persists, and clears is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > builds projects from notes and a canvas",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > builds projects from notes and a canvas is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > clusters query words locally inside a time window",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > clusters query words locally inside a time window is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > extracts hosts and ignores malformed URLs",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > extracts hosts and ignores malformed URLs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > filters across query, url, host, provider and project",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > filters across query, url, host, provider and project is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > formats date keys and clock times",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > formats date keys and clock times is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > groups by date, site, project and renamed topic",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > groups by date, site, project and renamed topic is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > keeps a renamed topic stable when a related search changes its keywords is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > persists projects, active project and topic names is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/history.test.ts:history store and grouping > tokenizes queries without stopwords or numbers",
+      "detail": "tests src/lib/history.test.ts:history store and grouping > tokenizes queries without stopwords or numbers is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/panels.test.ts:workspace panel widths > clamps, rounds and falls back to the default",
+      "detail": "tests src/lib/panels.test.ts:workspace panel widths > clamps, rounds and falls back to the default is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/panels.test.ts:workspace panel widths > computes drag widths from the pointer delta",
+      "detail": "tests src/lib/panels.test.ts:workspace panel widths > computes drag widths from the pointer delta is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/panels.test.ts:workspace panel widths > loads the default when storage is empty and clamps corrupt values",
+      "detail": "tests src/lib/panels.test.ts:workspace panel widths > loads the default when storage is empty and clamps corrupt values is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/panels.test.ts:workspace panel widths > persists each side independently",
+      "detail": "tests src/lib/panels.test.ts:workspace panel widths > persists each side independently is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/panels.test.ts:workspace panel widths > steps with arrow keys in the direction the separator moves",
+      "detail": "tests src/lib/panels.test.ts:workspace panel widths > steps with arrow keys in the direction the separator moves is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > expires entries after the TTL and drops them",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > expires entries after the TTL and drops them is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > invalidates one provider or instance without touching the rest",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > invalidates one provider or instance without touching the rest is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > keys by provider, instance and normalized query",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > keys by provider, instance and normalized query is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchCache.test.ts:search result cache > round-trips results and clears",
+      "detail": "tests src/lib/searchCache.test.ts:search result cache > round-trips results and clears is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchLayout.test.ts:search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "detail": "tests src/lib/searchLayout.test.ts:search result layouts > defaults to cards and keeps classic as an explicit backup is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchLayout.test.ts:search result layouts > rejects unknown stored values",
+      "detail": "tests src/lib/searchLayout.test.ts:search result layouts > rejects unknown stored values is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchLayout.test.ts:search result layouts > round-trips a chosen layout",
+      "detail": "tests src/lib/searchLayout.test.ts:search result layouts > round-trips a chosen layout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tabs.test.ts:external and surface tabs > keeps surface tabs on registry labels and urls",
+      "detail": "tests src/lib/tabs.test.ts:external and surface tabs > keeps surface tabs on registry labels and urls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tabs.test.ts:external and surface tabs > round-trips external URLs through the ext: id",
+      "detail": "tests src/lib/tabs.test.ts:external and surface tabs > round-trips external URLs through the ext: id is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tabs.test.ts:external and surface tabs > survives malformed external ids",
+      "detail": "tests src/lib/tabs.test.ts:external and surface tabs > survives malformed external ids is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar is new"
     },
@@ -211,6 +4363,78 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks is new"
     },
     {
       "kind": "added",
@@ -269,14 +4493,134 @@
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
-      "detail": "tests src/shell.test.tsx:Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale is new"
+      "id": "src/shell.test.tsx:Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale",
+      "detail": "tests src/shell.test.tsx:Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale is new"
     },
     {
       "kind": "added",
       "domain": "tests",
-      "id": "src/shell.test.tsx:test.window.edges.pointerevents: the edge container never captures clicks",
-      "detail": "tests src/shell.test.tsx:test.window.edges.pointerevents: the edge container never captures clicks is new"
+      "id": "src/shell.test.tsx:test.layout.fullbleed: the central pane reaches the window edges",
+      "detail": "tests src/shell.test.tsx:test.layout.fullbleed: the central pane reaches the window edges is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
+      "detail": "tests src/shell.test.tsx:test.panels.resize.keyboard: arrow keys step the width and Home restores the default is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
+      "detail": "tests src/shell.test.tsx:test.panels.resize.persist: dragging the left separator changes and stores the sidebar width is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.panels.resize.persist: the right separator resizes the side panel",
+      "detail": "tests src/shell.test.tsx:test.panels.resize.persist: the right separator resizes the side panel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
+      "detail": "tests src/shell.test.tsx:test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
+      "detail": "tests src/shell.test.tsx:test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > groups, filters and re-runs saved history",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > groups, filters and re-runs saved history is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > renders results without a second search chrome",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > renders results without a second search chrome is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > shows a search empty state without its own chrome",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > shows a search empty state without its own chrome is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > test.extensions.views: filters, groups and switches table/card views is new"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/design.test.ts:registry spine helpers > exposes the three ludvig themes in launch order",
+      "detail": "tests src/lib/design.test.ts:registry spine helpers > exposes the three ludvig themes in launch order disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/designCustom.test.ts:ludvig design customization > applies saturation and opacity deterministically",
+      "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > applies saturation and opacity deterministically disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > opens, edits and saves code files through the native bridge",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > opens, edits and saves code files through the native bridge disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/ui.test.tsx:Topos surfaces > renders agent search results and honors provider changes",
+      "detail": "tests src/ui.test.tsx:Topos surfaces > renders agent search results and honors provider changes disappeared"
     }
   ]
 }

@@ -16,9 +16,21 @@ const INPUTS = [
   AUTHORITY,
   "design/theme.deep.ludvig.json",
   "design/theme.roses.ludvig.json",
+  "design/theme.forest.ludvig.json",
+  "design/theme.ink.ludvig.json",
+  "design/theme.plum.ludvig.json",
+  "design/theme.sand.ludvig.json",
+  "design/theme.sky.ludvig.json",
+  "design/theme.ember.ludvig.json",
   "src/assets/design/theme.deep.json",
   "src/assets/design/theme.roses.json",
   "src/assets/design/theme.wash.json",
+  "src/assets/design/theme.forest.json",
+  "src/assets/design/theme.ink.json",
+  "src/assets/design/theme.plum.json",
+  "src/assets/design/theme.sand.json",
+  "src/assets/design/theme.sky.json",
+  "src/assets/design/theme.ember.json",
 ] as const;
 
 const OUTPUTS = [

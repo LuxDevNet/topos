@@ -1,33 +1,53 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import Icon from "./Icon";
 import { REG, THEME_ORDER, surfaceOverride, urlFor, labelFor } from "./lib/design";
 import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSettings } from "./lib/designCustom";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import DesignView from "./DesignView";
+import ProfileMenu from "./ProfileMenu";
 import ContextMenu from "./ContextMenu";
 import ElementPicker, { type PickedElement } from "./ElementPicker";
 import {
-  NewTabView, PageHead, MemoryView, SettingsView, ExtensionsView,
-  SideHistoryView, SideBookmarksView, SideDownloadsView,
+  NewTabView, MemoryView, SettingsView, ExtensionsView,
+  SideBookmarksView, SideDownloadsView,
 } from "./PageViews";
 import Browser, { openPopout } from "./modules/Browser";
 import Search from "./modules/Search";
+import HistoryView from "./modules/History";
 import Canvas from "./modules/Canvas";
 import Notes from "./modules/Notes";
 import Code from "./modules/Code";
 import Agent from "./modules/Agent";
 import { kvGet, kvSet, listNotes, saveNote } from "./lib/storage";
+import { PANEL_LIMITS, dragPanelWidth, loadPanelWidth, savePanelWidth, stepPanelWidth, type PanelSide } from "./lib/panels";
 import { themeTokens } from "./lib/designCustom";
+import { searchProvider, setSearchProvider, type SearchProvider } from "./lib/tools";
+import { SEARCH_LAYOUTS, loadSearchLayout, saveSearchLayout, type SearchLayout } from "./lib/searchLayout";
+import {
+  currentBookmarkEntry, hasBookmark, loadBookmarks, removeBookmark, bookmarkFromRegistry,
+  saveBookmarks, toggleBookmark, type Bookmark,
+} from "./lib/bookmarks";
+import {
+  appendHistory, clearHistory, hostOf, loadActiveProjectId, loadHistory, loadProjects,
+  loadTopicNames, newProject, saveActiveProjectId, saveProjects, saveTopicNames,
+  type HistoryEntry, type Project,
+} from "./lib/history";
+import {
+  externalTabId, externalUrlFor, isExternalTab, surfaceIdForUrl, tabIcon, tabLabel, tabUrl,
+} from "./lib/tabs";
+import { loadGraph } from "./lib/graph";
 import { loadGrants, saveGrants, canUse, type Grant, type GrantMode } from "./lib/ethos";
 import {
   buildMenuItems, rankItems, readSelection, loadMacros, addMacro,
   loadManifests, saveManifests, parseManifest,
   type MenuContext, type MenuItem, type Macro, type PluginManifest,
 } from "./lib/menu";
+import packageJson from "../package.json";
 import "./App.css";
 
 type PalItem = { label: string; source: string; key?: string; action: () => void };
+type OmniSuggestion = { kind: "query" | "host"; value: string; label: string };
 
 export default function App() {
   const [design, setDesign] = useState<DesignSettings>(() => loadDesign());
@@ -35,14 +55,17 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("browser.viewport");
   const [sidePanel, setSidePanel] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [panelWidths, setPanelWidths] = useState(() => ({ left: loadPanelWidth("left"), right: loadPanelWidth("right") }));
   const [history, setHistory] = useState<string[]>(["browser.viewport"]);
   const [histIdx, setHistIdx] = useState(0);
-  const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>(() => loadBookmarks());
   const [bookmarksVisible, setBookmarksVisible] = useState<boolean>(() => kvGet("bookmarks.visible", false));
   const [a11y, setA11y] = useState({ hc: false, motion: false });
   const [bottombarPinned, setBottombarPinned] = useState(false);
   const [bottombarCollapsed, setBottombarCollapsed] = useState(false);
-  const [omnibox, setOmnibox] = useState(urlFor("browser.viewport"));
+  const [omnibox, setOmnibox] = useState("");
+  const [omniFocus, setOmniFocus] = useState(false);
+  const [omniPick, setOmniPick] = useState(-1);
   const [bbFilter, setBbFilter] = useState("");
   const [findOpen, setFindOpen] = useState(false);
   const [findQuery, setFindQuery] = useState("");
@@ -50,12 +73,18 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [palQuery, setPalQuery] = useState("");
   const [palSel, setPalSel] = useState(0);
-  const [a11yOpen, setA11yOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [ethosMode, setEthosMode] = useState<string>(REG.policy.ethos.default);
   const [regTab, setRegTab] = useState("modules");
   const [live, setLive] = useState("");
-  const [externalUrl, setExternalUrl] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchRun, setSearchRun] = useState(0);
+  const [provider, setProvider] = useState<SearchProvider>(() => searchProvider());
+  const [layout, setLayout] = useState<SearchLayout>(() => loadSearchLayout());
+  const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>(() => loadHistory());
+  const [projects, setProjects] = useState<Project[]>(() => loadProjects());
+  const [activeProjectId, setActiveProjectId] = useState<string>(() => loadActiveProjectId());
+  const [topicNames, setTopicNames] = useState<Record<string, string>>(() => loadTopicNames());
   const [recentSearches, setRecentSearches] = useState<string[]>(() => kvGet("recent.searches", []));
   const [reloadKey, setReloadKey] = useState(0);
   const [reloading, setReloading] = useState(false);
@@ -77,9 +106,13 @@ export default function App() {
   const omniboxRef = useRef<HTMLInputElement>(null);
   const findInputRef = useRef<HTMLInputElement>(null);
   const paletteInputRef = useRef<HTMLInputElement>(null);
+  const tabStripRef = useRef<HTMLElement>(null);
   const lastContextRef = useRef<MenuContext | null>(null);
 
   function announce(msg: string) { setLive(msg); }
+
+  const externalUrl = externalUrlFor(activeTab);
+  const currentBookmark = currentBookmarkEntry(activeTab, externalUrl);
 
   const pluginItems = useMemo(() => manifests.flatMap((m) => m.items), [manifests]);
   const pickerTokens = useMemo(() => themeTokens(design.theme), [design.theme]);
@@ -102,12 +135,26 @@ export default function App() {
     kvSet("bookmarks.visible", bookmarksVisible);
   }, [bookmarksVisible]);
 
+  // Panel widths are a user preference too; every drag step persists.
+  useEffect(() => {
+    savePanelWidth("left", panelWidths.left);
+    savePanelWidth("right", panelWidths.right);
+  }, [panelWidths]);
+
   // Accessibility body state.
   useEffect(() => {
     const b = document.body;
     b.classList.toggle("hc", a11y.hc);
     b.classList.toggle("reduce", a11y.motion);
   }, [a11y]);
+
+  // Keep the active tab visible when the strip overflows.
+  useEffect(() => {
+    const strip = tabStripRef.current;
+    const active = strip?.querySelector<HTMLElement>(".ws-tab.active");
+    if (!active || typeof active.scrollIntoView !== "function") return;
+    active.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeTab, tabs]);
 
   // Find-in-page live match count.
   useEffect(() => {
@@ -132,40 +179,86 @@ export default function App() {
     }
   }, [paletteOpen]);
 
+  function focusPage() {
+    requestAnimationFrame(() => {
+      const viewport = pageViewportRef.current;
+      if (viewport) { viewport.scrollTop = 0; viewport.focus(); }
+    });
+  }
+
+  function omniForTab(id: string): string {
+    if (id === "browser.viewport") return "";
+    if (id === "browser.search") return searchQuery;
+    return tabUrl(id);
+  }
+
   function activate(id: string) {
+    if (isExternalTab(id)) {
+      setActiveTab(id);
+      setSidePanel(null);
+      setOmnibox(externalUrlFor(id) || "");
+      focusPage();
+      return;
+    }
     const s = REG.surfaces[id];
     if (!s) return;
     setActiveTab(id);
     setSidePanel(null);
-    setExternalUrl(null);
     setTabs((t) => (t.includes(id) ? t : [...t, id]));
-    setOmnibox(urlFor(id));
-    requestAnimationFrame(() => {
-      pageViewportRef.current?.scrollTo({ top: 0 });
-      pageViewportRef.current?.focus();
-    });
+    setOmnibox(omniForTab(id));
+    focusPage();
+  }
+
+  function pushNav(id: string) {
+    const next = history.slice(0, histIdx + 1);
+    next.push(id);
+    setHistory(next);
+    setHistIdx(next.length - 1);
   }
 
   function navigate(id: string, push = true) {
     const s = REG.surfaces[id];
     if (!s) return;
-    if (push) {
-      const next = history.slice(0, histIdx + 1);
-      next.push(id);
-      setHistory(next);
-      setHistIdx(next.length - 1);
-    }
+    if (push) pushNav(id);
     activate(id);
     announce("Opened " + s.label);
   }
 
-  function openExternal(url: string) {
-    setExternalUrl(url);
-    setActiveTab("browser.viewport");
+  function openTab(id: string) {
+    if (id === activeTab) return;
+    pushNav(id);
+    activate(id);
+    announce("Opened " + tabLabel(id));
+  }
+
+  function record(entry: Omit<HistoryEntry, "id" | "time"> & { time?: number }): void {
+    const next = appendHistory({
+      ...entry,
+      id: "h." + (crypto.randomUUID?.() || Date.now().toString(36)),
+      time: entry.time ?? Date.now(),
+      projectId: entry.projectId || activeProjectId || undefined,
+    });
+    setHistoryEntries(next);
+  }
+
+  function openExternal(url: string, options: { background?: boolean; query?: string; title?: string } = {}) {
+    const id = externalTabId(url);
+    setTabs((t) => (t.includes(id) ? t : [...t, id]));
     setSidePanel(null);
-    setTabs((t) => (t.includes("browser.viewport") ? t : [...t, "browser.viewport"]));
-    setOmnibox(url);
-    announce("Opened " + url);
+    if (!options.background) {
+      setActiveTab(id);
+      setOmnibox(url);
+      pushNav(id);
+    }
+    record({
+      kind: "open",
+      query: options.query ?? "",
+      url,
+      host: hostOf(url),
+      title: options.title,
+      provider,
+    });
+    announce((options.background ? "Opened in background tab: " : "Opened ") + (hostOf(url) || url));
   }
 
   function goBack() {
@@ -188,28 +281,42 @@ export default function App() {
 
   function goHome() { navigate("browser.viewport"); }
 
+  // A new tab is the new-tab surface with an empty address bar and focus in it.
+  // Tabs are surfaces, so an existing browser tab is reused instead of cloned.
+  function newTab() {
+    setSidePanel(null);
+    setActiveTab("browser.viewport");
+    setTabs((t) => (t.includes("browser.viewport") ? t : ["browser.viewport", ...t]));
+    setOmnibox("");
+    announce("New tab");
+    omniboxRef.current?.focus();
+  }
+
   function runSearch(query: string) {
     const q = query.trim();
     if (!q) return;
     setSearchQuery(q);
+    setSearchRun((n) => n + 1);
     setRecentSearches((prev) => {
       const next = [q, ...prev.filter((item) => item !== q)].slice(0, 6);
       kvSet("recent.searches", next);
       return next;
     });
+    record({ kind: "search", query: q, provider });
     navigate("browser.search");
+    setOmnibox(q);
     announce("Searching for " + q);
   }
 
   function closeTab(id: string) {
     if (tabs.length === 1) return;
+    const idx = tabs.indexOf(id);
     const next = tabs.filter((t) => t !== id);
     setTabs(next);
     if (activeTab === id) {
-      const a = next[next.length - 1];
+      const a = next[Math.min(Math.max(idx, 0), next.length - 1)];
       setActiveTab(a);
-      setOmnibox(urlFor(a));
-      setExternalUrl(null);
+      setOmnibox(omniForTab(a));
     }
     announce("Tab closed");
   }
@@ -217,8 +324,8 @@ export default function App() {
   function openSurface(id: string) {
     const s = REG.surfaces[id];
     if (!s) return;
-    // Search is a full page so the real search module has room to work.
-    if (id === "browser.search") { setSearchQuery(""); navigate(id); return; }
+    // Search and history are full pages so their real content has room.
+    if (id === "browser.search" || id === "browser.history") { navigate(id); return; }
     if (s.placement === "sidepanel") {
       // Only one expanded panel at a time: the left card is a different view,
       // but it should not compete with a right-side detail panel.
@@ -238,23 +345,122 @@ export default function App() {
   }
 
   function toggleStar() {
-    const next = !bookmarked[activeTab];
-    setBookmarked({ ...bookmarked, [activeTab]: next });
-    announce(next ? "Bookmarked " + labelFor(activeTab) : "Bookmark removed");
+    const on = hasBookmark(bookmarks, currentBookmark.url);
+    const next = toggleBookmark(bookmarks, currentBookmark);
+    setBookmarks(next);
+    saveBookmarks(next);
+    announce(on ? "Bookmark removed" : "Bookmarked " + currentBookmark.label);
+  }
+
+  function openBookmark(b: Bookmark) {
+    if (b.url.startsWith("http")) { openExternal(b.url, { query: "" }); return; }
+    const surface = surfaceIdForUrl(b.url);
+    if (surface) { navigate(surface); return; }
+    announce("Saved link: " + b.url);
+  }
+
+  function removeSavedBookmark(url: string) {
+    const next = removeBookmark(bookmarks, url);
+    setBookmarks(next);
+    saveBookmarks(next);
+    announce("Bookmark removed");
+  }
+
+  function resetBookmarks() {
+    const next = bookmarkFromRegistry();
+    setBookmarks(next);
+    saveBookmarks(next);
+    announce("Bookmarks reset to registry list");
+  }
+
+  function changeProvider(p: SearchProvider) {
+    setProvider(p);
+    setSearchProvider(p);
+    if (activeTab === "browser.search" && searchQuery) setSearchRun((n) => n + 1);
+    announce("Search provider " + p);
+  }
+
+  function changeLayout(l: SearchLayout) {
+    setLayout(l);
+    saveSearchLayout(l);
+    announce("Search layout " + l);
+  }
+
+  function changeTheme(theme: DesignSettings["theme"]) {
+    setDesign((d) => ({ ...d, theme }));
+    announce("Theme " + theme);
+  }
+
+  function changeOpacity(opacity: number) {
+    setDesign((d) => ({ ...d, opacity }));
+  }
+
+  function createProject(name: string) {
+    const project = newProject(name, "proj." + (crypto.randomUUID?.() || Date.now().toString(36)), Date.now());
+    const next = [...projects, project];
+    setProjects(next);
+    saveProjects(next);
+    setActiveProjectId(project.id);
+    saveActiveProjectId(project.id);
+    announce("Project created: " + project.name);
+  }
+
+  function selectProject(id: string) {
+    setActiveProjectId(id);
+    saveActiveProjectId(id);
+    const project = projects.find((p) => p.id === id);
+    announce(project ? "Active project: " + project.name : "No active project");
+  }
+
+  function renameProject(id: string, name: string) {
+    const next = projects.map((p) => (p.id === id ? { ...p, name } : p));
+    setProjects(next);
+    saveProjects(next);
+    announce("Project renamed");
+  }
+
+  function renameTopic(key: string, name: string) {
+    const next = { ...topicNames, [key]: name };
+    setTopicNames(next);
+    saveTopicNames(next);
+    announce("Topic renamed");
+  }
+
+  function clearHistoryLog() {
+    clearHistory();
+    setHistoryEntries([]);
+    announce("History cleared");
+  }
+
+  function openHistoryEntry(entry: HistoryEntry) {
+    if (entry.url) openExternal(entry.url, { query: entry.query, title: entry.title });
   }
 
   function submitOmni() {
     const q = omnibox.trim();
     if (!q) return;
+    setOmniFocus(false);
+    setOmniPick(-1);
     const norm = q.toLowerCase().replace(/^topos:\/\//, "").replace(/\/$/, "");
     const bySlug = Object.keys(REG.surfaces).find((id) => urlFor(id).slice("topos://".length) === norm);
     const byLabel = Object.keys(REG.surfaces).find((id) => REG.surfaces[id].label.toLowerCase() === q.toLowerCase());
     const hit = bySlug || byLabel;
     if (hit) { navigate(hit); return; }
-    if (/^https?:\/\//i.test(q)) { openExternal(q); return; }
-    setSearchQuery(q);
-    navigate("browser.search");
-    announce("Searching for " + q);
+    if (/^https?:\/\//i.test(q)) { openExternal(q, { query: "" }); return; }
+    runSearch(q);
+  }
+
+  function applyOmniSuggestion(s: OmniSuggestion) {
+    setOmniFocus(false);
+    setOmniPick(-1);
+    if (s.kind === "query") {
+      setOmnibox(s.value);
+      runSearch(s.value);
+      return;
+    }
+    const url = s.value.startsWith("http") ? s.value : "https://" + s.value;
+    setOmnibox(url);
+    openExternal(url, { query: "" });
   }
 
   function cycleTheme() {
@@ -502,7 +708,7 @@ export default function App() {
         const keep = item.payload;
         if (keep && tabs.includes(keep)) {
           setTabs([keep]);
-          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(urlFor(keep)); setExternalUrl(null); }
+          if (activeTab !== keep) { setActiveTab(keep); setOmnibox(omniForTab(keep)); }
         }
         announce("Other tabs closed"); break;
       }
@@ -595,9 +801,49 @@ export default function App() {
     win.startResizeDragging(direction).catch(() => {});
   }
 
+  // ---- resizable workspace panels ----
+  // A separator between the browser and each side panel. Dragging updates the
+  // stored width live; the pure helpers clamp the range and own persistence.
+  function beginPanelResize(e: ReactMouseEvent<HTMLElement>, side: PanelSide) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const startX = e.clientX;
+    const startWidth = panelWidths[side];
+    document.body.classList.add("resizing-panel");
+    const move = (ev: MouseEvent) => {
+      setPanelWidths((w) => ({ ...w, [side]: dragPanelWidth(side, startWidth, startX, ev.clientX) }));
+    };
+    const up = () => {
+      document.body.classList.remove("resizing-panel");
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", up);
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+  }
+
+  function panelKeyDown(e: ReactKeyboardEvent<HTMLElement>, side: PanelSide) {
+    if (!["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) return;
+    e.preventDefault();
+    setPanelWidths((w) => ({ ...w, [side]: stepPanelWidth(side, w[side], e.key) }));
+  }
+
+  function panelResizer(side: PanelSide, label: string) {
+    const limit = PANEL_LIMITS[side];
+    return (
+      <div className="panel-resizer" role="separator" aria-orientation="vertical"
+        aria-label={label} aria-valuenow={panelWidths[side]} aria-valuemin={limit.min} aria-valuemax={limit.max}
+        tabIndex={0} title="Drag to resize; arrow keys step, Home resets"
+        onMouseDown={(e) => beginPanelResize(e, side)}
+        onKeyDown={(e) => panelKeyDown(e, side)} />
+    );
+  }
+
   function runCommand(id: string) {
     switch (id) {
       case "theme.toggle": cycleTheme(); break;
+      case "tab.new": newTab(); break;
       case "omnibox.focus": case "search.focus": focusOmni(); break;
       case "find.in.page": toggleFind(true); break;
       case "nav.back": goBack(); break;
@@ -617,8 +863,8 @@ export default function App() {
       case "canvas.run": openSurface("workspace.canvas"); break;
       case "palette.open": togglePalette(); break;
       case "overlay.close": setPaletteOpen(false); break;
-      case "surface.next": { const i = tabs.indexOf(activeTab); navigate(tabs[(i + 1) % tabs.length]); break; }
-      case "surface.previous": { const i = tabs.indexOf(activeTab); navigate(tabs[(i - 1 + tabs.length) % tabs.length]); break; }
+      case "surface.next": { const i = tabs.indexOf(activeTab); openTab(tabs[(i + 1) % tabs.length]); break; }
+      case "surface.previous": { const i = tabs.indexOf(activeTab); openTab(tabs[(i - 1 + tabs.length) % tabs.length]); break; }
       default: break;
     }
   }
@@ -661,6 +907,7 @@ export default function App() {
     if (c && k === "k") { e.preventDefault(); togglePalette(); return; }
     if (e.key === "Escape") {
       setPaletteOpen(false);
+      setProfileOpen(false);
       if (approval) setApproval(null);
       if (menu) setMenu(null);
       if (findOpen) setFindOpen(false);
@@ -693,7 +940,7 @@ export default function App() {
     if (c && e.key === "Tab") {
       e.preventDefault();
       const i = tabs.indexOf(activeTab);
-      navigate(tabs[e.shiftKey ? (i - 1 + tabs.length) % tabs.length : (i + 1) % tabs.length]);
+      openTab(tabs[e.shiftKey ? (i - 1 + tabs.length) % tabs.length : (i + 1) % tabs.length]);
       return;
     }
     if (c && e.key === "ArrowLeft") { e.preventDefault(); goBack(); return; }
@@ -709,6 +956,7 @@ export default function App() {
     if (c && e.altKey && k === "b") { e.preventDefault(); collapseBottombar(!bottombarCollapsed); return; }
     if (c && k === "b") { e.preventDefault(); pinBottombar(); return; }
     if (c && k === "n") { e.preventDefault(); openSurface("workspace.notes"); return; }
+    if (c && k === "t") { e.preventDefault(); newTab(); return; }
   };
 
   useEffect(() => {
@@ -731,8 +979,7 @@ export default function App() {
   function renderPage() {
     if (externalUrl) {
       return (
-        <div className="page">
-          <PageHead id="browser.viewport" url={externalUrl} />
+        <div className="page page-web">
           <Browser key={externalUrl} initialUrl={externalUrl} />
         </div>
       );
@@ -740,48 +987,104 @@ export default function App() {
     switch (activeTab) {
       case "browser.viewport":
         return (
-          <div className="page">
+          <div className="page page-home">
             <NewTabView
-              recent={history.slice(-4).reverse().filter((id, i, a) => a.indexOf(id) === i && id !== "browser.viewport")}
-              onNavigate={openSurface}
+              recentSearches={recentSearches}
+              onRunSearch={runSearch}
               onOpenPalette={togglePalette}
-              onSearch={runSearch}
             />
           </div>
         );
       case "browser.search":
-        return <div className="page"><PageHead id={activeTab} /><Search key={"search-" + searchQuery} initialQuery={searchQuery} onOpenUrl={openExternal} /></div>;
+        return (
+          <div className="page">
+            <Search
+              initialQuery={searchQuery}
+              provider={provider}
+              layout={layout}
+              runId={searchRun}
+              recentSearches={recentSearches}
+              onRunSearch={runSearch}
+              onOpenResult={(result) => openExternal(result.url, { background: true, query: searchQuery, title: result.title })}
+            />
+          </div>
+        );
+      case "browser.history":
+        return (
+          <div className="page">
+            <HistoryView
+              entries={historyEntries}
+              projects={projects}
+              activeProjectId={activeProjectId}
+              topicNames={topicNames}
+              onRunSearch={runSearch}
+              onOpenEntry={openHistoryEntry}
+              onClear={clearHistoryLog}
+              onCreateProject={createProject}
+              onSetActiveProject={selectProject}
+              onRenameProject={renameProject}
+              onRenameTopic={renameTopic}
+              onOpenCanvas={() => openSurface("workspace.canvas")}
+            />
+          </div>
+        );
       case "workspace.notes":
-        return <div className="page"><PageHead id={activeTab} /><Notes /></div>;
+        return <div className="page"><Notes /></div>;
       case "workspace.canvas":
-        return <div className="page"><PageHead id={activeTab} /><Canvas /></div>;
+        return <div className="page"><Canvas /></div>;
       case "workspace.code":
-        return <div className="page"><PageHead id={activeTab} /><Code /></div>;
+        return <div className="page page-ide"><Code /></div>;
       case "service.agent_host":
-        return <div className="page"><PageHead id={activeTab} /><Agent /></div>;
+        return <div className="page page-agent"><Agent /></div>;
       case "service.memory":
-        return <div className="page"><PageHead id={activeTab} /><MemoryView /></div>;
+        return <div className="page"><MemoryView /></div>;
       case "service.policy":
-        return <div className="page"><PageHead id={activeTab} /><SettingsView ethosMode={ethosMode} setEthosMode={setEthosMode} /></div>;
+        return <div className="page"><SettingsView
+          ethosMode={ethosMode}
+          setEthosMode={setEthosMode}
+          design={design}
+          onDesign={setDesign}
+          provider={provider}
+          onProvider={changeProvider}
+          layout={layout}
+          onLayout={changeLayout}
+          onOpenDesign={() => openSurface("service.design")}
+          onOpenAgent={() => openSurface("service.agent_host")}
+          onOpenHistory={() => openSurface("browser.history")}
+          onClearHistory={clearHistoryLog}
+          onResetBookmarks={resetBookmarks}
+          a11y={a11y}
+          onToggleContrast={toggleContrast}
+          onToggleMotion={toggleMotion}
+          onScale={updateScale}
+          historyCount={historyEntries.length}
+          bookmarkCount={bookmarks.length}
+          noteCount={allNotes.length}
+          version={packageJson.version}
+        /></div>;
       case "service.design":
-        return <div className="page"><PageHead id={activeTab} /><DesignView settings={design} onChange={setDesign} onReset={() => setDesign({ ...DEFAULT_DESIGN, tokens: {} })} focusToken={focusToken} /></div>;
+        return <div className="page"><DesignView settings={design} onChange={setDesign}
+          onReset={() => setDesign({ ...DEFAULT_DESIGN, tokens: {} })} focusToken={focusToken}
+          searchLayout={layout} onSearchLayout={changeLayout} /></div>;
       case "registry.tools":
-        return <div className="page"><PageHead id={activeTab} />
+        return <div className="page">
           <ExtensionsView regTab={regTab} setRegTab={setRegTab} grants={grants} onSetGrant={setGrantMode}
             onGrantCapability={grantCapability}
             manifests={manifests} onAddManifest={addManifestFromRaw} onRemoveManifest={removeManifest}
             macros={macros} onRemoveMacro={removeMacro} /></div>;
       default:
         return (
-          <div className="page">
-            <NewTabView recent={[]} onNavigate={openSurface} onOpenPalette={togglePalette} onSearch={runSearch} />
+          <div className="page page-home">
+            <NewTabView recentSearches={recentSearches} onRunSearch={runSearch} onOpenPalette={togglePalette} />
           </div>
         );
     }
   }
 
   // The expanded left card is a workspace index, not a second copy of the ribbon.
-  const sidebarNotes = listNotes().slice(0, 4);
+  const allNotes = listNotes();
+  const sidebarNotes = allNotes.slice(0, 4);
+  const graph = loadGraph();
 
   const bbGroups: Record<string, Array<[string, any]>> = {};
   Object.entries(REG.surfaces).forEach(([id, s]) => {
@@ -791,8 +1094,20 @@ export default function App() {
   const bbTools = Object.entries(REG.tools).filter(([, t]) => t.default && (!bbFilter || t.label.toLowerCase().includes(bbFilter.toLowerCase())));
   const bbCount = Object.values(bbGroups).reduce((n, items) => n + items.length, 0) + bbTools.length;
 
-  const pct = Math.round(design.scale * 100);
-  const starOn = !!bookmarked[activeTab];
+  const starOn = hasBookmark(bookmarks, currentBookmark.url);
+  const omniSuggestions = useMemo(() => {
+    const q = omnibox.trim().toLowerCase();
+    if (!q) return [] as OmniSuggestion[];
+    const queries = [...new Set([...recentSearches, ...historyEntries.filter((e) => e.kind === "search").map((e) => e.query)])]
+      .filter((value) => value && value.toLowerCase() !== q && value.toLowerCase().includes(q))
+      .slice(0, 5)
+      .map((value) => ({ kind: "query" as const, value, label: value }));
+    const hosts = [...new Set(historyEntries.map((e) => e.host).filter((h): h is string => !!h))]
+      .filter((value) => value.toLowerCase().includes(q))
+      .slice(0, 4)
+      .map((value) => ({ kind: "host" as const, value, label: value }));
+    return [...queries, ...hosts].slice(0, 8);
+  }, [omnibox, recentSearches, historyEntries]);
 
   return (
     <>
@@ -809,27 +1124,28 @@ export default function App() {
             <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
             <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
-          <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs">
-            {tabs.map((id) => {
-              const s = REG.surfaces[id];
-              if (!s) return null;
-              return (
-                <div key={id} className={"ws-tab" + (id === activeTab && !externalUrl ? " active" : "")} role="tab" tabIndex={0} data-no-drag data-tab={id}
-                  aria-selected={id === activeTab && !externalUrl} onClick={() => navigate(id)}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
-                  <Icon name={s.icon} />
-                  <span className="tab-label">{s.label}</span>
-                  <button className="tab-close" aria-label={"Close " + s.label}
-                    onClick={(e) => { e.stopPropagation(); closeTab(id); }}><Icon name="close" /></button>
-                </div>
-              );
-            })}
-          </nav>
+          <div className="workspace-tabstrip">
+            <nav className="workspace-tabs" role="tablist" aria-label="Browser tabs" ref={tabStripRef}>
+              {tabs.map((id) => {
+                const label = tabLabel(id);
+                return (
+                  <div key={id} className={"ws-tab" + (id === activeTab ? " active" : "")} role="tab" tabIndex={0} data-no-drag data-tab={id}
+                    aria-selected={id === activeTab} onClick={() => openTab(id)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(id); } }}>
+                    <Icon name={tabIcon(id)} />
+                    <span className="tab-label">{label}</span>
+                    <button className="tab-close" aria-label={"Close " + label}
+                      onClick={(e) => { e.stopPropagation(); closeTab(id); }}><Icon name="close" /></button>
+                  </div>
+                );
+              })}
+            </nav>
+            <button className="tab-add" aria-label="New tab" title="New tab (Ctrl+T)" onClick={newTab} data-no-drag><Icon name="plus" /></button>
+          </div>
           <div className="titlebar-window-controls" data-no-drag>
             <button className="icon-btn" onClick={() => openSurface("service.design")} aria-label="Open design settings" title="Design (Ctrl+Shift+D)"><Icon name="palette" /></button>
-            <button className="icon-btn" onClick={cycleTheme} aria-label="Cycle theme" title="Cycle theme (Ctrl+Shift+E)"><Icon name="sun-moon" /></button>
-            <button className="aa" onClick={() => setA11yOpen((o) => !o)} aria-expanded={a11yOpen} aria-controls="a11yBar" title="Accessibility">AA</button>
-            <button className="icon-btn" onClick={() => pinBottombar()} aria-label="Pin or release bottom bar" aria-pressed={bottombarPinned} title="Pin or release bottom bar (Ctrl+B)"><Icon name="panel-bottom" /></button>
+            <button className="icon-btn profile-btn" onClick={() => setProfileOpen((o) => !o)} aria-label="Profile and appearance"
+              aria-expanded={profileOpen} aria-haspopup="dialog" title="Profile and appearance"><Icon name="user" /></button>
           </div>
           <div className="win-controls" data-no-drag role="group" aria-label="Window controls">
             <button className="win-btn" onClick={() => winAction("minimize")} aria-label="Minimize window" title="Minimize"><Icon name="windowMin" /></button>
@@ -838,27 +1154,21 @@ export default function App() {
           </div>
         </header>
 
-        {a11yOpen && (
-          <div className="a11ybar" id="a11yBar" role="group" aria-label="Accessibility controls">
-            <span className="cap">Accessibility</span>
-            <button onClick={toggleContrast} aria-pressed={a11y.hc}>High contrast</button>
-            <button onClick={toggleMotion} aria-pressed={a11y.motion}>Reduce motion</button>
-            <button onClick={() => updateScale(-1)} aria-label="Decrease text size">A-</button>
-            <span className="scale">{pct}%</span>
-            <button onClick={() => updateScale(1)} aria-label="Increase text size">A+</button>
-            <span className="cap">{a11y.hc ? "AAA" : "AA"}</span>
-          </div>
-        )}
-
         <div className="workspace-body">
           <aside className="workspace-ribbon" aria-label="Workspace ribbon">
-            {Object.entries(REG.surfaces).map(([id, s]) => (
-              <button key={id} className={"icon-btn" + (id === activeTab && !externalUrl ? " active" : "")}
-                data-ribbon={id} title={s.label} aria-label={s.label} onClick={() => openSurface(id)}><Icon name={s.icon} /></button>
-            ))}
+            {Object.entries(REG.surfaces)
+              .filter(([id]) => !["browser.viewport", "browser.search", "browser.history", "browser.bookmarks"].includes(id))
+              .map(([id, s]) => (
+                <button key={id} className={"icon-btn" + (id === activeTab ? " active" : "")}
+                  data-ribbon={id} title={s.label} aria-label={s.label} onClick={() => openSurface(id)}><Icon name={s.icon} /></button>
+              ))}
+            <button className="icon-btn ribbon-bottom" aria-label="Toggle bottom toolbar"
+              aria-pressed={!bottombarCollapsed} title="Show or hide the bottom toolbar"
+              onClick={() => collapseBottombar(!bottombarCollapsed)}><Icon name="panel-bottom" /></button>
           </aside>
 
-          <aside className={"sidebar-card" + (sidebarOpen ? "" : " collapsed")} aria-label="Workspace index">
+          <aside className={"sidebar-card" + (sidebarOpen ? "" : " collapsed")} aria-label="Workspace index"
+            style={sidebarOpen ? { width: panelWidths.left } : undefined}>
             <div className="sidebar-toolbar">
               <span className="cap">Workspace</span>
               <button className="icon-btn" style={{ marginLeft: "auto" }} onClick={toggleSidebar} aria-label="Close sidebar card" title="Close sidebar"><Icon name="close" /></button>
@@ -866,14 +1176,13 @@ export default function App() {
             <div className="sidebar-tree">
               <div className="tree-section-label">Tabs</div>
               {tabs.map((id) => {
-                const s = REG.surfaces[id];
-                if (!s) return null;
+                const label = tabLabel(id);
                 return (
-                  <div key={id} className={"tree-item" + (id === activeTab && !externalUrl ? " active" : "")} data-tree={id} role="button" tabIndex={0}
-                    onClick={() => navigate(id)}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } }}>
-                    <div className="tree-item-left"><Icon name={s.icon} /><span className="tree-item-name">{s.label}</span></div>
-                    <span className="tree-item-badge">{id === activeTab && !externalUrl ? "active" : (s.key || "")}</span>
+                  <div key={id} className={"tree-item" + (id === activeTab ? " active" : "")} data-tree={id} role="button" tabIndex={0}
+                    onClick={() => openTab(id)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTab(id); } }}>
+                    <div className="tree-item-left"><Icon name={tabIcon(id)} /><span className="tree-item-name">{label}</span></div>
+                    <span className="tree-item-badge">{id === activeTab ? "active" : ""}</span>
                   </div>
                 );
               })}
@@ -907,6 +1216,7 @@ export default function App() {
             </div>
             <div className="sidebar-footer"><span className="vault-name"><i></i> Topos / workspace</span><span className="cap">v5</span></div>
           </aside>
+          {sidebarOpen && panelResizer("left", "Resize workspace sidebar")}
 
           <main className="browser-card" aria-label="Browser">
             <div className="nav-bar" role="toolbar" aria-label="Navigation">
@@ -914,17 +1224,62 @@ export default function App() {
               <button className="nav-btn" id="navFwd" aria-label="Forward" title="Forward (Alt+Right)" disabled={histIdx >= history.length - 1} onClick={goForward}><Icon name="forward" /></button>
               <button className={"nav-btn" + (reloading ? " spin" : "")} id="navReload" aria-label="Reload" title="Reload (Ctrl+R)" onClick={reload}><Icon name="reload" /></button>
               <button className="nav-btn" id="navHome" aria-label="Home" title="Home (Alt+Home)" onClick={goHome}><Icon name="home" /></button>
-              <form className="omnibox" onSubmit={(e) => { e.preventDefault(); submitOmni(); }} role="search" aria-label="Address bar and search">
-                <span className="lead" aria-hidden="true"><Icon name={externalUrl ? "globe" : "search"} /></span>
-                <input ref={omniboxRef} id="omnibox" type="text" spellCheck={false} autoComplete="off"
-                  aria-label="Search or enter address" placeholder={REG.chrome.omniboxPlaceholder}
-                  value={omnibox} onChange={(e) => setOmnibox(e.target.value)} />
-                <button type="button" className="mini" aria-label="Clear address bar" title="Clear" onClick={() => { setOmnibox(""); focusOmni(); }}><Icon name="close" /></button>
-                <span className="sep" aria-hidden="true"></span>
-                <button type="button" className={"mini" + (starOn ? " on" : "")} aria-label="Bookmark this page" aria-pressed={starOn} title="Bookmark (Ctrl+D)" onClick={toggleStar}><Icon name="star" /></button>
-                <button type="submit" className="mini" aria-label="Go" title="Go"><Icon name="forward" /></button>
-              </form>
+              <div className="omni-wrap">
+                <form className="omnibox" onSubmit={(e) => { e.preventDefault(); submitOmni(); }} role="search" aria-label="Address bar and search">
+                  <span className="lead" aria-hidden="true"><Icon name={externalUrl ? "globe" : "search"} /></span>
+                  <select className="omni-provider" aria-label="Search provider" value={provider}
+                    onChange={(e) => changeProvider(e.target.value as SearchProvider)}>
+                    <option value="google">Google</option>
+                    <option value="duckduckgo">DuckDuckGo</option>
+                    <option value="bing">Bing</option>
+                    <option value="searxng">SearXNG</option>
+                    <option value="auto">Auto</option>
+                  </select>
+                  <span className="sep" aria-hidden="true"></span>
+                  <input ref={omniboxRef} id="omnibox" type="text" spellCheck={false} autoComplete="off"
+                    aria-label="Search or enter address" placeholder={REG.chrome.omniboxPlaceholder}
+                    value={omnibox}
+                    onChange={(e) => { setOmnibox(e.target.value); setOmniPick(-1); setOmniFocus(true); }}
+                    onFocus={(e) => { e.currentTarget.select(); setOmniFocus(true); setOmniPick(-1); }}
+                    onBlur={() => setOmniFocus(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowDown" && omniSuggestions.length) {
+                        e.preventDefault();
+                        setOmniPick((i) => Math.min(i + 1, omniSuggestions.length - 1));
+                      } else if (e.key === "ArrowUp" && omniSuggestions.length) {
+                        e.preventDefault();
+                        setOmniPick((i) => Math.max(i - 1, 0));
+                      } else if (e.key === "Enter" && omniPick >= 0 && omniSuggestions[omniPick]) {
+                        e.preventDefault();
+                        applyOmniSuggestion(omniSuggestions[omniPick]);
+                      } else if (e.key === "Escape") {
+                        setOmniFocus(false);
+                        setOmniPick(-1);
+                      }
+                    }} />
+                  <button type="button" className="mini" aria-label="Clear address bar" title="Clear" onClick={() => { setOmnibox(""); focusOmni(); }}><Icon name="close" /></button>
+                  <span className="sep" aria-hidden="true"></span>
+                  <button type="button" className={"mini" + (starOn ? " on" : "")} aria-label="Bookmark this page" aria-pressed={starOn} title="Bookmark (Ctrl+D)" onClick={toggleStar}><Icon name="star" /></button>
+                  <button type="submit" className="mini" aria-label="Go" title="Go"><Icon name="forward" /></button>
+                </form>
+                {omniFocus && omniSuggestions.length > 0 && (
+                  <div className="omni-suggest" role="listbox" aria-label="Address suggestions">
+                    {omniSuggestions.map((s, i) => (
+                      <button key={s.kind + ":" + s.value} role="option" aria-selected={i === omniPick}
+                        className={"omni-suggestion" + (i === omniPick ? " on" : "")}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => applyOmniSuggestion(s)}>
+                        <Icon name={s.kind === "query" ? "search" : "globe"} />
+                        <span>{s.label}</span>
+                        <span className="omni-kind">{s.kind === "query" ? "query" : "host"}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
+
+            <div className="page-tools" id="pageToolsHost" role="toolbar" aria-label="Page tools" />
 
             {findOpen && (
               <div className="findbar" id="findbar">
@@ -938,15 +1293,9 @@ export default function App() {
 
             {bookmarksVisible && (
               <div className="bookmarks-bar" role="toolbar" aria-label="Bookmarks">
-                {REG.chrome.bookmarks.map((b, i) => (
-                  <button key={i} className="bm-chip" title={b.url} onClick={() => {
-                    if (/^https?:\/\//i.test(b.url)) openExternal(b.url);
-                    else announce("Would open " + b.url);
-                  }}><Icon name={b.icon || "bookmark"} />{b.label}</button>
-                ))}
-                {Object.keys(bookmarked).filter((k) => bookmarked[k]).map((id) => (
-                  <button key={id} className="bm-chip" title={urlFor(id)} onClick={() => navigate(id)}>
-                    <Icon name={REG.surfaces[id]?.icon || "bookmark"} />{labelFor(id)}
+                {bookmarks.map((b) => (
+                  <button key={b.id} className="bm-chip" title={b.url} onClick={() => openBookmark(b)}>
+                    <Icon name={b.icon} />{b.label}
                   </button>
                 ))}
                 <button className="bm-chip bm-add" aria-label="Bookmark current page" title="Bookmark current page" onClick={toggleStar}><Icon name="plus" /></button>
@@ -958,32 +1307,45 @@ export default function App() {
             </div>
           </main>
 
+          {sidePanel && panelResizer("right", "Resize side panel")}
           {sidePanel && (
-            <aside className="sidepanel" aria-label="Side panel">
+            <aside className="sidepanel" aria-label="Side panel"
+              style={{ width: panelWidths.right, flexBasis: panelWidths.right }}>
               <div className="sp-head">
                 <span>{labelFor(sidePanel)}</span>
                 <button aria-label="Close side panel" onClick={() => setSidePanel(null)}><Icon name="close" /></button>
               </div>
               <div className="sp-body">
-                {sidePanel === "browser.history" ? <SideHistoryView history={history} />
-                  : sidePanel === "browser.bookmarks" ? <SideBookmarksView />
+                {sidePanel === "browser.bookmarks"
+                  ? <SideBookmarksView bookmarks={bookmarks} onOpen={openBookmark} onRemove={removeSavedBookmark} />
                   : <SideDownloadsView />}
               </div>
             </aside>
           )}
 
+          </div>
+
           <div className={"bottombar" + (bottombarPinned ? " pinned" : "") + (bottombarCollapsed ? " collapsed" : "")} aria-label="Bottom tool and status bar" aria-hidden={bottombarCollapsed}>
             <div className="bb-peek">
               <button className="icon-btn" aria-label="Focus address bar" title="Search (Ctrl+/)" onClick={focusOmni}><Icon name="search" /></button>
-              <span className="cap bb-hint">Tools · Ctrl+B pins · Ctrl+L searches</span>
+              <button className="icon-btn" aria-label="History" title="History" onClick={() => openSurface("browser.history")}><Icon name="clock" /></button>
+              <button className="icon-btn" aria-label="Bookmarks" title="Bookmarks" onClick={() => openSurface("browser.bookmarks")}><Icon name="bookmark" /></button>
+              <div className="bb-layouts" role="group" aria-label="Search layout">
+                {SEARCH_LAYOUTS.map((option) => (
+                  <button key={option.id} className="bb-layout" aria-pressed={layout === option.id}
+                    title={option.hint} onClick={() => changeLayout(option.id)}>
+                    {option.label.replace(" (backup)", "")}
+                  </button>
+                ))}
+              </div>
               <div className="bb-status">
                 <span id="runStatus">{recording ? "REC " + recording.length : "Ready"}</span>
-                <span>A11Y <b>{a11y.hc ? "AAA" : "AA"} / {pct}%</b></span>
-                <span>NODES <b>{Object.keys(REG.nodes).length}</b></span>
-                <span>TOKENS <b>12.4k</b></span>
-                <span>WALL <b>03:12 / 30:00</b></span>
+                <span>NODES <b>{graph.nodes.length}</b></span>
+                <span>HISTORY <b>{historyEntries.length}</b></span>
+                <span>NOTES <b>{allNotes.length}</b></span>
               </div>
-              <button className="icon-btn" aria-label="Collapse bottom bar" title="Collapse bottom bar" onClick={() => collapseBottombar(true)}><Icon name="chevronDown" /></button>
+              <button className="icon-btn" aria-label={bottombarPinned ? "Collapse bottom bar" : "Expand bottom bar"} title={bottombarPinned ? "Collapse bottom bar" : "Expand bottom bar"} aria-pressed={bottombarPinned} onClick={() => pinBottombar()}><Icon name={bottombarPinned ? "chevronDown" : "chevronUp"} /></button>
+              <button className="icon-btn" aria-label="Hide bottom bar" title="Hide bottom bar" onClick={() => collapseBottombar(true)}><Icon name="close" /></button>
             </div>
             <div className="bb-expand">
               <div className="bb-head">
@@ -991,7 +1353,7 @@ export default function App() {
                 <div className="bb-head-actions">
                   <label className="bb-filter"><Icon name="search" /><input aria-label="Filter tools" placeholder="Filter tools" value={bbFilter} onChange={(e) => setBbFilter(e.target.value)} /></label>
                   <button className="bb-pin" aria-pressed={bottombarPinned} onClick={() => pinBottombar()}>{bottombarPinned ? "Unpin" : "Pin"}</button>
-                  <button className="icon-btn" aria-label="Collapse bottom bar" title="Collapse bottom bar" onClick={() => collapseBottombar(true)}><Icon name="chevronDown" /></button>
+                  <button className="icon-btn" aria-label="Hide bottom bar" title="Hide bottom bar" onClick={() => collapseBottombar(true)}><Icon name="close" /></button>
                 </div>
               </div>
               <div className="bb-tools">
@@ -1024,7 +1386,6 @@ export default function App() {
               <Icon name="chevronUp" /><span>Tools</span>
             </button>
           )}
-        </div>
       </div>
 
       {paletteOpen && (
@@ -1076,6 +1437,13 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <ProfileMenu open={profileOpen} onClose={() => setProfileOpen(false)}
+        theme={design.theme} onTheme={changeTheme}
+        opacity={design.opacity} onOpacity={changeOpacity}
+        provider={provider} onProvider={changeProvider}
+        layout={layout} onLayout={changeLayout}
+        onOpenDesign={() => openSurface("service.design")} />
 
       <div className="sr-only" aria-live="polite">{live}</div>
     </>

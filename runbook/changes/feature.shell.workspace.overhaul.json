@@ -1,0 +1,33 @@
+{
+  "id": "feature.shell.workspace.overhaul",
+  "title": "Full-window workspace chrome with resizable panels, unified omnibox, search layouts, more themes and whole-app opacity",
+  "source": "DESIGN.md#2-browser-first-chrome",
+  "status": "approved",
+  "owner": "feature-architect",
+  "surfaces": ["browser.viewport", "browser.search", "service.design"],
+  "nodes": [],
+  "grants": ["design.write: declaration only; authority in src/lib/ethos.ts"],
+  "tests": [
+    "test.layout.fullbleed",
+    "test.panels.resize.persist",
+    "test.panels.resize.keyboard",
+    "test.tabs.newtab.plus",
+    "test.omnibox.unified.home",
+    "test.search.layouts.select",
+    "test.search.layouts.persist",
+    "test.themes.expanded.order",
+    "test.design.opacity.global"
+  ],
+  "success": {
+    "assertions": [
+      "The central browser pane touches the window edges: the frame has no padding and the browser card has no border or radius",
+      "The left sidebar card and right side panel have drag handles and persisted widths",
+      "The titlebar exposes a + control that opens the new-tab surface and focuses the omnibox",
+      "The new-tab page uses the same omnibox styling with its own input; clicking it keeps focus on the home page and submitting opens the search page, so it is the same search bar without a focus jump",
+      "Search results default to a new card layout and offer classic, compact, magazine, split and reader layouts from one persisted setting",
+      "The theme picker offers nine themes and every theme blob resolves",
+      "Opacity applies to the whole app root rather than individual surface tokens"
+    ],
+    "evidence": ["npm test", "npm run validate", "npm run oujiji", "npm run emit:check", "npm run build"]
+  }
+}

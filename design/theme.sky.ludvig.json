@@ -1,0 +1,89 @@
+{
+  "theme": {
+    "base": {
+      "--background-mode": "flat",
+      "--background-one": "#d9e6ef",
+      "--background-two": "#f4f9fc",
+      "--gradient": {
+        "--gradient-one": "rgba(47, 96, 121, 0.04)",
+        "--gradient-two": "rgba(107, 90, 122, 0.02)"
+      },
+      "--pattern": {
+        "--pattern-style": "",
+        "--pattern-one": "",
+        "--pattern-two": ""
+      },
+      "--surface": "#f4f9fc",
+      "--menu": "#e3eef5",
+      "--frame-bg": "#d9e6ef",
+      "--frame-bg-subtle": "#c6d8e4",
+      "--card-bg": "#f4f9fc",
+      "--card-bg-elevated": "#f9fcfe",
+      "--card-bg-hover": "#fcfdff",
+      "--active-tab-bg": "#e6eff6",
+      "--sidebar-active-bg": "#dceaf3",
+      "--sidebar-hover-bg": "#e9f2f8"
+    },
+    "styling": {
+      "--headers": "#17303f",
+      "--body": "#24414f",
+      "--text-normal": "#24414f",
+      "--muted": "#4f6b78",
+      "--text-muted": "#4f6b78",
+      "--text-faint": "#6d8895",
+      "--function": "#2f6079",
+      "--accent-sage": "#2f6079",
+      "--highlights": "#6b5a7a",
+      "--accent-highlight": "#6b5a7a",
+      "--accent-soft": "#dbeaf2",
+      "--on-highlight": "#ffffff",
+      "--danger": "#824f57",
+      "--border-color": "rgba(47, 96, 121, 0.20)",
+      "--border-subtle": "rgba(47, 96, 121, 0.10)",
+      "--menu": "#e3eef5",
+      "--density": "compact",
+      "--contrast": "high",
+      "--intensity": "quiet",
+      "--edges": "hairline",
+      "--opacity": {
+        "--opacity-global": "",
+        "--opacity-background": "",
+        "--opacity-surface": "",
+        "--opacity-menus": "",
+        "--opacity-main": "",
+        "--opacity-headers": "",
+        "--opacity-body": "",
+        "--opacity-function": "",
+        "--opacity-highlights": ""
+      }
+    },
+    "typography": {
+      "--header-font": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "--body-font": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "--code-font": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "--log-font": "\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "--brand-font": "\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "--alternative-font": "\"Instrument Sans\", sans-serif"
+    }
+  },
+  "codexTheme": {
+    "codeThemeId": "sky-daylight",
+    "contrast": 100,
+    "fonts": {
+      "code": "\"Cascadia Code\"",
+      "ui": "\"Instrument Sans\"",
+      "display": "\"Schibsted Grotesk\"",
+      "log": "\"Blue Ocean\""
+    },
+    "ink": "#24414f",
+    "accent": "#2f6079",
+    "opaqueWindows": true,
+    "semanticColors": {
+      "diffAdded": "#3f6b57",
+      "diffRemoved": "#824f57",
+      "skill": "#2f6079"
+    },
+    "surface": "#f4f9fc",
+    "variant": "light"
+  }
+}

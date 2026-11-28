@@ -38,6 +38,13 @@
       "line": 9
     },
     {
+      "id": "DESIGN.md:67",
+      "source": "doc",
+      "statement": "never clip.",
+      "file": "DESIGN.md",
+      "line": 67
+    },
+    {
       "id": "PLAN.md:146",
       "source": "doc",
       "statement": "Do not describe any prototype as browser-grade until the first three are verified.",
@@ -80,25 +87,32 @@
       "line": 3
     },
     {
-      "id": "README.md:52",
+      "id": "README.md:25",
+      "source": "doc",
+      "statement": "never call a model.",
+      "file": "README.md",
+      "line": 25
+    },
+    {
+      "id": "README.md:75",
       "source": "doc",
       "statement": "Never put keys in prompts.",
       "file": "README.md",
-      "line": 52
+      "line": 75
     },
     {
-      "id": "README.md:69",
+      "id": "README.md:92",
       "source": "doc",
       "statement": "definition of success with assertions and",
       "file": "README.md",
-      "line": 69
+      "line": 92
     },
     {
-      "id": "README.md:70",
+      "id": "README.md:93",
       "source": "doc",
       "statement": "never edit it to make a test pass.",
       "file": "README.md",
-      "line": 70
+      "line": 93
     },
     {
       "id": "engine/oujiji/README.md:45",
@@ -129,18 +143,18 @@
       "line": 24
     },
     {
-      "id": "issues.md:28",
+      "id": "issues.md:30",
       "source": "doc",
       "statement": "Never close an issue by editing a source of truth to make a check pass.",
       "file": "issues.md",
-      "line": 28
+      "line": 30
     },
     {
-      "id": "issues.md:29",
+      "id": "issues.md:31",
       "source": "doc",
       "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
       "file": "issues.md",
-      "line": 29
+      "line": 31
     },
     {
       "id": "kumo-issues.md:22",
@@ -682,18 +696,18 @@
       "line": 4
     },
     {
-      "id": "todo.md:64",
+      "id": "todo.md:72",
       "source": "doc",
       "statement": "Never mark an item done on a green typecheck alone; the definition of success requires all gates.",
       "file": "todo.md",
-      "line": 64
+      "line": 72
     },
     {
-      "id": "todo.md:65",
+      "id": "todo.md:73",
       "source": "doc",
       "statement": "Do not widen file scope without a change contract.",
       "file": "todo.md",
-      "line": 65
+      "line": 73
     },
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:104",
@@ -1214,6 +1228,48 @@
       "line": 94
     },
     {
+      "id": "test:src/ContextGraph.test.tsx:28",
+      "source": "test",
+      "statement": "3D context graph > renders nodes and links and reports selection",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 28
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:37",
+      "source": "test",
+      "statement": "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 37
+    },
+    {
+      "id": "test:src/PageTools.test.tsx:26",
+      "source": "test",
+      "statement": "page tools portal > falls back inline when the shell host is absent",
+      "file": "src/PageTools.test.tsx",
+      "line": 26
+    },
+    {
+      "id": "test:src/PageTools.test.tsx:31",
+      "source": "test",
+      "statement": "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "file": "src/PageTools.test.tsx",
+      "line": 31
+    },
+    {
+      "id": "test:src/ProfileMenu.test.tsx:34",
+      "source": "test",
+      "statement": "profile menu > stays closed until opened",
+      "file": "src/ProfileMenu.test.tsx",
+      "line": 34
+    },
+    {
+      "id": "test:src/ProfileMenu.test.tsx:41",
+      "source": "test",
+      "statement": "profile menu > reports theme, opacity, provider, layout and design changes",
+      "file": "src/ProfileMenu.test.tsx",
+      "line": 41
+    },
+    {
       "id": "test:src/lib/agent.test.ts:26",
       "source": "test",
       "statement": "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
@@ -1242,39 +1298,130 @@
       "line": 62
     },
     {
-      "id": "test:src/lib/design.test.ts:10",
+      "id": "test:src/lib/bookmarks.test.ts:12",
       "source": "test",
-      "statement": "registry spine helpers > maps registry ids to stable urls and labels",
-      "file": "src/lib/design.test.ts",
-      "line": 10
+      "statement": "saved bookmark store > seeds the fixed registry list once and persists it",
+      "file": "src/lib/bookmarks.test.ts",
+      "line": 12
     },
     {
-      "id": "test:src/lib/design.test.ts:18",
+      "id": "test:src/lib/bookmarks.test.ts:20",
       "source": "test",
-      "statement": "registry spine helpers > walks nested -- tokens and ignores empty or non-string values",
+      "statement": "saved bookmark store > adds, removes and toggles a starred page without duplicates",
+      "file": "src/lib/bookmarks.test.ts",
+      "line": 20
+    },
+    {
+      "id": "test:src/lib/bookmarks.test.ts:30",
+      "source": "test",
+      "statement": "saved bookmark store > describes the current surface or external URL for starring",
+      "file": "src/lib/bookmarks.test.ts",
+      "line": 30
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:108",
+      "source": "test",
+      "statement": "brain memory and context > builds a bounded context digest from enabled sources",
+      "file": "src/lib/brain.test.ts",
+      "line": 108
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:35",
+      "source": "test",
+      "statement": "brain memory and context > adds, pins, removes and persists memory facts",
+      "file": "src/lib/brain.test.ts",
+      "line": 35
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:51",
+      "source": "test",
+      "statement": "brain memory and context > persists context toggles with defaults",
+      "file": "src/lib/brain.test.ts",
+      "line": 51
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:57",
+      "source": "test",
+      "statement": "brain memory and context > persists a brain profile and counts memory kinds",
+      "file": "src/lib/brain.test.ts",
+      "line": 57
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:68",
+      "source": "test",
+      "statement": "brain memory and context > persists clamped graph appearance settings",
+      "file": "src/lib/brain.test.ts",
+      "line": 68
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:78",
+      "source": "test",
+      "statement": "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "file": "src/lib/brain.test.ts",
+      "line": 78
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:93",
+      "source": "test",
+      "statement": "brain memory and context > drops disabled context groups",
+      "file": "src/lib/brain.test.ts",
+      "line": 93
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:98",
+      "source": "test",
+      "statement": "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "file": "src/lib/brain.test.ts",
+      "line": 98
+    },
+    {
+      "id": "test:src/lib/design.test.ts:12",
+      "source": "test",
+      "statement": "registry spine helpers > keeps the design registry and runtime mirror byte-equivalent",
       "file": "src/lib/design.test.ts",
-      "line": 18
+      "line": 12
+    },
+    {
+      "id": "test:src/lib/design.test.ts:17",
+      "source": "test",
+      "statement": "registry spine helpers > resolves every spine id in the design registry",
+      "file": "src/lib/design.test.ts",
+      "line": 17
     },
     {
       "id": "test:src/lib/design.test.ts:25",
       "source": "test",
-      "statement": "registry spine helpers > exposes the three ludvig themes in launch order",
+      "statement": "registry spine helpers > maps registry ids to stable urls and labels",
       "file": "src/lib/design.test.ts",
       "line": 25
     },
     {
-      "id": "test:src/lib/design.test.ts:32",
+      "id": "test:src/lib/design.test.ts:33",
       "source": "test",
-      "statement": "registry spine helpers > applies every theme token and clears background images",
+      "statement": "registry spine helpers > walks nested -- tokens and ignores empty or non-string values",
       "file": "src/lib/design.test.ts",
-      "line": 32
+      "line": 33
     },
     {
       "id": "test:src/lib/design.test.ts:40",
       "source": "test",
-      "statement": "registry spine helpers > applies optional per-surface token overrides",
+      "statement": "registry spine helpers > exposes the nine ludvig themes in launch order",
       "file": "src/lib/design.test.ts",
       "line": 40
+    },
+    {
+      "id": "test:src/lib/design.test.ts:47",
+      "source": "test",
+      "statement": "registry spine helpers > applies every theme token and clears background images",
+      "file": "src/lib/design.test.ts",
+      "line": 47
+    },
+    {
+      "id": "test:src/lib/design.test.ts:55",
+      "source": "test",
+      "statement": "registry spine helpers > applies optional per-surface token overrides",
+      "file": "src/lib/design.test.ts",
+      "line": 55
     },
     {
       "id": "test:src/lib/designCustom.test.ts:14",
@@ -1328,7 +1475,7 @@
     {
       "id": "test:src/lib/designCustom.test.ts:83",
       "source": "test",
-      "statement": "ludvig design customization > applies saturation and opacity deterministically",
+      "statement": "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "file": "src/lib/designCustom.test.ts",
       "line": 83
     },
@@ -1445,6 +1592,76 @@
       "line": 8
     },
     {
+      "id": "test:src/lib/history.test.ts:101",
+      "source": "test",
+      "statement": "history store and grouping > persists projects, active project and topic names",
+      "file": "src/lib/history.test.ts",
+      "line": 101
+    },
+    {
+      "id": "test:src/lib/history.test.ts:110",
+      "source": "test",
+      "statement": "history store and grouping > builds projects from notes and a canvas",
+      "file": "src/lib/history.test.ts",
+      "line": 110
+    },
+    {
+      "id": "test:src/lib/history.test.ts:119",
+      "source": "test",
+      "statement": "history store and grouping > formats date keys and clock times",
+      "file": "src/lib/history.test.ts",
+      "line": 119
+    },
+    {
+      "id": "test:src/lib/history.test.ts:33",
+      "source": "test",
+      "statement": "history store and grouping > appends newest first, persists, and clears",
+      "file": "src/lib/history.test.ts",
+      "line": 33
+    },
+    {
+      "id": "test:src/lib/history.test.ts:41",
+      "source": "test",
+      "statement": "history store and grouping > extracts hosts and ignores malformed URLs",
+      "file": "src/lib/history.test.ts",
+      "line": 41
+    },
+    {
+      "id": "test:src/lib/history.test.ts:47",
+      "source": "test",
+      "statement": "history store and grouping > tokenizes queries without stopwords or numbers",
+      "file": "src/lib/history.test.ts",
+      "line": 47
+    },
+    {
+      "id": "test:src/lib/history.test.ts:52",
+      "source": "test",
+      "statement": "history store and grouping > clusters query words locally inside a time window",
+      "file": "src/lib/history.test.ts",
+      "line": 52
+    },
+    {
+      "id": "test:src/lib/history.test.ts:62",
+      "source": "test",
+      "statement": "history store and grouping > keeps a renamed topic stable when a related search changes its keywords",
+      "file": "src/lib/history.test.ts",
+      "line": 62
+    },
+    {
+      "id": "test:src/lib/history.test.ts:77",
+      "source": "test",
+      "statement": "history store and grouping > groups by date, site, project and renamed topic",
+      "file": "src/lib/history.test.ts",
+      "line": 77
+    },
+    {
+      "id": "test:src/lib/history.test.ts:93",
+      "source": "test",
+      "statement": "history store and grouping > filters across query, url, host, provider and project",
+      "file": "src/lib/history.test.ts",
+      "line": 93
+    },
+    {
       "id": "test:src/lib/menu.test.ts:101",
       "source": "test",
       "statement": "context menu helpers > persists macros",
@@ -1536,6 +1753,90 @@
       "line": 93
     },
     {
+      "id": "test:src/lib/panels.test.ts:12",
+      "source": "test",
+      "statement": "workspace panel widths > clamps, rounds and falls back to the default",
+      "file": "src/lib/panels.test.ts",
+      "line": 12
+    },
+    {
+      "id": "test:src/lib/panels.test.ts:19",
+      "source": "test",
+      "statement": "workspace panel widths > persists each side independently",
+      "file": "src/lib/panels.test.ts",
+      "line": 19
+    },
+    {
+      "id": "test:src/lib/panels.test.ts:28",
+      "source": "test",
+      "statement": "workspace panel widths > loads the default when storage is empty and clamps corrupt values",
+      "file": "src/lib/panels.test.ts",
+      "line": 28
+    },
+    {
+      "id": "test:src/lib/panels.test.ts:36",
+      "source": "test",
+      "statement": "workspace panel widths > steps with arrow keys in the direction the separator moves",
+      "file": "src/lib/panels.test.ts",
+      "line": 36
+    },
+    {
+      "id": "test:src/lib/panels.test.ts:45",
+      "source": "test",
+      "statement": "workspace panel widths > computes drag widths from the pointer delta",
+      "file": "src/lib/panels.test.ts",
+      "line": 45
+    },
+    {
+      "id": "test:src/lib/searchCache.test.ts:18",
+      "source": "test",
+      "statement": "search result cache > keys by provider, instance and normalized query",
+      "file": "src/lib/searchCache.test.ts",
+      "line": 18
+    },
+    {
+      "id": "test:src/lib/searchCache.test.ts:22",
+      "source": "test",
+      "statement": "search result cache > round-trips results and clears",
+      "file": "src/lib/searchCache.test.ts",
+      "line": 22
+    },
+    {
+      "id": "test:src/lib/searchCache.test.ts:31",
+      "source": "test",
+      "statement": "search result cache > expires entries after the TTL and drops them",
+      "file": "src/lib/searchCache.test.ts",
+      "line": 31
+    },
+    {
+      "id": "test:src/lib/searchCache.test.ts:39",
+      "source": "test",
+      "statement": "search result cache > invalidates one provider or instance without touching the rest",
+      "file": "src/lib/searchCache.test.ts",
+      "line": 39
+    },
+    {
+      "id": "test:src/lib/searchLayout.test.ts:11",
+      "source": "test",
+      "statement": "search result layouts > defaults to cards and keeps classic as an explicit backup",
+      "file": "src/lib/searchLayout.test.ts",
+      "line": 11
+    },
+    {
+      "id": "test:src/lib/searchLayout.test.ts:17",
+      "source": "test",
+      "statement": "search result layouts > round-trips a chosen layout",
+      "file": "src/lib/searchLayout.test.ts",
+      "line": 17
+    },
+    {
+      "id": "test:src/lib/searchLayout.test.ts:23",
+      "source": "test",
+      "statement": "search result layouts > rejects unknown stored values",
+      "file": "src/lib/searchLayout.test.ts",
+      "line": 23
+    },
+    {
       "id": "test:src/lib/storage.test.ts:18",
       "source": "test",
       "statement": "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
@@ -1582,6 +1883,27 @@
       "source": "test",
       "statement": "browser-storage notes > saves, reads, updates and deletes notes",
       "file": "src/lib/storage.test.ts",
+      "line": 7
+    },
+    {
+      "id": "test:src/lib/tabs.test.ts:16",
+      "source": "test",
+      "statement": "external and surface tabs > keeps surface tabs on registry labels and urls",
+      "file": "src/lib/tabs.test.ts",
+      "line": 16
+    },
+    {
+      "id": "test:src/lib/tabs.test.ts:26",
+      "source": "test",
+      "statement": "external and surface tabs > survives malformed external ids",
+      "file": "src/lib/tabs.test.ts",
+      "line": 26
+    },
+    {
+      "id": "test:src/lib/tabs.test.ts:7",
+      "source": "test",
+      "statement": "external and surface tabs > round-trips external URLs through the ext: id",
+      "file": "src/lib/tabs.test.ts",
       "line": 7
     },
     {
@@ -1678,181 +2000,363 @@
     {
       "id": "test:src/shell.test.tsx:102",
       "source": "test",
-      "statement": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
+      "statement": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
       "file": "src/shell.test.tsx",
       "line": 102
     },
     {
-      "id": "test:src/shell.test.tsx:117",
+      "id": "test:src/shell.test.tsx:111",
       "source": "test",
-      "statement": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "statement": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 117
+      "line": 111
     },
     {
       "id": "test:src/shell.test.tsx:126",
       "source": "test",
-      "statement": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "statement": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "file": "src/shell.test.tsx",
       "line": 126
     },
     {
-      "id": "test:src/shell.test.tsx:143",
+      "id": "test:src/shell.test.tsx:135",
       "source": "test",
-      "statement": "Shell window management > test.window.scale.adapts: the A+ control raises --ui-scale",
+      "statement": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "file": "src/shell.test.tsx",
-      "line": 143
+      "line": 135
     },
     {
-      "id": "test:src/shell.test.tsx:156",
+      "id": "test:src/shell.test.tsx:152",
+      "source": "test",
+      "statement": "Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale",
+      "file": "src/shell.test.tsx",
+      "line": 152
+    },
+    {
+      "id": "test:src/shell.test.tsx:163",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 156
+      "line": 163
     },
     {
-      "id": "test:src/shell.test.tsx:166",
+      "id": "test:src/shell.test.tsx:173",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "file": "src/shell.test.tsx",
-      "line": 166
+      "line": 173
     },
     {
-      "id": "test:src/shell.test.tsx:176",
+      "id": "test:src/shell.test.tsx:183",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
       "file": "src/shell.test.tsx",
-      "line": 176
+      "line": 183
     },
     {
-      "id": "test:src/shell.test.tsx:184",
+      "id": "test:src/shell.test.tsx:191",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "file": "src/shell.test.tsx",
-      "line": 184
-    },
-    {
-      "id": "test:src/shell.test.tsx:207",
-      "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
-      "file": "src/shell.test.tsx",
-      "line": 207
+      "line": 191
     },
     {
       "id": "test:src/shell.test.tsx:214",
       "source": "test",
-      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "file": "src/shell.test.tsx",
       "line": 214
     },
     {
-      "id": "test:src/shell.test.tsx:232",
+      "id": "test:src/shell.test.tsx:221",
+      "source": "test",
+      "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "file": "src/shell.test.tsx",
+      "line": 221
+    },
+    {
+      "id": "test:src/shell.test.tsx:239",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 232
+      "line": 239
     },
     {
-      "id": "test:src/shell.test.tsx:246",
+      "id": "test:src/shell.test.tsx:253",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 246
+      "line": 253
     },
     {
-      "id": "test:src/shell.test.tsx:273",
+      "id": "test:src/shell.test.tsx:288",
       "source": "test",
-      "statement": "test.window.edges.pointerevents: the edge container never captures clicks",
+      "statement": "test.layout.fullbleed: the central pane reaches the window edges",
       "file": "src/shell.test.tsx",
-      "line": 273
+      "line": 288
     },
     {
-      "id": "test:src/shell.test.tsx:84",
+      "id": "test:src/shell.test.tsx:309",
       "source": "test",
-      "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "statement": "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
       "file": "src/shell.test.tsx",
-      "line": 84
+      "line": 309
+    },
+    {
+      "id": "test:src/shell.test.tsx:329",
+      "source": "test",
+      "statement": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
+      "file": "src/shell.test.tsx",
+      "line": 329
+    },
+    {
+      "id": "test:src/shell.test.tsx:339",
+      "source": "test",
+      "statement": "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
+      "file": "src/shell.test.tsx",
+      "line": 339
+    },
+    {
+      "id": "test:src/shell.test.tsx:354",
+      "source": "test",
+      "statement": "test.panels.resize.persist: the right separator resizes the side panel",
+      "file": "src/shell.test.tsx",
+      "line": 354
+    },
+    {
+      "id": "test:src/shell.test.tsx:369",
+      "source": "test",
+      "statement": "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
+      "file": "src/shell.test.tsx",
+      "line": 369
+    },
+    {
+      "id": "test:src/shell.test.tsx:411",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout",
+      "file": "src/shell.test.tsx",
+      "line": 411
+    },
+    {
+      "id": "test:src/shell.test.tsx:441",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "file": "src/shell.test.tsx",
+      "line": 441
+    },
+    {
+      "id": "test:src/shell.test.tsx:452",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge",
+      "file": "src/shell.test.tsx",
+      "line": 452
+    },
+    {
+      "id": "test:src/shell.test.tsx:465",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
+      "file": "src/shell.test.tsx",
+      "line": 465
+    },
+    {
+      "id": "test:src/shell.test.tsx:472",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "file": "src/shell.test.tsx",
+      "line": 472
+    },
+    {
+      "id": "test:src/shell.test.tsx:483",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
+      "file": "src/shell.test.tsx",
+      "line": 483
+    },
+    {
+      "id": "test:src/shell.test.tsx:502",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
+      "file": "src/shell.test.tsx",
+      "line": 502
+    },
+    {
+      "id": "test:src/shell.test.tsx:514",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "file": "src/shell.test.tsx",
+      "line": 514
+    },
+    {
+      "id": "test:src/shell.test.tsx:532",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "file": "src/shell.test.tsx",
+      "line": 532
+    },
+    {
+      "id": "test:src/shell.test.tsx:556",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.search.result.backgrouptab: a result opens a background tab and the search stays",
+      "file": "src/shell.test.tsx",
+      "line": 556
+    },
+    {
+      "id": "test:src/shell.test.tsx:581",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples",
+      "file": "src/shell.test.tsx",
+      "line": 581
+    },
+    {
+      "id": "test:src/shell.test.tsx:607",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "file": "src/shell.test.tsx",
+      "line": 607
     },
     {
       "id": "test:src/shell.test.tsx:93",
       "source": "test",
-      "statement": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "file": "src/shell.test.tsx",
       "line": 93
     },
     {
-      "id": "test:src/ui.test.tsx:104",
+      "id": "test:src/ui.test.tsx:109",
       "source": "test",
-      "statement": "Topos surfaces > renders agent search results and honors provider changes",
+      "statement": "Topos surfaces > renders results without a second search chrome",
       "file": "src/ui.test.tsx",
-      "line": 104
+      "line": 109
     },
     {
-      "id": "test:src/ui.test.tsx:121",
+      "id": "test:src/ui.test.tsx:142",
       "source": "test",
-      "statement": "Topos surfaces > creates notes, previews markdown and searches them",
+      "statement": "Topos surfaces > shows a search empty state without its own chrome",
       "file": "src/ui.test.tsx",
-      "line": 121
-    },
-    {
-      "id": "test:src/ui.test.tsx:134",
-      "source": "test",
-      "statement": "Topos surfaces > opens, edits and saves code files through the native bridge",
-      "file": "src/ui.test.tsx",
-      "line": 134
+      "line": 142
     },
     {
       "id": "test:src/ui.test.tsx:152",
       "source": "test",
-      "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "statement": "Topos surfaces > creates notes, previews markdown and searches them",
       "file": "src/ui.test.tsx",
       "line": 152
     },
     {
-      "id": "test:src/ui.test.tsx:164",
+      "id": "test:src/ui.test.tsx:165",
+      "source": "test",
+      "statement": "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
+      "file": "src/ui.test.tsx",
+      "line": 165
+    },
+    {
+      "id": "test:src/ui.test.tsx:186",
+      "source": "test",
+      "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "file": "src/ui.test.tsx",
+      "line": 186
+    },
+    {
+      "id": "test:src/ui.test.tsx:198",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "file": "src/ui.test.tsx",
+      "line": 198
+    },
+    {
+      "id": "test:src/ui.test.tsx:226",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "file": "src/ui.test.tsx",
+      "line": 226
+    },
+    {
+      "id": "test:src/ui.test.tsx:235",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "file": "src/ui.test.tsx",
+      "line": 235
+    },
+    {
+      "id": "test:src/ui.test.tsx:248",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "file": "src/ui.test.tsx",
+      "line": 248
+    },
+    {
+      "id": "test:src/ui.test.tsx:263",
+      "source": "test",
+      "statement": "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "file": "src/ui.test.tsx",
+      "line": 263
+    },
+    {
+      "id": "test:src/ui.test.tsx:276",
       "source": "test",
       "statement": "Topos surfaces > edits ludvig tokens from the design surface",
       "file": "src/ui.test.tsx",
-      "line": 164
+      "line": 276
     },
     {
-      "id": "test:src/ui.test.tsx:175",
+      "id": "test:src/ui.test.tsx:294",
       "source": "test",
       "statement": "Topos surfaces > element picker previews a hovered element and picks or cancels",
       "file": "src/ui.test.tsx",
-      "line": 175
+      "line": 294
     },
     {
-      "id": "test:src/ui.test.tsx:202",
+      "id": "test:src/ui.test.tsx:321",
       "source": "test",
       "statement": "Topos surfaces > navigates context menu submenus and closes on Escape",
       "file": "src/ui.test.tsx",
-      "line": 202
+      "line": 321
     },
     {
-      "id": "test:src/ui.test.tsx:221",
+      "id": "test:src/ui.test.tsx:340",
       "source": "test",
       "statement": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "file": "src/ui.test.tsx",
-      "line": 221
+      "line": 340
     },
     {
-      "id": "test:src/ui.test.tsx:89",
+      "id": "test:src/ui.test.tsx:366",
       "source": "test",
-      "statement": "Topos surfaces > renders icons for known and unknown names",
+      "statement": "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "file": "src/ui.test.tsx",
-      "line": 89
+      "line": 366
+    },
+    {
+      "id": "test:src/ui.test.tsx:386",
+      "source": "test",
+      "statement": "Topos surfaces > groups, filters and re-runs saved history",
+      "file": "src/ui.test.tsx",
+      "line": 386
+    },
+    {
+      "id": "test:src/ui.test.tsx:408",
+      "source": "test",
+      "statement": "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
+      "file": "src/ui.test.tsx",
+      "line": 408
     },
     {
       "id": "test:src/ui.test.tsx:94",
       "source": "test",
-      "statement": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "statement": "Topos surfaces > renders icons for known and unknown names",
       "file": "src/ui.test.tsx",
       "line": 94
+    },
+    {
+      "id": "test:src/ui.test.tsx:99",
+      "source": "test",
+      "statement": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "file": "src/ui.test.tsx",
+      "line": 99
     }
   ],
   "counts": {
-    "docs": 99,
-    "tests": 165
+    "docs": 101,
+    "tests": 235
   }
 }

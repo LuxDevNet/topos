@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
+import { clearSearchCache } from "./lib/searchCache";
 
 const winApi = vi.hoisted(() => ({
   minimize: vi.fn(async () => {}),
@@ -23,6 +25,8 @@ vi.mock("@tauri-apps/api/webviewWindow", () => ({
   WebviewWindow: vi.fn(() => { throw new Error("popout unavailable"); }),
 }));
 
+const call = vi.mocked(invoke);
+
 let host: HTMLDivElement;
 let root: Root;
 
@@ -41,7 +45,7 @@ function byLabel(label: string): HTMLElement {
 }
 
 function click(el: Element) {
-  act(() => { el.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+  act(() => { el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
 }
 
 function dispatchCommand(id: string) {
@@ -63,6 +67,11 @@ function type(el: Element, value: string) {
 
 async function flush() {
   await act(async () => {});
+}
+
+/** Let jsdom run queued animation frames (16ms timer) before asserting. */
+async function settle() {
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 25)); });
 }
 
 describe("Shell window management", () => {
@@ -140,13 +149,11 @@ describe("Shell window management", () => {
     expect(winApi.startResizeDragging).toHaveBeenCalledTimes(3);
   });
 
-  it("test.window.scale.adapts: the A+ control raises --ui-scale", async () => {
+  it("test.window.scale.adapts: the settings A+ control raises --ui-scale", async () => {
     mount();
     await flush();
     expect(document.documentElement.style.getPropertyValue("--ui-scale")).toBe("1");
-    const a11y = host.querySelector("button.aa");
-    expect(a11y).not.toBeNull();
-    click(a11y!);
+    click(byLabel("Settings"));
     await flush();
     click(byLabel("Increase text size"));
     await flush();
@@ -253,6 +260,333 @@ describe("Shell bookmarks bar", () => {
     pressKey({ key: "Enter" });
     expect(host.querySelector(".bookmarks-bar")).not.toBeNull();
     expect(localStorage.getItem("topos.bookmarks.visible")).toBe("true");
+  });
+});
+
+describe("Shell workspace layout", () => {
+  const css = readFileSync(resolve(process.cwd(), "src/App.css"), "utf8");
+
+  function rule(selector: string): string {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = css.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]*)\\}`, "m"));
+    if (!match) throw new Error(`missing CSS rule: ${selector}`);
+    return match[1].replace(/\s+/g, " ").trim();
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(() => {
+    try { unmount(); } catch { /* already unmounted */ }
+    host.remove();
+  });
+
+  it("test.layout.fullbleed: the central pane reaches the window edges", () => {
+    expect(rule(".app-frame")).not.toContain("padding");
+    expect(rule(".browser-card")).not.toContain("border:");
+    expect(rule(".browser-card")).not.toContain("border-radius");
+    expect(rule(".sidebar-card")).toContain("border-right:1px solid");
+    expect(rule(".sidebar-card")).toContain("border-radius:0");
+    expect(rule(".sidepanel")).toContain("border-left:1px solid");
+    expect(rule(".sidepanel")).toContain("border-radius:0");
+    expect(rule(".panel")).toContain("background:transparent");
+    expect(rule(".panel")).toContain("border:0");
+    expect(rule(".panel")).toContain("border-radius:0");
+    expect(rule(".workspace-ribbon")).toContain("6px");
+    expect(rule(".ribbon-bottom")).not.toContain("z-index:31");
+    expect(rule(".bottombar")).toContain("position:relative");
+    expect(rule(".bottombar")).toContain("flex:0 0 auto");
+    expect(rule(".nt-omni")).toContain("flex:0 0 44px");
+    expect(rule(".nt-omni")).toContain("max-height:44px");
+    expect(rule(".page-agent")).toContain("padding:0");
+    expect(rule(".page-ide")).toContain("padding:0");
+  });
+
+  it("test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox", async () => {
+    mount();
+    await flush();
+    // The + lives inside the tab strip, immediately after the tabs.
+    const strip = host.querySelector(".workspace-tabstrip")!;
+    expect(strip.querySelector(".workspace-tabs")).not.toBeNull();
+    expect(strip.lastElementChild?.classList.contains("tab-add")).toBe(true);
+    click(byLabel("Notes"));
+    await settle();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("workspace.notes");
+
+    click(byLabel("New tab"));
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.viewport");
+    expect(host.querySelector(".nt-brand")).not.toBeNull();
+    const omni = host.querySelector<HTMLInputElement>("#omnibox")!;
+    expect(omni.value).toBe("");
+    expect(document.activeElement).toBe(omni);
+  });
+
+  it("test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too", async () => {
+    mount();
+    await flush();
+    click(byLabel("Notes"));
+    await flush();
+    pressKey({ key: "t", ctrlKey: true });
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.viewport");
+  });
+
+  it("test.panels.resize.persist: dragging the left separator changes and stores the sidebar width", async () => {
+    mount();
+    await flush();
+    click(byLabel("Toggle sidebar card"));
+    await flush();
+    const sep = host.querySelector('[role="separator"][aria-label="Resize workspace sidebar"]');
+    expect(sep).not.toBeNull();
+    act(() => { sep!.dispatchEvent(new MouseEvent("mousedown", { button: 0, clientX: 100, bubbles: true })); });
+    act(() => { window.dispatchEvent(new MouseEvent("mousemove", { clientX: 160, bubbles: true })); });
+    act(() => { window.dispatchEvent(new MouseEvent("mouseup", { bubbles: true })); });
+    await flush();
+    expect(host.querySelector<HTMLElement>(".sidebar-card")!.style.width).toBe("300px");
+    expect(JSON.parse(localStorage.getItem("topos.panel.left.width")!)).toBe(300);
+  });
+
+  it("test.panels.resize.persist: the right separator resizes the side panel", async () => {
+    mount();
+    await flush();
+    click(byLabel("Bookmarks"));
+    await flush();
+    const sep = host.querySelector('[role="separator"][aria-label="Resize side panel"]');
+    expect(sep).not.toBeNull();
+    act(() => { sep!.dispatchEvent(new MouseEvent("mousedown", { button: 0, clientX: 900, bubbles: true })); });
+    act(() => { window.dispatchEvent(new MouseEvent("mousemove", { clientX: 860, bubbles: true })); });
+    act(() => { window.dispatchEvent(new MouseEvent("mouseup", { bubbles: true })); });
+    await flush();
+    expect(host.querySelector<HTMLElement>(".sidepanel")!.style.width).toBe("360px");
+    expect(JSON.parse(localStorage.getItem("topos.panel.right.width")!)).toBe(360);
+  });
+
+  it("test.panels.resize.keyboard: arrow keys step the width and Home restores the default", async () => {
+    mount();
+    await flush();
+    click(byLabel("Toggle sidebar card"));
+    await flush();
+    const sep = host.querySelector('[role="separator"][aria-label="Resize workspace sidebar"]')!;
+    act(() => { sep.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); });
+    await flush();
+    expect(host.querySelector<HTMLElement>(".sidebar-card")!.style.width).toBe("256px");
+    act(() => { sep.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true })); });
+    await flush();
+    expect(host.querySelector<HTMLElement>(".sidebar-card")!.style.width).toBe("240px");
+  });
+});
+
+describe("Shell flattened chrome", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    clearSearchCache();
+    call.mockReset();
+    call.mockResolvedValue([]);
+    Object.values(winApi).forEach((fn) => fn.mockReset());
+    winApi.isMaximized.mockResolvedValue(false);
+    winApi.onResized.mockResolvedValue(() => {});
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(() => {
+    try { unmount(); } catch { /* already unmounted */ }
+    host.remove();
+  });
+
+  function changeValue(el: Element, value: string) {
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, value);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  it("test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout", async () => {
+    mount();
+    await flush();
+    click(byLabel("Profile and appearance"));
+    expect(host.querySelector(".profile-menu")).not.toBeNull();
+
+    const theme = host.querySelector<HTMLSelectElement>('.profile-menu select[aria-label="Theme"]')!;
+    act(() => { theme.value = "forest"; theme.dispatchEvent(new Event("change", { bubbles: true })); });
+    await flush();
+    expect(JSON.parse(localStorage.getItem("topos.design")!).theme).toBe("forest");
+
+    const opacity = host.querySelector<HTMLInputElement>('.profile-menu input[aria-label="App opacity"]')!;
+    changeValue(opacity, "0.6");
+    await flush();
+    expect(document.documentElement.style.getPropertyValue("--app-opacity")).toBe("0.6");
+
+    const provider = host.querySelector<HTMLSelectElement>('.profile-menu select[aria-label="Search provider"]')!;
+    act(() => { provider.value = "bing"; provider.dispatchEvent(new Event("change", { bubbles: true })); });
+    await flush();
+    expect(JSON.parse(localStorage.getItem("topos.search.provider")!)).toBe("bing");
+
+    const layout = host.querySelector<HTMLSelectElement>('.profile-menu select[aria-label="Search layout"]')!;
+    act(() => { layout.value = "compact"; layout.dispatchEvent(new Event("change", { bubbles: true })); });
+    await flush();
+    expect(JSON.parse(localStorage.getItem("topos.search.layout")!)).toBe("compact");
+
+    pressKey({ key: "Escape" });
+    expect(host.querySelector(".profile-menu")).toBeNull();
+  });
+
+  it("test.ribbon.home-removed: the left toolbar omits home, history and bookmarks", async () => {
+    mount();
+    await flush();
+    const labels = [...host.querySelectorAll(".workspace-ribbon button")].map((b) => b.getAttribute("aria-label"));
+    expect(labels).not.toContain("New Tab");
+    expect(labels).not.toContain("Search");
+    expect(labels).not.toContain("History");
+    expect(labels).not.toContain("Bookmarks");
+    expect(labels).toContain("Notes");
+  });
+
+  it("test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge", async () => {
+    mount();
+    await flush();
+    const toggle = host.querySelector(".workspace-ribbon .ribbon-bottom");
+    expect(toggle).not.toBeNull();
+    click(toggle!);
+    await flush();
+    expect(host.querySelector(".bottombar.collapsed")).not.toBeNull();
+    click(toggle!);
+    await flush();
+    expect(host.querySelector(".bottombar.collapsed")).toBeNull();
+  });
+
+  it("test.bottombar.hover-no-reflow: hover never changes the bar height", () => {
+    const cssText = readFileSync(resolve(process.cwd(), "src/App.css"), "utf8");
+    expect(cssText).not.toMatch(/\.bottombar:hover[^{]*\{[^}]*height\s*:/);
+    expect(cssText).not.toMatch(/\.bottombar:focus-within[^{]*\{[^}]*height\s*:/);
+    expect(cssText).toMatch(/\.bottombar\.pinned[^{]*\{[^}]*height\s*:/);
+  });
+
+  it("test.bottombar.explicit-open: the peek row opens and closes the bar on click", async () => {
+    mount();
+    await flush();
+    click(byLabel("Expand bottom bar"));
+    await flush();
+    expect(host.querySelector(".bottombar.pinned")).not.toBeNull();
+    click(byLabel("Collapse bottom bar"));
+    await flush();
+    expect(host.querySelector(".bottombar.pinned")).toBeNull();
+  });
+
+  it("test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel", async () => {
+    mount();
+    await flush();
+    const historyBtn = [...host.querySelectorAll(".bb-peek button")].find((b) => b.getAttribute("aria-label") === "History");
+    expect(historyBtn).not.toBeUndefined();
+    click(historyBtn!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.history");
+    expect(host.querySelector(".history")).not.toBeNull();
+
+    click(host.querySelector(".title-brand")!);
+    await flush();
+    const bookmarksBtn = [...host.querySelectorAll(".bb-peek button")].find((b) => b.getAttribute("aria-label") === "Bookmarks");
+    click(bookmarksBtn!);
+    await flush();
+    expect(host.querySelector(".sidepanel")).not.toBeNull();
+    expect(host.querySelector(".sidepanel .sp-bookmark")).not.toBeNull();
+  });
+
+  it("test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout", async () => {
+    mount();
+    await flush();
+    const pills = [...host.querySelectorAll<HTMLButtonElement>(".bb-layout")];
+    expect(pills).toHaveLength(6);
+    const compact = pills.find((p) => p.textContent === "Compact")!;
+    click(compact);
+    await flush();
+    expect(JSON.parse(localStorage.getItem("topos.search.layout")!)).toBe("compact");
+    expect(compact.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("test.page-tools.submenu: page-specific tools render under the address bar", async () => {
+    mount();
+    await flush();
+    click(byLabel("Code"));
+    await flush();
+    expect(host.querySelector("#pageToolsHost")?.textContent).toContain("Open file");
+    expect(host.querySelector(".ide")).not.toBeNull();
+
+    click(byLabel("Agent"));
+    await flush();
+    expect(host.querySelector("#pageToolsHost")?.textContent).toContain("New thread");
+    expect(host.querySelector(".agent-workspace")).not.toBeNull();
+
+    click(host.querySelector(".title-brand")!);
+    await flush();
+    expect(host.querySelector("#pageToolsHost")?.children.length).toBe(0);
+  });
+
+  it("test.omnibox.suggestions: typing suggests prior queries and known hosts", async () => {
+    localStorage.setItem("topos.history.log.v1", JSON.stringify([
+      { id: "h1", kind: "search", query: "paris hotels", time: 1700000000000, provider: "google" },
+      { id: "h2", kind: "open", query: "paris hotels", url: "https://paris.example.com/x", host: "paris.example.com", provider: "google", time: 1699999999000 },
+    ]));
+    mount();
+    await flush();
+    const input = host.querySelector<HTMLInputElement>("#omnibox")!;
+    act(() => { input.focus(); });
+    type(input, "par");
+    await flush();
+    const suggest = host.querySelector(".omni-suggest");
+    expect(suggest).not.toBeNull();
+    expect(suggest!.textContent).toContain("paris hotels");
+    expect(suggest!.textContent).toContain("paris.example.com");
+
+    const query = [...host.querySelectorAll(".omni-suggestion")].find((b) => b.textContent?.includes("paris hotels"))!;
+    click(query);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
+    const log = JSON.parse(localStorage.getItem("topos.history.log.v1")!);
+    expect(log[0]).toMatchObject({ kind: "search", query: "paris hotels", provider: "google" });
+  });
+
+  it("test.search.result.backgrouptab: a result opens a background tab and the search stays", async () => {
+    call.mockResolvedValue([{ title: "Paris", url: "https://example.com/paris", content: "City", engine: "google" }]);
+    mount();
+    await flush();
+    const input = host.querySelector<HTMLInputElement>("#omnibox")!;
+    act(() => { input.focus(); });
+    type(input, "paris");
+    const form = input.closest("form")!;
+    act(() => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+    await flush();
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
+    const link = host.querySelector(".result a");
+    expect(link).not.toBeNull();
+    click(link!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toBe("browser.search");
+    expect(host.querySelector('.ws-tab[data-tab^="ext:"]')).not.toBeNull();
+    const log = JSON.parse(localStorage.getItem("topos.history.log.v1")!);
+    const opened = log.find((e: { kind: string }) => e.kind === "open");
+    expect(opened).toMatchObject({
+      query: "paris", url: "https://example.com/paris", host: "example.com", provider: "google",
+    });
+  });
+
+  it("test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples", async () => {
+    mount();
+    await flush();
+    const status = host.querySelector(".bb-status")!.textContent || "";
+    expect(status).not.toContain("TOKENS");
+    expect(status).not.toContain("WALL");
+    expect(status).not.toContain("12.4k");
+    expect(status).toContain("NODES");
+    expect(status).toContain("NOTES");
   });
 });
 
