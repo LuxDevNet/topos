@@ -5585,6 +5585,12 @@
     {
       "kind": "added",
       "domain": "docs",
+      "id": "docs/release/RELEASE-MAP-0.4.0.md",
+      "detail": "docs docs/release/RELEASE-MAP-0.4.0.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
       "id": "docs/todo.md",
       "detail": "docs docs/todo.md is new"
     },

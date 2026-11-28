@@ -130,5 +130,6 @@ assertive and deterministic, and that every outcome probe matches real productio
 answers, [issues.md](issues.md) tracks known defects, [todo.md](todo.md) tracks the launch gates,
 and [changelog.csv](changelog.csv) is the dated change log. Product decisions remain in
 [PLAN.md](PLAN.md) and visual canon in [DESIGN.md](DESIGN.md). The 0.4.0 release record is
-[release/RELEASE-0.4.0.md](release/RELEASE-0.4.0.md); the canvas-template review is
+[release/RELEASE-0.4.0.md](release/RELEASE-0.4.0.md) and the launch evidence map at
+[release/RELEASE-MAP-0.4.0.md](release/RELEASE-MAP-0.4.0.md); the canvas-template review is
 [notes/20261128_canvas-template-review.md](notes/20261128_canvas-template-review.md).

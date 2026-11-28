@@ -97,11 +97,16 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: "Topos ${{ github.ref_name }}"
           body: |
-            Topos ${{ github.ref_name }} - internal dogfooding build.
+            Topos ${{ github.ref_name }} - browser workspace and canvas release.
 
             ## Highlights
-            - See `docs/HANDOFF.md` and `docs/changelog.csv` for the changes in this build.
-            - The release matrix builds Windows x64, Windows ARM64 and Linux x64.
+            - Native webviews per web tab, so frame-blocking sites load normally.
+            - Per-tab back/forward, workspace restore, tab groups and current-tab search results.
+            - AI summary card and right-edge summary pane for multi-word search.
+            - Canvas template adaptation: accent-striped nodes, inline rename, anchored smooth edges,
+              edge labels, floating toolbar, style controls, marquee selection and pannable minimap.
+            - LLM nodes with prompt, system, soul, variables, model and temperature.
+            - IDE new pages and Prettier-on-save; download records; executable plugin actions.
 
             ## Installers
             - Windows x64: `topos_${{ steps.version.outputs.value }}_x64-setup.exe` (NSIS) and `topos_${{ steps.version.outputs.value }}_x64_en-US.msi`
@@ -109,8 +114,15 @@ jobs:
             - Linux x64: `topos_${{ steps.version.outputs.value }}_amd64.AppImage` and `topos_${{ steps.version.outputs.value }}_amd64.deb`
             - `SHA256SUMS.txt` covers the CI-built assets.
 
-            ## Notes
-            This repository is private and intended for internal dogfooding. Topos is not browser-grade yet; the capability gaps are tracked in `docs/issues.md` (ISS-012). Model council and the plugin SDK remain planned.
+            ## Verification
+            - Release record: `docs/release/RELEASE-0.4.0.md`
+            - Launch evidence map: `docs/release/RELEASE-MAP-0.4.0.md`
+            - Tag workflow is the artifact authority; post-publish hashes are verified against the published assets.
+
+            ## Boundaries
+            - Installers are unsigned and may trigger SmartScreen.
+            - Windows ARM64 runtime execution needs ARM hardware; Linux runtime execution needs a Linux host.
+            - Security review is not claimed complete. Desktop browser login is not present in this build.
           files: |
             artifacts/**/*
           fail_on_unmatched_files: true

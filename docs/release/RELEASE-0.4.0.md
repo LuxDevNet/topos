@@ -38,13 +38,31 @@ groups, AI search summaries, a template-aligned canvas and IDE pages with Pretti
 
 ## Verification
 
-Filled by the launch evidence record at `docs/release/RELEASE-MAP-0.4.0.md`.
+- `bun run test`: 286 passed.
+- `bun run build`: passed.
+- `bun run test:validate`: 286 tests, 0 invalid, 8/8 probes pass.
+- `bun run validate`: 40 pass / 0 warn / 0 fail.
+- `bun run emit:check`: 9 derived files match, 0 drift.
+- `cargo test --lib`: 10 passed, 1 ignored.
+- Browser smoke: `docs/release/smoke-0.4.0.json`, verdict pass; screenshot
+  `docs/release/smoke-0.4.0-canvas.png`.
+- Kumo browser pool: `docs/release/kumo-0.4.0.json`; doctor pass, scrape/crawl pass,
+  ghost/humanize traces produced, 12-frame recording replayed.
+- Local install and startup: Windows x64 and Windows ARM64 NSIS installers exited 0, installed
+  executables were `0x8664` and `0xAA64`, and both processes stayed alive with window title Topos.
+- Published CI assets: all six files match `SHA256SUMS.txt` and GitHub asset digests. The published
+  ARM64 installer upgraded the per-user default path to 0.4.0 and launched; the published x64
+  installer launched under ARM64 emulation.
+- Full evidence and boundaries: `docs/release/RELEASE-MAP-0.4.0.md`.
 
 ## Boundaries
 
 - Installers are unsigned and may trigger SmartScreen.
-- Windows ARM64 runtime execution requires ARM hardware; CI proves packaging and PE machine
-  values, not runtime execution on this x64 host.
+- Windows ARM64 runtime execution was observed on the ARM64 host. Windows x64 runtime execution was
+  observed under Windows ARM64 emulation. Both PE machine values were inspected. CI provides the
+  packaging matrix for both architectures.
 - Linux runtime execution requires a Linux host; CI proves packaging, not local runtime.
-- The release does not claim a completed independent security review.
+- The release does not claim a completed independent security review. `bun audit` reports five
+  advisories, including two critical advisories in the dev-only Vitest/Tinypool chain.
 - Desktop browser login is not present in this build.
+

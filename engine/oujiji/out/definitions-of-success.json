@@ -45,13 +45,6 @@
       "line": 67
     },
     {
-      "id": "docs/HANDOFF-20261128.md:58",
-      "source": "doc",
-      "statement": "Do not redo",
-      "file": "docs/HANDOFF-20261128.md",
-      "line": 58
-    },
-    {
       "id": "docs/HANDOFF-20261128.md:6",
       "source": "doc",
       "statement": "Do not overwrite it. Issues and the v0.3.0 change contract cite B1–B5 there.",
@@ -59,11 +52,18 @@
       "line": 6
     },
     {
-      "id": "docs/HANDOFF-20261128.md:62",
+      "id": "docs/HANDOFF-20261128.md:60",
+      "source": "doc",
+      "statement": "Do not redo",
+      "file": "docs/HANDOFF-20261128.md",
+      "line": 60
+    },
+    {
+      "id": "docs/HANDOFF-20261128.md:64",
       "source": "doc",
       "statement": "Do not hand-edit `spine/`, `ludvig/`, or `engine/oujiji/out/`. Change the authoring source and emit.",
       "file": "docs/HANDOFF-20261128.md",
-      "line": 62
+      "line": 64
     },
     {
       "id": "docs/PLAN.md:146",
@@ -218,6 +218,13 @@
       "statement": "Do not describe the prototype as browser-grade until the first three are verified.",
       "file": "docs/questions.md",
       "line": 28
+    },
+    {
+      "id": "docs/release/RELEASE-MAP-0.4.0.md:145",
+      "source": "doc",
+      "statement": "do not drive the live DOM. The rendered Canvas and browser chrome evidence below comes from the CDP smoke runner.",
+      "file": "docs/release/RELEASE-MAP-0.4.0.md",
+      "line": 145
     },
     {
       "id": "docs/todo.md:100",
@@ -2804,7 +2811,7 @@
     }
   ],
   "counts": {
-    "docs": 104,
+    "docs": 105,
     "tests": 296
   }
 }
