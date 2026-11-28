@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-27
 - **Product root:** `Z:\luxdev\dev\003 Tier Three Projects\topos`
-- **Version / commit:** `0.3.0` / release commit tagged `v0.3.0` on top of base `fa13cc8`
+- **Version / commit:** `0.3.0` / final release commit is the peeled target of annotated tag `v0.3.0` on top of base `fa13cc8`
 - **Scope:** whole product - shell, search, history, bookmarks, agent, Brain, notes, canvas, code IDE, settings, extensions, docs, Ludvig, spine and release surfaces
 - **Proposal source:** `<lux-pack>/pools/improve/skills/improve/examples/topos-2026-11-27.json`
 - **Skill pack:** `<lux-pack>/pools/improve` (moved out of the product tree)
@@ -48,7 +48,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 - Added a spine id resolution test: every surface, node, tool and command in `spine/spine.json` resolves in the design registry.
 - Added the Rust `tests::sanitizes_note_titles` test and removed the `data_dir` parent `unwrap`.
 - Added a `windows-arm64` matrix entry with `aarch64-pc-windows-msvc` to `.github/workflows/release.yml`; installer upload paths now cover cross-target bundle output.
-- Rebuilt the Windows ARM64 NSIS and MSI installers from the final tree and archived them under `releases/` with `SHA256SUMS.txt`.
+- Rebuilt the Windows ARM64 NSIS and MSI installers from the 0.3.0 application source and archived them under `releases/` with `SHA256SUMS.txt`; the later traceability commit changed tests and documentation only.
 
 ## The 15 outcomes
 
@@ -88,7 +88,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 | `npm run emit:check` | 0 drift, 9 derived files |
 | `cd src-tauri && cargo test --lib` | 5 passed, 0 failed, 1 ignored |
 | `npm run tauri build` | Windows ARM64 NSIS + MSI built |
-| `node scripts/release-smoke.mjs` | report at `docs/release/smoke-0.3.0.json`: no console errors; hover 28 -> 28, explicit open 28 -> 192; all ribbon surfaces; Canvas graph/node JSON; unique ids; history; mocked Tauri search result |
+| `node scripts/release-smoke.mjs` / `--check` | report at `docs/release/smoke-0.3.0.json`: 9/9 ribbon surfaces, three rapid Canvas adds with unique ids, zero raw console errors; hover 28 -> 28, explicit open 28 -> 192; graph/node JSON; history; mocked Tauri search result |
 
 ## Release artifacts
 
@@ -113,4 +113,4 @@ Push the `v0.3.0` tag and run the release workflow, then verify the published as
 
 ## Compact state
 
-Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 225 tests, 225/225 test validation, validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, headless smoke clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.
+Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 225 tests, 225/225 enabled and 8/8 probes (217 unlinked), validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, reproducible headless smoke report clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.

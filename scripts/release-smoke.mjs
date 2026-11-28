@@ -8,7 +8,7 @@
  * server) and keep the JSON report with the release.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -20,6 +20,7 @@ const value = (name, fallback) => {
 
 const url = value("--url", "http://localhost:1420/");
 const reportPath = resolve(value("--report", "docs/release/smoke-0.3.0.json"));
+const checkOnly = args.includes("--check");
 const edge = value(
   "--edge",
   process.env.EDGE_PATH
@@ -138,28 +139,65 @@ const clickRibbon = async (label) => {
   return clicked;
 };
 
+const expectedSurfaces = {
+  Downloads: "browser.viewport",
+  Notes: "workspace.notes",
+  Canvas: "workspace.canvas",
+  Code: "workspace.code",
+  Agent: "service.agent_host",
+  Brain: "service.memory",
+  Settings: "service.policy",
+  Design: "service.design",
+  Extensions: "registry.tools",
+};
 result.surfaceChecks = {};
-for (const label of ["Notes", "Canvas", "Code", "Agent", "Brain", "Settings", "Design", "Extensions"]) {
+for (const [label, expected] of Object.entries(expectedSurfaces)) {
   const clicked = await clickRibbon(label);
   result.surfaceChecks[label] = {
     clicked,
+    expected,
     active: await evaluate("document.querySelector('.ws-tab.active')?.getAttribute('data-tab') || ''"),
+    panel: await evaluate(`({
+      open: !!document.querySelector('.sidepanel'),
+      label: document.querySelector('.sp-head span')?.textContent || '',
+    })`),
   };
 }
 
 await clickRibbon("Canvas");
-const canvasAdd = await evaluate(`(() => { const add = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '+ note'); add?.click(); return !!add; })()`);
-await sleep(250);
+let addedCount = 0;
+for (let index = 0; index < 3; index += 1) {
+  const added = await evaluate(`(() => { const add = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '+ note'); if (!add) return false; add.click(); return true; })()`);
+  if (added) addedCount += 1;
+  await sleep(150);
+}
 const canvasJson = await evaluate(`(() => { const json = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'JSON'); json?.click(); return !!json; })()`);
 await sleep(250);
-result.canvas = {
-  added: canvasAdd,
-  json: canvasJson,
-  graph: await evaluate("document.querySelector('.canvas-json')?.textContent || ''"),
-};
+const canvasIds = await evaluate(`[...document.querySelectorAll('.node')].map((node) => node.getAttribute('data-node-id')).filter(Boolean)`);
+const graphText = await evaluate("document.querySelector('.canvas-json')?.textContent || ''");
 await evaluate(`(() => { const tab = [...document.querySelectorAll('.canvas-json-tabs button')].find((b) => b.textContent.trim() === 'Node JSON'); tab?.click(); })()`);
 await sleep(250);
-result.canvas.node = await evaluate("document.querySelector('.canvas-json')?.textContent || ''");
+const nodeText = await evaluate("document.querySelector('.canvas-json')?.textContent || ''");
+let graphData = {};
+let nodeData = {};
+try { graphData = JSON.parse(graphText); } catch {}
+try { nodeData = JSON.parse(nodeText); } catch {}
+result.canvas = {
+  addedCount,
+  idCount: canvasIds.length,
+  uniqueIds: new Set(canvasIds).size === canvasIds.length,
+  json: canvasJson,
+  graph: {
+    hasNodes: graphText.includes('"nodes"'),
+    hasEdges: graphText.includes('"edges"'),
+    nodeCount: Array.isArray(graphData.nodes) ? graphData.nodes.length : 0,
+  },
+  node: {
+    hasKind: nodeText.includes('"kind"'),
+    hasEdges: nodeText.includes('"edges"'),
+    kind: typeof nodeData.kind === "string" ? nodeData.kind : "",
+  },
+};
 
 await evaluate(`(() => { const b = [...document.querySelectorAll('.bb-peek button')].find((x) => x.getAttribute('aria-label') === 'History'); b?.click(); })()`);
 await sleep(300);
@@ -185,6 +223,7 @@ result.search = await evaluate(`({
   results: [...document.querySelectorAll('.result a')].map((a) => a.textContent),
   error: document.querySelector('.search-error')?.textContent || '',
 })`);
+result.rawErrors = [...errors];
 result.errors = errors.filter((error) => !/favicon|ERR_/i.test(error));
 
 const failures = [];
@@ -192,18 +231,45 @@ if (result.title !== "topos") failures.push(`title ${result.title}`);
 if (result.barClosedHeight !== 28) failures.push(`closed bar ${result.barClosedHeight}`);
 if (result.barHoverHeight !== 28) failures.push(`hover bar ${result.barHoverHeight}`);
 if (!result.barPinned.pinned || result.barPinned.height <= 28) failures.push("explicit open did not pin");
-if (!result.canvas.graph.includes('"nodes"') || !result.canvas.graph.includes('"edges"')) failures.push("graph JSON missing");
-if (!result.canvas.node.includes('"kind"') || result.canvas.node.includes('"edges"')) failures.push("node JSON missing");
+for (const [label, expected] of Object.entries(expectedSurfaces)) {
+  const check = result.surfaceChecks[label];
+  if (!check.clicked || check.active !== expected) failures.push(`surface ${label}: ${check.active} != ${expected}`);
+  if (label === "Downloads" && (!check.panel.open || check.panel.label !== "Downloads")) {
+    failures.push(`Downloads panel: ${JSON.stringify(check.panel)}`);
+  }
+}
+if (result.canvas.addedCount !== 3) failures.push(`canvas added ${result.canvas.addedCount}/3`);
+if (!result.canvas.uniqueIds) failures.push("canvas ids are not unique");
+if (!result.canvas.graph.hasNodes || !result.canvas.graph.hasEdges) failures.push("graph JSON missing");
+if (!result.canvas.node.hasKind || result.canvas.node.hasEdges) failures.push("node JSON missing");
 if (result.bottomHistory.active !== "browser.history" || !result.bottomHistory.visible) failures.push("history did not open");
 if (!result.homeInput) failures.push("home input missing");
 if (result.search.active !== "browser.search" || !result.search.results.includes("Smoke result")) failures.push("search did not render");
-if (result.errors.length > 0) failures.push(`console errors: ${result.errors.join("; ")}`);
+if (result.errors.length > 0) failures.push(`unexpected console errors: ${result.errors.join("; ")}`);
 result.verdict = failures.length === 0 ? "pass" : "fail";
 result.failures = failures;
 
-mkdirSync(dirname(reportPath), { recursive: true });
-writeFileSync(reportPath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
-console.log(JSON.stringify({ verdict: result.verdict, report: reportPath, failures }, null, 2));
+if (checkOnly) {
+  if (!existsSync(reportPath)) {
+    console.error(`release-smoke: no report at ${reportPath}`);
+    process.exit(1);
+  }
+  const existing = JSON.parse(readFileSync(reportPath, "utf8"));
+  const normalize = (value) => {
+    const copy = { ...value };
+    delete copy.capturedAt;
+    return JSON.stringify(copy);
+  };
+  if (normalize(existing) !== normalize(result)) {
+    console.error("release-smoke: report drift; rerun without --check and commit the new report");
+    process.exit(1);
+  }
+  console.log(JSON.stringify({ verdict: "check-pass", report: reportPath }, null, 2));
+} else {
+  mkdirSync(dirname(reportPath), { recursive: true });
+  writeFileSync(reportPath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
+  console.log(JSON.stringify({ verdict: result.verdict, report: reportPath, failures }, null, 2));
+}
 ws.close();
 child.kill();
 if (failures.length > 0) process.exit(1);
