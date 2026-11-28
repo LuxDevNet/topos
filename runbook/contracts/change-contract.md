@@ -13,13 +13,13 @@ description: Required shape for every repository change before implementation.
   "source": "feature.canvas.graph.replay",
   "status": "approved",
   "owner": "orchestrator",
-  "files": ["src/lib/graph.ts", "src/lib/graph.test.ts", "README.md"],
+  "files": ["src/lib/graph.ts", "src/lib/graph.test.ts", "docs/README.md"],
   "skills": ["repo-survey", "contract-first-feature", "deterministic-tests"],
   "contracts": ["feature-contract", "test-contract", "definition-of-success-contract"],
   "tests": ["test.canvas.graph.replay"],
   "success": {
     "assertions": ["Replay test passes twice", "Docs match spine", "No drift"],
-    "evidence": ["npm test", "npm run validate", "npm run build"]
+    "evidence": ["bun run test", "bun run validate", "bun run build"]
   }
 }
 ```
@@ -42,7 +42,7 @@ description: Required shape for every repository change before implementation.
 - No file is modified before this contract exists and is `approved`.
 - Every file in `files` belongs to one owning agent; mixed ownership requires separate work items.
 - Sources of truth (spine, docs, Ludvig blobs) change only through their dedicated contracts.
-- `success.evidence` always includes `npm test` and `npm run validate`; add `cargo test --lib` for Rust changes.
+- `success.evidence` always includes `bun run test` and `bun run validate`; add `cargo test --lib` for Rust changes.
 - Verification is performed by `release-critic`, never by the author alone.
 
 ## Validation rules

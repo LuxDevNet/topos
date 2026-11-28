@@ -1,12 +1,12 @@
 {
   "docs": [
     "README.md",
-    "PLAN.md",
-    "issues.md",
-    "changelog.csv",
-    "todo.md",
-    "questions.md",
-    "objective.md"
+    "docs/PLAN.md",
+    "docs/issues.md",
+    "docs/changelog.csv",
+    "docs/todo.md",
+    "docs/questions.md",
+    "docs/objective.md"
   ],
   "spine": [
     "spine/spine.yaml",

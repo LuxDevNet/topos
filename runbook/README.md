@@ -9,7 +9,7 @@ Entry point: [`../AGENTS.md`](../AGENTS.md). Machine index: [`registry.json`](re
 Sources of truth, in order:
 
 1. **Spine** — `design/registry.ludvig.json` (with runtime mirror `src/assets/design/registry.json`) and the thin canonical index `spine/spine.yaml` / `spine/spine.json`; the `design/features/` and `design/functions/` blobs are emitted by Oujiji when generation is authorized.
-2. **Docs** — `README.md`, `PLAN.md` (decisions D1–D8), `DESIGN.md`, `objective.md`, `Q1_self-editing_sandbox.md`–`Q8_first_audience_me.md`, `issues.md`, `todo.md`, `questions.md`, and `changelog.csv`.
+2. **Docs** - root `README.md` is the entry point; `docs/README.md` is the full index; `docs/PLAN.md` (decisions D1-D8), `docs/DESIGN.md`, `docs/objective.md`, `docs/Q1_self-editing_sandbox.md`-`docs/Q8_first_audience_me.md`, `docs/issues.md`, `docs/todo.md`, `docs/questions.md`, and `docs/changelog.csv`.
 3. **Ludvig** — `design/theme.*.ludvig.json`, the thin canonical index under `ludvig/`, `src/lib/design.ts`, `src/lib/designCustom.ts`, and `src/assets/design/theme.*.json`.
 
 Registry entries and plugin manifests declare intent only. Runtime authority comes from Ethos grants in `src/lib/ethos.ts`. Greek names are filesystem/internal aliases; visible chrome uses stable English ids such as `module.browser`, `workspace.canvas`, `service.agent_host`, `service.policy`, and `registry.tools`.
@@ -26,6 +26,7 @@ Registry entries and plugin manifests declare intent only. Runtime authority com
     /skills                 18 reusable deterministic procedures
     /workflows              10 multi-agent stage/gate definitions
     /contracts              13 required shapes and validation rules
+  /docs                     plans, decisions, questions, issues, changelog, notes and handoff
   /design                   spine and Ludvig sources of truth
   /src/lib, /src/modules     TypeScript implementation and tests
   /src-tauri/src             Rust host and IPC commands
@@ -41,7 +42,7 @@ Registry entries and plugin manifests declare intent only. Runtime authority com
 | Implement | Who changes which files, deterministically? | spine-guardian, ludvig-designer, tauri-bridge, docs-scribe, oujiji-engineer, test-engineer | spine-generation, ludvig-generation, docs-generation, deterministic-tests, test-generation, performance-budget | Owner scope respected; tests green |
 | Verify | Does the frozen change set still satisfy every assertion? | release-critic | spine-validation, docs-sync, ludvig-token-audit, tauri-command-audit, deterministic-tests | Independent `pass` with verbatim evidence |
 
-Never skip a phase. Never edit a source of truth to make a test pass. Run `npm run test`, `npm run validate`, `npm run oujiji`, and `npm run emit:check` before declaring work done; add `npm run build` and `cd src-tauri && cargo test --lib` when the change touches types, build inputs, or Rust. Derived files (spine/ludvig indexes, engine spec, fenced doc regions) are regenerated with `npm run oujiji:emit -- --write --change <id>` and are never hand-edited.
+Never skip a phase. Never edit a source of truth to make a test pass. Run `bun run test`, `bun run validate`, `bun run oujiji`, and `bun run emit:check` before declaring work done; add `bun run build` and `cd src-tauri && cargo test --lib` when the change touches types, build inputs, or Rust. Derived files (spine/ludvig indexes, engine spec, fenced doc regions) are regenerated with `bun run oujiji:emit -- --write --change <id>` and are never hand-edited.
 
 ## How the pieces fit
 
@@ -59,7 +60,7 @@ Example chain: `feature-to-launch` → `orchestrator` opens a `change-contract` 
 3. Write the file in the correct directory with the required frontmatter and body sections. Use relative links to existing files only.
 4. Add an alphabetically sorted entry with `id`, `file`, `description` (plus `skills`/`contracts` for agents) to `registry.json`. Keep 2-space indent and a trailing newline.
 5. Add the file to the Table of Contents below and update any workflow or agent that invokes it.
-6. Prove discovery: `registry.json` parses, every `file` exists, every agent link resolves to an existing skill/contract id, and `npm run validate` passes.
+6. Prove discovery: `registry.json` parses, every `file` exists, every agent link resolves to an existing skill/contract id, and `bun run validate` passes.
 
 ## Table of contents
 

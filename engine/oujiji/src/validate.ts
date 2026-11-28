@@ -14,7 +14,7 @@ export interface ValidationConfig {
 }
 
 export const DEFAULT_CONFIG: ValidationConfig = {
-  docs: ["README.md", "PLAN.md", "issues.md", "changelog.csv", "todo.md", "questions.md", "objective.md"],
+  docs: ["README.md", "docs/PLAN.md", "docs/issues.md", "docs/changelog.csv", "docs/todo.md", "docs/questions.md", "docs/objective.md"],
   spine: ["spine/spine.yaml", "spine/spine.json", "design/registry.ludvig.json"],
   ludvig: ["ludvig/ludvig.json", "ludvig/layout.json", "ludvig/themes/theme.json"],
   themes: ["deep", "wash", "roses"],

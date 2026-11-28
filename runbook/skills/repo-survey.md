@@ -16,7 +16,7 @@ verification: Read-only; every listed path exists in the working tree.
 Establish a factual map of the current Topos repository before any contract or code is written, so agents never reference paths or ids that do not exist.
 
 ## Steps
-1. Read root truths: `README.md`, `PLAN.md`, `DESIGN.md`, `Q1_self-editing_sandbox.md`–`Q8_first_audience_me.md`, `package.json`, `vitest.config.ts`.
+1. Read root truths: `docs/README.md`, `docs/PLAN.md`, `docs/DESIGN.md`, `docs/Q1_self-editing_sandbox.md`–`docs/Q8_first_audience_me.md`, `package.json`, `vitest.config.ts`.
 2. Inventory UI: `src/App.tsx`, `src/modules/*.tsx`, `src/lib/*.ts`, `src/assets/design/*`.
 3. Inventory design/spine: `design/registry.ludvig.json`, `design/theme.*.ludvig.json`, `design/preview.html`, `design/fonts/`, `design/reference/`.
 4. Inventory host and engine: `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, `engine/oujiji/` when present.

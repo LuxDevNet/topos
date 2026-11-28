@@ -12356,7 +12356,27 @@
       ]
     },
     {
-      "path": "DESIGN.md",
+      "path": "README.md",
+      "title": "Topos",
+      "lines": 36,
+      "headings": [
+        "Topos",
+        "Start here",
+        "Build",
+        "Layout"
+      ],
+      "todo": 0,
+      "links": [
+        "AGENTS.md",
+        "docs/DESIGN.md",
+        "docs/HANDOFF.md",
+        "docs/PLAN.md",
+        "docs/README.md",
+        "runbook/README.md"
+      ]
+    },
+    {
+      "path": "docs/DESIGN.md",
       "title": "Topos Design v5 — Borders browser workspace",
       "lines": 198,
       "headings": [
@@ -12375,149 +12395,6 @@
         "8. Acceptance checklist (design + future implementation)",
         "9. Out of scope / decisions"
       ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "PLAN.md",
-      "title": "Topos",
-      "lines": 150,
-      "headings": [
-        "Topos",
-        "Product thesis",
-        "Surfaces and naming",
-        "Architecture",
-        "Decisions",
-        "Canvas and runtime",
-        "Registry and spine",
-        "Repository shape",
-        "Build plan",
-        "Validation",
-        "Open items",
-        "References"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q1_self-editing_sandbox.md",
-      "title": "Q1_self-editing_sandbox.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q2_plugin_contract.md",
-      "title": "Q2_plugin_contract.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q3_chromium_bridge.md",
-      "title": "Q3_chromium_bridge.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q4_memory_own.md",
-      "title": "Q4_memory_own.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q5_resource_limits_reasonable.md",
-      "title": "Q5_resource_limits_reasonable.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q6_model_council_aligned.md",
-      "title": "Q6_model_council_aligned.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q7_threat_model_industry.md",
-      "title": "Q7_threat_model_industry.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "Q8_first_audience_me.md",
-      "title": "Q8_first_audience_me.md",
-      "lines": 3,
-      "headings": [],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "README.md",
-      "title": "Topos",
-      "lines": 131,
-      "headings": [
-        "Topos",
-        "Surfaces",
-        "Workspace",
-        "Default tools",
-        "Commands",
-        "Data",
-        "Tests",
-        "Development runbook",
-        "Handoff and improvement skill",
-        "Branch summaries",
-        "origin/no5 — \"Add widgets and refine search experience\" (@43b6e17, vs merge base ba27fe6)",
-        "Aggregation and emission engine",
-        "Project documents"
-      ],
-      "todo": 0,
-      "links": [
-        "AGENTS.md",
-        "DESIGN.md",
-        "PLAN.md",
-        "branch-summary-no5.md",
-        "changelog.csv",
-        "docs/HANDOFF.md",
-        "engine/oujiji/README.md",
-        "issues.md",
-        "objective.md",
-        "questions.md",
-        "runbook/README.md",
-        "todo.md"
-      ]
-    },
-    {
-      "path": "branch-summary-no5.md",
-      "title": "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
-      "lines": 76,
-      "headings": [
-        "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
-        "Feature diffs — new user-visible features",
-        "Functional diffs — internal / behavior changes",
-        "User preferences (from review)",
-        "Recommendations — keep vs discard",
-        "Verification notes (read-only)"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "changelog.csv",
-      "title": "changelog.csv",
-      "lines": 40,
-      "headings": [],
       "todo": 0,
       "links": []
     },
@@ -12545,22 +12422,135 @@
       "links": []
     },
     {
-      "path": "engine/oujiji/README.md",
-      "title": "Oujiji",
-      "lines": 70,
+      "path": "docs/PLAN.md",
+      "title": "Topos",
+      "lines": 150,
       "headings": [
-        "Oujiji",
-        "Run",
-        "Derived artifacts",
-        "Inputs",
-        "Outputs (`engine/oujiji/out/`)",
-        "Invariants"
+        "Topos",
+        "Product thesis",
+        "Surfaces and naming",
+        "Architecture",
+        "Decisions",
+        "Canvas and runtime",
+        "Registry and spine",
+        "Repository shape",
+        "Build plan",
+        "Validation",
+        "Open items",
+        "References"
       ],
       "todo": 0,
       "links": []
     },
     {
-      "path": "issues.md",
+      "path": "docs/Q1_self-editing_sandbox.md",
+      "title": "Q1_self-editing_sandbox.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q2_plugin_contract.md",
+      "title": "Q2_plugin_contract.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q3_chromium_bridge.md",
+      "title": "Q3_chromium_bridge.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q4_memory_own.md",
+      "title": "Q4_memory_own.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q5_resource_limits_reasonable.md",
+      "title": "Q5_resource_limits_reasonable.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q6_model_council_aligned.md",
+      "title": "Q6_model_council_aligned.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q7_threat_model_industry.md",
+      "title": "Q7_threat_model_industry.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/Q8_first_audience_me.md",
+      "title": "Q8_first_audience_me.md",
+      "lines": 3,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/README.md",
+      "title": "Topos",
+      "lines": 131,
+      "headings": [
+        "Topos",
+        "Surfaces",
+        "Workspace",
+        "Default tools",
+        "Commands",
+        "Data",
+        "Tests",
+        "Development runbook",
+        "Handoff and improvement skill",
+        "Branch summaries",
+        "origin/no5 — \"Add widgets and refine search experience\" (@43b6e17, vs merge base ba27fe6)",
+        "Aggregation and emission engine",
+        "Project documents"
+      ],
+      "todo": 0,
+      "links": [
+        "../AGENTS.md",
+        "../engine/oujiji/README.md",
+        "../runbook/README.md",
+        "DESIGN.md",
+        "HANDOFF.md",
+        "PLAN.md",
+        "changelog.csv",
+        "issues.md",
+        "notes/branch-summary-no5.md",
+        "objective.md",
+        "questions.md",
+        "todo.md"
+      ]
+    },
+    {
+      "path": "docs/changelog.csv",
+      "title": "changelog.csv",
+      "lines": 41,
+      "headings": [],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/issues.md",
       "title": "Issues",
       "lines": 33,
       "headings": [
@@ -12574,7 +12564,22 @@
       ]
     },
     {
-      "path": "kumo-issues.md",
+      "path": "docs/notes/branch-summary-no5.md",
+      "title": "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
+      "lines": 76,
+      "headings": [
+        "Branch summary — `origin/no5` \"Add widgets and refine search experience\"",
+        "Feature diffs — new user-visible features",
+        "Functional diffs — internal / behavior changes",
+        "User preferences (from review)",
+        "Recommendations — keep vs discard",
+        "Verification notes (read-only)"
+      ],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "docs/notes/kumo-issues.md",
       "title": "Kumo review issues",
       "lines": 55,
       "headings": [
@@ -12586,7 +12591,7 @@
       "links": []
     },
     {
-      "path": "next-things.md",
+      "path": "docs/notes/next-things.md",
       "title": "Next 20 things that can be done",
       "lines": 72,
       "headings": [
@@ -12601,7 +12606,7 @@
       "links": []
     },
     {
-      "path": "objective.md",
+      "path": "docs/objective.md",
       "title": "Objective",
       "lines": 70,
       "headings": [
@@ -12616,7 +12621,7 @@
       "links": []
     },
     {
-      "path": "questions.md",
+      "path": "docs/questions.md",
       "title": "Questions",
       "lines": 29,
       "headings": [
@@ -12636,6 +12641,43 @@
         "Q8_first_audience_me.md",
         "issues.md"
       ]
+    },
+    {
+      "path": "docs/todo.md",
+      "title": "Todo",
+      "lines": 81,
+      "headings": [
+        "Todo",
+        "G0 — Authority",
+        "G1 — Sources of truth",
+        "G2 — Deterministic coverage",
+        "G3 — Engine and gates",
+        "Kumo — browser/UI testing pool",
+        "Research — browser capability review",
+        "G4 — Deferred (explicitly not this pass)",
+        "G5 �?\" Release readiness 0.3.0",
+        "G6 - Repository layout",
+        "Rules"
+      ],
+      "todo": 0,
+      "links": [
+        "objective.md"
+      ]
+    },
+    {
+      "path": "engine/oujiji/README.md",
+      "title": "Oujiji",
+      "lines": 70,
+      "headings": [
+        "Oujiji",
+        "Run",
+        "Derived artifacts",
+        "Inputs",
+        "Outputs (`engine/oujiji/out/`)",
+        "Invariants"
+      ],
+      "todo": 0,
+      "links": []
     },
     {
       "path": "research/browser-features-alt.md",
@@ -12845,11 +12887,11 @@
       ],
       "todo": 0,
       "links": [
-        "../DESIGN.md",
-        "../PLAN.md",
-        "../README.md",
-        "../issues.md",
-        "../todo.md",
+        "../docs/DESIGN.md",
+        "../docs/PLAN.md",
+        "../docs/README.md",
+        "../docs/issues.md",
+        "../docs/todo.md",
         "browser-features-alt.md",
         "browser-features-mainstream.md",
         "browser-features-niche.md"
@@ -12858,7 +12900,7 @@
     {
       "path": "runbook/README.md",
       "title": "Topos Runbook",
-      "lines": 106,
+      "lines": 107,
       "headings": [
         "Topos Runbook",
         "Scope and authority",
@@ -13660,27 +13702,6 @@
       ],
       "todo": 0,
       "links": []
-    },
-    {
-      "path": "todo.md",
-      "title": "Todo",
-      "lines": 75,
-      "headings": [
-        "Todo",
-        "G0 — Authority",
-        "G1 — Sources of truth",
-        "G2 — Deterministic coverage",
-        "G3 — Engine and gates",
-        "Kumo — browser/UI testing pool",
-        "Research — browser capability review",
-        "G4 — Deferred (explicitly not this pass)",
-        "G5 �?\" Release readiness 0.3.0",
-        "Rules"
-      ],
-      "todo": 0,
-      "links": [
-        "objective.md"
-      ]
     }
   ],
   "spine": [
@@ -14972,7 +14993,7 @@
       "suite": "docs emitter",
       "name": "declares exactly the three outputs and all authoring/metadata inputs",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 141
+      "line": 147
     },
     {
       "id": "docs emitter > keeps the changelog header and rows and appends its key once",
@@ -14993,7 +15014,7 @@
       "suite": "docs emitter",
       "name": "never emits a wall-clock timestamp",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 156
+      "line": 162
     },
     {
       "id": "docs emitter > preserves every unmarked byte in issues.md and todo.md",
@@ -15008,6 +15029,13 @@
       "name": "replaces a stale ISS-010 row with the closed canonical row",
       "file": "engine/oujiji/src/emit-docs.test.ts",
       "line": 112
+    },
+    {
+      "id": "docs emitter > test.docs.root.links: docs emitter and validator use docs/ paths",
+      "suite": "docs emitter",
+      "name": "test.docs.root.links: docs emitter and validator use docs/ paths",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 141
     },
     {
       "id": "docs emitter > throws an error naming the file when a marker is missing",
@@ -15938,7 +15966,7 @@
     {
       "id": "AGENTS.md:11",
       "source": "doc",
-      "statement": "Never hand-edit emitted files; change the authoring source and run `npm run oujiji:emit -- --write --change <id>`.",
+      "statement": "Never hand-edit emitted files; change the authoring source and run `bun run oujiji:emit -- --write --change <id>`.",
       "file": "AGENTS.md",
       "line": 11
     },
@@ -15971,81 +15999,193 @@
       "line": 9
     },
     {
-      "id": "DESIGN.md:67",
+      "id": "docs/DESIGN.md:67",
       "source": "doc",
       "statement": "never clip.",
-      "file": "DESIGN.md",
+      "file": "docs/DESIGN.md",
       "line": 67
     },
     {
-      "id": "PLAN.md:146",
+      "id": "docs/PLAN.md:146",
       "source": "doc",
       "statement": "Do not describe any prototype as browser-grade until the first three are verified.",
-      "file": "PLAN.md",
+      "file": "docs/PLAN.md",
       "line": 146
     },
     {
-      "id": "PLAN.md:77",
+      "id": "docs/PLAN.md:77",
       "source": "doc",
       "statement": "never reaches privileged services. Browser-grade readiness (platform, distribution, update ownership) stays a separate gate.",
-      "file": "PLAN.md",
+      "file": "docs/PLAN.md",
       "line": 77
     },
     {
-      "id": "PLAN.md:85",
+      "id": "docs/PLAN.md:85",
       "source": "doc",
       "statement": "never in prompts; tool actions user-visible with confirmation per the D1 toggle; audit log of policy decisions and tool calls; Ethos authority separate from manifests; plugin sandbox identical to generated-UI sandbox.",
-      "file": "PLAN.md",
+      "file": "docs/PLAN.md",
       "line": 85
     },
     {
-      "id": "PLAN.md:93",
+      "id": "docs/PLAN.md:93",
       "source": "doc",
       "statement": "never executes arbitrary UI-provided code.",
-      "file": "PLAN.md",
+      "file": "docs/PLAN.md",
       "line": 93
     },
     {
-      "id": "Q1_self-editing_sandbox.md:3",
+      "id": "docs/Q1_self-editing_sandbox.md:3",
       "source": "doc",
       "statement": "never confer privilege. Every self-edit shows a diff/preview; revert is always available. Users can edit UI surfaces; a plugin adapts UI over time via Ethos-granted capability grants with scheduled/approval modes.",
-      "file": "Q1_self-editing_sandbox.md",
+      "file": "docs/Q1_self-editing_sandbox.md",
       "line": 3
     },
     {
-      "id": "Q7_threat_model_industry.md:3",
+      "id": "docs/Q7_threat_model_industry.md:3",
       "source": "doc",
       "statement": "never in prompts, tool actions user-visible with configurable confirmation toggles (auto/approval/off/scheduled), audit log of all policy decisions and tool calls, Ethos grants separated from manifest capabilities, plugin sandbox identical ",
-      "file": "Q7_threat_model_industry.md",
+      "file": "docs/Q7_threat_model_industry.md",
       "line": 3
     },
     {
-      "id": "README.md:25",
+      "id": "docs/README.md:25",
       "source": "doc",
       "statement": "never call a model.",
-      "file": "README.md",
+      "file": "docs/README.md",
       "line": 25
     },
     {
-      "id": "README.md:75",
+      "id": "docs/README.md:75",
       "source": "doc",
       "statement": "Never put keys in prompts.",
-      "file": "README.md",
+      "file": "docs/README.md",
       "line": 75
     },
     {
-      "id": "README.md:92",
+      "id": "docs/README.md:92",
       "source": "doc",
       "statement": "definition of success with assertions and",
-      "file": "README.md",
+      "file": "docs/README.md",
       "line": 92
     },
     {
-      "id": "README.md:93",
+      "id": "docs/README.md:93",
       "source": "doc",
       "statement": "never edit it to make a test pass.",
-      "file": "README.md",
+      "file": "docs/README.md",
       "line": 93
+    },
+    {
+      "id": "docs/issues.md:24",
+      "source": "doc",
+      "statement": "do not widen the current change scope. |",
+      "file": "docs/issues.md",
+      "line": 24
+    },
+    {
+      "id": "docs/issues.md:30",
+      "source": "doc",
+      "statement": "Never close an issue by editing a source of truth to make a check pass.",
+      "file": "docs/issues.md",
+      "line": 30
+    },
+    {
+      "id": "docs/issues.md:31",
+      "source": "doc",
+      "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
+      "file": "docs/issues.md",
+      "line": 31
+    },
+    {
+      "id": "docs/notes/kumo-issues.md:22",
+      "source": "doc",
+      "statement": "never exercise live buttons. (Evidence: `src/core/browser.ts:72-90`",
+      "file": "docs/notes/kumo-issues.md",
+      "line": 22
+    },
+    {
+      "id": "docs/notes/kumo-issues.md:23",
+      "source": "doc",
+      "statement": "Never launches a browser\"; `VERIFICATION.md` Gate 1 `[missing] browser` line.)",
+      "file": "docs/notes/kumo-issues.md",
+      "line": 23
+    },
+    {
+      "id": "docs/objective.md:14",
+      "source": "doc",
+      "statement": "do not duplicate them.",
+      "file": "docs/objective.md",
+      "line": 14
+    },
+    {
+      "id": "docs/objective.md:28",
+      "source": "doc",
+      "statement": "never hand-edited.",
+      "file": "docs/objective.md",
+      "line": 28
+    },
+    {
+      "id": "docs/objective.md:33",
+      "source": "doc",
+      "statement": "Definition of success: the repository passes `bun run test`, `bun run validate`, `bun run build`,",
+      "file": "docs/objective.md",
+      "line": 33
+    },
+    {
+      "id": "docs/objective.md:36",
+      "source": "doc",
+      "statement": "Definition of success: `engine/oujiji/out/` and every emitted file are byte-identical across two runs",
+      "file": "docs/objective.md",
+      "line": 36
+    },
+    {
+      "id": "docs/objective.md:38",
+      "source": "doc",
+      "statement": "Definition of success: every id cited by `runbook/registry.json` resolves to a real file and every",
+      "file": "docs/objective.md",
+      "line": 38
+    },
+    {
+      "id": "docs/objective.md:40",
+      "source": "doc",
+      "statement": "Definition of success: every exported function and registry-declared feature appears in",
+      "file": "docs/objective.md",
+      "line": 40
+    },
+    {
+      "id": "docs/objective.md:68",
+      "source": "doc",
+      "statement": "Never edit a source of truth to make a test pass. When a test and a source of truth disagree, open",
+      "file": "docs/objective.md",
+      "line": 68
+    },
+    {
+      "id": "docs/questions.md:28",
+      "source": "doc",
+      "statement": "Do not describe the prototype as browser-grade until the first three are verified.",
+      "file": "docs/questions.md",
+      "line": 28
+    },
+    {
+      "id": "docs/todo.md:4",
+      "source": "doc",
+      "statement": "do not start a later gate with an earlier",
+      "file": "docs/todo.md",
+      "line": 4
+    },
+    {
+      "id": "docs/todo.md:79",
+      "source": "doc",
+      "statement": "Never mark an item done on a green typecheck alone; the definition of success requires all gates.",
+      "file": "docs/todo.md",
+      "line": 79
+    },
+    {
+      "id": "docs/todo.md:80",
+      "source": "doc",
+      "statement": "Do not widen file scope without a change contract.",
+      "file": "docs/todo.md",
+      "line": 80
     },
     {
       "id": "engine/oujiji/README.md:45",
@@ -16069,97 +16209,6 @@
       "line": 8
     },
     {
-      "id": "issues.md:24",
-      "source": "doc",
-      "statement": "do not widen the current change scope. |",
-      "file": "issues.md",
-      "line": 24
-    },
-    {
-      "id": "issues.md:30",
-      "source": "doc",
-      "statement": "Never close an issue by editing a source of truth to make a check pass.",
-      "file": "issues.md",
-      "line": 30
-    },
-    {
-      "id": "issues.md:31",
-      "source": "doc",
-      "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
-      "file": "issues.md",
-      "line": 31
-    },
-    {
-      "id": "kumo-issues.md:22",
-      "source": "doc",
-      "statement": "never exercise live buttons. (Evidence: `src/core/browser.ts:72-90`",
-      "file": "kumo-issues.md",
-      "line": 22
-    },
-    {
-      "id": "kumo-issues.md:23",
-      "source": "doc",
-      "statement": "Never launches a browser\"; `VERIFICATION.md` Gate 1 `[missing] browser` line.)",
-      "file": "kumo-issues.md",
-      "line": 23
-    },
-    {
-      "id": "objective.md:14",
-      "source": "doc",
-      "statement": "do not duplicate them.",
-      "file": "objective.md",
-      "line": 14
-    },
-    {
-      "id": "objective.md:28",
-      "source": "doc",
-      "statement": "never hand-edited.",
-      "file": "objective.md",
-      "line": 28
-    },
-    {
-      "id": "objective.md:33",
-      "source": "doc",
-      "statement": "Definition of success: the repository passes `npm test`, `npm run validate`, `npm run build`,",
-      "file": "objective.md",
-      "line": 33
-    },
-    {
-      "id": "objective.md:36",
-      "source": "doc",
-      "statement": "Definition of success: `engine/oujiji/out/` and every emitted file are byte-identical across two runs",
-      "file": "objective.md",
-      "line": 36
-    },
-    {
-      "id": "objective.md:38",
-      "source": "doc",
-      "statement": "Definition of success: every id cited by `runbook/registry.json` resolves to a real file and every",
-      "file": "objective.md",
-      "line": 38
-    },
-    {
-      "id": "objective.md:40",
-      "source": "doc",
-      "statement": "Definition of success: every exported function and registry-declared feature appears in",
-      "file": "objective.md",
-      "line": 40
-    },
-    {
-      "id": "objective.md:68",
-      "source": "doc",
-      "statement": "Never edit a source of truth to make a test pass. When a test and a source of truth disagree, open",
-      "file": "objective.md",
-      "line": 68
-    },
-    {
-      "id": "questions.md:28",
-      "source": "doc",
-      "statement": "Do not describe the prototype as browser-grade until the first three are verified.",
-      "file": "questions.md",
-      "line": 28
-    },
-    {
       "id": "research/browser-features-alt.md:15",
       "source": "doc",
       "statement": "do not publish a version number. |",
@@ -16181,32 +16230,32 @@
       "line": 3
     },
     {
-      "id": "runbook/README.md:44",
+      "id": "runbook/README.md:45",
       "source": "doc",
-      "statement": "Never skip a phase. Never edit a source of truth to make a test pass. Run `npm run test`, `npm run validate`, `npm run oujiji`, and `npm run emit:check` before declaring work done; add `npm run build` and `cd src-tauri && cargo test --lib` ",
+      "statement": "Never skip a phase. Never edit a source of truth to make a test pass. Run `bun run test`, `bun run validate`, `bun run oujiji`, and `bun run emit:check` before declaring work done; add `bun run build` and `cd src-tauri && cargo test --lib` ",
       "file": "runbook/README.md",
-      "line": 44
+      "line": 45
     },
     {
-      "id": "runbook/README.md:49",
+      "id": "runbook/README.md:50",
       "source": "doc",
       "statement": "do not own files; they describe how work is performed and verified.",
       "file": "runbook/README.md",
-      "line": 49
+      "line": 50
     },
     {
-      "id": "runbook/README.md:51",
+      "id": "runbook/README.md:52",
       "source": "doc",
       "statement": "success criteria. They assign agents and skills to the four phases.",
       "file": "runbook/README.md",
-      "line": 51
+      "line": 52
     },
     {
-      "id": "runbook/README.md:58",
+      "id": "runbook/README.md:59",
       "source": "doc",
       "statement": "never use a timestamp.",
       "file": "runbook/README.md",
-      "line": 58
+      "line": 59
     },
     {
       "id": "runbook/agents/browser-ops.md:41",
@@ -16225,7 +16274,7 @@
     {
       "id": "runbook/agents/docs-scribe.md:35",
       "source": "doc",
-      "statement": "never invent a decision not recorded in PLAN.md or an approved contract.",
+      "statement": "never invent a decision not recorded in `docs/PLAN.md` or an approved contract.",
       "file": "runbook/agents/docs-scribe.md",
       "line": 35
     },
@@ -16302,7 +16351,7 @@
     {
       "id": "runbook/agents/test-ops.md:28",
       "source": "doc",
-      "statement": "definition of success. Adds, renames, or prunes tests only under a `change.*` contract, never weakens an assertion to make a gate pass, and records the reason for every prune in `issues.md` or `todo.md`.",
+      "statement": "definition of success. Adds, renames, or prunes tests only under a `change.*` contract, never weakens an assertion to make a gate pass, and records the reason for every prune in `docs/issues.md` or `docs/todo.md`.",
       "file": "runbook/agents/test-ops.md",
       "line": 28
     },
@@ -16622,27 +16671,6 @@
       "line": 51
     },
     {
-      "id": "todo.md:4",
-      "source": "doc",
-      "statement": "do not start a later gate with an earlier",
-      "file": "todo.md",
-      "line": 4
-    },
-    {
-      "id": "todo.md:73",
-      "source": "doc",
-      "statement": "Never mark an item done on a green typecheck alone; the definition of success requires all gates.",
-      "file": "todo.md",
-      "line": 73
-    },
-    {
-      "id": "todo.md:74",
-      "source": "doc",
-      "statement": "Do not widen file scope without a change contract.",
-      "file": "todo.md",
-      "line": 74
-    },
-    {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:104",
       "source": "test",
       "statement": "docs emitter > uses the full canonical row when the changelog already has three columns",
@@ -16673,16 +16701,23 @@
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:141",
       "source": "test",
-      "statement": "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "statement": "docs emitter > test.docs.root.links: docs emitter and validator use docs/ paths",
       "file": "engine/oujiji/src/emit-docs.test.ts",
       "line": 141
     },
     {
-      "id": "test:engine/oujiji/src/emit-docs.test.ts:156",
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:147",
+      "source": "test",
+      "statement": "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "line": 147
+    },
+    {
+      "id": "test:engine/oujiji/src/emit-docs.test.ts:162",
       "source": "test",
       "statement": "docs emitter > never emits a wall-clock timestamp",
       "file": "engine/oujiji/src/emit-docs.test.ts",
-      "line": 156
+      "line": 162
     },
     {
       "id": "test:engine/oujiji/src/emit-docs.test.ts:61",
@@ -18294,11 +18329,11 @@
     "features": 76,
     "commands": 172,
     "tokens": 738,
-    "docs": 79,
+    "docs": 80,
     "spineBlobs": 23,
     "ludvigBlobs": 21,
-    "tests": 235,
-    "successCriteria": 336,
+    "tests": 236,
+    "successCriteria": 337,
     "coverageGaps": 289,
     "planned": 12,
     "gaps": 0

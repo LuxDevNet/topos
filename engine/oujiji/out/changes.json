@@ -3977,8 +3977,8 @@
     {
       "kind": "added",
       "domain": "docs",
-      "id": "branch-summary-no5.md",
-      "detail": "docs branch-summary-no5.md is new"
+      "id": "docs/DESIGN.md",
+      "detail": "docs docs/DESIGN.md is new"
     },
     {
       "kind": "added",
@@ -3989,14 +3989,110 @@
     {
       "kind": "added",
       "domain": "docs",
-      "id": "kumo-issues.md",
-      "detail": "docs kumo-issues.md is new"
+      "id": "docs/PLAN.md",
+      "detail": "docs docs/PLAN.md is new"
     },
     {
       "kind": "added",
       "domain": "docs",
-      "id": "next-things.md",
-      "detail": "docs next-things.md is new"
+      "id": "docs/Q1_self-editing_sandbox.md",
+      "detail": "docs docs/Q1_self-editing_sandbox.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q2_plugin_contract.md",
+      "detail": "docs docs/Q2_plugin_contract.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q3_chromium_bridge.md",
+      "detail": "docs docs/Q3_chromium_bridge.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q4_memory_own.md",
+      "detail": "docs docs/Q4_memory_own.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q5_resource_limits_reasonable.md",
+      "detail": "docs docs/Q5_resource_limits_reasonable.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q6_model_council_aligned.md",
+      "detail": "docs docs/Q6_model_council_aligned.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q7_threat_model_industry.md",
+      "detail": "docs docs/Q7_threat_model_industry.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/Q8_first_audience_me.md",
+      "detail": "docs docs/Q8_first_audience_me.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/README.md",
+      "detail": "docs docs/README.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/changelog.csv",
+      "detail": "docs docs/changelog.csv is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/issues.md",
+      "detail": "docs docs/issues.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/branch-summary-no5.md",
+      "detail": "docs docs/notes/branch-summary-no5.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/kumo-issues.md",
+      "detail": "docs docs/notes/kumo-issues.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/next-things.md",
+      "detail": "docs docs/notes/next-things.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/objective.md",
+      "detail": "docs docs/objective.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/questions.md",
+      "detail": "docs docs/questions.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/todo.md",
+      "detail": "docs docs/todo.md is new"
     },
     {
       "kind": "added",
@@ -4047,10 +4143,106 @@
       "detail": "docs runbook/workflows/browser-session.md is new"
     },
     {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "DESIGN.md",
+      "detail": "docs DESIGN.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "PLAN.md",
+      "detail": "docs PLAN.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q1_self-editing_sandbox.md",
+      "detail": "docs Q1_self-editing_sandbox.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q2_plugin_contract.md",
+      "detail": "docs Q2_plugin_contract.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q3_chromium_bridge.md",
+      "detail": "docs Q3_chromium_bridge.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q4_memory_own.md",
+      "detail": "docs Q4_memory_own.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q5_resource_limits_reasonable.md",
+      "detail": "docs Q5_resource_limits_reasonable.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q6_model_council_aligned.md",
+      "detail": "docs Q6_model_council_aligned.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q7_threat_model_industry.md",
+      "detail": "docs Q7_threat_model_industry.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "Q8_first_audience_me.md",
+      "detail": "docs Q8_first_audience_me.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "changelog.csv",
+      "detail": "docs changelog.csv disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "issues.md",
+      "detail": "docs issues.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "objective.md",
+      "detail": "docs objective.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "questions.md",
+      "detail": "docs questions.md disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "docs",
+      "id": "todo.md",
+      "detail": "docs todo.md disappeared"
+    },
+    {
       "kind": "added",
       "domain": "tests",
       "id": "engine/oujiji/src/emit-docs.test.ts:docs emitter > replaces a stale ISS-010 row with the closed canonical row",
       "detail": "tests engine/oujiji/src/emit-docs.test.ts:docs emitter > replaces a stale ISS-010 row with the closed canonical row is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/emit-docs.test.ts:docs emitter > test.docs.root.links: docs emitter and validator use docs/ paths",
+      "detail": "tests engine/oujiji/src/emit-docs.test.ts:docs emitter > test.docs.root.links: docs emitter and validator use docs/ paths is new"
     },
     {
       "kind": "added",

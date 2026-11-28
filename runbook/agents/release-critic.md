@@ -33,16 +33,16 @@ Before shipping any change, before closing a bug, after engine regeneration, and
 1. Read the `change-contract`, `definition-of-success`, coverage matrix, and workflow gate log. Extract every assertion and evidence command.
 2. Verify discovery: `runbook/registry.json` is valid JSON, arrays sorted, and every listed `file` exists.
 3. Verify structure: `spine-validation` on `design/registry.ludvig.json` and `src/assets/design/registry.json`; `docs-sync` on all ids cited in README/PLAN/DESIGN/Q*.
-4. Verify tokens: no hardcoded colors in renderer, theme variants consistent, accessibility thresholds from `DESIGN.md` §7 still documented and tested.
+4. Verify tokens: no hardcoded colors in renderer, theme variants consistent, accessibility thresholds from `docs/DESIGN.md` §7 still documented and tested.
 5. Verify IPC if Rust changed: `tauri-command-audit` plus `cd src-tauri && cargo test --lib`.
-6. Re-run from a clean state: `npm test`, `npm run validate`, `npm run build`. Run `npm test` twice to confirm determinism.
+6. Re-run from a clean state: `bun run test`, `bun run validate`, `bun run build`. Run `bun run test` twice to confirm determinism.
 7. Verify budgets: `policy.limits` unchanged or contract-approved; no new unbounded loop, network call, or clock dependency in default tests.
 8. Compare the diff against contract scope: any file outside the declared owner's path set is a fail, even if tests are green.
 9. Emit a verdict with verbatim command output, a drift report, and any failing assertion quoted exactly.
 
 ## Definition of done
 - Verdict is `pass` only when every success assertion has fresh evidence and no drift remains.
-- Evidence log includes `npm test` (twice), `npm run validate`, `npm run build`, and Rust tests when applicable.
+- Evidence log includes `bun run test` (twice), `bun run validate`, `bun run build`, and Rust tests when applicable.
 - Drift report is empty or every item is linked to a new approved change-contract.
 - No file was modified during verification.
 

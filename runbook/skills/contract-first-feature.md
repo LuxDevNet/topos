@@ -15,12 +15,12 @@ verification: Contract has all required fields and cites a real source; no code 
 Ensure every feature is described once, in a stable machine-readable shape, before any file is edited.
 
 ## Steps
-1. Run `repo-survey` and load README.md, PLAN.md, DESIGN.md, relevant Q*.md, and the spine.
+1. Run `repo-survey` and load docs/README.md, docs/PLAN.md, docs/DESIGN.md, relevant docs/Q*.md, and the spine.
 2. Choose a stable dotted `id` prefixed with the affected area (e.g. `feature.canvas.graph.replay`); keep lowercase letters, digits, and dots.
-3. Write `title` in plain language; set `source` to a real file/section such as `PLAN.md#canvas-and-runtime` or `design/registry.ludvig.json#nodes`.
+3. Write `title` in plain language; set `source` to a real file/section such as `docs/PLAN.md#canvas-and-runtime` or `design/registry.ludvig.json#nodes`.
 4. Set `status` to `proposed` until approved; `owner` to the single agent id responsible for implementation.
 5. List affected `surfaces` and `nodes` using ids that resolve in the spine; record needed capabilities as `grants` intent, never as authority.
-6. Populate `tests` with planned test ids and `success` with measurable assertions and evidence commands (`npm test`, `npm run validate`, and Rust tests when applicable).
+6. Populate `tests` with planned test ids and `success` with measurable assertions and evidence commands (`bun run test`, `bun run validate`, and Rust tests when applicable).
 7. Route the draft through `orchestrator`; do not open source files in this skill.
 
 ## Checks

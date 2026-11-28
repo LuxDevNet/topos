@@ -19,7 +19,7 @@ description: Required shape for a deterministic test and its evidence.
   "tests": ["test.canvas.graph.replay.order"],
   "success": {
     "assertions": ["Events ordered by node index with no dropped status"],
-    "evidence": ["npm test", "npm test", "npm run validate"]
+    "evidence": ["bun run test", "bun run test", "bun run validate"]
   }
 }
 ```
@@ -47,5 +47,5 @@ description: Required shape for a deterministic test and its evidence.
 ## Validation rules
 - `id` matches `^test\.[a-z0-9]+(\.[a-z0-9]+)+$`.
 - `source` resolves to an existing contract id or requirement path.
-- `passing` requires two identical green `npm test` runs in evidence.
+- `passing` requires two identical green `bun run test` runs in evidence.
 - Vitest tests must be discovered by `vitest.config.ts` (`src/**/*.test.ts`, `globals: false`).

@@ -24,8 +24,8 @@ Prove that tests assert the desired outcome, not merely that the suite passes, b
 4. Prove the trap: change one probe's `expected` value, re-run `bun run test:validate`, and confirm the report fails naming that probe id; restore the correct value and confirm the report is green again.
 5. Check linkage: every probe names at least one real, enabled test title; remove or retarget a probe whose titles no longer exist rather than weakening its assertions.
 6. Check the suite itself: no `it.skip`, `it.only`, `it.todo`, `xit`, or `fit` in the default suite; every body contains `expect(`, `assert(`, or an `assert.*` call; no `Date.now`, zero-arg `new Date()`, `Math.random`, `fetch`, `process.env`, or timers.
-7. Prune unlinked tests safely: only under a `change.*` contract, record the reason in `issues.md` or `todo.md`, and add an equivalent or stronger probe-linked test in the same change; never delete an assertion to clear a gate.
-8. Re-run `bun run test:validate` after any probe or test edit, then confirm `npm test`, `npm run build`, and `npm run emit:check` remain green.
+7. Prune unlinked tests safely: only under a `change.*` contract, record the reason in `docs/issues.md` or `docs/todo.md`, and add an equivalent or stronger probe-linked test in the same change; never delete an assertion to clear a gate.
+8. Re-run `bun run test:validate` after any probe or test edit, then confirm `bun run test`, `bun run build`, and `bun run emit:check` remain green.
 
 ## Checks
 - Report shows 0 failed probes, 0 invalid tests, 0 unlinked probes.

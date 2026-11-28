@@ -42,7 +42,7 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 
 ### Structure and release
 
-- Added the handoff at `docs/HANDOFF.md` and removed the untracked root duplicate; root docs remain the repo's declared source documents under `runbook/contracts/docs-contract.md`.
+- Added the handoff at `docs/HANDOFF.md`; the plans, decisions, questions, issues, changelog and notes now live under `docs/`, with only `README.md`, `AGENTS.md` and build inputs left at the repository root. This is a post-release structural commit; the app release remains `v0.3.0`.
 - Removed the untracked duplicate `skill-packs/` tree from the working tree; the portable `improve` pack now lives in `lux-pack/pools/improve`.
 - Synced the four missing bookmark icons into `design/registry.ludvig.json`; the design registry and runtime mirror are now deep-equal.
 - Added a spine id resolution test: every surface, node, tool and command in `spine/spine.json` resolves in the design registry.
@@ -80,14 +80,14 @@ Topos is a Tauri 2 (Rust) + React/TypeScript browser workbench. The 0.3.0 releas
 
 | Command | Result |
 |---|---|
-| `npm run check` | build, 225 tests, 225/225 enabled and 8/8 probes (217 unlinked), validate 40/0, oujiji pass, emit 0 drift |
-| `npm run test` | 30 files, 225 passed |
-| `npm run test:validate` | 225/225 enabled, 0 invalid, 8/8 probes, 217 unlinked tests |
-| `npm run validate` | 40 pass / 0 warn / 0 fail |
-| `npm run oujiji` | 440 functions, 76 features, 235 tests, 770 changes, 289 untested, 12 planned |
-| `npm run emit:check` | 0 drift, 9 derived files |
+| `bun run check` | build, 226 tests, 226/226 enabled and 8/8 probes (218 unlinked), validate 40/0, oujiji pass, emit 0 drift |
+| `bun run test` | 30 files, 226 passed |
+| `bun run test:validate` | 226/226 enabled, 0 invalid, 8/8 probes, 218 unlinked tests |
+| `bun run validate` | 40 pass / 0 warn / 0 fail |
+| `bun run oujiji` | 440 functions, 76 features, 236 tests, 802 changes, 289 untested, 12 planned |
+| `bun run emit:check` | 0 drift, 9 derived files |
 | `cd src-tauri && cargo test --lib` | 5 passed, 0 failed, 1 ignored |
-| `npm run tauri build` | Windows ARM64 NSIS + MSI built |
+| `bun tauri build` | Windows ARM64 NSIS + MSI built |
 | `node scripts/release-smoke.mjs` / `--check` | report at `docs/release/smoke-0.3.0.json`: 9/9 ribbon surfaces, three rapid Canvas adds with unique ids, zero raw console errors; hover 28 -> 28, explicit open 28 -> 192; graph/node JSON; history; mocked Tauri search result |
 
 ## Release artifacts
@@ -113,4 +113,4 @@ Push the `v0.3.0` tag and run the release workflow, then verify the published as
 
 ## Compact state
 
-Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 225 tests, 225/225 enabled and 8/8 probes (217 unlinked), validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, reproducible headless smoke report clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.
+Topos 0.3.0 is a Tauri 2 + React browser workbench with a full-bleed frame, resizable panels, a single omnibox/home input, background result tabs, saved history/bookmarks, an IDE, a research Agent with a Brain rail/page (3D graph, memory cards, timeline, profile), full Settings and Extensions pages, and an infinite Canvas with separate Graph/Node JSON. The five handoff bugs are fixed and regression-tested. The design registry and runtime mirror are equal; every spine id resolves. Gates: 226 tests, 226/226 enabled and 8/8 probes (218 unlinked), validate 40/0, oujiji pass, emit 0 drift, Rust 5 passed/1 ignored, ARM64 NSIS + MSI built, reproducible headless smoke report clean. The improve pack now lives in `lux-pack/pools/improve`. Next safe step: push `v0.3.0`, run CI, verify the published assets.

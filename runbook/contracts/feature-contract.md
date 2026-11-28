@@ -10,7 +10,7 @@ description: Required shape for any new surface, node, tool, or behavior.
 {
   "id": "feature.canvas.graph.replay",
   "title": "Replay Canvas node events",
-  "source": "PLAN.md#canvas-and-runtime",
+  "source": "docs/PLAN.md#canvas-and-runtime",
   "status": "proposed",
   "owner": "feature-architect",
   "surfaces": ["workspace.canvas"],
@@ -19,7 +19,7 @@ description: Required shape for any new surface, node, tool, or behavior.
   "tests": ["test.canvas.graph.replay"],
   "success": {
     "assertions": ["Node events replay in original order"],
-    "evidence": ["npm test", "npm run validate"]
+    "evidence": ["bun run test", "bun run validate"]
   }
 }
 ```
@@ -42,7 +42,7 @@ description: Required shape for any new surface, node, tool, or behavior.
 - Every `surfaces`/`nodes` id resolves in the spine or is marked new with an owning agent.
 - `grants` describe requested capabilities; runtime authority is decided by `src/lib/ethos.ts`.
 - `success.assertions` is non-empty and each assertion is observable by a `tests` entry.
-- `source` resolves to a real file/section in README.md, PLAN.md, DESIGN.md, Q*.md, or the spine.
+- `source` resolves to a real file/section in docs/README.md, docs/PLAN.md, docs/DESIGN.md, docs/Q*.md, or the spine.
 - No implementation begins while `status` is `proposed`.
 
 ## Validation rules
@@ -50,4 +50,4 @@ description: Required shape for any new surface, node, tool, or behavior.
 - `owner` matches an agent `id` in `runbook/registry.json`.
 - `status` is one of the enumerated values; `superseded` requires a replacement id in the doc body.
 - `tests` ids are unique and each appears in a test-contract.
-- Evidence must include `npm test` and `npm run validate` for code-bearing features.
+- Evidence must include `bun run test` and `bun run validate` for code-bearing features.

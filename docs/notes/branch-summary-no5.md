@@ -35,7 +35,7 @@
    - `.page-viewport` becomes `overflow:hidden` with a new `.page-scroll` scroller; `.page.search-fill` for the search page.
    - Benefits: consistent chrome, token-driven radius/spacing, easier updates, and more real drag-region coverage in the titlebar.
 
-5. **Docs** — `ISSUES.md` (+264), `PLAN.md` (+85): new "Topos polish issues" backlog (32 failure items: spring padding, fill gaps, type ramp…) and "Topos polish plan" (28 improvements, impact/score matrix).
+5. **Docs** — `../issues.md` (+264), `../PLAN.md` (+85): new "Topos polish issues" backlog (32 failure items: spring padding, fill gaps, type ramp…) and "Topos polish plan" (28 improvements, impact/score matrix).
 
 ## Functional diffs — internal / behavior changes
 

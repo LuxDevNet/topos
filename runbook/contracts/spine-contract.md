@@ -10,7 +10,7 @@ description: Required shape for spine entries and cross-references.
 {
   "id": "spine.node.flow.replay",
   "title": "Declare replay node in spine",
-  "source": "PLAN.md#canvas-and-runtime",
+  "source": "docs/PLAN.md#canvas-and-runtime",
   "status": "proposed",
   "owner": "spine-guardian",
   "file": "design/registry.ludvig.json",
@@ -20,7 +20,7 @@ description: Required shape for spine entries and cross-references.
   "tests": ["test.spine.node.flow.replay.resolves"],
   "success": {
     "assertions": ["Node id unique", "All references resolve", "Mirror matches source"],
-    "evidence": ["npm run validate", "npm test"]
+    "evidence": ["bun run validate", "bun run test"]
   }
 }
 ```
@@ -50,4 +50,4 @@ description: Required shape for spine entries and cross-references.
 - `id` matches `^spine\.[a-z0-9]+(\.[a-z0-9]+)+$`.
 - Spine ids match `^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)*$`.
 - Generated mirrors must equal the source after normalization; no unsorted arrays.
-- Evidence must include `npm run validate`; `npm test` required when consumers changed.
+- Evidence must include `bun run validate`; `bun run test` required when consumers changed.

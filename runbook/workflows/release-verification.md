@@ -34,7 +34,7 @@ verification: All checks re-run independently with verbatim output
 2. **Structural check** — `release-critic` validates `runbook/registry.json`, spine, and runtime mirrors; `spine-guardian` confirms id resolution. Gate G2.
 3. **Docs check** — `docs-scribe` supplies the sync report; `release-critic` verifies README/PLAN/Q* claims against the spine and code. Gate G3.
 4. **Design check** — `ludvig-token-audit` results confirmed: parity, contrast, reduced motion, no hardcoded colors. Gate G4.
-5. **Code check** — re-run `npm test` twice, `npm run validate`, `npm run build`, and `cd src-tauri && cargo test --lib` when Rust changed; `tauri-command-audit` for IPC. Gate G5.
+5. **Code check** — re-run `bun run test` twice, `bun run validate`, `bun run build`, and `cd src-tauri && cargo test --lib` when Rust changed; `tauri-command-audit` for IPC. Gate G5.
 6. **Budget check** — `performance-budget` confirms D5 limits and timeouts; no new network/clock dependency. Gate G6.
 7. **Verdict** — `release-critic` emits `pass` or `fail` with verbatim output and an empty or linked drift report. Gate G7.
 
@@ -53,6 +53,6 @@ verification: All checks re-run independently with verbatim output
 On `fail`, unfreeze and route each drift item to its contract owner; do not ship a partial pass. If an installer was built from the failed change, discard that artifact and rebuild only after a fresh `pass`.
 
 ## Success criteria
-- Evidence log contains `npm test` (twice), `npm run validate`, `npm run build`, and Rust tests when applicable.
+- Evidence log contains `bun run test` (twice), `bun run validate`, `bun run build`, and Rust tests when applicable.
 - Drift report empty; all gates pass; verdict is `pass`.
 - Release notes/changelog entries reference contract ids and test ids.

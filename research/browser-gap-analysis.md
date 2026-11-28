@@ -13,12 +13,12 @@ research reports:
 
 Only official vendor/release/documentation sources were used in those reports. This document does
 not repeat their citations; it maps their capability signals onto what Topos actually ships today,
-using [README.md](../README.md), [PLAN.md](../PLAN.md), [DESIGN.md](../DESIGN.md) and the current
+using [README.md](../docs/README.md), [PLAN.md](../docs/PLAN.md), [DESIGN.md](../docs/DESIGN.md) and the current
 source tree as evidence.
 
-**Framing.** [PLAN.md](../PLAN.md) describes Topos as a pre-launch prototype, not a browser-grade
+**Framing.** [PLAN.md](../docs/PLAN.md) describes Topos as a pre-launch prototype, not a browser-grade
 release. A gap here is a missing shipped capability, not necessarily a defect in the current pass.
-The root constraint is the iframe-based browser surface documented in [README.md](../README.md):
+The root constraint is the iframe-based browser surface documented in [README.md](../docs/README.md):
 because the page is embedded in a frame, sites that send frame-ancestor restrictions cannot be
 rendered, which blocks most browser features before their UI is considered.
 
@@ -34,9 +34,9 @@ Status values: **present** (shipped and used), **partial** (a related prototype 
 | Tabs / workspaces | partial | `workspace-tabs` in the titlebar are **workspace surfaces**, not browser tabs; `Ctrl+Tab` cycles them | No vertical tabs, split view, linked panes, tab groups, pinned tabs, two-level hierarchy, thumbnail overview or session restore |
 | Navigation / history | partial | omnibox accepts `topos://`, search terms and `https://`; back/forward/home commands exist | No real multi-document tab history, no per-tab back/forward stack, no history-derived resumption (Edge Journeys pattern) |
 | Privacy / security | absent | Ethos declares policy intent but no browser-level enforcement | No per-site isolation, private-by-default profile, tracker/ad blocking, fingerprint defenses, HTTPS-First, Site permissions UI or password exposure checks |
-| Password / identity | absent | no credential surface in [README.md](../README.md) | No password manager, passkey support, site verification signals or encrypted sync passphrase |
+| Password / identity | absent | no credential surface in [README.md](../docs/README.md) | No password manager, passkey support, site verification signals or encrypted sync passphrase |
 | Extensions / automation | partial | plugin manifest parsing in `src/lib/menu.ts`, menu items, command palette, Kumo under `extensions/` | No live extension runtime/API, no Chrome-compatible extensions, no MCP server, no browser automation protocol exposed to agents |
-| Sync / devices | absent | data lives in `localStorage`; [README.md](../README.md) documents the notes/settings, graph, SearXNG and agent keys | No cross-device sync of tabs, spaces, bookmarks, settings or extension state; no encryption or passphrase |
+| Sync / devices | absent | data lives in `localStorage`; [README.md](../docs/README.md) documents the notes/settings, graph, SearXNG and agent keys | No cross-device sync of tabs, spaces, bookmarks, settings or extension state; no encryption or passphrase |
 | Bookmarks / reading list | partial | bookmarks bar plus side panel; bar now hidden by default and toggle persists | Starred pages are in-memory only; no durable bookmark store, folders, import/export, reading list or OPML feeds |
 | Reading / documents | partial | Notes markdown preview | No reader mode, reading-time estimate, read aloud, PDF viewer/annotation, signatures, translation or office document viewing |
 | Media / screenshots | absent | `ElementPicker` selects DOM metadata; no capture pipeline | No picture-in-picture, background audio, screenshot capture, video controls or media dashboard |
@@ -105,6 +105,6 @@ Status values: **present** (shipped and used), **partial** (a related prototype 
 
 ## Follow-up
 
-Track P0/P1 shortfalls in [issues.md](../issues.md) as capability gaps, not as defects in the
+Track P0/P1 shortfalls in [issues.md](../docs/issues.md) as capability gaps, not as defects in the
 current pass. Revisit this analysis after the browser engine decision recorded as deferred in
-[todo.md](../todo.md); several rows collapse once Topos renders real top-level documents.
+[todo.md](../docs/todo.md); several rows collapse once Topos renders real top-level documents.

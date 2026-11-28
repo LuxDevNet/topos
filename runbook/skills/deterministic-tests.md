@@ -7,7 +7,7 @@ inputs:
 outputs:
   - deterministic tests
   - repeat-run evidence
-verification: Two consecutive npm test runs are identical; no live network or clock in default tests.
+verification: Two consecutive bun run test runs are identical; no live network or clock in default tests.
 ---
 
 # Skill: Deterministic Tests
@@ -22,7 +22,7 @@ Make the default suite fast, isolated, and reproducible across machines and agen
 4. Replace randomness with fixed seeds or injected generators; avoid unordered iteration over object keys when output is compared.
 5. Use existing fixtures and vocabulary: `SearchResult` fields from `src/lib/types.ts`, note records from `src/lib/storage.ts`, `CanvasGraph` nodes/edges from `src/lib/graph.ts`, grants from `src/lib/ethos.ts`.
 6. For Rust, add `#[test]` cases in `src-tauri/src/lib.rs` using inline HTML strings; keep `live_search` marked `#[ignore]`.
-7. Run `npm test` twice and `npm run validate`; record both outputs. Investigate any ordering dependence (`test.sequence.shuffle` is not a fix).
+7. Run `bun run test` twice and `bun run validate`; record both outputs. Investigate any ordering dependence (`test.sequence.shuffle` is not a fix).
 
 ## Checks
 - No `fetch(`, `axios`, real timer, `Math.random()`, or unignored network test in default suite.

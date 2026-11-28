@@ -17,7 +17,7 @@ Produce documentation sections from structured sources so prose cannot silently 
 ## Steps
 1. Select the generator inputs: `runbook/contracts/*.md`, `runbook/registry.json`, `design/registry.ludvig.json`, and `package.json` scripts.
 2. Emit sections in sorted order by `id`; keep stable English surface ids (`module.browser`, `workspace.canvas`, `service.agent_host`) exactly as declared.
-3. Render command blocks from actual scripts: `npm test`, `npm run validate`, `npm run build`, `npm run tauri dev`, `npm run tauri build`.
+3. Render command blocks from actual scripts: `bun run test`, `bun run validate`, `bun run build`, `bun run tauri dev`, `bun run tauri build`.
 4. Render surface and tool tables from spine `surfaces` and `tools`; do not hand-curate a duplicate list.
 5. Include only relative links that resolve; check anchors against the target document headings.
 6. Write LF endings and a trailing newline; add no timestamps, author lines, or generated-at headers.

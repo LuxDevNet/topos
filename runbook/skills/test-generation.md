@@ -5,7 +5,7 @@ inputs:
   - feature-contract, test-contract, coverage matrix
 outputs:
   - test files and registered test ids
-verification: Generated tests run under npm test and satisfy their contract rows.
+verification: Generated tests run under bun run test and satisfy their contract rows.
 ---
 
 # Skill: Test Generation
@@ -19,7 +19,7 @@ Derive tests directly from declared contracts so code cannot drift away from the
 3. Apply `deterministic-tests` rules while writing: fixtures, stubs, frozen clock, no network.
 4. Name tests with a stable id matching the contract's `tests` array; include a short comment citing the contract id.
 5. Cover the negative path too: missing Ethos grant denies authority, unknown node kind errors, invalid token key is ignored, malformed search HTML falls through to the next provider.
-6. Run the new tests in isolation, then `npm test` and `npm run validate` in full.
+6. Run the new tests in isolation, then `bun run test` and `bun run validate` in full.
 7. Update the matrix status from `planned` to `passing` only after the full suite is green.
 
 ## Checks

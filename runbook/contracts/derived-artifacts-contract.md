@@ -44,4 +44,4 @@ produces is a **derived artifact** and must never be hand-edited.
 - Deleting a derived file makes `--check` fail with that exact path.
 - `--write --change <id>` restores byte-identical content.
 - Two `--write` runs produce identical bytes; the second reports no changes.
-- `npm test`, `npm run validate`, `npm run build`, `bun run oujiji` stay green.
+- `bun run test`, `bun run validate`, `bun run build`, `bun run oujiji` stay green.

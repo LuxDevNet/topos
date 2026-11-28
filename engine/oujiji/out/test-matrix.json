@@ -2790,6 +2790,7 @@
       "docs emitter > never emits a wall-clock timestamp",
       "docs emitter > preserves every unmarked byte in issues.md and todo.md",
       "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "docs emitter > test.docs.root.links: docs emitter and validator use docs/ paths",
       "docs emitter > throws an error naming the file when a marker is missing",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "ludvig emitter > adds generatedBy and notice to all three outputs",

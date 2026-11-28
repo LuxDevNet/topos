@@ -22,7 +22,7 @@ const SYNTHETIC_REGISTRY = {
 function files(): FileMap {
   return {
     [REGISTRY_PATH]: JSON.stringify(SYNTHETIC_REGISTRY),
-    "PLAN.md": "# Plan",
+    "docs/PLAN.md": "# Plan",
     [RUNTIME_MIRROR]: "{}",
   };
 }
@@ -44,7 +44,7 @@ describe("spine emitter", () => {
       notice: NOTICE,
       runtimeMirror: RUNTIME_MIRROR,
       schema: 1,
-      sources: ["PLAN.md", REGISTRY_PATH, RUNTIME_MIRROR],
+      sources: [REGISTRY_PATH, "docs/PLAN.md", RUNTIME_MIRROR],
       surfaceIds: ["a.surface", "m.surface", "z.surface"],
       toolIds: ["a.tool", "b.tool"],
     });

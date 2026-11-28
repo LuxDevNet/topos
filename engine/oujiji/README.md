@@ -26,7 +26,7 @@ bun run check             # typecheck + tests + validation + oujiji + emit check
 | --- | --- | --- |
 | `spine` | `design/registry.ludvig.json` | `spine/spine.json`, `spine/spine.yaml` |
 | `ludvig` | theme blobs + registry shell | `ludvig/ludvig.json`, `ludvig/layout.json`, `ludvig/themes/theme.json` |
-| `docs` | `issues.md`, `todo.md`, `changelog.csv` | fenced `status` regions + append-only changelog row |
+| `docs` | `docs/issues.md`, `docs/todo.md`, `docs/changelog.csv` | fenced `status` regions + append-only changelog row |
 | `engine` | engine sources + `config.json` | `engine/oujiji/spec.json` (self-description) |
 
 `--check` prints a deterministic plan and exits non-zero when any derived file differs from

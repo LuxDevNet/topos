@@ -44,9 +44,9 @@
   "runtimeMirror": "src/assets/design/registry.json",
   "schema": 1,
   "sources": [
-    "PLAN.md",
-    "Q2_plugin_contract.md",
     "design/registry.ludvig.json",
+    "docs/PLAN.md",
+    "docs/Q2_plugin_contract.md",
     "src/assets/design/registry.json"
   ],
   "surfaceIds": [

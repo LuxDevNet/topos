@@ -3,13 +3,13 @@ import { DEFAULT_CONFIG, mergeConfig, validate } from "./validate.ts";
 import type { FileMap } from "./types.ts";
 
 const good: FileMap = {
-  "README.md": "# Topos\n\nSee [PLAN.md](PLAN.md).",
-  "PLAN.md": "# Plan\n\ncontent",
-  "issues.md": "# Issues\n\nnone",
-  "changelog.csv": "date,change\n2026-11-21,init",
-  "todo.md": "# Todo\n\n- [ ] one",
-  "questions.md": "# Questions\n\n- Q?",
-  "objective.md": "# Objective\n\nShip.",
+  "README.md": "# Topos\n\nSee [PLAN.md](docs/PLAN.md).",
+  "docs/PLAN.md": "# Plan\n\ncontent",
+  "docs/issues.md": "# Issues\n\nnone",
+  "docs/changelog.csv": "date,change\n2026-11-21,init",
+  "docs/todo.md": "# Todo\n\n- [ ] one",
+  "docs/questions.md": "# Questions\n\n- Q?",
+  "docs/objective.md": "# Objective\n\nShip.",
   "spine/spine.json": JSON.stringify({ surfaces: { "browser.viewport": { label: "New Tab" } } }),
   "spine/spine.yaml": "surfaces:\n  browser.viewport:\n    label: New Tab\n",
   "design/registry.ludvig.json": JSON.stringify({ commands: { "theme.toggle": {} } }),
@@ -45,13 +45,13 @@ describe("oujiji validation", () => {
       ...good,
       "ludvig/ludvig.json": "{ invalid",
     };
-    delete broken["objective.md"];
+    delete broken["docs/objective.md"];
     delete broken["spine/spine.json"];
     const report = validate(broken, mergeConfig({ minTests: 99 }));
     expect(report.ok).toBe(false);
     expect(report.counts.fail).toBeGreaterThan(2);
     const ids = report.checks.map((c) => c.id);
-    expect(ids).toContain("doc.missing.objective.md");
+    expect(ids).toContain("doc.missing.docs/objective.md");
     expect(ids).toContain("blob.parse.ludvig/ludvig.json");
     expect(ids).toContain("tests.count");
     expect(report.checks.find((c) => c.id === "tests.count")?.status).toBe("fail");

@@ -21,7 +21,7 @@ skills:
   - docs-sync
 inputs:
   - request
-  - README.md, PLAN.md, DESIGN.md, Q*.md
+  - README.md, docs/README.md, docs/PLAN.md, docs/DESIGN.md, docs/Q*.md
   - design/registry.ludvig.json and theme blobs
 outputs:
   - feature-contract and change-contract
@@ -37,7 +37,7 @@ outputs:
 2. **Specify** — `feature-architect` writes the `feature-contract`, `definition-of-success`, and coverage matrix skeleton; `orchestrator` opens the `change-contract`. Gate G2.
 3. **Structure and design** — `spine-guardian` adds/validates surfaces, nodes, tools, commands; `ludvig-designer` audits any token or layout change. Gate G3.
 4. **Implement** — owning agents change only their path sets; `test-engineer` writes deterministic tests from the contract before or alongside code. Gate G4.
-5. **Verify** — `orchestrator` checks gates, runs `npm test` and `npm run validate`; `docs-scribe` syncs README/PLAN/Q*/changelog. Gate G5.
+5. **Verify** - `orchestrator` checks gates, runs `bun run test` and `bun run validate`; `docs-scribe` syncs README, `docs/README`, `docs/PLAN`, `docs/Q*` and `docs/changelog.csv`. Gate G5.
 6. **Launch** — `release-critic` re-runs all evidence independently and issues the verdict. Gate G6.
 
 ## Gates
@@ -55,6 +55,6 @@ Revert each change atomically using the `change-contract` file list: restore pri
 
 ## Success criteria
 - Acceptance checklist from the contract fully checked with fresh evidence.
-- `npm test` (twice), `npm run validate`, `npm run build`, and Rust tests when applicable all pass.
+- `bun run test` (twice), `bun run validate`, `bun run build`, and Rust tests when applicable all pass.
 - No orphan id, no doc drift, no hardcoded color, no unapproved Ethos grant.
 - `release-critic` verdict is `pass`.

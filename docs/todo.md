@@ -68,6 +68,12 @@ gate failing.
 - [x] Tag `v0.3.0` locally from the final release commit.
 - [ ] Push the tag and publish the GitHub release.
 
+## G6 - Repository layout
+
+- [x] Move plans, decisions, questions, issues, changelog and notes under `docs/`.
+- [x] Keep only `README.md`, `AGENTS.md` and build inputs at the repository root.
+- [x] Update the engine, runbook, research links and spine sources to the `docs/` paths.
+
 ## Rules
 
 - Never mark an item done on a green typecheck alone; the definition of success requires all gates.

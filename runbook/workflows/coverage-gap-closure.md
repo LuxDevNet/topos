@@ -30,7 +30,7 @@ verification: Full suite green twice and no orphan test or requirement
 2. **Diagnose** — `feature-architect` decides whether the gap is a missing test, a wrong assertion, or missing behavior; update the contract, never weaken the assertion silently. Gate G2.
 3. **Write** — `test-engineer` applies `test-generation` and `deterministic-tests` to add the missing test, keeping ids stable. Gate G3.
 4. **Close** — implementer fixes behavior only if the assertion was correct; re-run the matrix and mark rows `passing` with fresh output. Gate G4.
-5. **Verify** — `release-critic` re-runs `npm test` twice, `npm run validate`, and Rust tests when applicable. Gate G5.
+5. **Verify** — `release-critic` re-runs `bun run test` twice, `bun run validate`, and Rust tests when applicable. Gate G5.
 
 ## Gates
 | Gate | Condition | Owner | On failure |
@@ -46,5 +46,5 @@ Remove only the newly added test/behavior for the affected row and restore the m
 
 ## Success criteria
 - Matrix row count equals assertion count; all rows `passing`.
-- Two consecutive `npm test` runs identical; `npm run validate` exits 0.
+- Two consecutive `bun run test` runs identical; `bun run validate` exits 0.
 - No network, clock, or random dependence introduced.

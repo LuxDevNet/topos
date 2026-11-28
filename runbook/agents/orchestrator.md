@@ -4,7 +4,7 @@ description: Routes tasks, decomposes work, and enforces workflow gates and cont
 inputs:
   - user request
   - runbook/registry.json
-  - sources of truth (README.md, PLAN.md, DESIGN.md, Q*.md, spine)
+  - sources of truth (docs/README.md, docs/PLAN.md, docs/DESIGN.md, docs/Q*.md, spine)
 outputs:
   - routed task plan
   - gate decisions
@@ -43,7 +43,7 @@ Any request that changes code, spine, Ludvig tokens, docs, or the engine; any bu
 - Every work item has a contract id, a single owner, a test id, and a success block.
 - The selected workflow's gates are recorded as pass or fail with evidence.
 - No file was modified outside its owning agent's path set.
-- `npm test` and `npm run validate` were run by the implementers; independent verification is queued.
+- `bun run test` and `bun run validate` were run by the implementers; independent verification is queued.
 
 ## Handoff
 `release-critic` receives the change-contract, coverage matrix, workflow gate log, and diff summary. On a failed gate, handoff returns to the owning agent with the failing assertion quoted verbatim.

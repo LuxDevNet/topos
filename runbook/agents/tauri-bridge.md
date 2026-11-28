@@ -27,17 +27,17 @@ Sole owner of `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, and the TypeScrip
 New or changed `#[tauri::command]`, search-provider chain changes, file/note storage changes, native dialogs/opener calls, Rust parser or URL-decoding changes, security or latency work in the host.
 
 ## Procedure
-1. Confirm a contract names the command and its `source` (README.md search notes, PLAN.md D3/D5/D7, or a feature-contract).
+1. Confirm a contract names the command and its `source` (docs/README.md search notes, docs/PLAN.md D3/D5/D7, or a feature-contract).
 2. Audit with `tauri-command-audit`: command name, argument names/types, `Result<T, String>`, serde field names, and registration in the Tauri builder must agree with the `invoke()` call site.
 3. Keep TS shapes aligned with `src/lib/types.ts` (`SearchResult`: title, url, content, engine) and Rust structs in `src-tauri/src/lib.rs`.
 4. Preserve safety: renderer content never reaches privileged services; API keys never enter prompts or logs; writes/destructive actions require an Ethos grant and user approval path (`service.policy` / `src/lib/ethos.ts`).
 5. Enforce bounds from `policy.limits` (D5) and explicit timeouts as in `web_search` (12s client timeout, capped limit). No unbounded loops or sleeps in the UI thread.
 6. Add deterministic Rust unit tests for parsers/decoders using local HTML fixtures; keep `live_search` ignored and network-dependent.
-7. Run `cd src-tauri && cargo test --lib`, `npm test`, `npm run validate`, and `npm run build`; record the IPC contract table in the change evidence.
+7. Run `cd src-tauri && cargo test --lib`, `bun run test`, `bun run validate`, and `bun run build`; record the IPC contract table in the change evidence.
 
 ## Definition of done
 - Rust and TypeScript signatures/field names match exactly; no silent `any` at the boundary.
-- `cargo test --lib`, `npm test`, `npm run validate`, and `npm run build` all pass.
+- `cargo test --lib`, `bun run test`, `bun run validate`, and `bun run build` all pass.
 - No secret, absolute host path, or unapproved capability crosses IPC; timeouts and limits documented.
 
 ## Handoff

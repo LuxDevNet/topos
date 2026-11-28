@@ -46,7 +46,7 @@ independent validator that executes explicit outcome probes and inspects every t
 ## Test-ops authority
 
 `test-ops` may add, rename or prune tests only under a `change.*` contract. Pruning requires a
-reason in `issues.md` or `todo.md`; assertions are never weakened to make a gate pass. Every
+reason in `docs/issues.md` or `docs/todo.md`; assertions are never weakened to make a gate pass. Every
 prune must be accompanied by an equivalent or stronger probe-linked test.
 
 ## Success
@@ -59,4 +59,4 @@ Assertions:
 Evidence commands:
 - `bun run test:validate`
 - `bunx vitest run engine/oujiji/src/test-validate.test.ts` (mutation-trap test)
-- `npm test`, `npm run validate`, `npm run build`, `npm run oujiji`, `npm run emit:check`
+- `bun run test`, `bun run validate`, `bun run build`, `bun run oujiji`, `bun run emit:check`

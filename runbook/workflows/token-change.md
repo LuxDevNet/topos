@@ -21,7 +21,7 @@ inputs:
 outputs:
   - harmonious token blobs
   - audit and parity report
-  - synchronized DESIGN.md notes
+  - synchronized docs/DESIGN.md notes
 verification: Contrast, parity, and determinism checks pass
 ---
 
@@ -32,7 +32,7 @@ verification: Contrast, parity, and determinism checks pass
 2. **Audit** — `ludvig-designer` runs `ludvig-token-audit` on current blobs, `walkTokens`, and hardcoded-color scan. Gate G2.
 3. **Change** — update canonical blobs harmoniously across wash/deep/roses; keep `--` keys, inherit semantics, and idempotent `applyDesign()`. Gate G3.
 4. **Regenerate** — `ludvig-generation` updates `src/assets/design/theme.*.json`; `spine-guardian` verifies `themeVariants` and motion tokens still align. Gate G4.
-5. **Verify** — `test-engineer` adds deterministic token/clamping/contrast tests; `docs-scribe` updates DESIGN.md palette notes; run `npm test` and `npm run validate`. Gate G5.
+5. **Verify** — `test-engineer` adds deterministic token/clamping/contrast tests; `docs-scribe` updates docs/DESIGN.md palette notes; run `bun run test` and `bun run validate`. Gate G5.
 6. **Release** — `release-critic` re-checks parity, contrast, reduced motion, and no hardcoded colors. Gate G6.
 
 ## Gates
@@ -51,4 +51,4 @@ Restore all token blobs and mirrors from the contract's file list together; part
 ## Success criteria
 - Cross-theme key parity holds; contrast ≥ 4.5 (AAA ≥ 7 where claimed); low-saturation no-neon palette preserved.
 - `walkTokens` discovers every key; no hardcoded color in `src/modules/` or `src/*.tsx`.
-- `npm test`, `npm run validate`, and token audit pass.
+- `bun run test`, `bun run validate`, and token audit pass.

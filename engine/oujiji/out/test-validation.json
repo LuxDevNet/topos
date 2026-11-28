@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 225,
-    "enabled": 225,
+    "tests": 226,
+    "enabled": 226,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 217
+    "unlinkedTests": 218
   },
   "probes": [
     {
@@ -194,6 +194,10 @@
     {
       "file": "engine/oujiji/src/emit-docs.test.ts",
       "title": "replaces a stale ISS-010 row with the closed canonical row"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "test.docs.root.links: docs emitter and validator use docs/ paths"
     },
     {
       "file": "engine/oujiji/src/emit-docs.test.ts",

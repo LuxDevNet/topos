@@ -46,9 +46,9 @@ const CHANGELOG = [
 ].join("\n") + "\n";
 
 const files: FileMap = {
-  "issues.md": ISSUES,
-  "todo.md": TODO,
-  "changelog.csv": CHANGELOG,
+  "docs/issues.md": ISSUES,
+  "docs/todo.md": TODO,
+  "docs/changelog.csv": CHANGELOG,
   "engine/oujiji/out/changes.json": '{"schema":1,"changes":[]}\n',
   "engine/oujiji/out/validation.json": '{"schema":1,"ok":true}\n',
   "engine/oujiji/out/test-matrix.json": "[]\n",
@@ -65,12 +65,12 @@ describe("docs emitter", () => {
     const todoBefore = TODO.slice(0, TODO.indexOf(BEGIN));
     const todoAfter = TODO.slice(TODO.indexOf(END));
 
-    expect(out["issues.md"].startsWith(issuesBefore)).toBe(true);
-    expect(out["issues.md"].endsWith(issuesAfter)).toBe(true);
-    expect(out["todo.md"].startsWith(todoBefore)).toBe(true);
-    expect(out["todo.md"].endsWith(todoAfter)).toBe(true);
-    expect(out["issues.md"]).toContain("| ISS-001 | closed | medium | Existing row.   | evidence | resolution |   ");
-    expect(out["todo.md"]).toContain("- [ ] Existing open item.");
+    expect(out["docs/issues.md"].startsWith(issuesBefore)).toBe(true);
+    expect(out["docs/issues.md"].endsWith(issuesAfter)).toBe(true);
+    expect(out["docs/todo.md"].startsWith(todoBefore)).toBe(true);
+    expect(out["docs/todo.md"].endsWith(todoAfter)).toBe(true);
+    expect(out["docs/issues.md"]).toContain("| ISS-001 | closed | medium | Existing row.   | evidence | resolution |   ");
+    expect(out["docs/todo.md"]).toContain("- [ ] Existing open item.");
   });
 
   it("appends the ISS-010 row and the todo checkbox exactly once", () => {
@@ -78,8 +78,8 @@ describe("docs emitter", () => {
     const issueRow = "| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Closed: emitters derive 9 files and emit:check fails on drift. |";
     const todoRow = "- [x] Derive spine/ludvig/docs artifacts from authoring sources with Oujiji emitters.";
 
-    expect(out["issues.md"].split(issueRow)).toHaveLength(2);
-    expect(out["todo.md"].split(todoRow)).toHaveLength(2);
+    expect(out["docs/issues.md"].split(issueRow)).toHaveLength(2);
+    expect(out["docs/todo.md"].split(todoRow)).toHaveLength(2);
 
     const second = generate({ ...files, ...out });
     expect(second).toEqual(out);
@@ -87,7 +87,7 @@ describe("docs emitter", () => {
 
   it("keeps the changelog header and rows and appends its key once", () => {
     const out = generate(files);
-    const changelog = out["changelog.csv"];
+    const changelog = out["docs/changelog.csv"];
 
     expect(changelog.startsWith(CHANGELOG)).toBe(true);
     const rows = changelog.trimEnd().split("\n");
@@ -98,23 +98,23 @@ describe("docs emitter", () => {
     expect(rows[2]).toBe("2020-01-03,Second entry");
     expect(keyRows[0].split(",")).toHaveLength(2);
     expect(keyRows[0]).toContain("Added spine/ludvig/docs emitters with check/write CLI");
-    expect(generate({ ...files, ...out })["changelog.csv"]).toBe(changelog);
+    expect(generate({ ...files, ...out })["docs/changelog.csv"]).toBe(changelog);
   });
 
   it("uses the full canonical row when the changelog already has three columns", () => {
-    const three: FileMap = { ...files, "changelog.csv": "date,domain,change\n2020-01-02,core,Initial entry\n" };
-    const out = generate(three)["changelog.csv"];
+    const three: FileMap = { ...files, "docs/changelog.csv": "date,domain,change\n2020-01-02,core,Initial entry\n" };
+    const out = generate(three)["docs/changelog.csv"];
     expect(out).toContain("OUJIJI-EMIT,derived-artifacts,Added spine/ludvig/docs emitters with check/write CLI");
     expect(out.trimEnd().split("\n").at(-1)!.split(",")).toHaveLength(3);
-    expect(generate({ ...three, "changelog.csv": out })["changelog.csv"]).toBe(out);
+    expect(generate({ ...three, "docs/changelog.csv": out })["docs/changelog.csv"]).toBe(out);
   });
 
   it("replaces a stale ISS-010 row with the closed canonical row", () => {
     const stale: FileMap = {
       ...files,
-      "issues.md": ["# Issues", "", BEGIN, "| ISS-010 | open | medium | Old. | evidence | resolution |", END, ""].join("\n"),
+      "docs/issues.md": ["# Issues", "", BEGIN, "| ISS-010 | open | medium | Old. | evidence | resolution |", END, ""].join("\n"),
     };
-    const out = generate(stale)["issues.md"];
+    const out = generate(stale)["docs/issues.md"];
     expect(out).toContain("| ISS-010 | closed | medium |");
     expect(out).not.toContain("| ISS-010 | open | medium |");
   });
@@ -122,29 +122,35 @@ describe("docs emitter", () => {
   it("never copies narrative rows into an empty marked region", () => {
     const emptyRegion: FileMap = {
       ...files,
-      "issues.md": ["# Issues", "", BEGIN, END, "", "| ISS-004 | open | low | Outside. |", ""].join("\n"),
+      "docs/issues.md": ["# Issues", "", BEGIN, END, "", "| ISS-004 | open | low | Outside. |", ""].join("\n"),
     };
-    const out = generate(emptyRegion)["issues.md"];
+    const out = generate(emptyRegion)["docs/issues.md"];
     expect(out).toContain("| ISS-010 | closed | medium |");
     expect(out.match(/ISS-004/g)).toHaveLength(1);
     expect(out.endsWith("| ISS-004 | open | low | Outside. |\n")).toBe(true);
-    expect(generate({ ...emptyRegion, "issues.md": out })["issues.md"]).toBe(out);
+    expect(generate({ ...emptyRegion, "docs/issues.md": out })["docs/issues.md"]).toBe(out);
   });
 
   it("throws an error naming the file when a marker is missing", () => {
-    const noIssues: FileMap = { ...files, "issues.md": "# Issues\n\n<!-- oujiji:end status -->\n" };
-    const noTodo: FileMap = { ...files, "todo.md": "# Todo\n\n<!-- oujiji:begin status -->\n" };
+    const noIssues: FileMap = { ...files, "docs/issues.md": "# Issues\n\n<!-- oujiji:end status -->\n" };
+    const noTodo: FileMap = { ...files, "docs/todo.md": "# Todo\n\n<!-- oujiji:begin status -->\n" };
     expect(() => generate(noIssues)).toThrow(/issues\.md/);
     expect(() => generate(noTodo)).toThrow(/todo\.md/);
   });
 
+  it("test.docs.root.links: docs emitter and validator use docs/ paths", () => {
+    expect([...docsEmitter.outputs].sort()).toEqual(["docs/changelog.csv", "docs/issues.md", "docs/todo.md"]);
+    expect(mergeConfig({}).docs).toContain("docs/PLAN.md");
+    expect(mergeConfig({}).docs).not.toContain("PLAN.md");
+  });
+
   it("declares exactly the three outputs and all authoring/metadata inputs", () => {
-    expect([...docsEmitter.outputs].sort()).toEqual(["changelog.csv", "issues.md", "todo.md"]);
+    expect([...docsEmitter.outputs].sort()).toEqual(["docs/changelog.csv", "docs/issues.md", "docs/todo.md"]);
     expect(docsEmitter.inputs).toHaveLength(6);
     expect(docsEmitter.inputs).toEqual(expect.arrayContaining([
-      "issues.md",
-      "todo.md",
-      "changelog.csv",
+      "docs/issues.md",
+      "docs/todo.md",
+      "docs/changelog.csv",
       "engine/oujiji/out/changes.json",
       "engine/oujiji/out/validation.json",
       "engine/oujiji/out/test-matrix.json",

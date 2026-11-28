@@ -34,7 +34,7 @@ verification: Two regenerations byte-identical and all owner reviews accepted
 3. **Change** — modify only `engine/oujiji/` sources under the contract; generators emit sorted keys/arrays, LF, trailing newline, and no timestamps. Gate G3.
 4. **Regenerate** — run generation twice to scratch locations; outputs must be byte-identical and differ from baseline only in contract-approved ways. Gate G4.
 5. **Review** — `spine-guardian` accepts spine/features/functions diffs, `docs-scribe` accepts docs, `ludvig-designer` accepts token/layout mirrors; `test-engineer` adds generator regression fixtures. Gate G5.
-6. **Verify** — `npm test`, `npm run validate`, and `release-critic` independent check; confirm generated ids resolve and no host-specific path leaked. Gate G6.
+6. **Verify** — `bun run test`, `bun run validate`, and `release-critic` independent check; confirm generated ids resolve and no host-specific path leaked. Gate G6.
 
 ## Gates
 | Gate | Condition | Owner | On failure |
@@ -52,4 +52,4 @@ Restore all generated artifacts from baseline hashes together, then revert the e
 ## Success criteria
 - Two consecutive generations are byte-identical; diff report matches contract scope exactly.
 - Generated ids resolve in the canonical spine; generated links resolve; no timestamp or absolute host path.
-- `npm test`, `npm run validate`, and owner reviews all pass; verdict is `pass`.
+- `bun run test`, `bun run validate`, and owner reviews all pass; verdict is `pass`.

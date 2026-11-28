@@ -7,7 +7,7 @@ inputs:
 outputs:
   - IPC contract table
   - findings list
-verification: cargo test --lib, npm test, and npm run validate pass; no shape mismatch.
+verification: cargo test --lib, bun run test, and bun run validate pass; no shape mismatch.
 ---
 
 # Skill: Tauri Command Audit
@@ -22,7 +22,7 @@ Verify that every Rust `#[tauri::command]` is safe, bounded, and identical in sh
 4. Confirm bounded work: request timeouts, capped `limit`, no unbounded loops, no blocking UI-thread waits, and D5 limits honored where relevant.
 5. Check safety: no secret in prompts/logs, no renderer-controlled path outside allowed directories, no privileged action without an Ethos grant and approval path.
 6. Verify parser fallbacks (SearXNG → DuckDuckGo → Bing) are covered by local HTML fixtures and that `live_search` remains ignored.
-7. Run `cd src-tauri && cargo test --lib`, `npm test`, `npm run validate`, and `npm run build`; attach output to the audit.
+7. Run `cd src-tauri && cargo test --lib`, `bun run test`, `bun run validate`, and `bun run build`; attach output to the audit.
 
 ## Checks
 - No signature or field-name mismatch; all commands registered exactly once.

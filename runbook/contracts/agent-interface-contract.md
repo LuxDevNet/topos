@@ -18,7 +18,7 @@ description: Required shape for an agent definition and its handoff.
   "tests": ["test.runbook.agent.links"],
   "success": {
     "assertions": ["Frontmatter links resolve", "Handoff has a single next owner"],
-    "evidence": ["npm run validate"]
+    "evidence": ["bun run validate"]
   }
 }
 ```
@@ -46,4 +46,4 @@ description: Required shape for an agent definition and its handoff.
 - `id` matches `^agent\.[a-z][a-z0-9]*(\.[a-z0-9]+)*$`.
 - All `skills`/`contracts` values match ids in the registry's sorted arrays.
 - `status` transitions to `superseded` with a replacement id rather than deleting the agent.
-- Evidence must include `npm run validate` when the registry changes.
+- Evidence must include `bun run validate` when the registry changes.

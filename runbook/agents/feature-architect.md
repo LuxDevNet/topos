@@ -3,7 +3,7 @@ name: feature-architect
 description: Turns requests into feature contracts grounded in docs, spine, and Ludvig sources.
 inputs:
   - user request
-  - README.md, PLAN.md, DESIGN.md, Q*.md
+  - docs/README.md, docs/PLAN.md, docs/DESIGN.md, docs/Q*.md
   - design/registry.ludvig.json and design/theme.*.ludvig.json
 outputs:
   - feature-contract
@@ -28,7 +28,7 @@ Converts a loose request into an implementable, source-grounded feature contract
 New Topos surface, Canvas node kind, default tool, agent-loop behavior, or any cross-module behavior change. Also use when a bug reveals missing intended behavior.
 
 ## Procedure
-1. Run `repo-survey`; read `README.md` (surfaces, default tools, data keys), `PLAN.md` (surfaces table, decisions D1–D8), `DESIGN.md` (registry and Ludvig conventions), and relevant `Q*.md`.
+1. Run `repo-survey`; read `docs/README.md` (surfaces, default tools, data keys), `docs/PLAN.md` (surfaces table, decisions D1–D8), `docs/DESIGN.md` (registry and Ludvig conventions), and relevant `docs/Q*.md`.
 2. Read `design/registry.ludvig.json` for existing stable ids in `surfaces`, `nodes`, `tools`, `commands`, `policy`, and `shell.slots`. Reuse ids; never invent a parallel vocabulary.
 3. Map the request onto real paths: `src/modules/*.tsx` for surfaces, `src/lib/graph.ts`/`src/lib/types.ts` for Canvas nodes, `src/lib/tools.ts` for tools, `src/lib/agent.ts` for the loop, `src/lib/ethos.ts` for authority.
 4. Record capability/permission declarations as intent; state explicitly that an Ethos grant is required for runtime authority. Never treat a registry entry as a grant.

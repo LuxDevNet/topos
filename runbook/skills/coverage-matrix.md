@@ -22,7 +22,7 @@ Make coverage auditable at the requirement level rather than at the file or line
 4. Verify the test actually asserts the row's outcome by reading the test body; a passing unrelated test is not coverage.
 5. Add rows for cross-cutting requirements: spine id resolution, token contrast/parity, Ethos grant behavior, IPC typed shapes, D5 resource limits.
 6. Flag gaps with an owner and a target workflow; feed them to `coverage-gap-closure`.
-7. Recheck after each implementation pass and attach fresh `npm test` / `npm run validate` output.
+7. Recheck after each implementation pass and attach fresh `bun run test` / `bun run validate` output.
 
 ## Checks
 - Matrix row count equals assertion count; no duplicate requirement ids or test ids without an explicit shared-purpose note.

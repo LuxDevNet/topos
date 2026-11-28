@@ -11,9 +11,9 @@ const REGION = "status";
 const BEGIN = `<!-- oujiji:begin ${REGION} -->`;
 const END = `<!-- oujiji:end ${REGION} -->`;
 
-const ISSUES = "issues.md";
-const TODO = "todo.md";
-const CHANGELOG = "changelog.csv";
+const ISSUES = "docs/issues.md";
+const TODO = "docs/todo.md";
+const CHANGELOG = "docs/changelog.csv";
 
 const ISS_010 = "| ISS-010 | closed | medium | Derived artifact emitters need generated-file drift checks. | bun run oujiji:emit --check | Closed: emitters derive 9 files and emit:check fails on drift. |";
 const TODO_DERIVE = "- [x] Derive spine/ludvig/docs artifacts from authoring sources with Oujiji emitters.";

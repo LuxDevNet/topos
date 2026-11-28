@@ -30,8 +30,8 @@ and interaction canon).
 
 ## Definition of success
 
-Definition of success: the repository passes `npm test`, `npm run validate`, `npm run build`,
-`cd src-tauri && cargo test --lib`, `bun run oujiji`, `npm run emit:check` and
+Definition of success: the repository passes `bun run test`, `bun run validate`, `bun run build`,
+`cd src-tauri && cargo test --lib`, `bun run oujiji`, `bun run emit:check` and
 `bun run test:validate` with zero failing checks.
 Definition of success: `engine/oujiji/out/` and every emitted file are byte-identical across two runs
 on an unchanged tree; deleting a derived file makes `emit:check` fail with its exact path.
@@ -51,7 +51,7 @@ bun run build
 bun run oujiji
 bun run emit:check
 bun run test:validate
-npm run oujiji:emit -- --write --change change.derived.artifacts.1
+bun run oujiji:emit -- --write --change change.derived.artifacts.1
 cd src-tauri && cargo test --lib
 ```
 

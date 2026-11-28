@@ -40,59 +40,59 @@
       "evidence": []
     },
     {
-      "id": "doc.ok.PLAN.md",
-      "status": "pass",
-      "message": "PLAN.md: 150 lines, 12 headings",
-      "evidence": [
-        "PLAN.md"
-      ]
-    },
-    {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 131 lines, 13 headings",
+      "message": "README.md: 36 lines, 4 headings",
       "evidence": [
         "README.md"
       ]
     },
     {
-      "id": "doc.ok.changelog.csv",
+      "id": "doc.ok.docs/PLAN.md",
       "status": "pass",
-      "message": "changelog.csv: 40 lines, 0 headings",
+      "message": "docs/PLAN.md: 150 lines, 12 headings",
       "evidence": [
-        "changelog.csv"
+        "docs/PLAN.md"
       ]
     },
     {
-      "id": "doc.ok.issues.md",
+      "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "issues.md: 33 lines, 2 headings",
+      "message": "docs/changelog.csv: 41 lines, 0 headings",
       "evidence": [
-        "issues.md"
+        "docs/changelog.csv"
       ]
     },
     {
-      "id": "doc.ok.objective.md",
+      "id": "doc.ok.docs/issues.md",
       "status": "pass",
-      "message": "objective.md: 70 lines, 6 headings",
+      "message": "docs/issues.md: 33 lines, 2 headings",
       "evidence": [
-        "objective.md"
+        "docs/issues.md"
       ]
     },
     {
-      "id": "doc.ok.questions.md",
+      "id": "doc.ok.docs/objective.md",
       "status": "pass",
-      "message": "questions.md: 29 lines, 2 headings",
+      "message": "docs/objective.md: 70 lines, 6 headings",
       "evidence": [
-        "questions.md"
+        "docs/objective.md"
       ]
     },
     {
-      "id": "doc.ok.todo.md",
+      "id": "doc.ok.docs/questions.md",
       "status": "pass",
-      "message": "todo.md: 75 lines, 10 headings",
+      "message": "docs/questions.md: 29 lines, 2 headings",
       "evidence": [
-        "todo.md"
+        "docs/questions.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/todo.md",
+      "status": "pass",
+      "message": "docs/todo.md: 81 lines, 11 headings",
+      "evidence": [
+        "docs/todo.md"
       ]
     },
     {
@@ -216,7 +216,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "34 change contract(s) parse",
+      "message": "35 change contract(s) parse",
       "evidence": []
     },
     {
@@ -306,7 +306,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "235 deterministic tests discovered",
+      "message": "236 deterministic tests discovered",
       "evidence": []
     },
     {

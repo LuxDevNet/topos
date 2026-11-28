@@ -10,7 +10,7 @@ description: Required shape for a CSS custom property token change.
 {
   "id": "token.function.accent",
   "title": "Retune --function accent",
-  "source": "DESIGN.md#1-visual-driver-fidelity-borders",
+  "source": "docs/DESIGN.md#1-visual-driver-fidelity-borders",
   "status": "proposed",
   "owner": "ludvig-designer",
   "token": "--function",
@@ -22,7 +22,7 @@ description: Required shape for a CSS custom property token change.
   "tests": ["test.token.function.contrast"],
   "success": {
     "assertions": ["Contrast >= 4.5 on surfaces", "Value applied in all three themes"],
-    "evidence": ["npm test", "npm run validate"]
+    "evidence": ["bun run test", "bun run validate"]
   }
 }
 ```
@@ -32,7 +32,7 @@ description: Required shape for a CSS custom property token change.
 |---|---|---|---|
 | `id` | Required | string | Dotted identifier prefixed `token.`. |
 | `title` | Required | string | Token and intent in plain language. |
-| `source` | Required | string | DESIGN.md section or spine reference. |
+| `source` | Required | string | docs/DESIGN.md section or spine reference. |
 | `status` | Required | string | `proposed`, `approved`, `active`, `verified`, `superseded`. |
 | `owner` | Required | string | `ludvig-designer`. |
 | `token` | Required | string | Starts with `--`; matches a key in a Ludvig blob. |
@@ -50,4 +50,4 @@ description: Required shape for a CSS custom property token change.
 - `id` matches `^token\.[a-z0-9]+(\.[a-z0-9]+)+$`.
 - `token` matches `^--[a-z][a-z0-9-]*$`.
 - `values` keys are a subset of `wash`, `deep`, `roses`; missing keys must be justified in the body.
-- Contrast assertions require deterministic test evidence; evidence includes `npm test` and `npm run validate`.
+- Contrast assertions require deterministic test evidence; evidence includes `bun run test` and `bun run validate`.

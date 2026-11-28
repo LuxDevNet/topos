@@ -7,8 +7,8 @@ Topos is a Rust (Tauri 2) + React/TypeScript agentic browser workbench. This fil
 1. **Contract first.** No implementation before the matching contract in `runbook/contracts/` exists and is referenced by the task. Every change opens a `change-contract`.
 2. **Deterministic tests.** Every behavior change ships a Vitest test under `src/**/*.test.ts(x)` or `engine/**/*.test.ts` (or a Rust `#[test]` in `src-tauri/src/lib.rs`). No network, clock, random value, or order dependence in default tests.
 3. **Definition of success is explicit.** Every task states its `success` block (assertions + evidence commands) before work starts and is not done until that block is demonstrated.
-4. **Spine, docs, and Ludvig are sources of truth.** `design/registry.ludvig.json`, `spine/`, `ludvig/`, `README.md`, `PLAN.md`, `DESIGN.md`, `objective.md`, `Q*.md`, `design/theme.*.ludvig.json`, and `src/assets/design/` win over code comments, chat history, and assumptions. Registry entries declare intent; Ethos grants (`src/lib/ethos.ts`) confer authority.
-5. **Gates before done.** Run `npm run test`, `npm run validate`, `npm run oujiji`, and `npm run emit:check` (plus `npm run build` and `cd src-tauri && cargo test --lib` when applicable). A green typecheck alone is not done. Never hand-edit emitted files; change the authoring source and run `npm run oujiji:emit -- --write --change <id>`.
+4. **Spine, docs, and Ludvig are sources of truth.** `design/registry.ludvig.json`, `spine/`, `ludvig/`, `README.md`, `docs/PLAN.md`, `docs/DESIGN.md`, `docs/objective.md`, `docs/Q*.md`, `design/theme.*.ludvig.json`, and `src/assets/design/` win over code comments, chat history, and assumptions. Registry entries declare intent; Ethos grants (`src/lib/ethos.ts`) confer authority.
+5. **Gates before done.** Run `bun run test`, `bun run validate`, `bun run oujiji`, and `bun run emit:check` (plus `bun run build` and `cd src-tauri && cargo test --lib` when applicable). A green typecheck alone is not done. Never hand-edit emitted files; change the authoring source and run `bun run oujiji:emit -- --write --change <id>`.
 
 ## Discovery
 

@@ -43,8 +43,8 @@ function baseFiles(): FileMap {
     "design/theme.roses.ludvig.json": blob({ styling: { "--body": "#f00" }, typography: { "--header-font": "serif" } }),
     "src/assets/design/theme.deep.json": blob({ base: {} }),
     "src/assets/design/theme.wash.json": blob({ typography: {} }),
-    // roses runtime is intentionally absent; DESIGN.md is not a declared input.
-    "DESIGN.md": "# not an input",
+    // roses runtime is intentionally absent; docs/DESIGN.md is not a declared input.
+    "docs/DESIGN.md": "# not an input",
   };
 }
 

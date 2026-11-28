@@ -18,7 +18,7 @@ description: Required shape for a workflow definition and gates.
   "tests": ["test.runbook.workflow.gates"],
   "success": {
     "assertions": ["Every stage has an exit gate", "Rollback names exact files"],
-    "evidence": ["npm run validate"]
+    "evidence": ["bun run validate"]
   }
 }
 ```
@@ -46,4 +46,4 @@ description: Required shape for a workflow definition and gates.
 - `id` matches `^workflow\.[a-z][a-z0-9]*(\.[a-z0-9]+)*$`.
 - Gate ids are unique within the workflow and follow `G<n>` ordering.
 - Rollback must name file categories or artifacts, never "undo manually".
-- Evidence must include `npm run validate` when runbook files change.
+- Evidence must include `bun run validate` when runbook files change.

@@ -33,12 +33,12 @@ Before implementation starts (test ids must exist in the contract), after any be
 3. For Rust parser/command changes, add `#[test]` cases in `src-tauri/src/lib.rs`; keep `live_search` ignored and never part of the default suite.
 4. Apply `deterministic-tests`: inject fixtures, stub `fetch`/Tauri `invoke`, use `vi.useFakeTimers()` with a fixed epoch, avoid `Date.now()`, `Math.random()`, and real localStorage state leakage.
 5. Cover real Topos vocabulary: `src/lib/graph.ts` node execution, `src/lib/storage.ts` notes under `localStorage`, `src/lib/tools.ts` registry, `src/lib/ethos.ts` grant resolution, `src/lib/designCustom.ts` clamping, `src/lib/engine.ts` extraction.
-6. Run `npm test` twice to prove stability; run `npm run validate` and, for Rust changes, `cd src-tauri && cargo test --lib`.
+6. Run `bun run test` twice to prove stability; run `bun run validate` and, for Rust changes, `cd src-tauri && cargo test --lib`.
 7. Record evidence verbatim in the `test-contract` and mark matrix rows passing only after a repeat green run.
 
 ## Definition of done
 - Every contract test id exists as a real test and every test maps back to a requirement and success assertion.
-- Two consecutive `npm test` runs produce identical results with no flakes or skipped default tests.
+- Two consecutive `bun run test` runs produce identical results with no flakes or skipped default tests.
 - No network call, real clock, random value, or unseeded order in default tests.
 - Coverage matrix has no unowned gap and no orphan test.
 

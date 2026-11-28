@@ -110,7 +110,7 @@ jobs:
             - `SHA256SUMS.txt` covers the CI-built assets.
 
             ## Notes
-            This repository is private and intended for internal dogfooding. Topos is not browser-grade yet; the capability gaps are tracked in `issues.md` (ISS-012). Model council and the plugin SDK remain planned.
+            This repository is private and intended for internal dogfooding. Topos is not browser-grade yet; the capability gaps are tracked in `docs/issues.md` (ISS-012). Model council and the plugin SDK remain planned.
           files: |
             artifacts/**/*
           fail_on_unmatched_files: true

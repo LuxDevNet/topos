@@ -28,9 +28,9 @@ const probeEmitter = (id: string, outputs: string[], content: string): Emitter =
 });
 
 const docsFiles: FileMap = {
-  "issues.md": "# Issues\n\n<!-- oujiji:begin status -->\n<!-- oujiji:end status -->\n\n| ID |\n",
-  "todo.md": "# Todo\n\n<!-- oujiji:begin status -->\n<!-- oujiji:end status -->\n\n- [ ] kept\n",
-  "changelog.csv": "date,change\n2020-01-01,old\n",
+  "docs/issues.md": "# Issues\n\n<!-- oujiji:begin status -->\n<!-- oujiji:end status -->\n\n| ID |\n",
+  "docs/todo.md": "# Todo\n\n<!-- oujiji:begin status -->\n<!-- oujiji:end status -->\n\n- [ ] kept\n",
+  "docs/changelog.csv": "date,change\n2020-01-01,old\n",
 };
 
 const registryFile: FileMap = {
@@ -95,8 +95,8 @@ export const PROBES: OutcomeProbe[] = [
       const out = docsEmitter.generate(docsFiles, DEFAULT_CONFIG);
       const again = docsEmitter.generate(out, DEFAULT_CONFIG);
       return {
-        issueRows: (out["issues.md"].match(/ISS-010/g) || []).length,
-        changelogKey: (out["changelog.csv"].match(/OUJIJI-EMIT/g) || []).length,
+        issueRows: (out["docs/issues.md"].match(/ISS-010/g) || []).length,
+        changelogKey: (out["docs/changelog.csv"].match(/OUJIJI-EMIT/g) || []).length,
         stable: JSON.stringify(out) === JSON.stringify(again),
       };
     },

@@ -22,7 +22,7 @@ outputs:
   - quality-gate verdict
   - test-validation report and mutation evidence
   - prune log
-verification: bun run test:validate, npm test, npm run build, npm run emit:check re-run with verbatim output
+verification: bun run test:validate, bun run test, bun run build, bun run emit:check re-run with verbatim output
 ---
 
 # Workflow: Test Quality Gate
@@ -34,7 +34,7 @@ verification: bun run test:validate, npm test, npm run build, npm run emit:check
 4. **Coverage** — `test-ops` applies `coverage-matrix` to confirm every requirement → test → success row is covered and no orphan test remains. Gate G4.
 5. **Derive** — `oujiji-engineer` confirms emitted probe/report artifacts come from `emitter-driven-derivation`; no emitted file is hand-edited. Gate G5.
 6. **Trap check** — `test-ops` mutates each probe's `expected` value, confirms `bun run test:validate` fails with the probe id, then restores it; `release-critic` witnesses. Gate G6.
-7. **Verdict** — `release-critic` re-runs `bun run test:validate`, `npm test`, `npm run build`, and `npm run emit:check`, then emits `pass` or `fail` with verbatim output. Gate G7.
+7. **Verdict** — `release-critic` re-runs `bun run test:validate`, `bun run test`, `bun run build`, and `bun run emit:check`, then emits `pass` or `fail` with verbatim output. Gate G7.
 
 ## Gates
 | Gate | Condition | Owner | On failure |
@@ -54,4 +54,4 @@ On `fail`, unfreeze and route each failing probe, invalid test, or coverage gap 
 - `bun run test:validate` reports 0 failed probes, 0 invalid tests, 0 unlinked probes.
 - Every probe mutation fails with its probe id and passes when restored.
 - Every add, rename, or prune cites a `change.*` id with a recorded prune reason; no assertion weakened.
-- `npm test`, `npm run build`, and `npm run emit:check` pass; verdict is `pass` with verbatim evidence.
+- `bun run test`, `bun run build`, and `bun run emit:check` pass; verdict is `pass` with verbatim evidence.

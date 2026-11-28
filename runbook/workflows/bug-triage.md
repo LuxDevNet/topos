@@ -34,7 +34,7 @@ verification: Regression test fails before fix and passes after
 2. **Contract** — `test-engineer` writes a deterministic failing regression test first; `feature-architect` states the intended behavior in a `change-contract` citing the doc/spine source. Gate G2.
 3. **Locate** — route by symptom: spine ids → `spine-guardian`; tokens/layout → `ludvig-designer`; Rust/IPC → `tauri-bridge`; everything else → the path owner from `repo-survey`. Gate G3.
 4. **Fix** — owning agent makes the smallest scoped change; no unrelated refactor, no source-of-truth rewrite to hide the bug. Gate G4.
-5. **Close** — `test-engineer` marks the matrix row `passing`, `docs-scribe` updates known-issue/changelog text if present, run `npm test` and `npm run validate`. Gate G5.
+5. **Close** — `test-engineer` marks the matrix row `passing`, `docs-scribe` updates known-issue/changelog text if present, run `bun run test` and `bun run validate`. Gate G5.
 6. **Verify** — `release-critic` re-runs the regression test and full suite independently. Gate G6.
 
 ## Gates
@@ -52,5 +52,5 @@ Restore the pre-fix files from the contract while keeping the new regression tes
 
 ## Success criteria
 - Regression test demonstrably failed before the fix and passes after.
-- No flaky replacement (two clean `npm test` runs), `npm run validate` passes, Rust tests run if IPC changed.
+- No flaky replacement (two clean `bun run test` runs), `bun run validate` passes, Rust tests run if IPC changed.
 - Contract status is `verified` and docs no longer describe the bug as open.

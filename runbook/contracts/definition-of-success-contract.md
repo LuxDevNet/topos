@@ -20,7 +20,7 @@ description: Required shape for measurable task success.
   "tests": ["test.canvas.graph.replay"],
   "success": {
     "assertions": ["All listed assertions observed"],
-    "evidence": ["npm test", "npm run validate", "npm run build"]
+    "evidence": ["bun run test", "bun run validate", "bun run build"]
   }
 }
 ```
@@ -41,7 +41,7 @@ description: Required shape for measurable task success.
 - Each `assertions` entry maps to at least one `tests` id or a documented acceptance step.
 - `success.evidence` contains runnable commands, never "reviewed manually" alone.
 - No assertion depends on live network, current date, random input, or subjective taste.
-- Code-bearing work must include `npm test` and `npm run validate` in evidence.
+- Code-bearing work must include `bun run test` and `bun run validate` in evidence.
 
 ## Validation rules
 - `id` matches `^success\.[a-z0-9]+(\.[a-z0-9]+)+$`.
