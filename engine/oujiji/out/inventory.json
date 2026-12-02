@@ -645,7 +645,7 @@
     {
       "id": "src-tauri/src/lib.rs#build_native_menus",
       "file": "src-tauri/src/lib.rs",
-      "line": 897,
+      "line": 952,
       "name": "build_native_menus",
       "language": "rust",
       "exported": false,
@@ -654,16 +654,25 @@
     {
       "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
       "file": "src-tauri/src/lib.rs",
-      "line": 837,
+      "line": 885,
       "name": "caps_merged_results_at_the_limit",
       "language": "rust",
       "exported": false,
       "signature": "fn caps_merged_results_at_the_limit()"
     },
     {
+      "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
+      "file": "src-tauri/src/lib.rs",
+      "line": 919,
+      "name": "child_webview_commands_name_the_desktop_requirement",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn child_webview_commands_name_the_desktop_requirement()"
+    },
+    {
       "id": "src-tauri/src/lib.rs#data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 485,
+      "line": 492,
       "name": "data_dir",
       "language": "rust",
       "exported": false,
@@ -672,7 +681,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_bing_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 347,
+      "line": 354,
       "name": "decode_bing_url",
       "language": "rust",
       "exported": false,
@@ -681,7 +690,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_google_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 206,
+      "line": 213,
       "name": "decode_google_url",
       "language": "rust",
       "exported": false,
@@ -690,7 +699,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_uddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 334,
+      "line": 341,
       "name": "decode_uddg",
       "language": "rust",
       "exported": false,
@@ -699,7 +708,7 @@
     {
       "id": "src-tauri/src/lib.rs#decodes_encoded_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 808,
+      "line": 856,
       "name": "decodes_encoded_urls",
       "language": "rust",
       "exported": false,
@@ -708,7 +717,7 @@
     {
       "id": "src-tauri/src/lib.rs#delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 478,
+      "line": 485,
       "name": "delete_note",
       "language": "rust",
       "exported": false,
@@ -717,7 +726,7 @@
     {
       "id": "src-tauri/src/lib.rs#emit_menu_id",
       "file": "src-tauri/src/lib.rs",
-      "line": 892,
+      "line": 946,
       "name": "emit_menu_id",
       "language": "rust",
       "exported": false,
@@ -726,7 +735,7 @@
     {
       "id": "src-tauri/src/lib.rs#eval_script_blocking",
       "file": "src-tauri/src/lib.rs",
-      "line": 654,
+      "line": 702,
       "name": "eval_script_blocking",
       "language": "rust",
       "exported": false,
@@ -735,7 +744,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_script",
       "file": "src-tauri/src/lib.rs",
-      "line": 667,
+      "line": 715,
       "name": "find_script",
       "language": "rust",
       "exported": false,
@@ -744,7 +753,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_webview",
       "file": "src-tauri/src/lib.rs",
-      "line": 501,
+      "line": 509,
       "name": "find_webview",
       "language": "rust",
       "exported": false,
@@ -753,7 +762,7 @@
     {
       "id": "src-tauri/src/lib.rs#hex_val",
       "file": "src-tauri/src/lib.rs",
-      "line": 379,
+      "line": 386,
       "name": "hex_val",
       "language": "rust",
       "exported": false,
@@ -762,7 +771,7 @@
     {
       "id": "src-tauri/src/lib.rs#list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 441,
+      "line": 448,
       "name": "list_notes",
       "language": "rust",
       "exported": false,
@@ -771,7 +780,7 @@
     {
       "id": "src-tauri/src/lib.rs#live_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 880,
+      "line": 933,
       "name": "live_search",
       "language": "rust",
       "exported": false,
@@ -780,7 +789,7 @@
     {
       "id": "src-tauri/src/lib.rs#llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 403,
+      "line": 410,
       "name": "llm_chat",
       "language": "rust",
       "exported": false,
@@ -789,7 +798,7 @@
     {
       "id": "src-tauri/src/lib.rs#load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 473,
+      "line": 480,
       "name": "load_note",
       "language": "rust",
       "exported": false,
@@ -798,7 +807,7 @@
     {
       "id": "src-tauri/src/lib.rs#logical_rect",
       "file": "src-tauri/src/lib.rs",
-      "line": 494,
+      "line": 502,
       "name": "logical_rect",
       "language": "rust",
       "exported": false,
@@ -807,7 +816,7 @@
     {
       "id": "src-tauri/src/lib.rs#merge_results",
       "file": "src-tauri/src/lib.rs",
-      "line": 99,
+      "line": 106,
       "name": "merge_results",
       "language": "rust",
       "exported": false,
@@ -816,7 +825,7 @@
     {
       "id": "src-tauri/src/lib.rs#merges_search_results_without_duplicate_destinations",
       "file": "src-tauri/src/lib.rs",
-      "line": 818,
+      "line": 866,
       "name": "merges_search_results_without_duplicate_destinations",
       "language": "rust",
       "exported": false,
@@ -825,7 +834,7 @@
     {
       "id": "src-tauri/src/lib.rs#normalize_result_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 112,
+      "line": 119,
       "name": "normalize_result_url",
       "language": "rust",
       "exported": false,
@@ -834,7 +843,7 @@
     {
       "id": "src-tauri/src/lib.rs#notes_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 25,
+      "line": 32,
       "name": "notes_dir",
       "language": "rust",
       "exported": false,
@@ -843,7 +852,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 313,
+      "line": 320,
       "name": "parse_bing_html",
       "language": "rust",
       "exported": false,
@@ -852,7 +861,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_ddg_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 292,
+      "line": 299,
       "name": "parse_ddg_html",
       "language": "rust",
       "exported": false,
@@ -861,7 +870,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_eval_number",
       "file": "src-tauri/src/lib.rs",
-      "line": 663,
+      "line": 711,
       "name": "parse_eval_number",
       "language": "rust",
       "exported": false,
@@ -870,7 +879,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_google_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 155,
+      "line": 162,
       "name": "parse_google_html",
       "language": "rust",
       "exported": false,
@@ -879,7 +888,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 270,
+      "line": 277,
       "name": "parse_searx_html",
       "language": "rust",
       "exported": false,
@@ -888,7 +897,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 505,
+      "line": 513,
       "name": "parse_webview_url",
       "language": "rust",
       "exported": false,
@@ -897,7 +906,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 777,
+      "line": 825,
       "name": "parses_bing_html",
       "language": "rust",
       "exported": false,
@@ -906,7 +915,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_duckduckgo_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 757,
+      "line": 805,
       "name": "parses_duckduckgo_html",
       "language": "rust",
       "exported": false,
@@ -915,7 +924,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_eval_numbers_from_webview_callbacks",
       "file": "src-tauri/src/lib.rs",
-      "line": 863,
+      "line": 911,
       "name": "parses_eval_numbers_from_webview_callbacks",
       "language": "rust",
       "exported": false,
@@ -924,7 +933,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_google_html_pages",
       "file": "src-tauri/src/lib.rs",
-      "line": 847,
+      "line": 895,
       "name": "parses_google_html_pages",
       "language": "rust",
       "exported": false,
@@ -933,7 +942,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 793,
+      "line": 841,
       "name": "parses_searx_html",
       "language": "rust",
       "exported": false,
@@ -942,7 +951,7 @@
     {
       "id": "src-tauri/src/lib.rs#percent_decode",
       "file": "src-tauri/src/lib.rs",
-      "line": 361,
+      "line": 368,
       "name": "percent_decode",
       "language": "rust",
       "exported": false,
@@ -951,7 +960,7 @@
     {
       "id": "src-tauri/src/lib.rs#read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 426,
+      "line": 433,
       "name": "read_file",
       "language": "rust",
       "exported": false,
@@ -960,7 +969,7 @@
     {
       "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 871,
+      "line": 924,
       "name": "rejects_non_http_webview_urls",
       "language": "rust",
       "exported": false,
@@ -969,7 +978,7 @@
     {
       "id": "src-tauri/src/lib.rs#run",
       "file": "src-tauri/src/lib.rs",
-      "line": 999,
+      "line": 1054,
       "name": "run",
       "language": "rust",
       "exported": true,
@@ -978,7 +987,7 @@
     {
       "id": "src-tauri/src/lib.rs#safe_note_name",
       "file": "src-tauri/src/lib.rs",
-      "line": 460,
+      "line": 467,
       "name": "safe_note_name",
       "language": "rust",
       "exported": false,
@@ -987,7 +996,7 @@
     {
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "file": "src-tauri/src/lib.rs",
-      "line": 749,
+      "line": 797,
       "name": "sanitizes_note_titles",
       "language": "rust",
       "exported": false,
@@ -996,7 +1005,7 @@
     {
       "id": "src-tauri/src/lib.rs#save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 466,
+      "line": 473,
       "name": "save_note",
       "language": "rust",
       "exported": false,
@@ -1005,7 +1014,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_bing",
       "file": "src-tauri/src/lib.rs",
-      "line": 229,
+      "line": 236,
       "name": "search_bing",
       "language": "rust",
       "exported": false,
@@ -1014,7 +1023,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_ddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 222,
+      "line": 229,
       "name": "search_ddg",
       "language": "rust",
       "exported": false,
@@ -1023,7 +1032,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_google",
       "file": "src-tauri/src/lib.rs",
-      "line": 130,
+      "line": 137,
       "name": "search_google",
       "language": "rust",
       "exported": false,
@@ -1032,7 +1041,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_searx",
       "file": "src-tauri/src/lib.rs",
-      "line": 236,
+      "line": 243,
       "name": "search_searx",
       "language": "rust",
       "exported": false,
@@ -1041,7 +1050,7 @@
     {
       "id": "src-tauri/src/lib.rs#urlencode",
       "file": "src-tauri/src/lib.rs",
-      "line": 388,
+      "line": 395,
       "name": "urlencode",
       "language": "rust",
       "exported": false,
@@ -1050,7 +1059,7 @@
     {
       "id": "src-tauri/src/lib.rs#web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 53,
+      "line": 60,
       "name": "web_search",
       "language": "rust",
       "exported": false,
@@ -1059,7 +1068,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 635,
+      "line": 683,
       "name": "webview_back",
       "language": "rust",
       "exported": false,
@@ -1068,7 +1077,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 627,
+      "line": 667,
       "name": "webview_close",
       "language": "rust",
       "exported": false,
@@ -1077,7 +1086,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 514,
+      "line": 522,
       "name": "webview_create",
       "language": "rust",
       "exported": false,
@@ -1086,7 +1095,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 718,
+      "line": 766,
       "name": "webview_find",
       "language": "rust",
       "exported": false,
@@ -1095,7 +1104,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 640,
+      "line": 688,
       "name": "webview_forward",
       "language": "rust",
       "exported": false,
@@ -1104,7 +1113,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 725,
+      "line": 773,
       "name": "webview_get_scroll",
       "language": "rust",
       "exported": false,
@@ -1113,7 +1122,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 622,
+      "line": 654,
       "name": "webview_hide",
       "language": "rust",
       "exported": false,
@@ -1122,7 +1131,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 606,
+      "line": 622,
       "name": "webview_navigate",
       "language": "rust",
       "exported": false,
@@ -1131,7 +1140,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 645,
+      "line": 693,
       "name": "webview_reload",
       "language": "rust",
       "exported": false,
@@ -1140,7 +1149,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 612,
+      "line": 628,
       "name": "webview_set_bounds",
       "language": "rust",
       "exported": false,
@@ -1149,7 +1158,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 732,
+      "line": 780,
       "name": "webview_set_scroll",
       "language": "rust",
       "exported": false,
@@ -1158,7 +1167,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 650,
+      "line": 698,
       "name": "webview_set_zoom",
       "language": "rust",
       "exported": false,
@@ -1167,7 +1176,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 617,
+      "line": 641,
       "name": "webview_show",
       "language": "rust",
       "exported": false,
@@ -1176,7 +1185,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 739,
+      "line": 787,
       "name": "webview_url",
       "language": "rust",
       "exported": false,
@@ -1185,7 +1194,7 @@
     {
       "id": "src-tauri/src/lib.rs#write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 431,
+      "line": 438,
       "name": "write_file",
       "language": "rust",
       "exported": false,
@@ -3966,11 +3975,20 @@
     {
       "id": "src/lib/webview.ts#boundsFromRect",
       "file": "src/lib/webview.ts",
-      "line": 19,
+      "line": 34,
       "name": "boundsFromRect",
       "language": "ts",
       "exported": true,
       "signature": "export function boundsFromRect(rect: Pick<DOMRect, \"left\" | \"top\" | \"width\" | \"height\"> | null | undefined)"
+    },
+    {
+      "id": "src/lib/webview.ts#childWebviewsAllowed",
+      "file": "src/lib/webview.ts",
+      "line": 20,
+      "name": "childWebviewsAllowed",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function childWebviewsAllowed(tauri: boolean, userAgent: string)"
     },
     {
       "id": "src/lib/webview.ts#isTauriRuntime",
@@ -3984,16 +4002,25 @@
     {
       "id": "src/lib/webview.ts#sameBounds",
       "file": "src/lib/webview.ts",
-      "line": 29,
+      "line": 44,
       "name": "sameBounds",
       "language": "ts",
       "exported": true,
       "signature": "export function sameBounds(a: WebviewBounds | null, b: WebviewBounds | null)"
     },
     {
+      "id": "src/lib/webview.ts#supportsChildWebviews",
+      "file": "src/lib/webview.ts",
+      "line": 25,
+      "name": "supportsChildWebviews",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function supportsChildWebviews()"
+    },
+    {
       "id": "src/lib/webview.ts#webviewLabel",
       "file": "src/lib/webview.ts",
-      "line": 15,
+      "line": 30,
       "name": "webviewLabel",
       "language": "ts",
       "exported": true,
@@ -4551,7 +4578,7 @@
     {
       "id": "src/modules/Browser.tsx#Browser",
       "file": "src/modules/Browser.tsx",
-      "line": 39,
+      "line": 43,
       "name": "Browser",
       "language": "tsx",
       "exported": true,
@@ -4560,7 +4587,7 @@
     {
       "id": "src/modules/Browser.tsx#go",
       "file": "src/modules/Browser.tsx",
-      "line": 54,
+      "line": 58,
       "name": "go",
       "language": "tsx",
       "exported": false,
@@ -4569,7 +4596,7 @@
     {
       "id": "src/modules/Browser.tsx#onPage",
       "file": "src/modules/Browser.tsx",
-      "line": 144,
+      "line": 148,
       "name": "onPage",
       "language": "tsx",
       "exported": false,
@@ -4578,7 +4605,7 @@
     {
       "id": "src/modules/Browser.tsx#openInWindow",
       "file": "src/modules/Browser.tsx",
-      "line": 63,
+      "line": 67,
       "name": "openInWindow",
       "language": "tsx",
       "exported": false,
@@ -6277,6 +6304,8 @@
       ],
       "tests": [
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+        "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+        "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
         "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -6300,6 +6329,8 @@
       ],
       "tests": [
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+        "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+        "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
         "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7014,7 +7045,7 @@
     {
       "id": "bookmark.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 939,
+      "line": 994,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7212,7 +7243,7 @@
     {
       "id": "canvas.run",
       "file": "src-tauri/src/lib.rs",
-      "line": 915,
+      "line": 970,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7254,7 +7285,7 @@
     {
       "id": "contrast.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 930,
+      "line": 985,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7290,13 +7321,13 @@
     {
       "id": "data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 484,
+      "line": 491,
       "source": "tauri"
     },
     {
       "id": "delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 477,
+      "line": 484,
       "source": "tauri"
     },
     {
@@ -7314,7 +7345,7 @@
     {
       "id": "design.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 945,
+      "line": 1000,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7374,7 +7405,7 @@
     {
       "id": "extensions.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 918,
+      "line": 973,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7392,7 +7423,7 @@
     {
       "id": "find.in.page",
       "file": "src-tauri/src/lib.rs",
-      "line": 927,
+      "line": 982,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7464,7 +7495,7 @@
     {
       "id": "ide.new-page",
       "file": "src-tauri/src/lib.rs",
-      "line": 913,
+      "line": 968,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7500,7 +7531,7 @@
     {
       "id": "list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 440,
+      "line": 447,
       "source": "tauri"
     },
     {
@@ -7518,13 +7549,13 @@
     {
       "id": "llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 402,
+      "line": 409,
       "source": "tauri"
     },
     {
       "id": "load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 472,
+      "line": 479,
       "source": "tauri"
     },
     {
@@ -7572,7 +7603,7 @@
     {
       "id": "motion.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 931,
+      "line": 986,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7596,7 +7627,7 @@
     {
       "id": "nav.back",
       "file": "src-tauri/src/lib.rs",
-      "line": 935,
+      "line": 990,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7620,7 +7651,7 @@
     {
       "id": "nav.forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 936,
+      "line": 991,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7644,7 +7675,7 @@
     {
       "id": "nav.home",
       "file": "src-tauri/src/lib.rs",
-      "line": 938,
+      "line": 993,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7668,7 +7699,7 @@
     {
       "id": "nav.reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 937,
+      "line": 992,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7692,7 +7723,7 @@
     {
       "id": "note.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 914,
+      "line": 969,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7734,7 +7765,7 @@
     {
       "id": "omnibox.focus",
       "file": "src-tauri/src/lib.rs",
-      "line": 926,
+      "line": 981,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7770,7 +7801,7 @@
     {
       "id": "overlay.close",
       "file": "src-tauri/src/lib.rs",
-      "line": 941,
+      "line": 996,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7794,7 +7825,7 @@
     {
       "id": "palette.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 946,
+      "line": 1001,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7818,7 +7849,7 @@
     {
       "id": "read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 425,
+      "line": 432,
       "source": "tauri"
     },
     {
@@ -7830,7 +7861,7 @@
     {
       "id": "save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 465,
+      "line": 472,
       "source": "tauri"
     },
     {
@@ -7908,7 +7939,7 @@
     {
       "id": "settings.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 917,
+      "line": 972,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7950,7 +7981,7 @@
     {
       "id": "shell.bottombar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 929,
+      "line": 984,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7974,7 +8005,7 @@
     {
       "id": "shell.sidebar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 928,
+      "line": 983,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -7992,7 +8023,7 @@
     {
       "id": "summary.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 923,
+      "line": 978,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -8088,7 +8119,7 @@
     {
       "id": "tab.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 912,
+      "line": 967,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -8142,7 +8173,7 @@
     {
       "id": "theme.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 922,
+      "line": 977,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -8274,91 +8305,91 @@
     {
       "id": "web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 52,
+      "line": 59,
       "source": "tauri"
     },
     {
       "id": "webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 634,
+      "line": 682,
       "source": "tauri"
     },
     {
       "id": "webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 626,
+      "line": 666,
       "source": "tauri"
     },
     {
       "id": "webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 513,
+      "line": 521,
       "source": "tauri"
     },
     {
       "id": "webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 717,
+      "line": 765,
       "source": "tauri"
     },
     {
       "id": "webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 639,
+      "line": 687,
       "source": "tauri"
     },
     {
       "id": "webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 724,
+      "line": 772,
       "source": "tauri"
     },
     {
       "id": "webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 621,
+      "line": 653,
       "source": "tauri"
     },
     {
       "id": "webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 605,
+      "line": 621,
       "source": "tauri"
     },
     {
       "id": "webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 644,
+      "line": 692,
       "source": "tauri"
     },
     {
       "id": "webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 611,
+      "line": 627,
       "source": "tauri"
     },
     {
       "id": "webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 731,
+      "line": 779,
       "source": "tauri"
     },
     {
       "id": "webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 649,
+      "line": 697,
       "source": "tauri"
     },
     {
       "id": "webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 616,
+      "line": 640,
       "source": "tauri"
     },
     {
       "id": "webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 738,
+      "line": 786,
       "source": "tauri"
     },
     {
@@ -8388,7 +8419,7 @@
     {
       "id": "window.snap.left",
       "file": "src-tauri/src/lib.rs",
-      "line": 924,
+      "line": 979,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -8412,7 +8443,7 @@
     {
       "id": "window.snap.right",
       "file": "src-tauri/src/lib.rs",
-      "line": 925,
+      "line": 980,
       "source": "src-tauri/src/lib.rs"
     },
     {
@@ -8448,7 +8479,7 @@
     {
       "id": "write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 430,
+      "line": 437,
       "source": "tauri"
     },
     {
@@ -14390,7 +14421,7 @@
     {
       "path": "README.md",
       "title": "Topos",
-      "lines": 37,
+      "lines": 50,
       "headings": [
         "Topos",
         "Start here",
@@ -17190,6 +17221,27 @@
       "name": "renders input, variables and node references",
       "file": "src/lib/template.test.ts",
       "line": 12
+    },
+    {
+      "id": "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 16
+    },
+    {
+      "id": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 5
+    },
+    {
+      "id": "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 10
     },
     {
       "id": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
@@ -20771,6 +20823,27 @@
       "line": 99
     },
     {
+      "id": "test:src/lib/webview.test.ts:10",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:16",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 16
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:5",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 5
+    },
+    {
       "id": "test:src/lib/workspace.test.ts:105",
       "source": "test",
       "statement": "workspace persistence > adds a web tab with a stable id and derived label/url",
@@ -21340,16 +21413,16 @@
   ],
   "gaps": [],
   "counts": {
-    "functions": 608,
+    "functions": 611,
     "features": 76,
     "commands": 244,
     "tokens": 738,
     "docs": 86,
     "spineBlobs": 23,
     "ludvigBlobs": 21,
-    "tests": 296,
-    "successCriteria": 401,
-    "coverageGaps": 386,
+    "tests": 299,
+    "successCriteria": 404,
+    "coverageGaps": 387,
     "planned": 10,
     "gaps": 0
   }

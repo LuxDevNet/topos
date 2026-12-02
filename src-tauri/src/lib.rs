@@ -3,8 +3,15 @@ use scraper::{Html, Selector};
 use std::fs;
 use std::path::PathBuf;
 
+#[cfg(desktop)]
 use tauri::webview::{DownloadEvent, NewWindowResponse};
-use tauri::{Emitter, LogicalPosition, LogicalSize, Manager, WebviewBuilder, WebviewUrl};
+use tauri::Manager;
+#[cfg(desktop)]
+use tauri::{Emitter, LogicalPosition, LogicalSize, WebviewBuilder, WebviewUrl};
+
+/// Returned when a child-webview command is invoked on Android or iOS.
+/// Child webviews, bounds, and show/hide are desktop-only in Tauri 2.
+const CHILD_WEBVIEW_REQUIRES_DESKTOP: &str = "child webviews require the desktop app";
 
 #[derive(Serialize, Deserialize, Clone)]
 pub struct SearchResult {
@@ -491,6 +498,7 @@ fn data_dir() -> String {
 // a frame-ancestors CSP. Each web tab owns a child webview that is positioned
 // over the content area and kept alive while the tab exists.
 
+#[cfg(desktop)]
 fn logical_rect(x: f64, y: f64, width: f64, height: f64) -> tauri::Rect {
     tauri::Rect {
         position: tauri::Position::Logical(LogicalPosition::new(x.max(0.0), y.max(0.0))),
@@ -521,6 +529,13 @@ async fn webview_create(
     height: f64,
     visible: bool,
 ) -> Result<(), String> {
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, label, url, x, y, width, height, visible);
+        return Err(CHILD_WEBVIEW_REQUIRES_DESKTOP.into());
+    }
+    #[cfg(desktop)]
+    {
     let parsed = parse_webview_url(&url)?;
 
     if let Some(existing) = app.get_webview(&label) {
@@ -600,6 +615,7 @@ async fn webview_create(
     let visibility = if visible { webview.show() } else { webview.hide() };
     visibility.map_err(|e| e.to_string())?;
     Ok(())
+    }
 }
 
 #[tauri::command]
@@ -610,25 +626,57 @@ fn webview_navigate(app: tauri::AppHandle, label: String, url: String) -> Result
 
 #[tauri::command]
 fn webview_set_bounds(app: tauri::AppHandle, label: String, x: f64, y: f64, width: f64, height: f64) -> Result<(), String> {
-    find_webview(&app, &label)?.set_bounds(logical_rect(x, y, width, height)).map_err(|e| e.to_string())
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, label, x, y, width, height);
+        return Err(CHILD_WEBVIEW_REQUIRES_DESKTOP.into());
+    }
+    #[cfg(desktop)]
+    {
+        find_webview(&app, &label)?.set_bounds(logical_rect(x, y, width, height)).map_err(|e| e.to_string())
+    }
 }
 
 #[tauri::command]
 fn webview_show(app: tauri::AppHandle, label: String) -> Result<(), String> {
-    find_webview(&app, &label)?.show().map_err(|e| e.to_string())
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, label);
+        return Err(CHILD_WEBVIEW_REQUIRES_DESKTOP.into());
+    }
+    #[cfg(desktop)]
+    {
+        find_webview(&app, &label)?.show().map_err(|e| e.to_string())
+    }
 }
 
 #[tauri::command]
 fn webview_hide(app: tauri::AppHandle, label: String) -> Result<(), String> {
-    find_webview(&app, &label)?.hide().map_err(|e| e.to_string())
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, label);
+        return Err(CHILD_WEBVIEW_REQUIRES_DESKTOP.into());
+    }
+    #[cfg(desktop)]
+    {
+        find_webview(&app, &label)?.hide().map_err(|e| e.to_string())
+    }
 }
 
 #[tauri::command]
 fn webview_close(app: tauri::AppHandle, label: String) -> Result<(), String> {
-    if let Some(webview) = app.get_webview(&label) {
-        webview.close().map_err(|e| e.to_string())?;
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, label);
+        return Err(CHILD_WEBVIEW_REQUIRES_DESKTOP.into());
     }
-    Ok(())
+    #[cfg(desktop)]
+    {
+        if let Some(webview) = app.get_webview(&label) {
+            webview.close().map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
 }
 
 #[tauri::command]
@@ -868,6 +916,11 @@ mod tests {
     }
 
     #[test]
+    fn child_webview_commands_name_the_desktop_requirement() {
+        assert!(CHILD_WEBVIEW_REQUIRES_DESKTOP.contains("desktop"));
+        assert_eq!(cfg!(desktop), cfg!(not(any(target_os = "android", target_os = "ios"))));
+    }
+
     fn rejects_non_http_webview_urls() {
         assert!(parse_webview_url("https://example.com").is_ok());
         assert!(parse_webview_url("file:///etc/passwd").is_err());
@@ -889,11 +942,13 @@ mod tests {
 // the frontend, where the DOM menu, palette and native menu share one runner.
 // The styled DOM menu remains the primary menu for Borders fidelity.
 
+#[cfg(desktop)]
 fn emit_menu_id(app: &tauri::AppHandle, id: &str) {
     use tauri::Emitter;
     let _ = app.emit("topos:native-menu", serde_json::json!({ "id": id }));
 }
 
+#[cfg(desktop)]
 fn build_native_menus(app: &tauri::AppHandle) -> tauri::Result<()> {
     use tauri::menu::{IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
     use tauri::Manager;
@@ -1008,8 +1063,15 @@ pub fn run() {
             webview_set_zoom, webview_find, webview_get_scroll, webview_set_scroll, webview_url
         ])
         .setup(|app| {
-            let handle = app.handle().clone();
-            build_native_menus(&handle)?;
+            #[cfg(desktop)]
+            {
+                let handle = app.handle().clone();
+                build_native_menus(&handle)?;
+            }
+            #[cfg(not(desktop))]
+            {
+                let _ = app;
+            }
             Ok(())
         })
         .run(tauri::generate_context!())

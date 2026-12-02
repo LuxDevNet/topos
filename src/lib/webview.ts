@@ -12,6 +12,21 @@ export function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
+/**
+ * Child webviews (positioned pages, pop-out windows, bounds, show/hide) exist
+ * on desktop Tauri only. Android and iOS WebViews are a single surface, so
+ * those hosts use the iframe path and the system browser for pop-outs.
+ */
+export function childWebviewsAllowed(tauri: boolean, userAgent: string): boolean {
+  if (!tauri) return false;
+  return !/Android|iPhone|iPad|iPod/i.test(userAgent);
+}
+
+export function supportsChildWebviews(): boolean {
+  const agent = typeof navigator === "undefined" ? "" : navigator.userAgent || "";
+  return childWebviewsAllowed(isTauriRuntime(), agent);
+}
+
 export function webviewLabel(tabId: string): string {
   return "topos_" + tabId.replace(/[^a-zA-Z0-9_-]/g, "_");
 }

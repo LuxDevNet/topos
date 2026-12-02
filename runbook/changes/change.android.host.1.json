@@ -1,0 +1,43 @@
+{
+  "id": "change.android.host.1",
+  "title": "Add a Tauri 2 Android host that builds an installable APK without breaking the desktop app",
+  "source": "feature.android.host",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "files": [
+    "src-tauri/Cargo.toml",
+    "src-tauri/Cargo.lock",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/tauri.android.conf.json",
+    "src-tauri/src/lib.rs",
+    "src-tauri/gen/android",
+    "src/lib/webview.ts",
+    "src/lib/webview.test.ts",
+    "src/modules/Browser.tsx",
+    "README.md",
+    "runbook/changes/change.android.host.1.json",
+    "runbook/changes/feature.android.host.json",
+    "runbook/changes/test.android.childwebview.json",
+    "runbook/changes/success.android.host.json"
+  ],
+  "skills": ["repo-survey", "tauri-command-audit", "deterministic-tests"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": ["test.android.childwebview"],
+  "success": {
+    "assertions": [
+      "The app remains on Tauri 2 and gains an Android project under src-tauri/gen/android",
+      "Desktop-only menus, tray, and child webviews compile only on desktop and return a desktop-only error on mobile",
+      "Child-webview hosting is refused for Android and iOS user agents",
+      "The desktop library tests still pass",
+      "An arm64 debug APK is produced outside the repository"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check", "cargo test --lib"]
+  },
+  "notes": [
+    "src-tauri/tauri.android.conf.json, src/lib/webview.test.ts, and src-tauri/gen/android are newly created by this change.",
+    "No keystore, local.properties, or signing secret is committed. The APK is debug-signed by the Android SDK debug keystore.",
+    "Child webviews, native menus, and the tray stay desktop-only. Android browsing falls back to an iframe and the system browser.",
+    "minSdkVersion is 24. compileSdk and targetSdk are 37, from the Tauri 2.12 Android template.",
+    "buildSrc is Groovy rather than the template Kotlin scripts. Gradle 9 resolves org.gradle.kotlin.kotlin-dsl only from plugins.gradle.org, so the Rust build tasks are Groovy plugins and the Android and Kotlin plugins resolve from Google Maven and Maven Central."
+  ]
+}

@@ -3019,6 +3019,8 @@
     "source": "design/registry.ludvig.json",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -3034,6 +3036,8 @@
     "source": "src/assets/design/registry.json",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -4029,6 +4033,14 @@
   },
   {
     "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -7125,6 +7137,14 @@
     "status": "untested"
   },
   {
+    "id": "src/lib/webview.ts#childWebviewsAllowed",
+    "kind": "function",
+    "source": "src/lib/webview.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/webview.ts#isTauriRuntime",
     "kind": "function",
     "source": "src/lib/webview.ts",
@@ -7134,6 +7154,14 @@
   },
   {
     "id": "src/lib/webview.ts#sameBounds",
+    "kind": "function",
+    "source": "src/lib/webview.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/webview.ts#supportsChildWebviews",
     "kind": "function",
     "source": "src/lib/webview.ts",
     "tests": [],
@@ -7495,6 +7523,8 @@
     "source": "src/modules/Agent.tsx",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7729,7 +7759,8 @@
       "browser-storage notes > saves, reads, updates and deletes notes",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
-      "browser-storage notes > survives corrupt note storage"
+      "browser-storage notes > survives corrupt note storage",
+      "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews"
     ],
     "covered": true,
     "status": "covered"

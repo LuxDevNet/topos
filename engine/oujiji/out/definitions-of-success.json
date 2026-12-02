@@ -2243,6 +2243,27 @@
       "line": 99
     },
     {
+      "id": "test:src/lib/webview.test.ts:10",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:16",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 16
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:5",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 5
+    },
+    {
       "id": "test:src/lib/workspace.test.ts:105",
       "source": "test",
       "statement": "workspace persistence > adds a web tab with a stable id and derived label/url",
@@ -2812,6 +2833,6 @@
   ],
   "counts": {
     "docs": 105,
-    "tests": 296
+    "tests": 299
   }
 }

@@ -42,7 +42,7 @@
     {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 37 lines, 4 headings",
+      "message": "README.md: 50 lines, 4 headings",
       "evidence": [
         "README.md"
       ]
@@ -216,7 +216,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "35 change contract(s) parse",
+      "message": "39 change contract(s) parse",
       "evidence": []
     },
     {
@@ -306,7 +306,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "296 deterministic tests discovered",
+      "message": "299 deterministic tests discovered",
       "evidence": []
     },
     {

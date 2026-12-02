@@ -17,6 +17,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
+      "detail": "functions src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#eval_script_blocking",
       "detail": "functions src-tauri/src/lib.rs#eval_script_blocking is new"
     },
@@ -1271,6 +1277,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/webview.ts#childWebviewsAllowed",
+      "detail": "functions src/lib/webview.ts#childWebviewsAllowed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/webview.ts#isTauriRuntime",
       "detail": "functions src/lib/webview.ts#isTauriRuntime is new"
     },
@@ -1279,6 +1291,12 @@
       "domain": "functions",
       "id": "src/lib/webview.ts#sameBounds",
       "detail": "functions src/lib/webview.ts#sameBounds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#supportsChildWebviews",
+      "detail": "functions src/lib/webview.ts#supportsChildWebviews is new"
     },
     {
       "kind": "added",
@@ -6211,6 +6229,24 @@
       "domain": "tests",
       "id": "src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "detail": "tests src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews is new"
     },
     {
       "kind": "added",
