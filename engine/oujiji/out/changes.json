@@ -251,6 +251,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#close",
+      "detail": "functions src/App.tsx#close is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#createProject",
       "detail": "functions src/App.tsx#createProject is new"
     },
@@ -1069,6 +1075,18 @@
       "domain": "functions",
       "id": "src/lib/panels.ts#storageKey",
       "detail": "functions src/lib/panels.ts#storageKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/phoneLayout.ts#phoneLayoutQuery",
+      "detail": "functions src/lib/phoneLayout.ts#phoneLayoutQuery is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/phoneLayout.ts#readPhoneShell",
+      "detail": "functions src/lib/phoneLayout.ts#readPhoneShell is new"
     },
     {
       "kind": "added",
@@ -2047,6 +2065,12 @@
       "domain": "functions",
       "id": "src/shell.test.tsx#rule",
       "detail": "functions src/shell.test.tsx#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#setAgent",
+      "detail": "functions src/shell.test.tsx#setAgent is new"
     },
     {
       "kind": "added",
@@ -6101,6 +6125,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type",
       "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type is new"
     },
@@ -6337,6 +6379,18 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer is new"
     },
     {
       "kind": "added",

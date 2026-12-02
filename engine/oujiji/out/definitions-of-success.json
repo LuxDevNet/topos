@@ -1949,6 +1949,27 @@
       "line": 45
     },
     {
+      "id": "test:src/lib/phoneLayout.test.ts:13",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 13
+    },
+    {
+      "id": "test:src/lib/phoneLayout.test.ts:21",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/phoneLayout.test.ts:8",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 8
+    },
+    {
       "id": "test:src/lib/pluginActions.test.ts:21",
       "source": "test",
       "statement": "plugin action execution > parses declared actions and infers obvious types",
@@ -2642,6 +2663,20 @@
       "line": 857
     },
     {
+      "id": "test:src/shell.test.tsx:893",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "file": "src/shell.test.tsx",
+      "line": 893
+    },
+    {
+      "id": "test:src/shell.test.tsx:904",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "file": "src/shell.test.tsx",
+      "line": 904
+    },
+    {
       "id": "test:src/ui.test.tsx:109",
       "source": "test",
       "statement": "Topos surfaces > renders results without a second search chrome",
@@ -2833,6 +2868,6 @@
   ],
   "counts": {
     "docs": 105,
-    "tests": 299
+    "tests": 304
   }
 }

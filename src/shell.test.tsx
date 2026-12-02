@@ -868,3 +868,54 @@ describe("Workspace continuity and window snapping", () => {
     expect(host.textContent).toContain("brief.md");
   });
 });
+
+describe("Phone shell", () => {
+  const desktopAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36";
+  const androidAgent = "Mozilla/5.0 (Linux; Android 14; Pixel 6) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36";
+
+  function setAgent(agent: string) {
+    Object.defineProperty(window.navigator, "userAgent", { configurable: true, value: agent });
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(() => {
+    setAgent(desktopAgent);
+    try { unmount(); } catch { /* already unmounted */ }
+    host.remove();
+  });
+
+  it("test.android.phone.desktop: a desktop window keeps window controls and keyboard hints", async () => {
+    setAgent(desktopAgent);
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1280 });
+    mount();
+    await flush();
+    expect(host.querySelector(".app-frame")?.classList.contains("phone")).toBe(false);
+    expect(host.querySelector('[aria-label="Window controls"]')).not.toBeNull();
+    expect(host.textContent).toContain("Ctrl L searches");
+    expect(host.querySelector(".nav-drawer.open")).toBeNull();
+  });
+
+  it("test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer", async () => {
+    setAgent(androidAgent);
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1080 });
+    mount();
+    await flush();
+    const frame = host.querySelector(".app-frame");
+    expect(frame?.classList.contains("phone")).toBe(true);
+    expect(host.querySelector('[aria-label="Window controls"]')).toBeNull();
+    expect(host.textContent).not.toContain("Ctrl L searches");
+    expect(host.textContent).not.toContain("Ctrl K opens everything");
+    expect(host.querySelector(".nav-drawer.open")).toBeNull();
+    click(byLabel("Toggle sidebar card"));
+    expect(host.querySelector(".nav-drawer.open")).not.toBeNull();
+    expect(host.querySelector(".ribbon-label")?.textContent).toBeTruthy();
+    click(byLabel("Close workspace menu"));
+    expect(host.querySelector(".nav-drawer.open")).toBeNull();
+  });
+});

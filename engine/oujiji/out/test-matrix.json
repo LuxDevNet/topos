@@ -4674,6 +4674,23 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#close",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "context menu helpers > closes missing plugin capabilities by default",
+      "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "profile menu > stays closed until opened",
+      "workspace persistence > closes a tab and picks a valid neighbour"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/App.tsx#closeTab",
     "kind": "function",
     "source": "src/App.tsx",
@@ -6693,6 +6710,22 @@
     "status": "untested"
   },
   {
+    "id": "src/lib/phoneLayout.ts#phoneLayoutQuery",
+    "kind": "function",
+    "source": "src/lib/phoneLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/phoneLayout.ts#readPhoneShell",
+    "kind": "function",
+    "source": "src/lib/phoneLayout.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/pluginActions.test.ts#deps",
     "kind": "function",
     "source": "src/lib/pluginActions.test.ts",
@@ -8660,6 +8693,14 @@
     "status": "covered"
   },
   {
+    "id": "src/shell.test.tsx#setAgent",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/shell.test.tsx#settle",
     "kind": "function",
     "source": "src/shell.test.tsx",
@@ -8767,6 +8808,7 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",

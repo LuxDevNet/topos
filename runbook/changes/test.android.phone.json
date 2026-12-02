@@ -1,0 +1,27 @@
+{
+  "id": "test.android.phone",
+  "title": "The phone shell fits a handset and leaves the desktop shell alone",
+  "source": "feature.android.phone",
+  "status": "implemented",
+  "owner": "test-engineer",
+  "file": "src/lib/phoneLayout.test.ts",
+  "target": "src/lib/phoneLayout.ts",
+  "fixtures": ["inline: fixed user-agent strings and viewport widths"],
+  "tests": [
+    "test.android.phone.detect.desktop",
+    "test.android.phone.detect.narrow",
+    "test.android.phone.detect.android",
+    "test.android.phone.desktop",
+    "test.android.phone.drawer"
+  ],
+  "success": {
+    "assertions": [
+      "A wide desktop window is not a phone shell",
+      "Widths from 360 through 480 CSS pixels are a phone shell",
+      "An Android user agent is a phone shell even when the reported width is 1080",
+      "The mounted desktop shell still shows window controls",
+      "The mounted Android shell hides window controls and opens a workspace drawer"
+    ],
+    "evidence": ["bun run test", "bun run validate"]
+  }
+}
