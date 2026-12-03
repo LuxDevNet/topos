@@ -350,6 +350,29 @@ export default function App() {
     return locationUrl(tab.location, tab.query);
   }
 
+  /**
+   * Primary control per work surface: the one element keyboard focus lands in
+   * after a surface is committed. The omnibox is the search surface's input
+   * (registry: omniboxIsPrimarySearch); the canvas pane itself is its control
+   * (tabIndex={0} in Canvas). `#pageViewport` is never a focus target.
+   */
+  function focusSurfaceControl(surface: string | null) {
+    if (!surface) return;
+    if (surface === "browser.search" || surface === "browser.viewport") {
+      omniboxRef.current?.focus();
+      return;
+    }
+    const selectors: Record<string, string> = {
+      "workspace.canvas": ".canvas",
+      "workspace.code": ".ide .cm-content, .ide-empty button",
+      "workspace.notes": ".notes textarea",
+    };
+    const target = selectors[surface]
+      ? pageContentRef.current?.querySelector<HTMLElement>(selectors[surface])
+      : null;
+    target?.focus();
+  }
+
   /** Commit a workspace state and synchronize address bar, query and scroll. */
   function applyWorkspace(next: WorkspaceState) {
     setWorkspace(next);
@@ -363,6 +386,7 @@ export default function App() {
       const viewport = pageViewportRef.current;
       if (!viewport || tab?.location.kind !== "surface") return;
       viewport.scrollTop = scrollPositions.current[tab?.id || ""] ?? 0;
+      focusSurfaceControl(tab.location.id);
     });
   }
 
@@ -1431,7 +1455,17 @@ export default function App() {
         }
         break;
       }
-      case "canvas.run": openSurface("workspace.canvas"); break;
+      case "canvas.run":
+        // The registry command is surface-scoped: with the canvas active it
+        // runs the existing graph (Canvas bridges `topos:canvas-run` to its
+        // own run()); from anywhere else it opens the canvas surface.
+        if (activeSurface === "workspace.canvas") {
+          window.dispatchEvent(new CustomEvent("topos:canvas-run"));
+          announce("Running canvas");
+        } else {
+          openSurface("workspace.canvas");
+        }
+        break;
       case "palette.open": togglePalette(); break;
       case "overlay.close": setPaletteOpen(false); break;
       case "summary.toggle": if (summary) setSummaryOpen((open) => !open); else announce("Run a multi-word search to get a summary"); break;
@@ -1577,6 +1611,14 @@ export default function App() {
     if (c && k === "b") { e.preventDefault(); pinBottombar(); return; }
     if (c && e.altKey && k === "n") { e.preventDefault(); runCommand("ide.new-page"); return; }
     if (c && k === "n") { e.preventDefault(); openSurface("workspace.notes"); return; }
+    // Surface-scoped: Ctrl+Enter runs the canvas graph only while the canvas
+    // is the active tab (registry: canvas.run surface workspace.canvas); it
+    // must not hijack Enter inside editors on other surfaces.
+    if (c && e.key === "Enter") {
+      if (activeSurface === "workspace.canvas") { e.preventDefault(); runCommand("canvas.run"); }
+      return;
+    }
+    if (c && k === "w") { e.preventDefault(); closeTab(activeTabId); return; }
     if (c && k === "t") { e.preventDefault(); newTab(); return; }
   };
 

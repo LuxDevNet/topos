@@ -353,6 +353,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#focusSurfaceControl",
+      "detail": "functions src/App.tsx#focusSurfaceControl is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#handlePageScroll",
       "detail": "functions src/App.tsx#handlePageScroll is new"
     },
@@ -793,6 +799,102 @@
       "domain": "functions",
       "id": "src/chrome-work.test.tsx#unmount",
       "detail": "functions src/chrome-work.test.tsx#unmount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#byLabel",
+      "detail": "functions src/focus.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#click",
+      "detail": "functions src/focus.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#flush",
+      "detail": "functions src/focus.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#mount",
+      "detail": "functions src/focus.test.tsx#mount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#pressKey",
+      "detail": "functions src/focus.test.tsx#pressKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#rule",
+      "detail": "functions src/focus.test.tsx#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#settle",
+      "detail": "functions src/focus.test.tsx#settle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/focus.test.tsx#unmount",
+      "detail": "functions src/focus.test.tsx#unmount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#byLabel",
+      "detail": "functions src/keys.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#click",
+      "detail": "functions src/keys.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#flush",
+      "detail": "functions src/keys.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#mount",
+      "detail": "functions src/keys.test.tsx#mount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#pressKey",
+      "detail": "functions src/keys.test.tsx#pressKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#settle",
+      "detail": "functions src/keys.test.tsx#settle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#type",
+      "detail": "functions src/keys.test.tsx#type is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/keys.test.tsx#unmount",
+      "detail": "functions src/keys.test.tsx#unmount is new"
     },
     {
       "kind": "added",
@@ -2201,6 +2303,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onCanvasRun",
+      "detail": "functions src/modules/Canvas.tsx#onCanvasRun is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#onKey",
       "detail": "functions src/modules/Canvas.tsx#onKey is new"
     },
@@ -2957,6 +3065,18 @@
     {
       "kind": "added",
       "domain": "commands",
+      "id": "tab.close@design/registry.ludvig.json",
+      "detail": "commands tab.close@design/registry.ludvig.json is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.close@src/assets/design/registry.json",
+      "detail": "commands tab.close@src/assets/design/registry.json is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
       "id": "tab.group.add@src/lib/menu.ts",
       "detail": "commands tab.group.add@src/lib/menu.ts is new"
     },
@@ -2987,6 +3107,12 @@
     {
       "kind": "added",
       "domain": "commands",
+      "id": "tab.new@design/registry.ludvig.json",
+      "detail": "commands tab.new@design/registry.ludvig.json is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
       "id": "tab.new@src-tauri/src/lib.rs",
       "detail": "commands tab.new@src-tauri/src/lib.rs is new"
     },
@@ -2995,6 +3121,12 @@
       "domain": "commands",
       "id": "tab.new@src/App.tsx",
       "detail": "commands tab.new@src/App.tsx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "tab.new@src/assets/design/registry.json",
+      "detail": "commands tab.new@src/assets/design/registry.json is new"
     },
     {
       "kind": "added",
@@ -7177,6 +7309,54 @@
       "domain": "tests",
       "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/focus.test.tsx:Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "detail": "tests src/focus.test.tsx:Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/focus.test.tsx:Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper",
+      "detail": "tests src/focus.test.tsx:Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/keys.test.tsx:Wave 8 keys > test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar",
+      "detail": "tests src/keys.test.tsx:Wave 8 keys > test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar is new"
     },
     {
       "kind": "added",
