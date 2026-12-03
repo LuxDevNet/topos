@@ -23,7 +23,8 @@ export const DEFAULT_DESIGN: DesignSettings = {
   opacity: 1,
   radius: 12,
   scale: 1,
-  font: "borders",
+  // First paint resolves type from the `system` preset: zero webfont requests.
+  font: "system",
   background: "none",
   customBackground: "",
   accent: "",
@@ -179,6 +180,65 @@ export const FONT_PRESETS: Record<string, FontPreset> =
 export const BG_PRESETS: Record<string, BackgroundPreset> =
   isBackgroundPresets(LUDVIG_PRESETS.background) ? LUDVIG_PRESETS.background : BG_FALLBACK;
 
+/** The preset applied before any choice is made: system stacks fetch nothing. */
+export const FIRST_PAINT_FONT = "system";
+
+/** The only families a preset may lazily fetch; system stacks are never requested. */
+const WEB_FONT_FAMILIES = new Set([
+  "Bricolage Grotesque", "Cascadia Code", "Instrument Sans",
+  "Inter", "JetBrains Mono", "Schibsted Grotesk",
+]);
+
+/** Pure: the webfont families a preset's own stacks name (system families excluded). */
+export function presetFontFamilies(preset: FontPreset): string[] {
+  const names = new Set<string>();
+  [preset.header, preset.body, preset.code].forEach((stack) => {
+    for (const m of stack.matchAll(/"([^"]+)"/g)) {
+      if (WEB_FONT_FAMILIES.has(m[1])) names.add(m[1]);
+    }
+  });
+  return [...names].sort();
+}
+
+export type FontFamilyLoader = (families: string[]) => void;
+
+const fetchedFamilies = new Set<string>();
+
+// Default fetch surface: one stylesheet link per batch, browser only. Tests
+// inject a recorder through setFontFamilyLoader, so no network is ever touched.
+const defaultFontFamilyLoader: FontFamilyLoader = (families) => {
+  if (typeof document === "undefined" || families.length === 0) return;
+  const query = families
+    .map((f) => `family=${f.replace(/ /g, "+")}:wght@400;500;700`)
+    .join("&");
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?${query}&display=swap`;
+  document.head.appendChild(link);
+};
+
+let fontFamilyLoader: FontFamilyLoader = defaultFontFamilyLoader;
+
+/** Swap the webfont fetch surface; call with no argument to restore the default. */
+export function setFontFamilyLoader(loader?: FontFamilyLoader): void {
+  fontFamilyLoader = loader ?? defaultFontFamilyLoader;
+}
+
+/**
+ * Lazily fetch exactly the chosen preset's own families. The `system` preset
+ * (first paint) never fetches; any other preset fetches only its own families,
+ * and a family already fetched is never requested again.
+ */
+export function ensureFontFamilies(fontKey: string): void {
+  if (fontKey === FIRST_PAINT_FONT) return;
+  const preset = FONT_PRESETS[fontKey];
+  if (!preset) return;
+  const fresh = presetFontFamilies(preset).filter((f) => !fetchedFamilies.has(f));
+  if (fresh.length === 0) return;
+  fontFamilyLoader(fresh);
+  fresh.forEach((f) => fetchedFamilies.add(f));
+}
+
 interface RGB { r: number; g: number; b: number; a: number }
 
 function parseColor(input: string): RGB | null {
@@ -309,10 +369,11 @@ export function applyDesign(s: DesignSettings): void {
   root.style.setProperty("--tile-radius", `${Math.max(2, Math.round(s.radius * 0.75))}px`);
   root.style.setProperty("--control-radius", `${Math.max(2, Math.round(s.radius * 0.5))}px`);
 
-  const font = FONT_PRESETS[s.font] || FONT_PRESETS.borders;
+  const font = FONT_PRESETS[s.font] || FONT_PRESETS[FIRST_PAINT_FONT] || FONT_PRESETS.borders;
   root.style.setProperty("--header-font", font.header);
   root.style.setProperty("--body-font", font.body);
   root.style.setProperty("--code-font", font.code);
+  ensureFontFamilies(s.font);
 
   const bg = s.background === "custom"
     ? { image: s.customBackground.trim() ? `url("${s.customBackground.trim().replace(/"/g, "")}")` : "none", size: "cover" }
