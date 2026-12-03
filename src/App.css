@@ -165,10 +165,6 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
 /* canvas + notes use the plain .page; their work roots are the height:100%
    flex children that fill it (min-height:0 keeps the chain unbroken). */
 .page > .module.canvas-module,.page > .module.notes{min-height:0}
-.page-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle)}
-.page-head h2{font:700 15px var(--header-font);color:var(--headers)}
-.page-head .url{font:10.5px var(--code-font);color:var(--text-faint)}
-.page-head .perm{margin-left:auto;font:10px var(--code-font);color:var(--function);border:1px solid var(--border-color);border-radius:99px;padding:3px 9px;background:var(--card-bg)}
 
 /* new tab page */
 .nt{display:flex;flex-direction:column;align-items:center;min-height:100%;padding:var(--space-6) var(--space-5) 48px;text-align:center}

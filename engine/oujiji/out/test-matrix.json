@@ -395,6 +395,7 @@
     "kind": "command",
     "source": "src/lib/format.ts",
     "tests": [
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "context menu helpers > builds a css selector and matches theme tokens",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -1435,16 +1436,16 @@
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "service.design",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "service.memory",
@@ -1459,8 +1460,8 @@
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "settings.open",
@@ -1632,6 +1633,11 @@
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "external and surface tabs > keeps surface tabs on registry labels and urls",
@@ -2242,8 +2248,8 @@
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "workspace.notes",
@@ -2311,7 +2317,10 @@
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
-      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces"
     ],
     "covered": true,
     "status": "covered"
@@ -2326,7 +2335,10 @@
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
-      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+      "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces"
     ],
     "covered": true,
     "status": "covered"
@@ -2417,6 +2429,9 @@
       "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+      "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "find in page > counts case-insensitive matches and keeps the original text",
       "find in page > replaces previous highlights and handles empty or missing roots",
       "find in page > scrolls the first match into view while the count stays available",
@@ -2448,6 +2463,9 @@
       "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+      "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "find in page > counts case-insensitive matches and keeps the original text",
       "find in page > replaces previous highlights and handles empty or missing roots",
       "find in page > scrolls the first match into view while the count stays available",
@@ -2571,6 +2589,7 @@
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
@@ -2584,6 +2603,7 @@
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
@@ -3723,6 +3743,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -4181,6 +4202,7 @@
     "source": "src-tauri/build.rs",
     "tests": [
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
+      "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -4815,6 +4837,7 @@
     "source": "src-tauri/src/main.rs",
     "tests": [
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
+      "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -5101,6 +5124,14 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#isWorkSurface",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#moveWidget",
     "kind": "function",
     "source": "src/App.tsx",
@@ -5141,6 +5172,7 @@
     "source": "src/App.tsx",
     "tests": [
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
       "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
@@ -5754,6 +5786,7 @@
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
@@ -5859,6 +5892,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -5931,6 +5965,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -5964,14 +5999,6 @@
     "tests": [],
     "covered": true,
     "status": "covered"
-  },
-  {
-    "id": "src/PageViews.tsx#PageHead",
-    "kind": "function",
-    "source": "src/PageViews.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
   },
   {
     "id": "src/PageViews.tsx#SettingsView",
@@ -6035,6 +6062,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6092,6 +6120,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6139,6 +6168,92 @@
     "kind": "function",
     "source": "src/WidgetBoard.tsx",
     "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#click",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#dispatchCommand",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#flush",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#mount",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#openWorkSurface",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#pressKey",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#seedBookmarksVisible",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/chrome-work.test.tsx#unmount",
+    "kind": "function",
+    "source": "src/chrome-work.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -8497,6 +8612,8 @@
     "tests": [
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "search provider settings and IPC > defaults to Google and remembers a valid provider"
     ],
     "covered": true,
@@ -8540,6 +8657,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -9008,6 +9126,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -9303,6 +9422,7 @@
     "source": "src/modules/Notes.tsx",
     "tests": [
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates"
@@ -9388,6 +9508,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -9775,6 +9896,7 @@
     "source": "src/ui.test.tsx",
     "tests": [
       "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
@@ -9805,6 +9927,7 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",

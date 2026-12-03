@@ -359,6 +359,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#isWorkSurface",
+      "detail": "functions src/App.tsx#isWorkSurface is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#moveWidget",
       "detail": "functions src/App.tsx#moveWidget is new"
     },
@@ -733,6 +739,60 @@
       "domain": "functions",
       "id": "src/WidgetBoard.tsx#pointerUp",
       "detail": "functions src/WidgetBoard.tsx#pointerUp is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#byLabel",
+      "detail": "functions src/chrome-work.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#click",
+      "detail": "functions src/chrome-work.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#dispatchCommand",
+      "detail": "functions src/chrome-work.test.tsx#dispatchCommand is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#flush",
+      "detail": "functions src/chrome-work.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#mount",
+      "detail": "functions src/chrome-work.test.tsx#mount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#openWorkSurface",
+      "detail": "functions src/chrome-work.test.tsx#openWorkSurface is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#pressKey",
+      "detail": "functions src/chrome-work.test.tsx#pressKey is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#seedBookmarksVisible",
+      "detail": "functions src/chrome-work.test.tsx#seedBookmarksVisible is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/chrome-work.test.tsx#unmount",
+      "detail": "functions src/chrome-work.test.tsx#unmount is new"
     },
     {
       "kind": "added",
@@ -2515,6 +2575,12 @@
       "domain": "functions",
       "id": "src/App.tsx#titlebarDrag",
       "detail": "functions src/App.tsx#titlebarDrag disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/PageViews.tsx#PageHead",
+      "detail": "functions src/PageViews.tsx#PageHead disappeared"
     },
     {
       "kind": "removed",
@@ -6943,6 +7009,54 @@
       "domain": "tests",
       "id": "src/ProfileMenu.test.tsx:profile menu > stays closed until opened",
       "detail": "tests src/ProfileMenu.test.tsx:profile menu > stays closed until opened is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head is new"
     },
     {
       "kind": "added",

@@ -1683,6 +1683,62 @@
       "line": 41
     },
     {
+      "id": "test:src/chrome-work.test.tsx:131",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "file": "src/chrome-work.test.tsx",
+      "line": 131
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:150",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "file": "src/chrome-work.test.tsx",
+      "line": 150
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:162",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "file": "src/chrome-work.test.tsx",
+      "line": 162
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:170",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "file": "src/chrome-work.test.tsx",
+      "line": 170
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:186",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "file": "src/chrome-work.test.tsx",
+      "line": 186
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:203",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "file": "src/chrome-work.test.tsx",
+      "line": 203
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:231",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "file": "src/chrome-work.test.tsx",
+      "line": 231
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:253",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "file": "src/chrome-work.test.tsx",
+      "line": 253
+    },
+    {
       "id": "test:src/lib/agent.test.ts:26",
       "source": "test",
       "statement": "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
@@ -3407,6 +3463,6 @@
   ],
   "counts": {
     "docs": 152,
-    "tests": 334
+    "tests": 342
   }
 }
