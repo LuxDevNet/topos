@@ -308,6 +308,9 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -319,6 +322,9 @@
     "kind": "command",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -1968,6 +1974,14 @@
     "status": "covered"
   },
   {
+    "id": "validate_webview_label",
+    "kind": "command",
+    "source": "tauri",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "web_search",
     "kind": "command",
     "source": "tauri",
@@ -2514,6 +2528,9 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -2525,6 +2542,9 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -3276,6 +3296,9 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -3287,6 +3310,9 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -3327,6 +3353,42 @@
       "browser-storage notes > survives corrupt note storage",
       "default tools > notes highlight search finds saved notes",
       "history store and grouping > builds projects from notes and a canvas"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "cm-smoke.tmp.tsx#check",
+    "kind": "function",
+    "source": "cm-smoke.tmp.tsx",
+    "tests": [
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "cm-smoke.tmp.tsx#q",
+    "kind": "function",
+    "source": "cm-smoke.tmp.tsx",
+    "tests": [
+      "AI summary builder > extracts query-relevant sentences deterministically",
+      "AI summary builder > only summarizes queries longer than one word",
+      "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
+      "context menu helpers > fuzzy matches subsequences and rejects misses",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "history store and grouping > tokenizes queries without stopwords or numbers",
+      "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
+      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search result cache > keys by provider, instance and normalized query",
+      "spine emitter > declares exactly the spine outputs and the required metadata",
+      "test validator > declares unique probe ids with a non-vague desired outcome and a linked title"
     ],
     "covered": true,
     "status": "covered"
@@ -4036,6 +4098,14 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#coordinate_errors_name_the_argument",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#data_dir",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4116,12 +4186,28 @@
     "status": "untested"
   },
   {
+    "id": "src-tauri/src/lib.rs#finite_coord",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#hex_val",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src-tauri/src/lib.rs#list_notes",
@@ -4284,6 +4370,14 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#percent_decode",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4293,6 +4387,14 @@
   },
   {
     "id": "src-tauri/src/lib.rs#read_file",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4392,6 +4494,38 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#validate_path_arg",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#validate_webview_label",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#validates_path_arguments",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#validates_webview_labels",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src-tauri/src/lib.rs#web_search",
@@ -5388,6 +5522,7 @@
     "kind": "function",
     "source": "src/ContextMenu.tsx",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
@@ -6829,6 +6964,7 @@
     "kind": "function",
     "source": "src/lib/storage.ts",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "browser-storage notes > saves, reads, updates and deletes notes",
       "context menu helpers > reads selection text and nearest link",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
@@ -8179,10 +8315,48 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Code.test.tsx#cmView",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.test.tsx#openPath",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Code.test.tsx#render",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Code.tsx#Code",
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry"
     ],
@@ -8202,6 +8376,9 @@
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > edits ludvig tokens from the design surface",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge"
     ],
@@ -8209,7 +8386,23 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Code.tsx#extensionOf",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/modules/Code.tsx#formatCurrent",
+    "kind": "function",
+    "source": "src/modules/Code.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Code.tsx#languageExtensionFor",
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [],
@@ -8269,8 +8462,8 @@
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Code.tsx#remember",
@@ -8292,22 +8485,6 @@
   },
   {
     "id": "src/modules/Code.tsx#segments",
-    "kind": "function",
-    "source": "src/modules/Code.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Code.tsx#syncScroll",
-    "kind": "function",
-    "source": "src/modules/Code.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Code.tsx#trackCursor",
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [],
@@ -8598,6 +8775,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],

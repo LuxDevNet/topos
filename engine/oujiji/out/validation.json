@@ -216,7 +216,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "35 change contract(s) parse",
+      "message": "39 change contract(s) parse",
       "evidence": []
     },
     {
@@ -306,19 +306,21 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "296 deterministic tests discovered",
+      "message": "299 deterministic tests discovered",
       "evidence": []
     },
     {
       "id": "tests.coverage",
-      "status": "pass",
-      "message": "Every source file has a direct test companion",
-      "evidence": []
+      "status": "warn",
+      "message": "1 source file(s) have no direct test companion",
+      "evidence": [
+        "cm-smoke.tmp.tsx"
+      ]
     }
   ],
   "counts": {
-    "pass": 40,
-    "warn": 0,
+    "pass": 39,
+    "warn": 1,
     "fail": 0
   }
 }

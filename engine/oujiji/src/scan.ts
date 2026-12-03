@@ -172,9 +172,10 @@ export function collectDocs(files: FileMap): DocRecord[] {
 export function collectBlobs(files: FileMap, kind: "spine" | "ludvig"): BlobRecord[] {
   const out: BlobRecord[] = [];
   for (const file of sortedKeys(files)) {
-    // design/reference/ holds third-party theme samples with a non-JSON
-    // `codex-theme-v1:` envelope. They are reference material, not blobs.
-    if (/(^|\/)reference\//.test(file)) continue;
+    // Reference folders (design/reference/, research/design-reference/) hold
+    // third-party theme samples with a non-JSON `codex-theme-v1:` envelope.
+    // They are reference material, not blobs.
+    if (/(^|\/)(design-)?reference\//.test(file)) continue;
     const inSpine = /(^|\/)spine(\/|\.|$)|(^|\/)design\//.test(file);
     const inLudvig = /(^|\/)ludvig(\/|\.|$)|theme[\w.-]*\.json$/.test(file);
     if (kind === "spine" ? !inSpine : !inLudvig) continue;

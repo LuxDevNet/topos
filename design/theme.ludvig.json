@@ -85,5 +85,66 @@
     },
     "surface": "#f4f8f7",
     "variant": "light"
+  },
+  "presets": {
+    "typography": {
+      "borders": {
+        "label": "Borders (Schibsted + Instrument)",
+        "header": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+        "body": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+        "code": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace"
+      },
+      "bricolage": {
+        "label": "Bricolage + Instrument",
+        "header": "\"Bricolage Grotesk\", \"Instrument Sans\", sans-serif",
+        "body": "\"Instrument Sans\", \"Bricolage Grotesk\", sans-serif",
+        "code": "\"JetBrains Mono\", \"Cascadia Code\", monospace"
+      },
+      "inter": {
+        "label": "Inter",
+        "header": "\"Inter\", \"Instrument Sans\", sans-serif",
+        "body": "\"Inter\", system-ui, sans-serif",
+        "code": "\"JetBrains Mono\", Consolas, monospace"
+      },
+      "system": {
+        "label": "System UI",
+        "header": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "code": "ui-monospace, Consolas, monospace"
+      },
+      "serif": {
+        "label": "Editorial serif",
+        "header": "Georgia, \"Times New Roman\", serif",
+        "body": "Georgia, \"Times New Roman\", serif",
+        "code": "\"Cascadia Code\", Consolas, monospace"
+      }
+    },
+    "background": {
+      "none": {
+        "label": "Solid",
+        "image": "none",
+        "size": "auto"
+      },
+      "grid": {
+        "label": "Grid",
+        "image": "linear-gradient(rgba(132,196,186,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(132,196,186,.10) 1px, transparent 1px)",
+        "size": "26px 26px"
+      },
+      "dots": {
+        "label": "Dots",
+        "image": "radial-gradient(rgba(132,196,186,.22) 1px, transparent 1px)",
+        "size": "18px 18px"
+      },
+      "aurora": {
+        "label": "Aurora",
+        "image": "radial-gradient(900px 520px at 8% -12%, rgba(132,196,186,.20), transparent 62%),radial-gradient(760px 420px at 100% 0%, rgba(198,178,196,.16), transparent 58%)",
+        "size": "cover"
+      },
+      "weave": {
+        "label": "Weave",
+        "image": "repeating-linear-gradient(45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px)",
+        "size": "auto"
+      }
+    }
   }
 }

@@ -106,6 +106,7 @@ describe("oujiji scanners", () => {
   it("treats design/reference samples as reference material, not blobs", () => {
     const reference: FileMap = {
       "design/reference/codex-theme-one.json": "codex-theme-v1:{ not json }",
+      "research/design-reference/codex-theme-blue-pastel.json": "codex-theme-v1:{ not json }",
       "design/theme.deep.ludvig.json": JSON.stringify({ theme: { base: {} } }),
     };
     expect(collectBlobs(reference, "spine").map((b) => b.path)).toEqual(["design/theme.deep.ludvig.json"]);

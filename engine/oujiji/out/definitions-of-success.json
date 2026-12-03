@@ -2320,6 +2320,27 @@
       "line": 97
     },
     {
+      "id": "test:src/modules/Code.test.tsx:56",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "file": "src/modules/Code.test.tsx",
+      "line": 56
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:73",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "file": "src/modules/Code.test.tsx",
+      "line": 73
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:92",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "file": "src/modules/Code.test.tsx",
+      "line": 92
+    },
+    {
       "id": "test:src/shell.test.tsx:119",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
@@ -2812,6 +2833,6 @@
   ],
   "counts": {
     "docs": 105,
-    "tests": 296
+    "tests": 299
   }
 }

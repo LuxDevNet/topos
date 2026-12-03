@@ -18,7 +18,7 @@ Establish a factual map of the current Topos repository before any contract or c
 ## Steps
 1. Read root truths: `docs/README.md`, `docs/PLAN.md`, `docs/DESIGN.md`, `docs/Q1_self-editing_sandbox.md`–`docs/Q8_first_audience_me.md`, `package.json`, `vitest.config.ts`.
 2. Inventory UI: `src/App.tsx`, `src/modules/*.tsx`, `src/lib/*.ts`, `src/assets/design/*`.
-3. Inventory design/spine: `design/registry.ludvig.json`, `design/theme.*.ludvig.json`, `design/preview.html`, `design/fonts/`, `design/reference/`.
+3. Inventory design/spine: `design/registry.ludvig.json`, `design/theme.*.ludvig.json`, `design/preview.html`, `design/fonts/`; reference samples live in `research/design-reference/`, not under `design/`.
 4. Inventory host and engine: `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, `engine/oujiji/` when present.
 5. Inventory runbook: `runbook/registry.json`, `runbook/agents/`, `runbook/skills/`, `runbook/workflows/`, `runbook/contracts/`.
 6. Build an ownership map: spine → spine-guardian, Ludvig → ludvig-designer, tests → test-engineer, engine → oujiji-engineer, Rust → tauri-bridge, docs → docs-scribe, coordination → orchestrator, verification → release-critic.

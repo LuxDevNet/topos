@@ -3,7 +3,7 @@ name: ludvig-designer
 description: Owns Ludvig themes, layout and token blobs, and harmonious token changes.
 inputs:
   - token-contract or ludvig-contract
-  - design/theme.*.ludvig.json, design/reference/*, src/assets/design/theme.*.json
+  - design/theme.*.ludvig.json, research/design-reference/*, src/assets/design/theme.*.json
   - src/lib/design.ts and src/lib/designCustom.ts
 outputs:
   - updated token/layout blobs

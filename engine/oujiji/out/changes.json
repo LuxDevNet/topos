@@ -5,6 +5,18 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "cm-smoke.tmp.tsx#check",
+      "detail": "functions cm-smoke.tmp.tsx#check is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "cm-smoke.tmp.tsx#q",
+      "detail": "functions cm-smoke.tmp.tsx#q is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "engine/oujiji/src/files.ts#isSeparateRepo",
       "detail": "functions engine/oujiji/src/files.ts#isSeparateRepo is new"
     },
@@ -13,6 +25,12 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
       "detail": "functions src-tauri/src/lib.rs#caps_merged_results_at_the_limit is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#coordinate_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#coordinate_errors_name_the_argument is new"
     },
     {
       "kind": "added",
@@ -31,6 +49,18 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#find_webview",
       "detail": "functions src-tauri/src/lib.rs#find_webview is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#finite_coord",
+      "detail": "functions src-tauri/src/lib.rs#finite_coord is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#label_errors_name_the_argument is new"
     },
     {
       "kind": "added",
@@ -89,6 +119,18 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#path_errors_name_the_argument is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
+      "detail": "functions src-tauri/src/lib.rs#rejects_non_finite_coordinates is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
       "detail": "functions src-tauri/src/lib.rs#rejects_non_http_webview_urls is new"
     },
@@ -103,6 +145,30 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "detail": "functions src-tauri/src/lib.rs#sanitizes_note_titles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validate_path_arg",
+      "detail": "functions src-tauri/src/lib.rs#validate_path_arg is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validate_webview_label",
+      "detail": "functions src-tauri/src/lib.rs#validate_webview_label is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validates_path_arguments",
+      "detail": "functions src-tauri/src/lib.rs#validates_path_arguments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validates_webview_labels",
+      "detail": "functions src-tauri/src/lib.rs#validates_webview_labels is new"
     },
     {
       "kind": "added",
@@ -1859,14 +1925,44 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.test.tsx#cmView",
+      "detail": "functions src/modules/Code.test.tsx#cmView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#openPath",
+      "detail": "functions src/modules/Code.test.tsx#openPath is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#render",
+      "detail": "functions src/modules/Code.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.tsx#closeTab",
       "detail": "functions src/modules/Code.tsx#closeTab is new"
     },
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.tsx#extensionOf",
+      "detail": "functions src/modules/Code.tsx#extensionOf is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.tsx#formatCurrent",
       "detail": "functions src/modules/Code.tsx#formatCurrent is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#languageExtensionFor",
+      "detail": "functions src/modules/Code.tsx#languageExtensionFor is new"
     },
     {
       "kind": "added",
@@ -1915,18 +2011,6 @@
       "domain": "functions",
       "id": "src/modules/Code.tsx#segments",
       "detail": "functions src/modules/Code.tsx#segments is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
-      "id": "src/modules/Code.tsx#syncScroll",
-      "detail": "functions src/modules/Code.tsx#syncScroll is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
-      "id": "src/modules/Code.tsx#trackCursor",
-      "detail": "functions src/modules/Code.tsx#trackCursor is new"
     },
     {
       "kind": "added",
@@ -2401,6 +2485,12 @@
       "domain": "commands",
       "id": "url@src/lib/pluginActions.ts",
       "detail": "commands url@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "validate_webview_label@src-tauri/src/lib.rs",
+      "detail": "commands validate_webview_label@src-tauri/src/lib.rs is new"
     },
     {
       "kind": "added",
@@ -6277,6 +6367,24 @@
       "domain": "tests",
       "id": "src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks",
       "detail": "tests src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file is new"
     },
     {
       "kind": "added",

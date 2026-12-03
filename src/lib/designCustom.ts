@@ -1,6 +1,7 @@
 // User-facing design registry customization. All knobs are persisted locally and
 // applied as CSS custom properties, so no source rebuild is needed to restyle Topos.
 import { THEME_ORDER, applyTheme, themeBlob, walkTokens, type ThemeName } from "./design";
+import authorityBlob from "../../design/theme.ludvig.json";
 
 export interface DesignSettings {
   theme: ThemeName;
@@ -66,7 +67,29 @@ export function saveDesign(s: DesignSettings): void {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
 }
 
-export const FONT_PRESETS: Record<string, { label: string; header: string; body: string; code: string }> = {
+export interface FontPreset {
+  label: string;
+  header: string;
+  body: string;
+  code: string;
+}
+
+export interface BackgroundPreset {
+  label: string;
+  image: string;
+  size: string;
+}
+
+/** The namespaced `presets` block carried by every design/theme.*.ludvig.json blob. */
+export interface LudvigPresets {
+  typography?: Record<string, FontPreset>;
+  background?: Record<string, BackgroundPreset>;
+}
+
+// Defensive fallbacks only. Preset data lives in the Ludvig blobs under a
+// namespaced `presets` block (typography + background groups); these tables
+// apply solely when no Ludvig source carries that block.
+const FONT_FALLBACK: Record<string, FontPreset> = {
   borders: {
     label: "Borders (Schibsted + Instrument)",
     header: '"Schibsted Grotesk", "Instrument Sans", sans-serif',
@@ -99,7 +122,7 @@ export const FONT_PRESETS: Record<string, { label: string; header: string; body:
   },
 };
 
-export const BG_PRESETS: Record<string, { label: string; image: string; size: string }> = {
+const BG_FALLBACK: Record<string, BackgroundPreset> = {
   none: { label: "Solid", image: "none", size: "auto" },
   grid: {
     label: "Grid",
@@ -122,6 +145,39 @@ export const BG_PRESETS: Record<string, { label: string; image: string; size: st
     size: "auto",
   },
 };
+
+const presetsOf = (blob: unknown): LudvigPresets | undefined => {
+  const presets = (blob as { presets?: LudvigPresets } | null | undefined)?.presets;
+  return presets && typeof presets === "object" ? presets : undefined;
+};
+
+const isFontPresets = (value: unknown): value is Record<string, FontPreset> =>
+  !!value && typeof value === "object" && Object.values(value).every((preset) =>
+    !!preset && typeof preset === "object"
+    && typeof (preset as FontPreset).label === "string"
+    && typeof (preset as FontPreset).header === "string"
+    && typeof (preset as FontPreset).body === "string"
+    && typeof (preset as FontPreset).code === "string");
+
+const isBackgroundPresets = (value: unknown): value is Record<string, BackgroundPreset> =>
+  !!value && typeof value === "object" && Object.values(value).every((preset) =>
+    !!preset && typeof preset === "object"
+    && typeof (preset as BackgroundPreset).label === "string"
+    && typeof (preset as BackgroundPreset).image === "string"
+    && typeof (preset as BackgroundPreset).size === "string");
+
+// Presets are Ludvig data, not code. Prefer the loaded theme blob, fall back
+// to the canonical authority blob (design/theme.ludvig.json), then to the
+// defensive tables above. `presets` keys never start with `--`, so walkTokens
+// never emits preset entries as CSS custom properties.
+const LUDVIG_PRESETS: LudvigPresets =
+  presetsOf(themeBlob(THEME_ORDER[0])) ?? presetsOf(authorityBlob) ?? {};
+
+export const FONT_PRESETS: Record<string, FontPreset> =
+  isFontPresets(LUDVIG_PRESETS.typography) ? LUDVIG_PRESETS.typography : FONT_FALLBACK;
+
+export const BG_PRESETS: Record<string, BackgroundPreset> =
+  isBackgroundPresets(LUDVIG_PRESETS.background) ? LUDVIG_PRESETS.background : BG_FALLBACK;
 
 interface RGB { r: number; g: number; b: number; a: number }
 
