@@ -314,6 +314,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -331,6 +332,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -649,7 +651,8 @@
     "kind": "command",
     "source": "src/lib/format.ts",
     "tests": [
-      "browser-storage notes > escapes HTML before inserting highlight markup"
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint"
     ],
     "covered": true,
     "status": "covered"
@@ -1022,7 +1025,8 @@
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -1042,7 +1046,8 @@
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -1062,7 +1067,8 @@
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -1283,6 +1289,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -1333,6 +1340,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -1383,6 +1391,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -1650,6 +1659,7 @@
       "external and surface tabs > round-trips external URLs through the ext: id",
       "external and surface tabs > survives malformed external ids",
       "oujiji scanners > discovers surfaces, tokens, docs, blobs and tests",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "registry spine helpers > applies optional per-surface token overrides",
       "saved bookmark store > describes the current surface or external URL for starring",
       "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
@@ -2442,6 +2452,7 @@
       "find in page > scrolls the first match into view while the count stays available",
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
@@ -2476,6 +2487,7 @@
       "find in page > scrolls the first match into view while the count stays available",
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
@@ -2509,6 +2521,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2559,6 +2572,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -2647,6 +2661,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -2664,6 +2679,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -3105,6 +3121,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -3155,6 +3172,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -3463,6 +3481,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -3480,6 +3499,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -3500,7 +3520,8 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -3519,7 +3540,8 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -3597,6 +3619,7 @@
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
       "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
+      "polish wave 6 paint > test.polish.w6.font.system.preset.first: first paint resolves the system preset",
       "registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry"
     ],
     "covered": true,
@@ -5803,6 +5826,7 @@
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
+      "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "workspace panel widths > steps with arrow keys in the direction the separator moves"
     ],
@@ -5886,7 +5910,8 @@
     "kind": "function",
     "source": "src/Icon.tsx",
     "tests": [
-      "Topos surfaces > renders icons for known and unknown names"
+      "Topos surfaces > renders icons for known and unknown names",
+      "polish wave 6 paint > test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path"
     ],
     "covered": true,
     "status": "covered"
@@ -6647,6 +6672,14 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/designCustom.ts#ensureFontFamilies",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/designCustom.ts#hslToRgb",
     "kind": "function",
     "source": "src/lib/designCustom.ts",
@@ -6679,6 +6712,14 @@
     "status": "untested"
   },
   {
+    "id": "src/lib/designCustom.ts#presetFontFamilies",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/designCustom.ts#rgbToHsl",
     "kind": "function",
     "source": "src/lib/designCustom.ts",
@@ -6696,6 +6737,14 @@
   },
   {
     "id": "src/lib/designCustom.ts#saveDesign",
+    "kind": "function",
+    "source": "src/lib/designCustom.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/designCustom.ts#setFontFamilyLoader",
     "kind": "function",
     "source": "src/lib/designCustom.ts",
     "tests": [],
@@ -6791,6 +6840,7 @@
       "canvas engine > joins multiple incoming edges in stable edge order",
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "registry spine helpers > exposes the nine ludvig themes in launch order",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "test validator > produces a byte-stable report regardless of probe order"
@@ -8628,6 +8678,7 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
       "search provider settings and IPC > defaults to Google and remembers a valid provider"
     ],
     "covered": true,
@@ -9172,6 +9223,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
       "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
@@ -9353,7 +9405,8 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "default tools > notes highlight search returns the snippet and skips misses",
-      "history store and grouping > builds projects from notes and a canvas"
+      "history store and grouping > builds projects from notes and a canvas",
+      "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
     "status": "covered"
@@ -9441,6 +9494,7 @@
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
+      "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates"
     ],
     "covered": true,
@@ -9556,6 +9610,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
@@ -9624,6 +9679,30 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/polish.w6.paint.test.ts#cssRules",
+    "kind": "function",
+    "source": "src/polish.w6.paint.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/polish.w6.paint.test.ts#keyPaths",
+    "kind": "function",
+    "source": "src/polish.w6.paint.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/polish.w6.paint.test.ts#srcCodeFiles",
+    "kind": "function",
+    "source": "src/polish.w6.paint.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/searchOmnibox.test.tsx#byLabel",

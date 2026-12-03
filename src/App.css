@@ -118,7 +118,7 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
 .vault-name i{width:8px;height:8px;border-radius:50%;background:var(--function);display:inline-block}
 
 /* browser card */
-.browser-card{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:transparent;user-select:text}
+.browser-card{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:transparent;user-select:text;box-shadow:var(--shadow-search)}
 .nav-bar{display:flex;align-items:center;gap:var(--space-1);padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--border-subtle);flex-shrink:0}
 .nav-btn{width:var(--icon-btn-size);height:var(--icon-btn-size);flex:0 0 var(--icon-btn-size);display:inline-flex;align-items:center;justify-content:center;padding:var(--icon-btn-pad);border:0;border-radius:var(--tile-radius);background:transparent;color:var(--text-muted);transition:background var(--duration),color var(--duration),transform var(--spring-duration) var(--spring-ease)}
 .nav-btn:hover{border-color:transparent;background:var(--sidebar-hover-bg);color:var(--function);transform:scale(1.06)}
@@ -225,7 +225,7 @@ mark{background:var(--accent-soft);color:var(--headers);padding:0 2px;border-rad
 .url{color:var(--text-faint);font-size:11px;margin-top:3px;word-break:break-all}
 
 /* bottom status and tool bar */
-.bottombar{--bb-open-h:min(44vh,192px);position:relative;flex:0 0 auto;width:100%;z-index:30;height:28px;overflow:hidden;background:color-mix(in srgb,var(--frame-bg) 90%,transparent);backdrop-filter:blur(10px);border:0;border-top:1px solid var(--border-color);border-radius:0;transition:height var(--spring-duration) var(--spring-ease)}
+.bottombar{--bb-open-h:min(44vh,192px);position:relative;flex:0 0 auto;width:100%;z-index:30;height:28px;overflow:hidden;border:0;border-top:1px solid var(--border-color);border-radius:0;transition:height var(--spring-duration) var(--spring-ease)}
 .bottombar.pinned{height:var(--bb-open-h)}
 .bottombar:hover{border-top-color:var(--function)}
 .bottombar.collapsed{height:0;opacity:0;border-width:0;pointer-events:none}
@@ -235,6 +235,14 @@ mark{background:var(--accent-soft);color:var(--headers);padding:0 2px;border-rad
 @keyframes restoreIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .bb-peek{height:28px;display:flex;align-items:center;gap:var(--space-3);padding-inline:var(--spring-pad-rest);transition:padding var(--spring-duration) var(--spring-ease)}
 .bottombar.pinned .bb-peek{padding-inline:var(--spring-pad-open)}
+/* One chrome blur (item 23): title bar, bookmark bar and bottom bar share a
+single backdrop-filter over the existing --menu fill. The work surface (.page,
+editor, canvas pane children) never gains a backdrop-filter. */
+.titlebar,.bookmarks-bar,.bottombar{background:var(--menu);backdrop-filter:blur(10px)}
+/* High contrast (existing body.hc state) removes the blur and ships the bars
+opaque over the theme's solid --menu fill (theme.hc.json paints it #000), keeping
+bar text at or above the registry's bodyContrastMinimum. Deterministic, CSS-only. */
+body.hc .titlebar,body.hc .bookmarks-bar,body.hc .bottombar{background:var(--menu);backdrop-filter:none}
 .bb-hint{white-space:nowrap}
 .bb-status{display:flex;align-items:center;gap:var(--space-3);margin-left:auto;white-space:nowrap;font:10px var(--code-font);color:var(--text-muted)}
 .bb-status b{color:var(--body);font-weight:400}

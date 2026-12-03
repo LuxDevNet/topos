@@ -1007,6 +1007,24 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/designCustom.ts#ensureFontFamilies",
+      "detail": "functions src/lib/designCustom.ts#ensureFontFamilies is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/designCustom.ts#presetFontFamilies",
+      "detail": "functions src/lib/designCustom.ts#presetFontFamilies is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/designCustom.ts#setFontFamilyLoader",
+      "detail": "functions src/lib/designCustom.ts#setFontFamilyLoader is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/downloads.ts#basename",
       "detail": "functions src/lib/downloads.ts#basename is new"
     },
@@ -2437,6 +2455,24 @@
       "domain": "functions",
       "id": "src/modules/Search.tsx#retry",
       "detail": "functions src/modules/Search.tsx#retry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/polish.w6.paint.test.ts#cssRules",
+      "detail": "functions src/polish.w6.paint.test.ts#cssRules is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/polish.w6.paint.test.ts#keyPaths",
+      "detail": "functions src/polish.w6.paint.test.ts#keyPaths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/polish.w6.paint.test.ts#srcCodeFiles",
+      "detail": "functions src/polish.w6.paint.test.ts#srcCodeFiles is new"
     },
     {
       "kind": "added",
@@ -7747,6 +7783,54 @@
       "domain": "tests",
       "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
       "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.chrome.single.blur: the three chrome bars share exactly one backdrop blur",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.chrome.single.blur: the three chrome bars share exactly one backdrop blur is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.preset.fetches.own.family: a chosen preset fetches only its own families",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.preset.fetches.own.family: a chosen preset fetches only its own families is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.system.preset.first: first paint resolves the system preset",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.font.system.preset.first: first paint resolves the system preset is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
+      "detail": "tests src/polish.w6.paint.test.ts:polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search) is new"
     },
     {
       "kind": "added",
