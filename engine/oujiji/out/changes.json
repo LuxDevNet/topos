@@ -2565,6 +2565,30 @@
       "detail": "functions src/shell.test.tsx#unmount is new"
     },
     {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/typeRamp.test.ts#declarations",
+      "detail": "functions src/typeRamp.test.ts#declarations is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/typeRamp.test.ts#fontPx",
+      "detail": "functions src/typeRamp.test.ts#fontPx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/typeRamp.test.ts#hasFontPx",
+      "detail": "functions src/typeRamp.test.ts#hasFontPx is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/typeRamp.test.ts#stripMediaBlocks",
+      "detail": "functions src/typeRamp.test.ts#stripMediaBlocks is new"
+    },
+    {
       "kind": "removed",
       "domain": "functions",
       "id": "src/App.tsx#activate",
@@ -8011,6 +8035,42 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
       "detail": "tests src/shell.test.tsx:test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > bodyRole15",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > bodyRole15 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > chromeBaseUnchanged is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > codeGuttersMatchEditor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > metaRole13",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > metaRole13 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > rampOnlySizes",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > rampOnlySizes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/typeRamp.test.ts:test.polish.w5.typeRamp > searchTitleStays18",
+      "detail": "tests src/typeRamp.test.ts:test.polish.w5.typeRamp > searchTitleStays18 is new"
     },
     {
       "kind": "added",

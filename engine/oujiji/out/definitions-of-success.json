@@ -3272,6 +3272,48 @@
       "line": 963
     },
     {
+      "id": "test:src/typeRamp.test.ts:145",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > bodyRole15",
+      "file": "src/typeRamp.test.ts",
+      "line": 145
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:151",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > metaRole13",
+      "file": "src/typeRamp.test.ts",
+      "line": 151
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:159",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > searchTitleStays18",
+      "file": "src/typeRamp.test.ts",
+      "line": 159
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:165",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "file": "src/typeRamp.test.ts",
+      "line": 165
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:172",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > rampOnlySizes",
+      "file": "src/typeRamp.test.ts",
+      "line": 172
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:192",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "file": "src/typeRamp.test.ts",
+      "line": 192
+    },
+    {
       "id": "test:src/ui.test.tsx:109",
       "source": "test",
       "statement": "Topos surfaces > renders results without a second search chrome",
@@ -3463,6 +3505,6 @@
   ],
   "counts": {
     "docs": 152,
-    "tests": 342
+    "tests": 348
   }
 }

@@ -6178,6 +6178,42 @@
       "signature": "function unmount()"
     },
     {
+      "id": "src/typeRamp.test.ts#declarations",
+      "file": "src/typeRamp.test.ts",
+      "line": 62,
+      "name": "declarations",
+      "language": "ts",
+      "exported": false,
+      "signature": "function declarations(selector: string)"
+    },
+    {
+      "id": "src/typeRamp.test.ts#fontPx",
+      "file": "src/typeRamp.test.ts",
+      "line": 71,
+      "name": "fontPx",
+      "language": "ts",
+      "exported": false,
+      "signature": "function fontPx(selector: string)"
+    },
+    {
+      "id": "src/typeRamp.test.ts#hasFontPx",
+      "file": "src/typeRamp.test.ts",
+      "line": 80,
+      "name": "hasFontPx",
+      "language": "ts",
+      "exported": false,
+      "signature": "function hasFontPx(selector: string, size: number)"
+    },
+    {
+      "id": "src/typeRamp.test.ts#stripMediaBlocks",
+      "file": "src/typeRamp.test.ts",
+      "line": 19,
+      "name": "stripMediaBlocks",
+      "language": "ts",
+      "exported": false,
+      "signature": "function stripMediaBlocks(text: string)"
+    },
+    {
       "id": "src/ui.test.tsx#all",
       "file": "src/ui.test.tsx",
       "line": 50,
@@ -6363,7 +6399,8 @@
         "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
         "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
         "oujiji scanners > collects stable command ids from code and registry",
-        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+        "test.polish.w5.typeRamp > codeGuttersMatchEditor"
       ]
     },
     {
@@ -6384,7 +6421,8 @@
         "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
         "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
         "oujiji scanners > collects stable command ids from code and registry",
-        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+        "test.polish.w5.typeRamp > codeGuttersMatchEditor"
       ]
     },
     {
@@ -6722,6 +6760,7 @@
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
         "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.polish.w5.typeRamp > searchTitleStays18",
         "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
         "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
         "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -6776,6 +6815,7 @@
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
         "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.polish.w5.typeRamp > searchTitleStays18",
         "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
         "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
         "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -6972,6 +7012,7 @@
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
         "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.polish.w5.typeRamp > searchTitleStays18",
         "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
         "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
         "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -7028,6 +7069,7 @@
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
         "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.polish.w5.typeRamp > searchTitleStays18",
         "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
         "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
         "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -7459,7 +7501,8 @@
         "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
         "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
         "oujiji scanners > collects stable command ids from code and registry",
-        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+        "test.polish.w5.typeRamp > codeGuttersMatchEditor"
       ]
     },
     {
@@ -7484,7 +7527,8 @@
         "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
         "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
         "oujiji scanners > collects stable command ids from code and registry",
-        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+        "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+        "test.polish.w5.typeRamp > codeGuttersMatchEditor"
       ]
     },
     {
@@ -20644,6 +20688,48 @@
       "line": 160
     },
     {
+      "id": "test.polish.w5.typeRamp > bodyRole15",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "bodyRole15",
+      "file": "src/typeRamp.test.ts",
+      "line": 145
+    },
+    {
+      "id": "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "chromeBaseUnchanged",
+      "file": "src/typeRamp.test.ts",
+      "line": 165
+    },
+    {
+      "id": "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "codeGuttersMatchEditor",
+      "file": "src/typeRamp.test.ts",
+      "line": 192
+    },
+    {
+      "id": "test.polish.w5.typeRamp > metaRole13",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "metaRole13",
+      "file": "src/typeRamp.test.ts",
+      "line": 151
+    },
+    {
+      "id": "test.polish.w5.typeRamp > rampOnlySizes",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "rampOnlySizes",
+      "file": "src/typeRamp.test.ts",
+      "line": 172
+    },
+    {
+      "id": "test.polish.w5.typeRamp > searchTitleStays18",
+      "suite": "test.polish.w5.typeRamp",
+      "name": "searchTitleStays18",
+      "file": "src/typeRamp.test.ts",
+      "line": 159
+    },
+    {
       "id": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
       "suite": "src/shell.test.tsx",
       "name": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
@@ -24104,6 +24190,48 @@
       "line": 963
     },
     {
+      "id": "test:src/typeRamp.test.ts:145",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > bodyRole15",
+      "file": "src/typeRamp.test.ts",
+      "line": 145
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:151",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > metaRole13",
+      "file": "src/typeRamp.test.ts",
+      "line": 151
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:159",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > searchTitleStays18",
+      "file": "src/typeRamp.test.ts",
+      "line": 159
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:165",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "file": "src/typeRamp.test.ts",
+      "line": 165
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:172",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > rampOnlySizes",
+      "file": "src/typeRamp.test.ts",
+      "line": 172
+    },
+    {
+      "id": "test:src/typeRamp.test.ts:192",
+      "source": "test",
+      "statement": "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "file": "src/typeRamp.test.ts",
+      "line": 192
+    },
+    {
       "id": "test:src/ui.test.tsx:109",
       "source": "test",
       "statement": "Topos surfaces > renders results without a second search chrome",
@@ -24486,15 +24614,15 @@
     }
   ],
   "counts": {
-    "functions": 692,
+    "functions": 696,
     "features": 76,
     "commands": 245,
     "tokens": 839,
     "docs": 97,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 342,
-    "successCriteria": 494,
+    "tests": 348,
+    "successCriteria": 500,
     "coverageGaps": 398,
     "planned": 10,
     "gaps": 38
