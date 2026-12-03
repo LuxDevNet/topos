@@ -737,7 +737,6 @@ fn webview_close(app: tauri::AppHandle, label: String) -> Result<(), String> {
         }
         Ok(())
     }
-    }
 }
 
 #[tauri::command]
@@ -992,6 +991,7 @@ mod tests {
         assert_eq!(cfg!(desktop), cfg!(not(any(target_os = "android", target_os = "ios"))));
     }
 
+    #[test]
     fn rejects_non_http_webview_urls() {
         assert!(parse_webview_url("https://example.com").is_ok());
         assert!(parse_webview_url("file:///etc/passwd").is_err());
