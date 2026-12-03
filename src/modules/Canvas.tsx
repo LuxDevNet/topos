@@ -526,6 +526,17 @@ export default function Canvas() {
     }
   }
 
+  // Shell bridge: the canvas.run command / Ctrl+Enter key dispatches this
+  // window event instead of owning a second graph runner. The ref keeps the
+  // listener on the latest graph, mirroring App's keys.current pattern.
+  const runRef = useRef(run);
+  runRef.current = run;
+  useEffect(() => {
+    function onCanvasRun() { void runRef.current(); }
+    window.addEventListener("topos:canvas-run", onCanvasRun);
+    return () => window.removeEventListener("topos:canvas-run", onCanvasRun);
+  }, []);
+
   function openMenuAt(event: ReactMouseEvent, node: CanvasNode | null) {
     event.preventDefault();
     event.stopPropagation();
@@ -640,6 +651,7 @@ export default function Canvas() {
         <div
           className={"canvas work-fill" + (panning ? " panning" : "")}
           ref={canvasRef}
+          tabIndex={0}
           onPointerMove={onPointerMove}
           onPointerUp={endPointer}
           onPointerDown={startPan}

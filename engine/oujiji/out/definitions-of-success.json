@@ -1739,6 +1739,62 @@
       "line": 253
     },
     {
+      "id": "test:src/focus.test.tsx:127",
+      "source": "test",
+      "statement": "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "file": "src/focus.test.tsx",
+      "line": 127
+    },
+    {
+      "id": "test:src/focus.test.tsx:89",
+      "source": "test",
+      "statement": "Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper",
+      "file": "src/focus.test.tsx",
+      "line": 89
+    },
+    {
+      "id": "test:src/keys.test.tsx:112",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it",
+      "file": "src/keys.test.tsx",
+      "line": 112
+    },
+    {
+      "id": "test:src/keys.test.tsx:128",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
+      "file": "src/keys.test.tsx",
+      "line": 128
+    },
+    {
+      "id": "test:src/keys.test.tsx:153",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
+      "file": "src/keys.test.tsx",
+      "line": 153
+    },
+    {
+      "id": "test:src/keys.test.tsx:183",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "file": "src/keys.test.tsx",
+      "line": 183
+    },
+    {
+      "id": "test:src/keys.test.tsx:227",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view",
+      "file": "src/keys.test.tsx",
+      "line": 227
+    },
+    {
+      "id": "test:src/keys.test.tsx:261",
+      "source": "test",
+      "statement": "Wave 8 keys > test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar",
+      "file": "src/keys.test.tsx",
+      "line": 261
+    },
+    {
       "id": "test:src/lib/agent.test.ts:26",
       "source": "test",
       "statement": "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
@@ -2985,60 +3041,60 @@
       "line": 97
     },
     {
-      "id": "test:src/polish.w6.paint.test.ts:114",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.font.preset.fetches.own.family: a chosen preset fetches only its own families",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 114
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:150",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 150
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:167",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 167
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:183",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 183
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:197",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.chrome.single.blur: the three chrome bars share exactly one backdrop blur",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 197
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:232",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 232
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:83",
-      "source": "test",
-      "statement": "polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint",
-      "file": "src/polish.w6.paint.test.ts",
-      "line": 83
-    },
-    {
-      "id": "test:src/polish.w6.paint.test.ts:93",
+      "id": "test:src/polish.w6.paint.test.ts:100",
       "source": "test",
       "statement": "polish wave 6 paint > test.polish.w6.font.system.preset.first: first paint resolves the system preset",
       "file": "src/polish.w6.paint.test.ts",
-      "line": 93
+      "line": 100
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:121",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.font.preset.fetches.own.family: a chosen preset fetches only its own families",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 121
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:157",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 157
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:174",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 174
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:190",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 190
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:204",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.chrome.single.blur: the three chrome bars share exactly one backdrop blur",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 204
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:239",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 239
+    },
+    {
+      "id": "test:src/polish.w6.paint.test.ts:90",
+      "source": "test",
+      "statement": "polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint",
+      "file": "src/polish.w6.paint.test.ts",
+      "line": 90
     },
     {
       "id": "test:src/searchOmnibox.test.tsx:98",
@@ -3610,6 +3666,6 @@
   ],
   "counts": {
     "docs": 152,
-    "tests": 363
+    "tests": 371
   }
 }

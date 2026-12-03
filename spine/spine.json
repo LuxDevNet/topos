@@ -21,6 +21,8 @@
     "shell.sidebar.toggle",
     "surface.next",
     "surface.previous",
+    "tab.close",
+    "tab.new",
     "theme.toggle"
   ],
   "generatedBy": "oujiji",

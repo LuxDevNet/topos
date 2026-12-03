@@ -12,32 +12,32 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "bookmark.toggle",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "bookmark.toggle",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "bookmark.toggle",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "browser.back",
@@ -276,32 +276,32 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "canvas.run",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "canvas.run",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "canvas.run",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "code",
@@ -346,6 +346,7 @@
     "tests": [
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves",
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "oujiji scanners > collects stable command ids from code and registry",
       "oujiji scanners > does not enumerate array-valued id lists as features or commands",
       "oujiji scanners > finds exported TS functions, arrows and Rust commands",
@@ -359,32 +360,32 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "contrast.toggle",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "contrast.toggle",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "contrast.toggle",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "copy",
@@ -855,128 +856,128 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "motion.toggle",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "motion.toggle",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "motion.toggle",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.back",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.back",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.back",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.back",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.forward",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.forward",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.forward",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.forward",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.home",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.home",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.home",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.home",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "nav.reload",
@@ -1081,64 +1082,64 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "note.new",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "note.new",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "note.new",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "omnibox.focus",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "omnibox.focus",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "omnibox.focus",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "omnibox.focus",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "open.surface",
@@ -1170,32 +1171,32 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "overlay.close",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "overlay.close",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "overlay.close",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "palette.open",
@@ -1432,24 +1433,24 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "search.focus",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "search.focus",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "service.agent_host",
@@ -1488,32 +1489,32 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "settings.open",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "settings.open",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "settings.open",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.bookmarksbar.toggle",
@@ -1544,64 +1545,64 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.bottombar.toggle",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.bottombar.toggle",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.bottombar.toggle",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.sidebar.toggle",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.sidebar.toggle",
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.sidebar.toggle",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "shell.sidebar.toggle",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "summary.toggle",
@@ -1658,6 +1659,7 @@
       "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
       "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
       "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "Wave 8 keys > test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "external and surface tabs > keeps surface tabs on registry labels and urls",
@@ -1679,53 +1681,69 @@
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "surface.next",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "surface.next",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "surface.previous",
     "kind": "command",
     "source": "design/registry.ludvig.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "surface.previous",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "surface.previous",
     "kind": "command",
     "source": "src/assets/design/registry.json",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.close",
+    "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "tab.close",
     "kind": "command",
     "source": "src/App.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.close",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
     "tests": [],
     "covered": true,
     "status": "covered"
@@ -1781,18 +1799,34 @@
   {
     "id": "tab.new",
     "kind": "command",
+    "source": "design/registry.ludvig.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.new",
+    "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "tab.new",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "tab.new",
+    "kind": "command",
+    "source": "src/assets/design/registry.json",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "tab.others",
@@ -2085,8 +2119,8 @@
     "kind": "command",
     "source": "tauri",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "webview_forward",
@@ -2647,6 +2681,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "default tools > canvas_run delegates to the injected runner"
     ],
     "covered": true,
@@ -2657,6 +2692,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "default tools > canvas_run delegates to the injected runner"
     ],
     "covered": true,
@@ -2783,6 +2819,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2793,6 +2830,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -3417,6 +3455,7 @@
       "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas auto layout > keeps source order for independent nodes and terminates on cycles",
       "canvas auto layout > places nodes in dependency columns",
       "canvas auto layout > returns an empty graph unchanged",
@@ -3462,6 +3501,7 @@
       "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas auto layout > keeps source order for independent nodes and terminates on cycles",
       "canvas auto layout > places nodes in dependency columns",
       "canvas auto layout > returns an empty graph unchanged",
@@ -3633,6 +3673,7 @@
     "kind": "function",
     "source": "engine/oujiji/src/emit-docs.ts",
     "tests": [
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "canvas engine > resolves note nodes through the injected note source",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
@@ -4257,6 +4298,7 @@
     "tests": [
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -4624,6 +4666,7 @@
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > groups, filters and re-runs saved history",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
@@ -4893,6 +4936,7 @@
     "tests": [
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -4907,6 +4951,7 @@
     "tests": [
       "Shell flattened chrome > test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel",
       "Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
+      "Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper",
       "brain memory and context > persists clamped graph appearance settings",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "context menu helpers > promotes picked design actions and respects approval grants",
@@ -5039,6 +5084,7 @@
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
       "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
       "context menu helpers > closes missing plugin capabilities by default",
       "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
       "profile menu > stays closed until opened",
@@ -5051,7 +5097,9 @@
     "id": "src/App.tsx#closeTab",
     "kind": "function",
     "source": "src/App.tsx",
-    "tests": [],
+    "tests": [
+      "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -5115,6 +5163,14 @@
   },
   {
     "id": "src/App.tsx#focusOmni",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#focusSurfaceControl",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -5546,8 +5602,8 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#runMacro",
@@ -5844,6 +5900,7 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
@@ -6320,6 +6377,176 @@
     "id": "src/chrome-work.test.tsx#unmount",
     "kind": "function",
     "source": "src/chrome-work.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#click",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#flush",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#mount",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#pressKey",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#rule",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#settle",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/focus.test.tsx#unmount",
+    "kind": "function",
+    "source": "src/focus.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#click",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#flush",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#mount",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#pressKey",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#settle",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#type",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
+    "tests": [
+      "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "plugin action execution > executes each declared action type",
+      "plugin action execution > parses declared actions and infers obvious types",
+      "prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "test.polish.w5.typeRamp > bodyRole15",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "test.polish.w5.typeRamp > metaRole13",
+      "test.polish.w5.typeRamp > rampOnlySizes",
+      "test.polish.w5.typeRamp > searchTitleStays18"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/keys.test.tsx#unmount",
+    "kind": "function",
+    "source": "src/keys.test.tsx",
     "tests": [
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -8096,8 +8323,8 @@
     "kind": "function",
     "source": "src/lib/webview.ts",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/lib/webview.ts#sameBounds",
@@ -8871,6 +9098,7 @@
       "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas auto layout > keeps source order for independent nodes and terminates on cycles",
       "canvas auto layout > places nodes in dependency columns",
       "canvas auto layout > returns an empty graph unchanged",
@@ -9042,6 +9270,14 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Canvas.tsx#onCanvasRun",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/modules/Canvas.tsx#onKey",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
@@ -9131,6 +9367,7 @@
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > groups, filters and re-runs saved history",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
@@ -9355,7 +9592,9 @@
     "id": "src/modules/Code.tsx#closeTab",
     "kind": "function",
     "source": "src/modules/Code.tsx",
-    "tests": [],
+    "tests": [
+      "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -9613,6 +9852,7 @@
     "tests": [
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
@@ -10163,6 +10403,12 @@
     "tests": [
       "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
       "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "Wave 8 keys > test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view",
+      "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
+      "Wave 8 keys > test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it",
+      "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "Wave 8 keys > test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",

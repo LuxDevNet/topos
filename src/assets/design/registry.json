@@ -861,6 +861,16 @@
       "key": "Ctrl+Tab",
       "surface": "shell.workspace"
     },
+    "tab.new": {
+      "label": "New tab",
+      "key": "Ctrl+T",
+      "surface": "shell.workspace"
+    },
+    "tab.close": {
+      "label": "Close tab",
+      "key": "Ctrl+W",
+      "surface": "shell.workspace"
+    },
     "note.new": {
       "label": "New note",
       "key": "Ctrl+N",
