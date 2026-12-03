@@ -29,6 +29,7 @@ const WEB_FONT_FAMILIES = [
  * At-rule blocks that wrap page-state rules — @media (reduced motion) and
  * @starting-style (Wave 7's view-open spring) — are removed first so every
  * top-level selector keeps exactly one rule. */
+interface Rule { selector: string; body: string }
 function cssRules(text: string): Rule[] {
   const stripped = text
     .replace(/\/\*[\s\S]*?\*\//g, "")
