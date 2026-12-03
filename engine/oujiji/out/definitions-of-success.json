@@ -2845,6 +2845,48 @@
       "line": 85
     },
     {
+      "id": "test:src/modules/Search.test.tsx:119",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "file": "src/modules/Search.test.tsx",
+      "line": 119
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:159",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "file": "src/modules/Search.test.tsx",
+      "line": 159
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:72",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "file": "src/modules/Search.test.tsx",
+      "line": 72
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:85",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "file": "src/modules/Search.test.tsx",
+      "line": 85
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:97",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "file": "src/modules/Search.test.tsx",
+      "line": 97
+    },
+    {
+      "id": "test:src/searchOmnibox.test.tsx:98",
+      "source": "test",
+      "statement": "test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 98
+    },
+    {
       "id": "test:src/shell.test.tsx:120",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
@@ -3181,172 +3223,172 @@
       "line": 109
     },
     {
-      "id": "test:src/ui.test.tsx:143",
+      "id": "test:src/ui.test.tsx:150",
       "source": "test",
       "statement": "Topos surfaces > shows a search empty state without its own chrome",
       "file": "src/ui.test.tsx",
-      "line": 143
+      "line": 150
     },
     {
-      "id": "test:src/ui.test.tsx:153",
+      "id": "test:src/ui.test.tsx:160",
       "source": "test",
       "statement": "Topos surfaces > creates notes, previews markdown and searches them",
       "file": "src/ui.test.tsx",
-      "line": 153
+      "line": 160
     },
     {
-      "id": "test:src/ui.test.tsx:166",
+      "id": "test:src/ui.test.tsx:173",
       "source": "test",
       "statement": "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "file": "src/ui.test.tsx",
-      "line": 166
+      "line": 173
     },
     {
-      "id": "test:src/ui.test.tsx:188",
+      "id": "test:src/ui.test.tsx:195",
       "source": "test",
       "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
       "file": "src/ui.test.tsx",
-      "line": 188
+      "line": 195
     },
     {
-      "id": "test:src/ui.test.tsx:200",
+      "id": "test:src/ui.test.tsx:207",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "file": "src/ui.test.tsx",
-      "line": 200
+      "line": 207
     },
     {
-      "id": "test:src/ui.test.tsx:228",
+      "id": "test:src/ui.test.tsx:235",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 228
+      "line": 235
     },
     {
-      "id": "test:src/ui.test.tsx:237",
+      "id": "test:src/ui.test.tsx:244",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 237
+      "line": 244
     },
     {
-      "id": "test:src/ui.test.tsx:250",
+      "id": "test:src/ui.test.tsx:257",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
       "file": "src/ui.test.tsx",
-      "line": 250
+      "line": 257
     },
     {
-      "id": "test:src/ui.test.tsx:265",
+      "id": "test:src/ui.test.tsx:272",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "file": "src/ui.test.tsx",
-      "line": 265
+      "line": 272
     },
     {
-      "id": "test:src/ui.test.tsx:281",
+      "id": "test:src/ui.test.tsx:288",
       "source": "test",
       "statement": "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "file": "src/ui.test.tsx",
-      "line": 281
+      "line": 288
     },
     {
-      "id": "test:src/ui.test.tsx:290",
+      "id": "test:src/ui.test.tsx:297",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "file": "src/ui.test.tsx",
-      "line": 290
+      "line": 297
     },
     {
-      "id": "test:src/ui.test.tsx:300",
+      "id": "test:src/ui.test.tsx:307",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "file": "src/ui.test.tsx",
-      "line": 300
+      "line": 307
     },
     {
-      "id": "test:src/ui.test.tsx:313",
+      "id": "test:src/ui.test.tsx:320",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
       "file": "src/ui.test.tsx",
-      "line": 313
+      "line": 320
     },
     {
-      "id": "test:src/ui.test.tsx:327",
+      "id": "test:src/ui.test.tsx:334",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed",
       "file": "src/ui.test.tsx",
-      "line": 327
+      "line": 334
     },
     {
-      "id": "test:src/ui.test.tsx:339",
+      "id": "test:src/ui.test.tsx:346",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
       "file": "src/ui.test.tsx",
-      "line": 339
+      "line": 346
     },
     {
-      "id": "test:src/ui.test.tsx:357",
+      "id": "test:src/ui.test.tsx:364",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "file": "src/ui.test.tsx",
-      "line": 357
+      "line": 364
     },
     {
-      "id": "test:src/ui.test.tsx:372",
+      "id": "test:src/ui.test.tsx:379",
       "source": "test",
       "statement": "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "file": "src/ui.test.tsx",
-      "line": 372
+      "line": 379
     },
     {
-      "id": "test:src/ui.test.tsx:385",
+      "id": "test:src/ui.test.tsx:392",
       "source": "test",
       "statement": "Topos surfaces > edits ludvig tokens from the design surface",
       "file": "src/ui.test.tsx",
-      "line": 385
+      "line": 392
     },
     {
-      "id": "test:src/ui.test.tsx:403",
+      "id": "test:src/ui.test.tsx:410",
       "source": "test",
       "statement": "Topos surfaces > element picker previews a hovered element and picks or cancels",
       "file": "src/ui.test.tsx",
-      "line": 403
+      "line": 410
     },
     {
-      "id": "test:src/ui.test.tsx:430",
+      "id": "test:src/ui.test.tsx:437",
       "source": "test",
       "statement": "Topos surfaces > navigates context menu submenus and closes on Escape",
       "file": "src/ui.test.tsx",
-      "line": 430
+      "line": 437
     },
     {
-      "id": "test:src/ui.test.tsx:449",
+      "id": "test:src/ui.test.tsx:456",
       "source": "test",
       "statement": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "file": "src/ui.test.tsx",
-      "line": 449
+      "line": 456
     },
     {
-      "id": "test:src/ui.test.tsx:476",
+      "id": "test:src/ui.test.tsx:483",
       "source": "test",
       "statement": "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "file": "src/ui.test.tsx",
-      "line": 476
+      "line": 483
     },
     {
-      "id": "test:src/ui.test.tsx:496",
+      "id": "test:src/ui.test.tsx:503",
       "source": "test",
       "statement": "Topos surfaces > groups, filters and re-runs saved history",
       "file": "src/ui.test.tsx",
-      "line": 496
+      "line": 503
     },
     {
-      "id": "test:src/ui.test.tsx:518",
+      "id": "test:src/ui.test.tsx:525",
       "source": "test",
       "statement": "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "file": "src/ui.test.tsx",
-      "line": 518
+      "line": 525
     },
     {
       "id": "test:src/ui.test.tsx:94",
@@ -3365,6 +3407,6 @@
   ],
   "counts": {
     "docs": 152,
-    "tests": 328
+    "tests": 334
   }
 }

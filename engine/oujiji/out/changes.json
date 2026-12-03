@@ -2327,6 +2327,36 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Search.test.tsx#all",
+      "detail": "functions src/modules/Search.test.tsx#all is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.test.tsx#assertRowAnatomy",
+      "detail": "functions src/modules/Search.test.tsx#assertRowAnatomy is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.test.tsx#flush",
+      "detail": "functions src/modules/Search.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.test.tsx#render",
+      "detail": "functions src/modules/Search.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Search.tsx#asResult",
+      "detail": "functions src/modules/Search.tsx#asResult is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Search.tsx#openResult",
       "detail": "functions src/modules/Search.tsx#openResult is new"
     },
@@ -2339,14 +2369,50 @@
     {
       "kind": "added",
       "domain": "functions",
-      "id": "src/modules/Search.tsx#renderTitle",
-      "detail": "functions src/modules/Search.tsx#renderTitle is new"
+      "id": "src/modules/Search.tsx#renderRow",
+      "detail": "functions src/modules/Search.tsx#renderRow is new"
     },
     {
       "kind": "added",
       "domain": "functions",
       "id": "src/modules/Search.tsx#retry",
       "detail": "functions src/modules/Search.tsx#retry is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#byLabel",
+      "detail": "functions src/searchOmnibox.test.tsx#byLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#click",
+      "detail": "functions src/searchOmnibox.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#flush",
+      "detail": "functions src/searchOmnibox.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#mount",
+      "detail": "functions src/searchOmnibox.test.tsx#mount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#type",
+      "detail": "functions src/searchOmnibox.test.tsx#type is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/searchOmnibox.test.tsx#unmount",
+      "detail": "functions src/searchOmnibox.test.tsx#unmount is new"
     },
     {
       "kind": "added",
@@ -7513,6 +7579,42 @@
       "domain": "tests",
       "id": "src/modules/Code.test.tsx:test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
       "detail": "tests src/modules/Code.test.tsx:test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Search.test.tsx:test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "detail": "tests src/modules/Search.test.tsx:test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/searchOmnibox.test.tsx:test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list",
+      "detail": "tests src/searchOmnibox.test.tsx:test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list is new"
     },
     {
       "kind": "added",

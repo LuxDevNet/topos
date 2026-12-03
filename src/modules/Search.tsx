@@ -4,6 +4,7 @@ import type { SearchResult } from "../lib/types";
 import { searxInstance, searchProvider, webSearch, llmConfig, type SearchProvider } from "../lib/tools";
 import { invalidateSearchCache, readSearchCache, searchCacheKey, writeSearchCache } from "../lib/searchCache";
 import type { SearchLayout } from "../lib/searchLayout";
+import { presentResults, type PresentedResult } from "../lib/searchView";
 import { buildSummary, isMultiWordQuery, summaryPrompt, type AiSummary } from "../lib/summary";
 import Icon from "../Icon";
 
@@ -90,6 +91,10 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     setAttempt((a) => a + 1);
   }
 
+  // One list for every layout: the same deduped, clipped rows from
+  // presentResults, so the page shows exactly what the provider returned.
+  const presented = useMemo(() => presentResults(results), [results]);
+
   const wantsSummary = isMultiWordQuery(query);
   const summary = useMemo(() => {
     if (!wantsSummary) return null;
@@ -147,27 +152,29 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     onOpenResult(result, { newTab: true, background });
   }
 
-  function renderTitle(r: SearchResult, i: number, withRank = true) {
+  // The list is the presented view of the provider rows: deduped, clipped,
+  // host-only. Open handlers re-inflate the presented row for the caller.
+  function asResult(p: PresentedResult): SearchResult {
+    return { title: p.title, url: p.url, content: p.snippet, engine: p.engine };
+  }
+
+  function renderRow(p: PresentedResult) {
     return (
-      <div className="result-head">
-        {withRank && <span className="rank">{i + 1}</span>}
-        <a href={r.url} onClick={(e) => openResult(e, r)}>{r.title || r.url}</a>
-        <span className="engine">{r.engine}</span>
-      </div>
+      <>
+        <span className="host">{p.host}</span>
+        <a href={p.url} onClick={(e) => openResult(e, asResult(p))}>{p.title}</a>
+        <div className="snippet">{p.snippet}</div>
+      </>
     );
   }
 
   function renderResults() {
-    if (!results.length) return null;
+    if (!presented.length) return null;
     if (layout === "classic") {
       return (
         <div className="search-classic" data-layout="classic">
-          {results.map((r, i) => (
-            <div className="result" key={i}>
-              {renderTitle(r, i)}
-              <div className="snippet">{r.content}</div>
-              <div className="url">{r.url}</div>
-            </div>
+          {presented.map((p) => (
+            <div className="result" key={p.url}>{renderRow(p)}</div>
           ))}
         </div>
       );
@@ -175,60 +182,45 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     if (layout === "compact") {
       return (
         <div className="search-compact" data-layout="compact">
-          {results.map((r, i) => (
-            <div className="result result-compact" key={i}>
-              <span className="result-rank">{i + 1}</span>
-              <div className="result-body">
-                <a href={r.url} onClick={(e) => openResult(e, r)}>{r.title || r.url}</a>
-                <div className="url">{r.url}</div>
-              </div>
-              <span className="snippet">{r.content}</span>
-              <span className="engine">{r.engine}</span>
+          {presented.map((p) => (
+            <div className="result result-compact" key={p.url}>
+              <div className="result-body">{renderRow(p)}</div>
             </div>
           ))}
         </div>
       );
     }
     if (layout === "magazine") {
-      const [lead, ...rest] = results;
+      const [lead, ...rest] = presented;
       return (
         <div className="search-magazine" data-layout="magazine">
-          <div className="result result-feature">
-            {renderTitle(lead, 0)}
-            <div className="snippet">{lead.content}</div>
-            <div className="url">{lead.url}</div>
-          </div>
+          <div className="result result-feature">{renderRow(lead)}</div>
           <div className="search-magazine-grid">
-            {rest.map((r, i) => (
-              <div className="result" key={i}>
-                {renderTitle(r, i + 1)}
-                <div className="snippet">{r.content}</div>
-              </div>
+            {rest.map((p) => (
+              <div className="result" key={p.url}>{renderRow(p)}</div>
             ))}
           </div>
         </div>
       );
     }
     if (layout === "split") {
-      const active = results[Math.min(selected, results.length - 1)];
+      const active = presented[Math.min(selected, presented.length - 1)];
       return (
         <div className="search-split" data-layout="split">
           <ol className="search-split-list">
-            {results.map((r, i) => (
-              <li className={"result result-split-item" + (i === selected ? " on" : "")} key={i}>
+            {presented.map((p, i) => (
+              <li className={"result result-split-item" + (i === selected ? " on" : "")} key={p.url}>
                 <button onClick={() => setSelected(i)} aria-pressed={i === selected}>
-                  <span className="result-rank">{i + 1}</span>
-                  <span>{r.title || r.url}</span>
-                  <span className="engine">{r.engine}</span>
+                  <span className="host">{p.host}</span>
+                  <span>{p.title}</span>
                 </button>
               </li>
             ))}
           </ol>
           <div className="search-preview">
             <span className="cap">Preview</span>
-            <h3>{active.title || active.url}</h3>
-            <p>{active.content || "No snippet returned for this result."}</p>
-            <a href={active.url} onClick={(e) => openResult(e, active)}>{active.url}</a>
+            <h3><a href={active.url} onClick={(e) => openResult(e, asResult(active))}>{active.title}</a></h3>
+            <p>{active.snippet || "No snippet returned for this result."}</p>
           </div>
         </div>
       );
@@ -236,14 +228,9 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     if (layout === "reader") {
       return (
         <div className="search-reader" data-layout="reader">
-          {results.map((r, i) => (
-            <div className="result result-reader" key={i}>
-              <span className="reader-index">{String(i + 1).padStart(2, "0")}</span>
-              <div className="reader-body">
-                {renderTitle(r, i, false)}
-                <div className="snippet">{r.content}</div>
-                <div className="url">{r.url}</div>
-              </div>
+          {presented.map((p) => (
+            <div className="result result-reader" key={p.url}>
+              <div className="reader-body">{renderRow(p)}</div>
             </div>
           ))}
         </div>
@@ -251,14 +238,9 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     }
     return (
       <div className="search-cards" data-layout="cards">
-        {results.map((r, i) => (
-          <div className="result result-card" key={i}>
-            <span className="result-rank">{String(i + 1).padStart(2, "0")}</span>
-            <div className="result-body">
-              {renderTitle(r, i, false)}
-              <div className="snippet">{r.content}</div>
-              <div className="url">{r.url}</div>
-            </div>
+        {presented.map((p) => (
+          <div className="result result-card" key={p.url}>
+            <div className="result-body">{renderRow(p)}</div>
           </div>
         ))}
       </div>
@@ -269,15 +251,12 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
     <div className="module search-module">
       <div className="search-status">
         {query ? (
-          <>
-            <span>Results for <b>{query}</b></span>
-            <span>{PROVIDER_LABELS[provider] || provider}</span>
-            <span>{loading ? "Searching..." : results.length + " results"}</span>
-          </>
+          <span>
+            Results for <b>{query}</b> — {loading ? "searching" : presented.length + (presented.length === 1 ? " result" : " results")} · {PROVIDER_LABELS[provider] || provider}
+          </span>
         ) : (
           <span>Type in the address bar to search. Results open in the current tab; Ctrl-click opens a new one.</span>
         )}
-        <span className="search-note">Click opens here · Ctrl-click opens a new tab</span>
       </div>
       {err && <div className="err search-error">{err} <button className="btn" onClick={retry}>Retry</button></div>}
       {wantsSummary && (
@@ -309,7 +288,7 @@ export default function Search({ initialQuery, provider = searchProvider(), layo
         <div className="search-empty">
           <span className="cap">Search</span>
           <h2>Search from the address bar</h2>
-          <p>Results open in this tab. Use Ctrl-click or a command to open one in a new tab. The provider is set in the address bar or the profile menu.</p>
+          <p>Results open in this tab. Use Ctrl-click or a command to open one in a new tab. The provider is set in the profile menu.</p>
           {recentSearches.length > 0 && (
             <div className="search-recent">
               <span className="cap">Recent searches</span>

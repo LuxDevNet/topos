@@ -1920,14 +1920,6 @@ export default function App() {
               <div className="omni-wrap">
                 <form className="omnibox" onSubmit={(e) => { e.preventDefault(); submitOmni(); }} role="search" aria-label="Address bar and search">
                   <span className="lead" aria-hidden="true"><Icon name={externalUrl ? "globe" : "search"} /></span>
-                  <select className="omni-provider" aria-label="Search provider" value={provider}
-                    onChange={(e) => changeProvider(e.target.value as SearchProvider)}>
-                    <option value="google">Google</option>
-                    <option value="duckduckgo">DuckDuckGo</option>
-                    <option value="bing">Bing</option>
-                    <option value="searxng">SearXNG</option>
-                    <option value="auto">Auto</option>
-                  </select>
                   <span className="sep" aria-hidden="true"></span>
                   <input ref={omniboxRef} id="omnibox" type="text" spellCheck={false} autoComplete="off"
                     aria-label="Search or enter address" placeholder={REG.chrome.omniboxPlaceholder}

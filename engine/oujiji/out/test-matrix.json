@@ -681,7 +681,8 @@
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "oujiji validation > returns identical reports for identical input",
-      "spine emitter > throws with the input path when the registry is missing or unparseable"
+      "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
     ],
     "covered": true,
     "status": "covered"
@@ -696,7 +697,8 @@
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "oujiji validation > returns identical reports for identical input",
-      "spine emitter > throws with the input path when the registry is missing or unparseable"
+      "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
     ],
     "covered": true,
     "status": "covered"
@@ -1296,7 +1298,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -1340,7 +1347,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -1384,7 +1396,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -2407,6 +2424,11 @@
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2433,6 +2455,11 @@
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2477,7 +2504,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -2521,7 +2553,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -2746,7 +2783,8 @@
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "oujiji validation > returns identical reports for identical input",
-      "spine emitter > throws with the input path when the registry is missing or unparseable"
+      "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
     ],
     "covered": true,
     "status": "covered"
@@ -2761,7 +2799,8 @@
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "oujiji validation > returns identical reports for identical input",
-      "spine emitter > throws with the input path when the registry is missing or unparseable"
+      "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
     ],
     "covered": true,
     "status": "covered"
@@ -3055,7 +3094,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -3099,7 +3143,12 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -3677,7 +3726,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -5811,7 +5862,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -5881,7 +5934,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -5983,7 +6038,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -6038,7 +6095,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -7325,6 +7384,7 @@
       "phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
       "spine emitter > throws with the input path when the registry is missing or unparseable",
       "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
       "workspace panel widths > steps with arrow keys in the direction the separator moves"
     ],
     "covered": true,
@@ -7371,7 +7431,9 @@
     "id": "src/lib/searchView.ts#presentResults",
     "kind": "function",
     "source": "src/lib/searchView.ts",
-    "tests": [],
+    "tests": [
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -8481,7 +8543,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -8947,7 +9011,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
@@ -9253,6 +9319,86 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Search.test.tsx#all",
+    "kind": "function",
+    "source": "src/modules/Search.test.tsx",
+    "tests": [
+      "AI summary builder > extracts query-relevant sentences deterministically",
+      "AI summary builder > returns null without results and falls back to a short snippet",
+      "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "docs emitter > never emits a wall-clock timestamp",
+      "history store and grouping > clusters query words locally inside a time window",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
+      "ludvig design customization > falls back on corrupt storage",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
+      "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > merges config with defaults deterministically",
+      "page tools portal > falls back inline when the shell host is absent",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "workspace panel widths > clamps, rounds and falls back to the default",
+      "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Search.test.tsx#assertRowAnatomy",
+    "kind": "function",
+    "source": "src/modules/Search.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Search.test.tsx#flush",
+    "kind": "function",
+    "source": "src/modules/Search.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Search.test.tsx#render",
+    "kind": "function",
+    "source": "src/modules/Search.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Search.tsx#Search",
     "kind": "function",
     "source": "src/modules/Search.tsx",
@@ -9291,10 +9437,23 @@
       "search result layouts > round-trips a chosen layout",
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
-      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/modules/Search.tsx#asResult",
+    "kind": "function",
+    "source": "src/modules/Search.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/modules/Search.tsx#openResult",
@@ -9313,7 +9472,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Search.tsx#renderTitle",
+    "id": "src/modules/Search.tsx#renderRow",
     "kind": "function",
     "source": "src/modules/Search.tsx",
     "tests": [],
@@ -9327,6 +9486,73 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#byLabel",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#click",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#flush",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#mount",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [
+      "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#type",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [
+      "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "plugin action execution > executes each declared action type",
+      "plugin action execution > parses declared actions and infers obvious types",
+      "prettier formatting > formats TypeScript, JSON and Markdown by default"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/searchOmnibox.test.tsx#unmount",
+    "kind": "function",
+    "source": "src/searchOmnibox.test.tsx",
+    "tests": [
+      "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/shell.test.tsx#byLabel",
@@ -9582,7 +9808,9 @@
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
-      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
     ],
     "covered": true,
     "status": "covered"

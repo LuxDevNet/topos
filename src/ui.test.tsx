@@ -113,7 +113,14 @@ describe("Topos surfaces", () => {
     render(<Search initialQuery="paris" provider="google" layout="cards" onOpenResult={onOpenResult} />);
     await act(async () => {});
     expect(query(".result-title, .result a").textContent).toContain("Paris");
-    expect(query(".engine").textContent).toBe("google");
+    const row = query(".result");
+    expect(row.querySelector(".host")?.textContent).toBe("x.test");
+    expect(row.querySelector("a")?.getAttribute("href")).toBe("https://x.test");
+    expect(row.querySelector(".snippet")?.textContent).toBe("City");
+    // The row is host, title link, snippet: no rank number, engine chip or URL line.
+    expect(host.querySelector(".engine")).toBeNull();
+    expect(host.querySelector(".rank, .result-rank, .reader-index")).toBeNull();
+    expect(host.querySelector(".result .url")).toBeNull();
     expect(query(".search-status").textContent).toContain("Google");
     // The page owns results only: no input, provider box, instance box or layout row.
     expect(all("input")).toHaveLength(0);
