@@ -154,6 +154,17 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
 .page.page-web{padding:0;min-height:100%;display:flex;flex-direction:column}
 .page.page-home{display:flex;flex-direction:column;padding:0;min-height:100%}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
+/* work-fill (change.polish.w2.one.work.surface.1): one unbroken
+   definite-height chain — .page-viewport > .page (height:100%;
+   min-height:100% inside the #pageViewport scroller) → work root
+   (height:100%, flex column, min-height:0) → fill pane (flex:1,
+   min-height:0) — so the code editor area (with textarea.ide-mirror) and
+   the canvas pane take the leftover space. The browser iframe page
+   (.page-web) is intentionally untouched: no rule below selects it. */
+.work-fill{flex:1 1 auto;min-height:0}
+/* canvas + notes use the plain .page; their work roots are the height:100%
+   flex children that fill it (min-height:0 keeps the chain unbroken). */
+.page > .module.canvas-module,.page > .module.notes{min-height:0}
 .page-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle)}
 .page-head h2{font:700 15px var(--header-font);color:var(--headers)}
 .page-head .url{font:10.5px var(--code-font);color:var(--text-faint)}
@@ -934,7 +945,11 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .settings-links button:hover{border-color:var(--function);color:var(--function)}
 
 /* extensions */
+/* item 9 (change.polish.w2.one.work.surface.1): the Extensions card stops at
+   the window edge; the entries list scrolls with the page height delivered by
+   the work-fill chain instead of growing the page. */
 .extensions{display:flex;flex-direction:column;gap:10px}
+.page > .extensions{height:100%}
 .ext-head h1{font:700 26px var(--header-font);color:var(--headers);letter-spacing:-.03em}
 .ext-head p{max-width:80ch;margin-top:4px;color:var(--text-muted);font-size:12px;line-height:1.7}
 .ext-tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle)}
@@ -958,7 +973,7 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .ext-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
 .ext-msg{font-size:10px;color:var(--text-muted)}
 .ext-msg.err{color:var(--danger)}
-.ext-groups{display:flex;flex-direction:column;gap:10px}
+.ext-groups{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:auto}
 .ext-group{min-width:0}
 .ext-group-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 5px;border-bottom:1px solid var(--border-color)}
 .ext-group-head h2{font:700 10px var(--header-font);text-transform:uppercase;letter-spacing:.1em;color:var(--headers)}

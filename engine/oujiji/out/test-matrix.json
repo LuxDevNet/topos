@@ -311,8 +311,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -325,8 +327,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -391,7 +395,8 @@
     "kind": "command",
     "source": "src/lib/format.ts",
     "tests": [
-      "context menu helpers > builds a css selector and matches theme tokens"
+      "context menu helpers > builds a css selector and matches theme tokens",
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
     "status": "covered"
@@ -1581,6 +1586,8 @@
     "kind": "command",
     "source": "src/lib/pluginActions.ts",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > creates notes, previews markdown and searches them",
       "Topos surfaces > edits ludvig tokens from the design surface",
@@ -2399,6 +2406,7 @@
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2424,6 +2432,7 @@
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2571,8 +2580,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -2585,8 +2596,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -2962,7 +2975,8 @@
     "tests": [
       "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column",
-      "prettier formatting > maps extensions to parsers"
+      "prettier formatting > maps extensions to parsers",
+      "test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge"
     ],
     "covered": true,
     "status": "covered"
@@ -2974,7 +2988,8 @@
     "tests": [
       "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column",
-      "prettier formatting > maps extensions to parsers"
+      "prettier formatting > maps extensions to parsers",
+      "test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge"
     ],
     "covered": true,
     "status": "covered"
@@ -3272,6 +3287,8 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
@@ -3315,6 +3332,8 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
@@ -3361,8 +3380,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -3375,8 +3396,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -3898,7 +3921,8 @@
       "context menu helpers > reads selection text and nearest link",
       "context menu helpers > validates plugin manifests and strips invalid items",
       "find in page > counts case-insensitive matches and keeps the original text",
-      "test validator > ignores test-like and forbidden text inside fixture strings"
+      "test validator > ignores test-like and forbidden text inside fixture strings",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -4105,8 +4129,10 @@
     "kind": "function",
     "source": "src-tauri/build.rs",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
-      "oujiji engine emitter > merges config keys into domains"
+      "oujiji engine emitter > merges config keys into domains",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -4737,8 +4763,10 @@
     "kind": "function",
     "source": "src-tauri/src/main.rs",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
-      "oujiji engine emitter > merges config keys into domains"
+      "oujiji engine emitter > merges config keys into domains",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -5923,10 +5951,60 @@
     "status": "covered"
   },
   {
+    "id": "src/PageViews.w2.test.tsx#mountExtensions",
+    "kind": "function",
+    "source": "src/PageViews.w2.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.w2.test.tsx#noop",
+    "kind": "function",
+    "source": "src/PageViews.w2.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.w2.test.tsx#render",
+    "kind": "function",
+    "source": "src/PageViews.w2.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/PageViews.w2.test.tsx#rule",
+    "kind": "function",
+    "source": "src/PageViews.w2.test.tsx",
+    "tests": [
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/ProfileMenu.test.tsx#change",
     "kind": "function",
     "source": "src/ProfileMenu.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
@@ -8387,10 +8465,34 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Canvas.test.tsx#render",
+    "kind": "function",
+    "source": "src/modules/Canvas.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Canvas.tsx#Canvas",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
@@ -8761,8 +8863,8 @@
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#updateEdge",
@@ -8821,6 +8923,14 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Code.test.tsx#pageWebRules",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Code.test.tsx#render",
     "kind": "function",
     "source": "src/modules/Code.test.tsx",
@@ -8843,6 +8953,16 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Code.test.tsx#rule",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Code.tsx#Code",
     "kind": "function",
     "source": "src/modules/Code.tsx",
@@ -8850,8 +8970,10 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "oujiji scanners > collects stable command ids from code and registry"
+      "oujiji scanners > collects stable command ids from code and registry",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -8873,7 +8995,8 @@
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > edits ludvig tokens from the design surface",
-      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge"
+      "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
     ],
     "covered": true,
     "status": "covered"
@@ -9293,7 +9416,9 @@
     "id": "src/shell.test.tsx#rule",
     "kind": "function",
     "source": "src/shell.test.tsx",
-    "tests": [],
+    "tests": [
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -9301,7 +9426,9 @@
     "id": "src/shell.test.tsx#rule",
     "kind": "function",
     "source": "src/shell.test.tsx",
-    "tests": [],
+    "tests": [
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
     "covered": true,
     "status": "covered"
   },

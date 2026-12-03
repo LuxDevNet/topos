@@ -537,7 +537,7 @@ export default function App() {
     if (findSurfaceTab(workspace, tabId)) {
       applyWorkspace(wsActivate(workspace, tabId));
     } else {
-      const tab = makeSurfaceTab(tabId, { id: tabId, title: widget.title });
+      const tab = makeSurfaceTab(tabId, { title: widget.title });
       applyWorkspace(wsActivate(wsAddTab(workspace, tab), tabId));
     }
     setFocusWidget(widget.id);
@@ -1602,9 +1602,9 @@ export default function App() {
 
   function renderPage() {
     if (widgetIdFromTab(activeTabId)) {
-      return (
-        <div className="page work-board"></div>
-      );
+      // Item 24 (polish): the "Drag the widget by its title." hint is gone;
+      // the widget page renders the draggable layer only.
+      return <div className="page work-board" />;
     }
     if (externalUrl) {
       return (

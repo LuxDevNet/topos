@@ -380,7 +380,10 @@ export default function Code() {
           </div>
 
           {cur ? (
-            <div className="ide-editor-area">
+            // .work-fill anchors the item-3 fill chain: this area is the flex
+            // fill child of .ide-main, so the editor and textarea.ide-mirror
+            // take the leftover space (change.polish.w2.one.work.surface.1).
+            <div className="ide-editor-area work-fill">
               {/* .ide-gutter is the gutter region wrapper; CodeMirror renders
                   its own line numbers (cm-gutters) inside it. */}
               <div className="ide-gutter">

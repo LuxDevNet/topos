@@ -622,7 +622,7 @@ export default function Canvas() {
 
   return (
     <div className="module canvas-module">
-      <div className={"canvas-body" + (inspectorOpen ? "" : " inspector-closed")}>
+      <div className={"canvas-body work-fill" + (inspectorOpen ? "" : " inspector-closed")}>
         <aside className={"canvas-palette" + (paletteOpen ? " open" : "")} aria-label="Node palette">
           <span className="cap">Nodes</span>
           {NODE_KINDS.map((kind) => (
@@ -635,8 +635,10 @@ export default function Canvas() {
           ))}
           <span className="canvas-palette-hint">Drag a node onto the canvas or click to add it.</span>
         </aside>
+        {/* .work-fill anchors the item-3 fill chain: the canvas pane is the
+            flex fill child of .canvas-body (change.polish.w2.one.work.surface.1). */}
         <div
-          className={"canvas" + (panning ? " panning" : "")}
+          className={"canvas work-fill" + (panning ? " panning" : "")}
           ref={canvasRef}
           onPointerMove={onPointerMove}
           onPointerUp={endPointer}

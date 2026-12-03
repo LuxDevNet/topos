@@ -633,6 +633,188 @@
       "line": 88
     },
     {
+      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:141",
+      "source": "doc",
+      "statement": "do not edit `src/PageViews.tsx` under this id.",
+      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
+      "line": 141
+    },
+    {
+      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:162",
+      "source": "doc",
+      "statement": "never hand-edited; if derived artifacts drift,",
+      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
+      "line": 162
+    },
+    {
+      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:167",
+      "source": "doc",
+      "statement": "never by the author alone.",
+      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
+      "line": 167
+    },
+    {
+      "id": "runbook/contracts/change.polish.w3.one.search.md:108",
+      "source": "doc",
+      "statement": "do not touch `Search.tsx` or the omnibox form; Wave 4 (`change.polish.w4.chrome-gets-out.1`) touches `App.tsx` elsewhere (PageHead, bookmarks bar) and its contract explicitly states \"omnibox submit opens the list — Wave 3 keeps this\". This ",
+      "file": "runbook/contracts/change.polish.w3.one.search.md",
+      "line": 108
+    },
+    {
+      "id": "runbook/contracts/change.polish.w3.one.search.md:110",
+      "source": "doc",
+      "statement": "never by discarding one side silently.",
+      "file": "runbook/contracts/change.polish.w3.one.search.md",
+      "line": 110
+    },
+    {
+      "id": "runbook/contracts/change.polish.w3.one.search.md:87",
+      "source": "doc",
+      "statement": "do not edit `src/App.css`** for this — if a style hook feels genuinely required, escalate instead of widening scope (Wave 5 and 6 own `App.css`).",
+      "file": "runbook/contracts/change.polish.w3.one.search.md",
+      "line": 87
+    },
+    {
+      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:106",
+      "source": "doc",
+      "statement": "do not widen file scope silently.",
+      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+      "line": 106
+    },
+    {
+      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:61",
+      "source": "doc",
+      "statement": "never rendered anywhere in `src/`** — no call sites exist. It is currently dead code.",
+      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+      "line": 61
+    },
+    {
+      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:72",
+      "source": "doc",
+      "statement": "Do not touch `.brain-page-head`.",
+      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+      "line": 72
+    },
+    {
+      "id": "runbook/contracts/change.polish.w5.type.ramp.md:127",
+      "source": "doc",
+      "statement": "Do not touch `design/theme.*.ludvig.json`, `design/registry.ludvig.json`, `src/assets/design/`, or any `--` custom property. Do not hand-edit emitted files (`engine/oujiji/out/*`, `spine/`, `ludvig/`, `docs/issues.md`, `docs/todo.md`, `docs",
+      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
+      "line": 127
+    },
+    {
+      "id": "runbook/contracts/change.polish.w5.type.ramp.md:128",
+      "source": "doc",
+      "statement": "never a timestamp. A missing selector fails the test unless the table was updated.",
+      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
+      "line": 128
+    },
+    {
+      "id": "runbook/contracts/change.polish.w5.type.ramp.md:148",
+      "source": "doc",
+      "statement": "never by the author alone.",
+      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
+      "line": 148
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:39",
+      "source": "doc",
+      "statement": "never requested\",",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 39
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:44",
+      "source": "doc",
+      "statement": "never bar text contrast would fall below the registry's declared level (registry.json a11y.bodyContrastMinimum: 4.5, WCAG 2.2 AA target)\"",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 44
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:71",
+      "source": "doc",
+      "statement": "never the computed bar text contrast would drop below the registry's declared `bodyContrastMinimum: 4.5`, the blur is removed and the bars render opaque (`--menu` solid, theme.hc.json `--menu: #000` satisfies this naturally). Deterministic,",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 71
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:84",
+      "source": "doc",
+      "statement": "never redefines it.",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 84
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:93",
+      "source": "doc",
+      "statement": "never ships if it forces the work surface to blur; if the single chrome blur cannot hold AA contrast on a theme, that theme's bars ship opaque (blur removed) — that is the done-when, not a fallback.",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 93
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:97",
+      "source": "doc",
+      "statement": "never silent drift).",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 97
+    },
+    {
+      "id": "runbook/contracts/change.polish.w6.paint.md:98",
+      "source": "doc",
+      "statement": "never the author; `verified` requires verbatim command output including the `bun x` evidence set above.",
+      "file": "runbook/contracts/change.polish.w6.paint.md",
+      "line": 98
+    },
+    {
+      "id": "runbook/contracts/change.polish.w7.motion.once.md:106",
+      "source": "doc",
+      "statement": "never the author alone.",
+      "file": "runbook/contracts/change.polish.w7.motion.once.md",
+      "line": 106
+    },
+    {
+      "id": "runbook/contracts/change.polish.w7.motion.once.md:91",
+      "source": "doc",
+      "statement": "never hand-edited**: edit the canonical blob, then regenerate (`bun run oujiji` + `bun run oujiji:emit -- --write --change change.derived.artifacts.1`, `bun run emit:check`), so `test.design.registry-sync` stays green. This portion of the c",
+      "file": "runbook/contracts/change.polish.w7.motion.once.md",
+      "line": 91
+    },
+    {
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:111",
+      "source": "doc",
+      "statement": "never verifies its own work). Status advances `draft → approved → active → verified` per the change-contract lifecycle.",
+      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "line": 111
+    },
+    {
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:36",
+      "source": "doc",
+      "statement": "never the #pageViewport wrapper.\",",
+      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "line": 36
+    },
+    {
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:64",
+      "source": "doc",
+      "statement": "never moves keyboard focus into the opened tool. `#pageViewport` has `tabIndex={-1}` (App.tsx ~L2015) and the user lands nowhere (or on the body).",
+      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "line": 64
+    },
+    {
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:72",
+      "source": "doc",
+      "statement": "never focus `#pageViewport` as a target. `src/` is read freely; implementation goes through the owning agent under this contract. |",
+      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "line": 72
+    },
+    {
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:93",
+      "source": "doc",
+      "statement": "never the retired `activate()`), advance one `requestAnimationFrame`, assert `document.activeElement` is the surface's primary control and is not the `#pageViewport` element. Also assert the `Ctrl+F` find-input focus effect (App.tsx ~L317–3",
+      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "line": 93
+    },
+    {
       "id": "runbook/contracts/definition-of-success-contract.md:12",
       "source": "doc",
       "statement": "acceptance criteria\",",
@@ -680,6 +862,13 @@
       "statement": "never an authority grant. |",
       "file": "runbook/contracts/feature-contract.md",
       "line": 37
+    },
+    {
+      "id": "runbook/contracts/feature.polish.window.finished.md:34",
+      "source": "doc",
+      "statement": "never the author.",
+      "file": "runbook/contracts/feature.polish.window.finished.md",
+      "line": 34
     },
     {
       "id": "runbook/contracts/test-validation-contract.md:49",
@@ -1471,6 +1660,13 @@
       "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column",
       "file": "src/PageViews.test.tsx",
       "line": 90
+    },
+    {
+      "id": "test:src/PageViews.w2.test.tsx:68",
+      "source": "test",
+      "statement": "test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge",
+      "file": "src/PageViews.w2.test.tsx",
+      "line": 68
     },
     {
       "id": "test:src/ProfileMenu.test.tsx:34",
@@ -2600,25 +2796,53 @@
       "line": 97
     },
     {
-      "id": "test:src/modules/Code.test.tsx:102",
+      "id": "test:src/modules/Canvas.test.tsx:30",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 30
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:44",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 44
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:104",
       "source": "test",
       "statement": "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "file": "src/modules/Code.test.tsx",
-      "line": 102
+      "line": 104
     },
     {
-      "id": "test:src/modules/Code.test.tsx:62",
+      "id": "test:src/modules/Code.test.tsx:160",
+      "source": "test",
+      "statement": "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+      "file": "src/modules/Code.test.tsx",
+      "line": 160
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:184",
+      "source": "test",
+      "statement": "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "file": "src/modules/Code.test.tsx",
+      "line": 184
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:64",
       "source": "test",
       "statement": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "file": "src/modules/Code.test.tsx",
-      "line": 62
+      "line": 64
     },
     {
-      "id": "test:src/modules/Code.test.tsx:83",
+      "id": "test:src/modules/Code.test.tsx:85",
       "source": "test",
       "statement": "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "file": "src/modules/Code.test.tsx",
-      "line": 83
+      "line": 85
     },
     {
       "id": "test:src/shell.test.tsx:120",
@@ -3140,7 +3364,7 @@
     }
   ],
   "counts": {
-    "docs": 125,
-    "tests": 323
+    "docs": 152,
+    "tests": 328
   }
 }
