@@ -68,6 +68,22 @@ import "./App.css";
 type PalItem = { label: string; source: string; key?: string; action: () => void };
 type OmniSuggestion = { kind: "query" | "host"; value: string; label: string };
 
+// Item 31 (feature.polish.window.finished): on work surfaces the tool is the
+// page — the bookmarks bar is chrome and stays out. Every destination the bar
+// used to offer remains reachable here through keys that already exist
+// (Ctrl+K palette, ribbon, sidebar, browser.bookmarks side panel).
+const WORK_SURFACES: ReadonlySet<string> = new Set([
+  "workspace.code",
+  "workspace.canvas",
+  "workspace.notes",
+  "browser.search",
+  "service.agent_host",
+]);
+
+function isWorkSurface(surface: string | null): boolean {
+  return surface !== null && WORK_SURFACES.has(surface);
+}
+
 export default function App() {
   const [design, setDesign] = useState<DesignSettings>(() => loadDesign());
   const [workspace, setWorkspace] = useState<WorkspaceState>(() => loadWorkspace());
@@ -1991,7 +2007,7 @@ export default function App() {
               </div>
             )}
 
-            {bookmarksVisible && (
+            {bookmarksVisible && !isWorkSurface(activeSurface) && (
               <div className="bookmarks-bar" role="toolbar" aria-label="Bookmarks">
                 {bookmarks.map((b) => (
                   <button key={b.id} className="bm-chip" title={b.url} onClick={() => openBookmark(b)}>

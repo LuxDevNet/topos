@@ -1338,7 +1338,7 @@
     {
       "id": "src/App.tsx#App",
       "file": "src/App.tsx",
-      "line": 71,
+      "line": 87,
       "name": "App",
       "language": "tsx",
       "exported": true,
@@ -1347,7 +1347,7 @@
     {
       "id": "src/App.tsx#activateTabId",
       "file": "src/App.tsx",
-      "line": 353,
+      "line": 369,
       "name": "activateTabId",
       "language": "tsx",
       "exported": false,
@@ -1356,7 +1356,7 @@
     {
       "id": "src/App.tsx#addManifestFromRaw",
       "file": "src/App.tsx",
-      "line": 849,
+      "line": 865,
       "name": "addManifestFromRaw",
       "language": "tsx",
       "exported": false,
@@ -1365,7 +1365,7 @@
     {
       "id": "src/App.tsx#announce",
       "file": "src/App.tsx",
-      "line": 164,
+      "line": 180,
       "name": "announce",
       "language": "tsx",
       "exported": false,
@@ -1374,7 +1374,7 @@
     {
       "id": "src/App.tsx#applyOmniSuggestion",
       "file": "src/App.tsx",
-      "line": 716,
+      "line": 732,
       "name": "applyOmniSuggestion",
       "language": "tsx",
       "exported": false,
@@ -1383,7 +1383,7 @@
     {
       "id": "src/App.tsx#applyWorkspace",
       "file": "src/App.tsx",
-      "line": 338,
+      "line": 354,
       "name": "applyWorkspace",
       "language": "tsx",
       "exported": false,
@@ -1392,7 +1392,7 @@
     {
       "id": "src/App.tsx#beginPanelResize",
       "file": "src/App.tsx",
-      "line": 1285,
+      "line": 1301,
       "name": "beginPanelResize",
       "language": "tsx",
       "exported": false,
@@ -1401,7 +1401,7 @@
     {
       "id": "src/App.tsx#buildContext",
       "file": "src/App.tsx",
-      "line": 893,
+      "line": 909,
       "name": "buildContext",
       "language": "tsx",
       "exported": false,
@@ -1410,7 +1410,7 @@
     {
       "id": "src/App.tsx#bump",
       "file": "src/App.tsx",
-      "line": 797,
+      "line": 813,
       "name": "bump",
       "language": "tsx",
       "exported": false,
@@ -1419,7 +1419,7 @@
     {
       "id": "src/App.tsx#changeLayout",
       "file": "src/App.tsx",
-      "line": 636,
+      "line": 652,
       "name": "changeLayout",
       "language": "tsx",
       "exported": false,
@@ -1428,7 +1428,7 @@
     {
       "id": "src/App.tsx#changeOpacity",
       "file": "src/App.tsx",
-      "line": 647,
+      "line": 663,
       "name": "changeOpacity",
       "language": "tsx",
       "exported": false,
@@ -1437,7 +1437,7 @@
     {
       "id": "src/App.tsx#changeProvider",
       "file": "src/App.tsx",
-      "line": 629,
+      "line": 645,
       "name": "changeProvider",
       "language": "tsx",
       "exported": false,
@@ -1446,7 +1446,7 @@
     {
       "id": "src/App.tsx#changeTheme",
       "file": "src/App.tsx",
-      "line": 642,
+      "line": 658,
       "name": "changeTheme",
       "language": "tsx",
       "exported": false,
@@ -1455,7 +1455,7 @@
     {
       "id": "src/App.tsx#clearHistoryLog",
       "file": "src/App.tsx",
-      "line": 682,
+      "line": 698,
       "name": "clearHistoryLog",
       "language": "tsx",
       "exported": false,
@@ -1464,7 +1464,7 @@
     {
       "id": "src/App.tsx#close",
       "file": "src/App.tsx",
-      "line": 775,
+      "line": 791,
       "name": "close",
       "language": "tsx",
       "exported": false,
@@ -1473,7 +1473,7 @@
     {
       "id": "src/App.tsx#closeTab",
       "file": "src/App.tsx",
-      "line": 484,
+      "line": 500,
       "name": "closeTab",
       "language": "tsx",
       "exported": false,
@@ -1482,7 +1482,7 @@
     {
       "id": "src/App.tsx#closeWidget",
       "file": "src/App.tsx",
-      "line": 590,
+      "line": 606,
       "name": "closeWidget",
       "language": "tsx",
       "exported": false,
@@ -1491,7 +1491,7 @@
     {
       "id": "src/App.tsx#collapseBottombar",
       "file": "src/App.tsx",
-      "line": 740,
+      "line": 756,
       "name": "collapseBottombar",
       "language": "tsx",
       "exported": false,
@@ -1500,7 +1500,7 @@
     {
       "id": "src/App.tsx#copyText",
       "file": "src/App.tsx",
-      "line": 805,
+      "line": 821,
       "name": "copyText",
       "language": "tsx",
       "exported": false,
@@ -1509,7 +1509,7 @@
     {
       "id": "src/App.tsx#createProject",
       "file": "src/App.tsx",
-      "line": 651,
+      "line": 667,
       "name": "createProject",
       "language": "tsx",
       "exported": false,
@@ -1518,7 +1518,7 @@
     {
       "id": "src/App.tsx#cycleTheme",
       "file": "src/App.tsx",
-      "line": 729,
+      "line": 745,
       "name": "cycleTheme",
       "language": "tsx",
       "exported": false,
@@ -1527,7 +1527,7 @@
     {
       "id": "src/App.tsx#dispatch",
       "file": "src/App.tsx",
-      "line": 1011,
+      "line": 1027,
       "name": "dispatch",
       "language": "tsx",
       "exported": false,
@@ -1536,7 +1536,7 @@
     {
       "id": "src/App.tsx#execPal",
       "file": "src/App.tsx",
-      "line": 1489,
+      "line": 1505,
       "name": "execPal",
       "language": "tsx",
       "exported": false,
@@ -1545,7 +1545,7 @@
     {
       "id": "src/App.tsx#focusOmni",
       "file": "src/App.tsx",
-      "line": 737,
+      "line": 753,
       "name": "focusOmni",
       "language": "tsx",
       "exported": false,
@@ -1554,7 +1554,7 @@
     {
       "id": "src/App.tsx#fuzzy",
       "file": "src/App.tsx",
-      "line": 1441,
+      "line": 1457,
       "name": "fuzzy",
       "language": "tsx",
       "exported": false,
@@ -1563,7 +1563,7 @@
     {
       "id": "src/App.tsx#goBack",
       "file": "src/App.tsx",
-      "line": 440,
+      "line": 456,
       "name": "goBack",
       "language": "tsx",
       "exported": false,
@@ -1572,7 +1572,7 @@
     {
       "id": "src/App.tsx#goForward",
       "file": "src/App.tsx",
-      "line": 447,
+      "line": 463,
       "name": "goForward",
       "language": "tsx",
       "exported": false,
@@ -1581,7 +1581,7 @@
     {
       "id": "src/App.tsx#goHome",
       "file": "src/App.tsx",
-      "line": 454,
+      "line": 470,
       "name": "goHome",
       "language": "tsx",
       "exported": false,
@@ -1590,7 +1590,7 @@
     {
       "id": "src/App.tsx#grantCapability",
       "file": "src/App.tsx",
-      "line": 834,
+      "line": 850,
       "name": "grantCapability",
       "language": "tsx",
       "exported": false,
@@ -1599,7 +1599,7 @@
     {
       "id": "src/App.tsx#handlePageScroll",
       "file": "src/App.tsx",
-      "line": 1367,
+      "line": 1383,
       "name": "handlePageScroll",
       "language": "tsx",
       "exported": false,
@@ -1608,16 +1608,25 @@
     {
       "id": "src/App.tsx#handlePick",
       "file": "src/App.tsx",
-      "line": 940,
+      "line": 956,
       "name": "handlePick",
       "language": "tsx",
       "exported": false,
       "signature": "function handlePick(p: PickedElement)"
     },
     {
+      "id": "src/App.tsx#isWorkSurface",
+      "file": "src/App.tsx",
+      "line": 83,
+      "name": "isWorkSurface",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function isWorkSurface(surface: string | null)"
+    },
+    {
       "id": "src/App.tsx#moveWidget",
       "file": "src/App.tsx",
-      "line": 572,
+      "line": 588,
       "name": "moveWidget",
       "language": "tsx",
       "exported": false,
@@ -1626,7 +1635,7 @@
     {
       "id": "src/App.tsx#navigate",
       "file": "src/App.tsx",
-      "line": 380,
+      "line": 396,
       "name": "navigate",
       "language": "tsx",
       "exported": false,
@@ -1635,7 +1644,7 @@
     {
       "id": "src/App.tsx#navigateCurrentSurface",
       "file": "src/App.tsx",
-      "line": 358,
+      "line": 374,
       "name": "navigateCurrentSurface",
       "language": "tsx",
       "exported": false,
@@ -1644,7 +1653,7 @@
     {
       "id": "src/App.tsx#navigateSurface",
       "file": "src/App.tsx",
-      "line": 367,
+      "line": 383,
       "name": "navigateSurface",
       "language": "tsx",
       "exported": false,
@@ -1653,7 +1662,7 @@
     {
       "id": "src/App.tsx#newTab",
       "file": "src/App.tsx",
-      "line": 457,
+      "line": 473,
       "name": "newTab",
       "language": "tsx",
       "exported": false,
@@ -1662,7 +1671,7 @@
     {
       "id": "src/App.tsx#omniForTab",
       "file": "src/App.tsx",
-      "line": 329,
+      "line": 345,
       "name": "omniForTab",
       "language": "tsx",
       "exported": false,
@@ -1671,7 +1680,7 @@
     {
       "id": "src/App.tsx#onDownload",
       "file": "src/App.tsx",
-      "line": 255,
+      "line": 271,
       "name": "onDownload",
       "language": "tsx",
       "exported": false,
@@ -1680,7 +1689,7 @@
     {
       "id": "src/App.tsx#onNative",
       "file": "src/App.tsx",
-      "line": 1579,
+      "line": 1595,
       "name": "onNative",
       "language": "tsx",
       "exported": false,
@@ -1689,7 +1698,7 @@
     {
       "id": "src/App.tsx#onNewWindow",
       "file": "src/App.tsx",
-      "line": 251,
+      "line": 267,
       "name": "onNewWindow",
       "language": "tsx",
       "exported": false,
@@ -1698,7 +1707,7 @@
     {
       "id": "src/App.tsx#onPage",
       "file": "src/App.tsx",
-      "line": 232,
+      "line": 248,
       "name": "onPage",
       "language": "tsx",
       "exported": false,
@@ -1707,7 +1716,7 @@
     {
       "id": "src/App.tsx#onPlace",
       "file": "src/App.tsx",
-      "line": 1590,
+      "line": 1606,
       "name": "onPlace",
       "language": "tsx",
       "exported": false,
@@ -1716,7 +1725,7 @@
     {
       "id": "src/App.tsx#onSummary",
       "file": "src/App.tsx",
-      "line": 227,
+      "line": 243,
       "name": "onSummary",
       "language": "tsx",
       "exported": false,
@@ -1725,7 +1734,7 @@
     {
       "id": "src/App.tsx#onSummaryOpen",
       "file": "src/App.tsx",
-      "line": 231,
+      "line": 247,
       "name": "onSummaryOpen",
       "language": "tsx",
       "exported": false,
@@ -1734,7 +1743,7 @@
     {
       "id": "src/App.tsx#onTabClick",
       "file": "src/App.tsx",
-      "line": 1326,
+      "line": 1342,
       "name": "onTabClick",
       "language": "tsx",
       "exported": false,
@@ -1743,7 +1752,7 @@
     {
       "id": "src/App.tsx#onTabContextMenu",
       "file": "src/App.tsx",
-      "line": 1345,
+      "line": 1361,
       "name": "onTabContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1752,7 +1761,7 @@
     {
       "id": "src/App.tsx#onTitle",
       "file": "src/App.tsx",
-      "line": 244,
+      "line": 260,
       "name": "onTitle",
       "language": "tsx",
       "exported": false,
@@ -1761,7 +1770,7 @@
     {
       "id": "src/App.tsx#openBookmark",
       "file": "src/App.tsx",
-      "line": 608,
+      "line": 624,
       "name": "openBookmark",
       "language": "tsx",
       "exported": false,
@@ -1770,7 +1779,7 @@
     {
       "id": "src/App.tsx#openContextMenu",
       "file": "src/App.tsx",
-      "line": 935,
+      "line": 951,
       "name": "openContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1779,7 +1788,7 @@
     {
       "id": "src/App.tsx#openExternal",
       "file": "src/App.tsx",
-      "line": 407,
+      "line": 423,
       "name": "openExternal",
       "language": "tsx",
       "exported": false,
@@ -1788,7 +1797,7 @@
     {
       "id": "src/App.tsx#openHistoryEntry",
       "file": "src/App.tsx",
-      "line": 688,
+      "line": 704,
       "name": "openHistoryEntry",
       "language": "tsx",
       "exported": false,
@@ -1797,7 +1806,7 @@
     {
       "id": "src/App.tsx#openMenuAt",
       "file": "src/App.tsx",
-      "line": 929,
+      "line": 945,
       "name": "openMenuAt",
       "language": "tsx",
       "exported": false,
@@ -1806,7 +1815,7 @@
     {
       "id": "src/App.tsx#openSurface",
       "file": "src/App.tsx",
-      "line": 498,
+      "line": 514,
       "name": "openSurface",
       "language": "tsx",
       "exported": false,
@@ -1815,7 +1824,7 @@
     {
       "id": "src/App.tsx#openTab",
       "file": "src/App.tsx",
-      "line": 384,
+      "line": 400,
       "name": "openTab",
       "language": "tsx",
       "exported": false,
@@ -1824,7 +1833,7 @@
     {
       "id": "src/App.tsx#openWidgetTab",
       "file": "src/App.tsx",
-      "line": 535,
+      "line": 551,
       "name": "openWidgetTab",
       "language": "tsx",
       "exported": false,
@@ -1833,7 +1842,7 @@
     {
       "id": "src/App.tsx#palData",
       "file": "src/App.tsx",
-      "line": 1449,
+      "line": 1465,
       "name": "palData",
       "language": "tsx",
       "exported": false,
@@ -1842,7 +1851,7 @@
     {
       "id": "src/App.tsx#panelKeyDown",
       "file": "src/App.tsx",
-      "line": 1304,
+      "line": 1320,
       "name": "panelKeyDown",
       "language": "tsx",
       "exported": false,
@@ -1851,7 +1860,7 @@
     {
       "id": "src/App.tsx#panelResizer",
       "file": "src/App.tsx",
-      "line": 1310,
+      "line": 1326,
       "name": "panelResizer",
       "language": "tsx",
       "exported": false,
@@ -1860,7 +1869,7 @@
     {
       "id": "src/App.tsx#pinBottombar",
       "file": "src/App.tsx",
-      "line": 739,
+      "line": 755,
       "name": "pinBottombar",
       "language": "tsx",
       "exported": false,
@@ -1869,7 +1878,7 @@
     {
       "id": "src/App.tsx#placeFromAsk",
       "file": "src/App.tsx",
-      "line": 558,
+      "line": 574,
       "name": "placeFromAsk",
       "language": "tsx",
       "exported": false,
@@ -1878,7 +1887,7 @@
     {
       "id": "src/App.tsx#placeWidget",
       "file": "src/App.tsx",
-      "line": 546,
+      "line": 562,
       "name": "placeWidget",
       "language": "tsx",
       "exported": false,
@@ -1887,7 +1896,7 @@
     {
       "id": "src/App.tsx#record",
       "file": "src/App.tsx",
-      "line": 392,
+      "line": 408,
       "name": "record",
       "language": "tsx",
       "exported": false,
@@ -1896,7 +1905,7 @@
     {
       "id": "src/App.tsx#reload",
       "file": "src/App.tsx",
-      "line": 516,
+      "line": 532,
       "name": "reload",
       "language": "tsx",
       "exported": false,
@@ -1905,7 +1914,7 @@
     {
       "id": "src/App.tsx#removeMacro",
       "file": "src/App.tsx",
-      "line": 867,
+      "line": 883,
       "name": "removeMacro",
       "language": "tsx",
       "exported": false,
@@ -1914,7 +1923,7 @@
     {
       "id": "src/App.tsx#removeManifest",
       "file": "src/App.tsx",
-      "line": 860,
+      "line": 876,
       "name": "removeManifest",
       "language": "tsx",
       "exported": false,
@@ -1923,7 +1932,7 @@
     {
       "id": "src/App.tsx#removeSavedBookmark",
       "file": "src/App.tsx",
-      "line": 615,
+      "line": 631,
       "name": "removeSavedBookmark",
       "language": "tsx",
       "exported": false,
@@ -1932,7 +1941,7 @@
     {
       "id": "src/App.tsx#renameProject",
       "file": "src/App.tsx",
-      "line": 668,
+      "line": 684,
       "name": "renameProject",
       "language": "tsx",
       "exported": false,
@@ -1941,7 +1950,7 @@
     {
       "id": "src/App.tsx#renameTopic",
       "file": "src/App.tsx",
-      "line": 675,
+      "line": 691,
       "name": "renameTopic",
       "language": "tsx",
       "exported": false,
@@ -1950,7 +1959,7 @@
     {
       "id": "src/App.tsx#renderPage",
       "file": "src/App.tsx",
-      "line": 1603,
+      "line": 1619,
       "name": "renderPage",
       "language": "tsx",
       "exported": false,
@@ -1959,7 +1968,7 @@
     {
       "id": "src/App.tsx#requestDesignEdit",
       "file": "src/App.tsx",
-      "line": 881,
+      "line": 897,
       "name": "requestDesignEdit",
       "language": "tsx",
       "exported": false,
@@ -1968,7 +1977,7 @@
     {
       "id": "src/App.tsx#resetBookmarks",
       "file": "src/App.tsx",
-      "line": 622,
+      "line": 638,
       "name": "resetBookmarks",
       "language": "tsx",
       "exported": false,
@@ -1977,7 +1986,7 @@
     {
       "id": "src/App.tsx#resizeWidget",
       "file": "src/App.tsx",
-      "line": 581,
+      "line": 597,
       "name": "resizeWidget",
       "language": "tsx",
       "exported": false,
@@ -1986,7 +1995,7 @@
     {
       "id": "src/App.tsx#revertDesign",
       "file": "src/App.tsx",
-      "line": 874,
+      "line": 890,
       "name": "revertDesign",
       "language": "tsx",
       "exported": false,
@@ -1995,7 +2004,7 @@
     {
       "id": "src/App.tsx#runCommand",
       "file": "src/App.tsx",
-      "line": 1386,
+      "line": 1402,
       "name": "runCommand",
       "language": "tsx",
       "exported": false,
@@ -2004,7 +2013,7 @@
     {
       "id": "src/App.tsx#runMacro",
       "file": "src/App.tsx",
-      "line": 947,
+      "line": 963,
       "name": "runMacro",
       "language": "tsx",
       "exported": false,
@@ -2013,7 +2022,7 @@
     {
       "id": "src/App.tsx#runPluginItem",
       "file": "src/App.tsx",
-      "line": 958,
+      "line": 974,
       "name": "runPluginItem",
       "language": "tsx",
       "exported": false,
@@ -2022,7 +2031,7 @@
     {
       "id": "src/App.tsx#runSearch",
       "file": "src/App.tsx",
-      "line": 469,
+      "line": 485,
       "name": "runSearch",
       "language": "tsx",
       "exported": false,
@@ -2031,7 +2040,7 @@
     {
       "id": "src/App.tsx#selectProject",
       "file": "src/App.tsx",
-      "line": 661,
+      "line": 677,
       "name": "selectProject",
       "language": "tsx",
       "exported": false,
@@ -2040,7 +2049,7 @@
     {
       "id": "src/App.tsx#setGrantMode",
       "file": "src/App.tsx",
-      "line": 824,
+      "line": 840,
       "name": "setGrantMode",
       "language": "tsx",
       "exported": false,
@@ -2049,7 +2058,7 @@
     {
       "id": "src/App.tsx#snapWindow",
       "file": "src/App.tsx",
-      "line": 1245,
+      "line": 1261,
       "name": "snapWindow",
       "language": "tsx",
       "exported": false,
@@ -2058,7 +2067,7 @@
     {
       "id": "src/App.tsx#submitGroupDialog",
       "file": "src/App.tsx",
-      "line": 1352,
+      "line": 1368,
       "name": "submitGroupDialog",
       "language": "tsx",
       "exported": false,
@@ -2067,7 +2076,7 @@
     {
       "id": "src/App.tsx#submitOmni",
       "file": "src/App.tsx",
-      "line": 692,
+      "line": 708,
       "name": "submitOmni",
       "language": "tsx",
       "exported": false,
@@ -2076,7 +2085,7 @@
     {
       "id": "src/App.tsx#tabGroupFor",
       "file": "src/App.tsx",
-      "line": 1322,
+      "line": 1338,
       "name": "tabGroupFor",
       "language": "tsx",
       "exported": false,
@@ -2085,7 +2094,7 @@
     {
       "id": "src/App.tsx#titlebarDoubleClick",
       "file": "src/App.tsx",
-      "line": 1271,
+      "line": 1287,
       "name": "titlebarDoubleClick",
       "language": "tsx",
       "exported": false,
@@ -2094,7 +2103,7 @@
     {
       "id": "src/App.tsx#titlebarMouseDown",
       "file": "src/App.tsx",
-      "line": 1263,
+      "line": 1279,
       "name": "titlebarMouseDown",
       "language": "tsx",
       "exported": false,
@@ -2103,7 +2112,7 @@
     {
       "id": "src/App.tsx#toggleBookmarksBar",
       "file": "src/App.tsx",
-      "line": 783,
+      "line": 799,
       "name": "toggleBookmarksBar",
       "language": "tsx",
       "exported": false,
@@ -2112,7 +2121,7 @@
     {
       "id": "src/App.tsx#toggleContrast",
       "file": "src/App.tsx",
-      "line": 789,
+      "line": 805,
       "name": "toggleContrast",
       "language": "tsx",
       "exported": false,
@@ -2121,7 +2130,7 @@
     {
       "id": "src/App.tsx#toggleFind",
       "file": "src/App.tsx",
-      "line": 738,
+      "line": 754,
       "name": "toggleFind",
       "language": "tsx",
       "exported": false,
@@ -2130,7 +2139,7 @@
     {
       "id": "src/App.tsx#toggleMotion",
       "file": "src/App.tsx",
-      "line": 790,
+      "line": 806,
       "name": "toggleMotion",
       "language": "tsx",
       "exported": false,
@@ -2139,7 +2148,7 @@
     {
       "id": "src/App.tsx#togglePalette",
       "file": "src/App.tsx",
-      "line": 788,
+      "line": 804,
       "name": "togglePalette",
       "language": "tsx",
       "exported": false,
@@ -2148,7 +2157,7 @@
     {
       "id": "src/App.tsx#toggleSidebar",
       "file": "src/App.tsx",
-      "line": 745,
+      "line": 761,
       "name": "toggleSidebar",
       "language": "tsx",
       "exported": false,
@@ -2157,7 +2166,7 @@
     {
       "id": "src/App.tsx#toggleStar",
       "file": "src/App.tsx",
-      "line": 527,
+      "line": 543,
       "name": "toggleStar",
       "language": "tsx",
       "exported": false,
@@ -2166,7 +2175,7 @@
     {
       "id": "src/App.tsx#updateScale",
       "file": "src/App.tsx",
-      "line": 791,
+      "line": 807,
       "name": "updateScale",
       "language": "tsx",
       "exported": false,
@@ -2175,7 +2184,7 @@
     {
       "id": "src/App.tsx#winAction",
       "file": "src/App.tsx",
-      "line": 1239,
+      "line": 1255,
       "name": "winAction",
       "language": "tsx",
       "exported": false,
@@ -2184,7 +2193,7 @@
     {
       "id": "src/App.tsx#windowEdgeMouseDown",
       "file": "src/App.tsx",
-      "line": 1277,
+      "line": 1293,
       "name": "windowEdgeMouseDown",
       "language": "tsx",
       "exported": false,
@@ -2454,7 +2463,7 @@
     {
       "id": "src/PageViews.tsx#ExtensionsView",
       "file": "src/PageViews.tsx",
-      "line": 218,
+      "line": 206,
       "name": "ExtensionsView",
       "language": "tsx",
       "exported": true,
@@ -2463,7 +2472,7 @@
     {
       "id": "src/PageViews.tsx#MemoryView",
       "file": "src/PageViews.tsx",
-      "line": 71,
+      "line": 59,
       "name": "MemoryView",
       "language": "tsx",
       "exported": true,
@@ -2472,25 +2481,16 @@
     {
       "id": "src/PageViews.tsx#NewTabView",
       "file": "src/PageViews.tsx",
-      "line": 31,
+      "line": 19,
       "name": "NewTabView",
       "language": "tsx",
       "exported": true,
       "signature": "onRunSearch: (q: string)"
     },
     {
-      "id": "src/PageViews.tsx#PageHead",
-      "file": "src/PageViews.tsx",
-      "line": 19,
-      "name": "PageHead",
-      "language": "tsx",
-      "exported": true,
-      "signature": "export function PageHead({ id, url }: { id: string; url?: string })"
-    },
-    {
       "id": "src/PageViews.tsx#SettingsView",
       "file": "src/PageViews.tsx",
-      "line": 75,
+      "line": 63,
       "name": "SettingsView",
       "language": "tsx",
       "exported": true,
@@ -2499,7 +2499,7 @@
     {
       "id": "src/PageViews.tsx#SideBookmarksView",
       "file": "src/PageViews.tsx",
-      "line": 477,
+      "line": 465,
       "name": "SideBookmarksView",
       "language": "tsx",
       "exported": true,
@@ -2508,7 +2508,7 @@
     {
       "id": "src/PageViews.tsx#SideDownloadsView",
       "file": "src/PageViews.tsx",
-      "line": 498,
+      "line": 486,
       "name": "SideDownloadsView",
       "language": "tsx",
       "exported": true,
@@ -2517,7 +2517,7 @@
     {
       "id": "src/PageViews.tsx#addManifest",
       "file": "src/PageViews.tsx",
-      "line": 306,
+      "line": 294,
       "name": "addManifest",
       "language": "tsx",
       "exported": false,
@@ -2621,6 +2621,87 @@
       "language": "tsx",
       "exported": false,
       "signature": "function pointerUp()"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#byLabel",
+      "file": "src/chrome-work.test.tsx",
+      "line": 58,
+      "name": "byLabel",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function byLabel(label: string)"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#click",
+      "file": "src/chrome-work.test.tsx",
+      "line": 64,
+      "name": "click",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function click(el: Element)"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#dispatchCommand",
+      "file": "src/chrome-work.test.tsx",
+      "line": 68,
+      "name": "dispatchCommand",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function dispatchCommand(id: string)"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#flush",
+      "file": "src/chrome-work.test.tsx",
+      "line": 78,
+      "name": "flush",
+      "language": "tsx",
+      "exported": false,
+      "signature": "async function flush()"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#mount",
+      "file": "src/chrome-work.test.tsx",
+      "line": 50,
+      "name": "mount",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function mount()"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#openWorkSurface",
+      "file": "src/chrome-work.test.tsx",
+      "line": 106,
+      "name": "openWorkSurface",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function openWorkSurface(surface: (typeof WORK_SURFACES)"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#pressKey",
+      "file": "src/chrome-work.test.tsx",
+      "line": 74,
+      "name": "pressKey",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function pressKey(init: KeyboardEventInit)"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#seedBookmarksVisible",
+      "file": "src/chrome-work.test.tsx",
+      "line": 102,
+      "name": "seedBookmarksVisible",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function seedBookmarksVisible()"
+    },
+    {
+      "id": "src/chrome-work.test.tsx#unmount",
+      "file": "src/chrome-work.test.tsx",
+      "line": 54,
+      "name": "unmount",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function unmount()"
     },
     {
       "id": "src/lib/agent.test.ts#completion",
@@ -6206,6 +6287,9 @@
         "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
         "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
         "Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+        "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+        "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+        "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
         "find in page > counts case-insensitive matches and keeps the original text",
         "find in page > replaces previous highlights and handles empty or missing roots",
         "find in page > scrolls the first match into view while the count stays available",
@@ -6243,6 +6327,9 @@
         "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
         "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
         "Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+        "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+        "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+        "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
         "find in page > counts case-insensitive matches and keeps the original text",
         "find in page > replaces previous highlights and handles empty or missing roots",
         "find in page > scrolls the first match into view while the count stays available",
@@ -6714,7 +6801,10 @@
         "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
         "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
         "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
-        "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+        "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces"
       ]
     },
     {
@@ -6735,7 +6825,10 @@
         "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
         "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
         "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
-        "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+        "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+        "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces"
       ]
     },
     {
@@ -6959,6 +7052,7 @@
         "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
         "Topos surfaces > navigates from new tab and changes ethos mode in settings",
         "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+        "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
         "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
       ]
     },
@@ -6979,6 +7073,7 @@
         "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
         "Topos surfaces > navigates from new tab and changes ethos mode in settings",
         "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+        "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
         "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
       ]
     },
@@ -7801,7 +7896,7 @@
     {
       "id": "bookmark.toggle",
       "file": "src/App.tsx",
-      "line": 1396,
+      "line": 1412,
       "source": "src/App.tsx"
     },
     {
@@ -7813,7 +7908,7 @@
     {
       "id": "browser.back",
       "file": "src/App.tsx",
-      "line": 1019,
+      "line": 1035,
       "source": "src/App.tsx"
     },
     {
@@ -7825,7 +7920,7 @@
     {
       "id": "browser.bookmark",
       "file": "src/App.tsx",
-      "line": 1020,
+      "line": 1036,
       "source": "src/App.tsx"
     },
     {
@@ -7837,7 +7932,7 @@
     {
       "id": "browser.copy-link",
       "file": "src/App.tsx",
-      "line": 1023,
+      "line": 1039,
       "source": "src/App.tsx"
     },
     {
@@ -7849,7 +7944,7 @@
     {
       "id": "browser.copy",
       "file": "src/App.tsx",
-      "line": 1022,
+      "line": 1038,
       "source": "src/App.tsx"
     },
     {
@@ -7861,7 +7956,7 @@
     {
       "id": "browser.find",
       "file": "src/App.tsx",
-      "line": 1020,
+      "line": 1036,
       "source": "src/App.tsx"
     },
     {
@@ -7873,7 +7968,7 @@
     {
       "id": "browser.forward",
       "file": "src/App.tsx",
-      "line": 1019,
+      "line": 1035,
       "source": "src/App.tsx"
     },
     {
@@ -7885,13 +7980,13 @@
     {
       "id": "browser.history",
       "file": "src/App.tsx",
-      "line": 1648,
+      "line": 1664,
       "source": "src/App.tsx"
     },
     {
       "id": "browser.link-popout",
       "file": "src/App.tsx",
-      "line": 1026,
+      "line": 1042,
       "source": "src/App.tsx"
     },
     {
@@ -7903,7 +7998,7 @@
     {
       "id": "browser.link-system",
       "file": "src/App.tsx",
-      "line": 1027,
+      "line": 1043,
       "source": "src/App.tsx"
     },
     {
@@ -7915,7 +8010,7 @@
     {
       "id": "browser.link-tab",
       "file": "src/App.tsx",
-      "line": 1025,
+      "line": 1041,
       "source": "src/App.tsx"
     },
     {
@@ -7927,7 +8022,7 @@
     {
       "id": "browser.reload",
       "file": "src/App.tsx",
-      "line": 1019,
+      "line": 1035,
       "source": "src/App.tsx"
     },
     {
@@ -7939,7 +8034,7 @@
     {
       "id": "browser.search",
       "file": "src/App.tsx",
-      "line": 1024,
+      "line": 1040,
       "source": "src/App.tsx"
     },
     {
@@ -7951,13 +8046,13 @@
     {
       "id": "browser.viewport",
       "file": "src/App.tsx",
-      "line": 1619,
+      "line": 1635,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.input",
       "file": "src/App.tsx",
-      "line": 1048,
+      "line": 1064,
       "source": "src/App.tsx"
     },
     {
@@ -7969,19 +8064,19 @@
     {
       "id": "canvas.add.llm",
       "file": "src/App.tsx",
-      "line": 1048,
+      "line": 1064,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.note",
       "file": "src/App.tsx",
-      "line": 1048,
+      "line": 1064,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.search",
       "file": "src/App.tsx",
-      "line": 1048,
+      "line": 1064,
       "source": "src/App.tsx"
     },
     {
@@ -7999,7 +8094,7 @@
     {
       "id": "canvas.run",
       "file": "src/App.tsx",
-      "line": 1418,
+      "line": 1434,
       "source": "src/App.tsx"
     },
     {
@@ -8041,7 +8136,7 @@
     {
       "id": "contrast.toggle",
       "file": "src/App.tsx",
-      "line": 1400,
+      "line": 1416,
       "source": "src/App.tsx"
     },
     {
@@ -8083,7 +8178,7 @@
     {
       "id": "design.accent",
       "file": "src/App.tsx",
-      "line": 1071,
+      "line": 1087,
       "source": "src/App.tsx"
     },
     {
@@ -8101,13 +8196,13 @@
     {
       "id": "design.open",
       "file": "src/App.tsx",
-      "line": 1403,
+      "line": 1419,
       "source": "src/App.tsx"
     },
     {
       "id": "design.pick",
       "file": "src/App.tsx",
-      "line": 1061,
+      "line": 1077,
       "source": "src/App.tsx"
     },
     {
@@ -8119,7 +8214,7 @@
     {
       "id": "design.revert",
       "file": "src/App.tsx",
-      "line": 1078,
+      "line": 1094,
       "source": "src/App.tsx"
     },
     {
@@ -8131,7 +8226,7 @@
     {
       "id": "design.selector",
       "file": "src/App.tsx",
-      "line": 1062,
+      "line": 1078,
       "source": "src/App.tsx"
     },
     {
@@ -8143,7 +8238,7 @@
     {
       "id": "design.token",
       "file": "src/App.tsx",
-      "line": 1063,
+      "line": 1079,
       "source": "src/App.tsx"
     },
     {
@@ -8161,7 +8256,7 @@
     {
       "id": "extensions.open",
       "file": "src/App.tsx",
-      "line": 1404,
+      "line": 1420,
       "source": "src/App.tsx"
     },
     {
@@ -8179,7 +8274,7 @@
     {
       "id": "find.in.page",
       "file": "src/App.tsx",
-      "line": 1391,
+      "line": 1407,
       "source": "src/App.tsx"
     },
     {
@@ -8191,7 +8286,7 @@
     {
       "id": "group.close",
       "file": "src/App.tsx",
-      "line": 1147,
+      "line": 1163,
       "source": "src/App.tsx"
     },
     {
@@ -8203,7 +8298,7 @@
     {
       "id": "group.collapse",
       "file": "src/App.tsx",
-      "line": 1135,
+      "line": 1151,
       "source": "src/App.tsx"
     },
     {
@@ -8215,7 +8310,7 @@
     {
       "id": "group.rename",
       "file": "src/App.tsx",
-      "line": 1129,
+      "line": 1145,
       "source": "src/App.tsx"
     },
     {
@@ -8227,7 +8322,7 @@
     {
       "id": "group.ungroup",
       "file": "src/App.tsx",
-      "line": 1141,
+      "line": 1157,
       "source": "src/App.tsx"
     },
     {
@@ -8251,7 +8346,7 @@
     {
       "id": "ide.new-page",
       "file": "src/App.tsx",
-      "line": 1406,
+      "line": 1422,
       "source": "src/App.tsx"
     },
     {
@@ -8311,7 +8406,7 @@
     {
       "id": "macro.record",
       "file": "src/App.tsx",
-      "line": 1084,
+      "line": 1100,
       "source": "src/App.tsx"
     },
     {
@@ -8323,7 +8418,7 @@
     {
       "id": "macro.stop",
       "file": "src/App.tsx",
-      "line": 1085,
+      "line": 1101,
       "source": "src/App.tsx"
     },
     {
@@ -8359,7 +8454,7 @@
     {
       "id": "motion.toggle",
       "file": "src/App.tsx",
-      "line": 1401,
+      "line": 1417,
       "source": "src/App.tsx"
     },
     {
@@ -8383,7 +8478,7 @@
     {
       "id": "nav.back",
       "file": "src/App.tsx",
-      "line": 1392,
+      "line": 1408,
       "source": "src/App.tsx"
     },
     {
@@ -8407,7 +8502,7 @@
     {
       "id": "nav.forward",
       "file": "src/App.tsx",
-      "line": 1393,
+      "line": 1409,
       "source": "src/App.tsx"
     },
     {
@@ -8431,7 +8526,7 @@
     {
       "id": "nav.home",
       "file": "src/App.tsx",
-      "line": 1395,
+      "line": 1411,
       "source": "src/App.tsx"
     },
     {
@@ -8455,7 +8550,7 @@
     {
       "id": "nav.reload",
       "file": "src/App.tsx",
-      "line": 1394,
+      "line": 1410,
       "source": "src/App.tsx"
     },
     {
@@ -8479,7 +8574,7 @@
     {
       "id": "note.new",
       "file": "src/App.tsx",
-      "line": 1405,
+      "line": 1421,
       "source": "src/App.tsx"
     },
     {
@@ -8521,7 +8616,7 @@
     {
       "id": "omnibox.focus",
       "file": "src/App.tsx",
-      "line": 1390,
+      "line": 1406,
       "source": "src/App.tsx"
     },
     {
@@ -8557,7 +8652,7 @@
     {
       "id": "overlay.close",
       "file": "src/App.tsx",
-      "line": 1420,
+      "line": 1436,
       "source": "src/App.tsx"
     },
     {
@@ -8581,7 +8676,7 @@
     {
       "id": "palette.open",
       "file": "src/App.tsx",
-      "line": 1419,
+      "line": 1435,
       "source": "src/App.tsx"
     },
     {
@@ -8605,7 +8700,7 @@
     {
       "id": "registry.tools",
       "file": "src/App.tsx",
-      "line": 1705,
+      "line": 1721,
       "source": "src/App.tsx"
     },
     {
@@ -8629,7 +8724,7 @@
     {
       "id": "search.focus",
       "file": "src/App.tsx",
-      "line": 1390,
+      "line": 1406,
       "source": "src/App.tsx"
     },
     {
@@ -8659,25 +8754,25 @@
     {
       "id": "service.agent_host",
       "file": "src/App.tsx",
-      "line": 1673,
+      "line": 1689,
       "source": "src/App.tsx"
     },
     {
       "id": "service.design",
       "file": "src/App.tsx",
-      "line": 1701,
+      "line": 1717,
       "source": "src/App.tsx"
     },
     {
       "id": "service.memory",
       "file": "src/App.tsx",
-      "line": 1675,
+      "line": 1691,
       "source": "src/App.tsx"
     },
     {
       "id": "service.policy",
       "file": "src/App.tsx",
-      "line": 1677,
+      "line": 1693,
       "source": "src/App.tsx"
     },
     {
@@ -8695,7 +8790,7 @@
     {
       "id": "settings.open",
       "file": "src/App.tsx",
-      "line": 1402,
+      "line": 1418,
       "source": "src/App.tsx"
     },
     {
@@ -8713,7 +8808,7 @@
     {
       "id": "shell.bookmarksbar.toggle",
       "file": "src/App.tsx",
-      "line": 1397,
+      "line": 1413,
       "source": "src/App.tsx"
     },
     {
@@ -8737,7 +8832,7 @@
     {
       "id": "shell.bottombar.toggle",
       "file": "src/App.tsx",
-      "line": 1398,
+      "line": 1414,
       "source": "src/App.tsx"
     },
     {
@@ -8761,7 +8856,7 @@
     {
       "id": "shell.sidebar.toggle",
       "file": "src/App.tsx",
-      "line": 1399,
+      "line": 1415,
       "source": "src/App.tsx"
     },
     {
@@ -8779,7 +8874,7 @@
     {
       "id": "summary.toggle",
       "file": "src/App.tsx",
-      "line": 1421,
+      "line": 1437,
       "source": "src/App.tsx"
     },
     {
@@ -8791,7 +8886,7 @@
     {
       "id": "surface.next",
       "file": "src/App.tsx",
-      "line": 1425,
+      "line": 1441,
       "source": "src/App.tsx"
     },
     {
@@ -8809,7 +8904,7 @@
     {
       "id": "surface.previous",
       "file": "src/App.tsx",
-      "line": 1431,
+      "line": 1447,
       "source": "src/App.tsx"
     },
     {
@@ -8827,7 +8922,7 @@
     {
       "id": "tab.close",
       "file": "src/App.tsx",
-      "line": 1092,
+      "line": 1108,
       "source": "src/App.tsx"
     },
     {
@@ -8845,7 +8940,7 @@
     {
       "id": "tab.group.new",
       "file": "src/App.tsx",
-      "line": 1118,
+      "line": 1134,
       "source": "src/App.tsx"
     },
     {
@@ -8857,7 +8952,7 @@
     {
       "id": "tab.group.remove",
       "file": "src/App.tsx",
-      "line": 1123,
+      "line": 1139,
       "source": "src/App.tsx"
     },
     {
@@ -8875,13 +8970,13 @@
     {
       "id": "tab.new",
       "file": "src/App.tsx",
-      "line": 1389,
+      "line": 1405,
       "source": "src/App.tsx"
     },
     {
       "id": "tab.others",
       "file": "src/App.tsx",
-      "line": 1093,
+      "line": 1109,
       "source": "src/App.tsx"
     },
     {
@@ -8893,7 +8988,7 @@
     {
       "id": "tab.select.none",
       "file": "src/App.tsx",
-      "line": 1117,
+      "line": 1133,
       "source": "src/App.tsx"
     },
     {
@@ -8905,7 +9000,7 @@
     {
       "id": "tab.select.range",
       "file": "src/App.tsx",
-      "line": 1116,
+      "line": 1132,
       "source": "src/App.tsx"
     },
     {
@@ -8929,7 +9024,7 @@
     {
       "id": "theme.toggle",
       "file": "src/App.tsx",
-      "line": 1388,
+      "line": 1404,
       "source": "src/App.tsx"
     },
     {
@@ -8941,7 +9036,7 @@
     {
       "id": "topos.agent",
       "file": "src/App.tsx",
-      "line": 1041,
+      "line": 1057,
       "source": "src/App.tsx"
     },
     {
@@ -8953,7 +9048,7 @@
     {
       "id": "topos.bottombar",
       "file": "src/App.tsx",
-      "line": 1044,
+      "line": 1060,
       "source": "src/App.tsx"
     },
     {
@@ -8965,7 +9060,7 @@
     {
       "id": "topos.canvas",
       "file": "src/App.tsx",
-      "line": 1033,
+      "line": 1049,
       "source": "src/App.tsx"
     },
     {
@@ -8977,7 +9072,7 @@
     {
       "id": "topos.design",
       "file": "src/App.tsx",
-      "line": 1044,
+      "line": 1060,
       "source": "src/App.tsx"
     },
     {
@@ -8989,7 +9084,7 @@
     {
       "id": "topos.extensions",
       "file": "src/App.tsx",
-      "line": 1047,
+      "line": 1063,
       "source": "src/App.tsx"
     },
     {
@@ -9001,7 +9096,7 @@
     {
       "id": "topos.note",
       "file": "src/App.tsx",
-      "line": 1030,
+      "line": 1046,
       "source": "src/App.tsx"
     },
     {
@@ -9013,7 +9108,7 @@
     {
       "id": "topos.sidebar",
       "file": "src/App.tsx",
-      "line": 1044,
+      "line": 1060,
       "source": "src/App.tsx"
     },
     {
@@ -9025,13 +9120,13 @@
     {
       "id": "topos.summary",
       "file": "src/App.tsx",
-      "line": 1045,
+      "line": 1061,
       "source": "src/App.tsx"
     },
     {
       "id": "topos.theme",
       "file": "src/App.tsx",
-      "line": 1044,
+      "line": 1060,
       "source": "src/App.tsx"
     },
     {
@@ -9151,7 +9246,7 @@
     {
       "id": "window.maximize",
       "file": "src/App.tsx",
-      "line": 1059,
+      "line": 1075,
       "source": "src/App.tsx"
     },
     {
@@ -9163,7 +9258,7 @@
     {
       "id": "window.minimize",
       "file": "src/App.tsx",
-      "line": 1060,
+      "line": 1076,
       "source": "src/App.tsx"
     },
     {
@@ -9181,7 +9276,7 @@
     {
       "id": "window.snap.left",
       "file": "src/App.tsx",
-      "line": 1057,
+      "line": 1073,
       "source": "src/App.tsx"
     },
     {
@@ -9193,7 +9288,7 @@
     {
       "id": "window.snap.max",
       "file": "src/App.tsx",
-      "line": 1424,
+      "line": 1440,
       "source": "src/App.tsx"
     },
     {
@@ -9205,7 +9300,7 @@
     {
       "id": "window.snap.right",
       "file": "src/App.tsx",
-      "line": 1058,
+      "line": 1074,
       "source": "src/App.tsx"
     },
     {
@@ -9217,19 +9312,19 @@
     {
       "id": "workspace.canvas",
       "file": "src/App.tsx",
-      "line": 1669,
+      "line": 1685,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.code",
       "file": "src/App.tsx",
-      "line": 1671,
+      "line": 1687,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.notes",
       "file": "src/App.tsx",
-      "line": 1667,
+      "line": 1683,
       "source": "src/App.tsx"
     },
     {
@@ -18939,6 +19034,62 @@
       "line": 57
     },
     {
+      "id": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "file": "src/chrome-work.test.tsx",
+      "line": 170
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "file": "src/chrome-work.test.tsx",
+      "line": 186
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "file": "src/chrome-work.test.tsx",
+      "line": 203
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "file": "src/chrome-work.test.tsx",
+      "line": 231
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "file": "src/chrome-work.test.tsx",
+      "line": 253
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "file": "src/chrome-work.test.tsx",
+      "line": 162
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "file": "src/chrome-work.test.tsx",
+      "line": 150
+    },
+    {
+      "id": "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "suite": "Wave 4: chrome gets out of the work",
+      "name": "test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "file": "src/chrome-work.test.tsx",
+      "line": 131
+    },
+    {
       "id": "brain memory and context > adds, pins, removes and persists memory facts",
       "suite": "brain memory and context",
       "name": "adds, pins, removes and persists memory facts",
@@ -22364,6 +22515,62 @@
       "line": 41
     },
     {
+      "id": "test:src/chrome-work.test.tsx:131",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "file": "src/chrome-work.test.tsx",
+      "line": 131
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:150",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
+      "file": "src/chrome-work.test.tsx",
+      "line": 150
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:162",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "file": "src/chrome-work.test.tsx",
+      "line": 162
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:170",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "file": "src/chrome-work.test.tsx",
+      "line": 170
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:186",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "file": "src/chrome-work.test.tsx",
+      "line": 186
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:203",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces",
+      "file": "src/chrome-work.test.tsx",
+      "line": 203
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:231",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "file": "src/chrome-work.test.tsx",
+      "line": 231
+    },
+    {
+      "id": "test:src/chrome-work.test.tsx:253",
+      "source": "test",
+      "statement": "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "file": "src/chrome-work.test.tsx",
+      "line": 253
+    },
+    {
       "id": "test:src/lib/agent.test.ts:26",
       "source": "test",
       "statement": "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
@@ -24279,16 +24486,16 @@
     }
   ],
   "counts": {
-    "functions": 683,
+    "functions": 692,
     "features": 76,
     "commands": 245,
     "tokens": 839,
     "docs": 97,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 334,
-    "successCriteria": 486,
-    "coverageGaps": 402,
+    "tests": 342,
+    "successCriteria": 494,
+    "coverageGaps": 398,
     "planned": 10,
     "gaps": 38
   }

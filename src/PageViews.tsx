@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { REG, urlFor } from "./lib/design";
+import { REG } from "./lib/design";
 import type { Grant, GrantMode } from "./lib/ethos";
 import type { PluginManifest, Macro, MenuItem } from "./lib/menu";
 import type { Bookmark } from "./lib/bookmarks";
@@ -15,18 +15,6 @@ const PROVIDER_LABELS: Record<SearchProvider, string> = {
 };
 
 const PROVIDERS: SearchProvider[] = ["google", "duckduckgo", "bing", "searxng", "auto"];
-
-export function PageHead({ id, url }: { id: string; url?: string }) {
-  const s = REG.surfaces[id];
-  if (!s) return null;
-  return (
-    <div className="page-head">
-      <h2>{s.label}</h2>
-      <span className="url">{url || urlFor(id)}</span>
-      <span className="perm">{s.permissions.join(" / ")}</span>
-    </div>
-  );
-}
 
 export function NewTabView({ recentSearches, onRunSearch, onOpenPalette, showHints = true }: {
   recentSearches: string[];
