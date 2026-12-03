@@ -350,7 +350,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "328 deterministic tests discovered",
+      "message": "334 deterministic tests discovered",
       "evidence": []
     },
     {

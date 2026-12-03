@@ -5809,18 +5809,63 @@
       "signature": "function renderMarkdown(md: string)"
     },
     {
+      "id": "src/modules/Search.test.tsx#all",
+      "file": "src/modules/Search.test.tsx",
+      "line": 29,
+      "name": "all",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function all(selector: string)"
+    },
+    {
+      "id": "src/modules/Search.test.tsx#assertRowAnatomy",
+      "file": "src/modules/Search.test.tsx",
+      "line": 37,
+      "name": "assertRowAnatomy",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function assertRowAnatomy(row: Element, expected: ReturnType<typeof presentResults>[number])"
+    },
+    {
+      "id": "src/modules/Search.test.tsx#flush",
+      "file": "src/modules/Search.test.tsx",
+      "line": 33,
+      "name": "flush",
+      "language": "tsx",
+      "exported": false,
+      "signature": "async function flush()"
+    },
+    {
+      "id": "src/modules/Search.test.tsx#render",
+      "file": "src/modules/Search.test.tsx",
+      "line": 19,
+      "name": "render",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function render(node: ReactNode)"
+    },
+    {
       "id": "src/modules/Search.tsx#Search",
       "file": "src/modules/Search.tsx",
-      "line": 23,
+      "line": 24,
       "name": "Search",
       "language": "tsx",
       "exported": true,
       "signature": "export default function Search({ initialQuery, provider = searchProvider()"
     },
     {
+      "id": "src/modules/Search.tsx#asResult",
+      "file": "src/modules/Search.tsx",
+      "line": 157,
+      "name": "asResult",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function asResult(p: PresentedResult)"
+    },
+    {
       "id": "src/modules/Search.tsx#openResult",
       "file": "src/modules/Search.tsx",
-      "line": 142,
+      "line": 147,
       "name": "openResult",
       "language": "tsx",
       "exported": false,
@@ -5829,29 +5874,83 @@
     {
       "id": "src/modules/Search.tsx#renderResults",
       "file": "src/modules/Search.tsx",
-      "line": 160,
+      "line": 171,
       "name": "renderResults",
       "language": "tsx",
       "exported": false,
       "signature": "function renderResults()"
     },
     {
-      "id": "src/modules/Search.tsx#renderTitle",
+      "id": "src/modules/Search.tsx#renderRow",
       "file": "src/modules/Search.tsx",
-      "line": 150,
-      "name": "renderTitle",
+      "line": 161,
+      "name": "renderRow",
       "language": "tsx",
       "exported": false,
-      "signature": "function renderTitle(r: SearchResult, i: number, withRank = true)"
+      "signature": "function renderRow(p: PresentedResult)"
     },
     {
       "id": "src/modules/Search.tsx#retry",
       "file": "src/modules/Search.tsx",
-      "line": 87,
+      "line": 88,
       "name": "retry",
       "language": "tsx",
       "exported": false,
       "signature": "function retry()"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#byLabel",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 57,
+      "name": "byLabel",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function byLabel(label: string)"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#click",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 63,
+      "name": "click",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function click(el: Element)"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#flush",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 75,
+      "name": "flush",
+      "language": "tsx",
+      "exported": false,
+      "signature": "async function flush()"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#mount",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 49,
+      "name": "mount",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function mount()"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#type",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 67,
+      "name": "type",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function type(el: Element, value: string)"
+    },
+    {
+      "id": "src/searchOmnibox.test.tsx#unmount",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 53,
+      "name": "unmount",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function unmount()"
     },
     {
       "id": "src/shell.test.tsx#byLabel",
@@ -6114,6 +6213,11 @@
         "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
         "saved bookmark store > adds, removes and toggles a starred page without duplicates",
         "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
         "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
       ]
     },
@@ -6146,6 +6250,11 @@
         "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
         "saved bookmark store > adds, removes and toggles a starred page without duplicates",
         "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
         "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
       ]
     },
@@ -6280,7 +6389,8 @@
         "demo helpers > alpha returns input",
         "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
         "oujiji validation > returns identical reports for identical input",
-        "spine emitter > throws with the input path when the registry is missing or unparseable"
+        "spine emitter > throws with the input path when the registry is missing or unparseable",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
       ]
     },
     {
@@ -6298,7 +6408,8 @@
         "demo helpers > alpha returns input",
         "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
         "oujiji validation > returns identical reports for identical input",
-        "spine emitter > throws with the input path when the registry is missing or unparseable"
+        "spine emitter > throws with the input path when the registry is missing or unparseable",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
       ]
     },
     {
@@ -6523,7 +6634,12 @@
         "search result layouts > round-trips a chosen layout",
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
-        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
       ]
     },
     {
@@ -6572,7 +6688,12 @@
         "search result layouts > round-trips a chosen layout",
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
-        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
       ]
     },
     {
@@ -6757,7 +6878,12 @@
         "search result layouts > round-trips a chosen layout",
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
-        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
       ]
     },
     {
@@ -6808,7 +6934,12 @@
         "search result layouts > round-trips a chosen layout",
         "search result presentation > drops empty, non-http, and duplicate urls",
         "search result presentation > keeps a short title, host, and snippet in source order",
-        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+        "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+        "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+        "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+        "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+        "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
       ]
     },
     {
@@ -18581,49 +18712,49 @@
       "suite": "Topos surfaces",
       "name": "adds canvas nodes and runs the default workflow",
       "file": "src/ui.test.tsx",
-      "line": 188
+      "line": 195
     },
     {
       "id": "Topos surfaces > creates notes, previews markdown and searches them",
       "suite": "Topos surfaces",
       "name": "creates notes, previews markdown and searches them",
       "file": "src/ui.test.tsx",
-      "line": 153
+      "line": 160
     },
     {
       "id": "Topos surfaces > edits ludvig tokens from the design surface",
       "suite": "Topos surfaces",
       "name": "edits ludvig tokens from the design surface",
       "file": "src/ui.test.tsx",
-      "line": 385
+      "line": 392
     },
     {
       "id": "Topos surfaces > element picker previews a hovered element and picks or cancels",
       "suite": "Topos surfaces",
       "name": "element picker previews a hovered element and picks or cancels",
       "file": "src/ui.test.tsx",
-      "line": 403
+      "line": 410
     },
     {
       "id": "Topos surfaces > groups, filters and re-runs saved history",
       "suite": "Topos surfaces",
       "name": "groups, filters and re-runs saved history",
       "file": "src/ui.test.tsx",
-      "line": 496
+      "line": 503
     },
     {
       "id": "Topos surfaces > navigates context menu submenus and closes on Escape",
       "suite": "Topos surfaces",
       "name": "navigates context menu submenus and closes on Escape",
       "file": "src/ui.test.tsx",
-      "line": 430
+      "line": 437
     },
     {
       "id": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "suite": "Topos surfaces",
       "name": "navigates from new tab and changes ethos mode in settings",
       "file": "src/ui.test.tsx",
-      "line": 449
+      "line": 456
     },
     {
       "id": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
@@ -18651,119 +18782,119 @@
       "suite": "Topos surfaces",
       "name": "shows a search empty state without its own chrome",
       "file": "src/ui.test.tsx",
-      "line": 143
+      "line": 150
     },
     {
       "id": "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "suite": "Topos surfaces",
       "name": "test.agent.brain: renders the research workspace and manages brain memory",
       "file": "src/ui.test.tsx",
-      "line": 372
+      "line": 379
     },
     {
       "id": "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "suite": "Topos surfaces",
       "name": "test.brain.page: shows real or empty chrome instead of fixed samples",
       "file": "src/ui.test.tsx",
-      "line": 518
+      "line": 525
     },
     {
       "id": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "suite": "Topos surfaces",
       "name": "test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "file": "src/ui.test.tsx",
-      "line": 200
+      "line": 207
     },
     {
       "id": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
       "suite": "Topos surfaces",
       "name": "test.canvas.inspector: collapses the inspector and shows graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 228
+      "line": 235
     },
     {
       "id": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
       "suite": "Topos surfaces",
       "name": "test.canvas.json-modes: a selected node does not replace graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 237
+      "line": 244
     },
     {
       "id": "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
       "suite": "Topos surfaces",
       "name": "test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
       "file": "src/ui.test.tsx",
-      "line": 250
+      "line": 257
     },
     {
       "id": "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "suite": "Topos surfaces",
       "name": "test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "file": "src/ui.test.tsx",
-      "line": 265
+      "line": 272
     },
     {
       "id": "Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
       "suite": "Topos surfaces",
       "name": "test.canvas.template.controls: style controls change opacity, accent and collapse",
       "file": "src/ui.test.tsx",
-      "line": 339
+      "line": 346
     },
     {
       "id": "Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed",
       "suite": "Topos surfaces",
       "name": "test.canvas.template.edges: an edge can be selected, labelled and dashed",
       "file": "src/ui.test.tsx",
-      "line": 327
+      "line": 334
     },
     {
       "id": "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
       "suite": "Topos surfaces",
       "name": "test.canvas.template.marquee: shift-drag selects every intersecting node",
       "file": "src/ui.test.tsx",
-      "line": 313
+      "line": 320
     },
     {
       "id": "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "suite": "Topos surfaces",
       "name": "test.canvas.template.rename: double-click and pencil rename a node inline",
       "file": "src/ui.test.tsx",
-      "line": 290
+      "line": 297
     },
     {
       "id": "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "suite": "Topos surfaces",
       "name": "test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "file": "src/ui.test.tsx",
-      "line": 300
+      "line": 307
     },
     {
       "id": "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "suite": "Topos surfaces",
       "name": "test.canvas.unique-ids: rapid creation never reuses a node id",
       "file": "src/ui.test.tsx",
-      "line": 357
+      "line": 364
     },
     {
       "id": "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "suite": "Topos surfaces",
       "name": "test.code.ide: opens, edits and saves code files through the native bridge",
       "file": "src/ui.test.tsx",
-      "line": 166
+      "line": 173
     },
     {
       "id": "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "suite": "Topos surfaces",
       "name": "test.extensions.views: filters, groups and switches table/card views",
       "file": "src/ui.test.tsx",
-      "line": 476
+      "line": 483
     },
     {
       "id": "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "suite": "Topos surfaces",
       "name": "test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "file": "src/ui.test.tsx",
-      "line": 281
+      "line": 288
     },
     {
       "id": "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
@@ -20374,6 +20505,48 @@
       "name": "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
       "file": "src/shell.test.tsx",
       "line": 342
+    },
+    {
+      "id": "test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list",
+      "suite": "test.w3 omnibox",
+      "name": "test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 98
+    },
+    {
+      "id": "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "suite": "test.w3 search page",
+      "name": "test.w3.search.no-provider-select.results-page: no select on the results page",
+      "file": "src/modules/Search.test.tsx",
+      "line": 85
+    },
+    {
+      "id": "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "suite": "test.w3 search page",
+      "name": "test.w3.search.no-query-form: the results page renders no form or input",
+      "file": "src/modules/Search.test.tsx",
+      "line": 72
+    },
+    {
+      "id": "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "suite": "test.w3 search page",
+      "name": "test.w3.search.one-status-line: the status region is a single span with the count",
+      "file": "src/modules/Search.test.tsx",
+      "line": 159
+    },
+    {
+      "id": "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "suite": "test.w3 search page",
+      "name": "test.w3.search.provider-still-wired: the stored provider drives the search",
+      "file": "src/modules/Search.test.tsx",
+      "line": 97
+    },
+    {
+      "id": "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "suite": "test.w3 search page",
+      "name": "test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "file": "src/modules/Search.test.tsx",
+      "line": 119
     },
     {
       "id": "widget harness > persists a placed widget and its manifest",
@@ -23353,6 +23526,48 @@
       "line": 85
     },
     {
+      "id": "test:src/modules/Search.test.tsx:119",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "file": "src/modules/Search.test.tsx",
+      "line": 119
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:159",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
+      "file": "src/modules/Search.test.tsx",
+      "line": 159
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:72",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "file": "src/modules/Search.test.tsx",
+      "line": 72
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:85",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
+      "file": "src/modules/Search.test.tsx",
+      "line": 85
+    },
+    {
+      "id": "test:src/modules/Search.test.tsx:97",
+      "source": "test",
+      "statement": "test.w3 search page > test.w3.search.provider-still-wired: the stored provider drives the search",
+      "file": "src/modules/Search.test.tsx",
+      "line": 97
+    },
+    {
+      "id": "test:src/searchOmnibox.test.tsx:98",
+      "source": "test",
+      "statement": "test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list",
+      "file": "src/searchOmnibox.test.tsx",
+      "line": 98
+    },
+    {
       "id": "test:src/shell.test.tsx:120",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
@@ -23689,172 +23904,172 @@
       "line": 109
     },
     {
-      "id": "test:src/ui.test.tsx:143",
+      "id": "test:src/ui.test.tsx:150",
       "source": "test",
       "statement": "Topos surfaces > shows a search empty state without its own chrome",
       "file": "src/ui.test.tsx",
-      "line": 143
+      "line": 150
     },
     {
-      "id": "test:src/ui.test.tsx:153",
+      "id": "test:src/ui.test.tsx:160",
       "source": "test",
       "statement": "Topos surfaces > creates notes, previews markdown and searches them",
       "file": "src/ui.test.tsx",
-      "line": 153
+      "line": 160
     },
     {
-      "id": "test:src/ui.test.tsx:166",
+      "id": "test:src/ui.test.tsx:173",
       "source": "test",
       "statement": "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "file": "src/ui.test.tsx",
-      "line": 166
+      "line": 173
     },
     {
-      "id": "test:src/ui.test.tsx:188",
+      "id": "test:src/ui.test.tsx:195",
       "source": "test",
       "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
       "file": "src/ui.test.tsx",
-      "line": 188
+      "line": 195
     },
     {
-      "id": "test:src/ui.test.tsx:200",
+      "id": "test:src/ui.test.tsx:207",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "file": "src/ui.test.tsx",
-      "line": 200
+      "line": 207
     },
     {
-      "id": "test:src/ui.test.tsx:228",
+      "id": "test:src/ui.test.tsx:235",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 228
+      "line": 235
     },
     {
-      "id": "test:src/ui.test.tsx:237",
+      "id": "test:src/ui.test.tsx:244",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
       "file": "src/ui.test.tsx",
-      "line": 237
+      "line": 244
     },
     {
-      "id": "test:src/ui.test.tsx:250",
+      "id": "test:src/ui.test.tsx:257",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
       "file": "src/ui.test.tsx",
-      "line": 250
+      "line": 257
     },
     {
-      "id": "test:src/ui.test.tsx:265",
+      "id": "test:src/ui.test.tsx:272",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "file": "src/ui.test.tsx",
-      "line": 265
+      "line": 272
     },
     {
-      "id": "test:src/ui.test.tsx:281",
+      "id": "test:src/ui.test.tsx:288",
       "source": "test",
       "statement": "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
       "file": "src/ui.test.tsx",
-      "line": 281
+      "line": 288
     },
     {
-      "id": "test:src/ui.test.tsx:290",
+      "id": "test:src/ui.test.tsx:297",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "file": "src/ui.test.tsx",
-      "line": 290
+      "line": 297
     },
     {
-      "id": "test:src/ui.test.tsx:300",
+      "id": "test:src/ui.test.tsx:307",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "file": "src/ui.test.tsx",
-      "line": 300
+      "line": 307
     },
     {
-      "id": "test:src/ui.test.tsx:313",
+      "id": "test:src/ui.test.tsx:320",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
       "file": "src/ui.test.tsx",
-      "line": 313
+      "line": 320
     },
     {
-      "id": "test:src/ui.test.tsx:327",
+      "id": "test:src/ui.test.tsx:334",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed",
       "file": "src/ui.test.tsx",
-      "line": 327
+      "line": 334
     },
     {
-      "id": "test:src/ui.test.tsx:339",
+      "id": "test:src/ui.test.tsx:346",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
       "file": "src/ui.test.tsx",
-      "line": 339
+      "line": 346
     },
     {
-      "id": "test:src/ui.test.tsx:357",
+      "id": "test:src/ui.test.tsx:364",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "file": "src/ui.test.tsx",
-      "line": 357
+      "line": 364
     },
     {
-      "id": "test:src/ui.test.tsx:372",
+      "id": "test:src/ui.test.tsx:379",
       "source": "test",
       "statement": "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "file": "src/ui.test.tsx",
-      "line": 372
+      "line": 379
     },
     {
-      "id": "test:src/ui.test.tsx:385",
+      "id": "test:src/ui.test.tsx:392",
       "source": "test",
       "statement": "Topos surfaces > edits ludvig tokens from the design surface",
       "file": "src/ui.test.tsx",
-      "line": 385
+      "line": 392
     },
     {
-      "id": "test:src/ui.test.tsx:403",
+      "id": "test:src/ui.test.tsx:410",
       "source": "test",
       "statement": "Topos surfaces > element picker previews a hovered element and picks or cancels",
       "file": "src/ui.test.tsx",
-      "line": 403
+      "line": 410
     },
     {
-      "id": "test:src/ui.test.tsx:430",
+      "id": "test:src/ui.test.tsx:437",
       "source": "test",
       "statement": "Topos surfaces > navigates context menu submenus and closes on Escape",
       "file": "src/ui.test.tsx",
-      "line": 430
+      "line": 437
     },
     {
-      "id": "test:src/ui.test.tsx:449",
+      "id": "test:src/ui.test.tsx:456",
       "source": "test",
       "statement": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "file": "src/ui.test.tsx",
-      "line": 449
+      "line": 456
     },
     {
-      "id": "test:src/ui.test.tsx:476",
+      "id": "test:src/ui.test.tsx:483",
       "source": "test",
       "statement": "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "file": "src/ui.test.tsx",
-      "line": 476
+      "line": 483
     },
     {
-      "id": "test:src/ui.test.tsx:496",
+      "id": "test:src/ui.test.tsx:503",
       "source": "test",
       "statement": "Topos surfaces > groups, filters and re-runs saved history",
       "file": "src/ui.test.tsx",
-      "line": 496
+      "line": 503
     },
     {
-      "id": "test:src/ui.test.tsx:518",
+      "id": "test:src/ui.test.tsx:525",
       "source": "test",
       "statement": "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "file": "src/ui.test.tsx",
-      "line": 518
+      "line": 525
     },
     {
       "id": "test:src/ui.test.tsx:94",
@@ -24064,16 +24279,16 @@
     }
   ],
   "counts": {
-    "functions": 672,
+    "functions": 683,
     "features": 76,
     "commands": 245,
     "tokens": 839,
     "docs": 97,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 328,
-    "successCriteria": 480,
-    "coverageGaps": 401,
+    "tests": 334,
+    "successCriteria": 486,
+    "coverageGaps": 402,
     "planned": 10,
     "gaps": 38
   }
