@@ -957,13 +957,11 @@
         "durationMs": 460,
         "easing": "spring",
         "appliesTo": [
-          "omnibox",
-          "bottombar",
-          "sidebar tree items",
-          "bookmark chips",
-          "frequent shortcuts",
-          "tabs",
-          "page transitions"
+          ".bb-peek",
+          ".nt-omni",
+          ".omnibox",
+          ".page",
+          ".tree-item"
         ]
       },
       "nonEssential": true,

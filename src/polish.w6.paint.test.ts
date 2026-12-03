@@ -25,10 +25,16 @@ const WEB_FONT_FAMILIES = [
   "Inter", "JetBrains Mono", "Schibsted Grotesk",
 ];
 
-/** Minimal CSS rule reader: selector text + declaration body, comments stripped. */
-interface Rule { selector: string; body: string }
+/** Minimal CSS rule reader: selector text + declaration body, comments stripped.
+ * At-rule blocks that wrap page-state rules — @media (reduced motion) and
+ * @starting-style (Wave 7's view-open spring) — are removed first so every
+ * top-level selector keeps exactly one rule. */
 function cssRules(text: string): Rule[] {
-  const stripped = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+  const stripped = text
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})+[^{}]*\}/g, " ")
+    .replace(/@starting-style\s*\{((?:[^{}]*\{[^{}]*\})+[^{}]*)\}/g, " ")
+    .replace(/\s+/g, " ");
   const out: Rule[] = [];
   const re = /([^{}]+)\{([^{}]*)\}/g;
   let m: RegExpExecArray | null;

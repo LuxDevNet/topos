@@ -3883,6 +3883,96 @@
       "signature": "export function saveManifests(manifests: PluginManifest[])"
     },
     {
+      "id": "src/lib/motion.test.ts#blocks",
+      "file": "src/lib/motion.test.ts",
+      "line": 35,
+      "name": "blocks",
+      "language": "ts",
+      "exported": false,
+      "signature": "function blocks(text: string)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#compounds",
+      "file": "src/lib/motion.test.ts",
+      "line": 102,
+      "name": "compounds",
+      "language": "ts",
+      "exported": false,
+      "signature": "function compounds(selector: string)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#declPairs",
+      "file": "src/lib/motion.test.ts",
+      "line": 80,
+      "name": "declPairs",
+      "language": "ts",
+      "exported": false,
+      "signature": "function declPairs(rule: CssRule)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#declValue",
+      "file": "src/lib/motion.test.ts",
+      "line": 89,
+      "name": "declValue",
+      "language": "ts",
+      "exported": false,
+      "signature": "function declValue(rule: CssRule, prop: string)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#parseRules",
+      "file": "src/lib/motion.test.ts",
+      "line": 55,
+      "name": "parseRules",
+      "language": "ts",
+      "exported": false,
+      "signature": "function parseRules(text: string, starting = false)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#rule",
+      "file": "src/lib/motion.test.ts",
+      "line": 97,
+      "name": "rule",
+      "language": "ts",
+      "exported": false,
+      "signature": "function rule(selector: string, starting = false)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#ruleTouches",
+      "file": "src/lib/motion.test.ts",
+      "line": 120,
+      "name": "ruleTouches",
+      "language": "ts",
+      "exported": false,
+      "signature": "function ruleTouches(rule: CssRule, selector: string)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#springPadTransitionSelectors",
+      "file": "src/lib/motion.test.ts",
+      "line": 125,
+      "name": "springPadTransitionSelectors",
+      "language": "ts",
+      "exported": false,
+      "signature": "function springPadTransitionSelectors()"
+    },
+    {
+      "id": "src/lib/motion.test.ts#stripComments",
+      "file": "src/lib/motion.test.ts",
+      "line": 30,
+      "name": "stripComments",
+      "language": "ts",
+      "exported": false,
+      "signature": "function stripComments(text: string)"
+    },
+    {
+      "id": "src/lib/motion.test.ts#tokenMatches",
+      "file": "src/lib/motion.test.ts",
+      "line": 112,
+      "name": "tokenMatches",
+      "language": "ts",
+      "exported": false,
+      "signature": "function tokenMatches(token: string, selector: string)"
+    },
+    {
       "id": "src/lib/panels.ts#clampPanel",
       "file": "src/lib/panels.ts",
       "line": 25,
@@ -6383,6 +6473,7 @@
         "find in page > counts case-insensitive matches and keeps the original text",
         "find in page > replaces previous highlights and handles empty or missing roots",
         "find in page > scrolls the first match into view while the count stays available",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
         "page tools portal > falls back inline when the shell host is absent",
         "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
         "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
@@ -6424,6 +6515,7 @@
         "find in page > counts case-insensitive matches and keeps the original text",
         "find in page > replaces previous highlights and handles empty or missing roots",
         "find in page > scrolls the first match into view while the count stays available",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
         "page tools portal > falls back inline when the shell host is absent",
         "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
         "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
@@ -6544,7 +6636,9 @@
         "flow.transform"
       ],
       "permissions": [],
-      "tests": []
+      "tests": [
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+      ]
     },
     {
       "id": "flow.transform",
@@ -6555,7 +6649,9 @@
         "flow.transform"
       ],
       "permissions": [],
-      "tests": []
+      "tests": [
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+      ]
     },
     {
       "id": "input.prompt",
@@ -6799,6 +6895,7 @@
         "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
         "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -6855,6 +6952,7 @@
         "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
         "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7053,6 +7151,7 @@
         "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
         "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7111,6 +7210,7 @@
         "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
         "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7157,6 +7257,7 @@
         "Topos surfaces > navigates from new tab and changes ethos mode in settings",
         "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
         "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
         "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
       ]
     },
@@ -7178,6 +7279,7 @@
         "Topos surfaces > navigates from new tab and changes ethos mode in settings",
         "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
         "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+        "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
         "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
       ]
     },
@@ -20033,6 +20135,55 @@
       "line": 23
     },
     {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "file": "src/lib/motion.test.ts",
+      "line": 175
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "file": "src/lib/motion.test.ts",
+      "line": 202
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "file": "src/lib/motion.test.ts",
+      "line": 186
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "file": "src/lib/motion.test.ts",
+      "line": 257
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "file": "src/lib/motion.test.ts",
+      "line": 239
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
+      "file": "src/lib/motion.test.ts",
+      "line": 215
+    },
+    {
+      "id": "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
+      "suite": "motion (change.polish.w7.motion.once)",
+      "name": "test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
+      "file": "src/lib/motion.test.ts",
+      "line": 153
+    },
+    {
       "id": "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
       "suite": "oujiji emit framework",
       "name": "computes create/update/unchanged, sorted by path, with emitters invoked by id",
@@ -23395,6 +23546,55 @@
       "line": 94
     },
     {
+      "id": "test:src/lib/motion.test.ts:153",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
+      "file": "src/lib/motion.test.ts",
+      "line": 153
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:175",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "file": "src/lib/motion.test.ts",
+      "line": 175
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:186",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "file": "src/lib/motion.test.ts",
+      "line": 186
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:202",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "file": "src/lib/motion.test.ts",
+      "line": 202
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:215",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
+      "file": "src/lib/motion.test.ts",
+      "line": 215
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:239",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "file": "src/lib/motion.test.ts",
+      "line": 239
+    },
+    {
+      "id": "test:src/lib/motion.test.ts:257",
+      "source": "test",
+      "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "file": "src/lib/motion.test.ts",
+      "line": 257
+    },
+    {
       "id": "test:src/lib/panels.test.ts:12",
       "source": "test",
       "statement": "workspace panel widths > clamps, rounds and falls back to the default",
@@ -24792,16 +24992,16 @@
     }
   ],
   "counts": {
-    "functions": 702,
+    "functions": 712,
     "features": 76,
     "commands": 245,
     "tokens": 839,
     "docs": 97,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 356,
-    "successCriteria": 508,
-    "coverageGaps": 398,
+    "tests": 363,
+    "successCriteria": 515,
+    "coverageGaps": 397,
     "planned": 10,
     "gaps": 38
   }
