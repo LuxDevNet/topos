@@ -22,6 +22,50 @@ pub struct Note {
     pub updated: String,
 }
 
+// ---- Command argument validation (pure, testable) ----
+// ISS-007: every #[tauri::command] validates its untrusted arguments with these
+// pure functions before doing work, so the checks are unit-testable without a
+// Tauri AppHandle and every error message names the offending argument.
+
+/// Webview labels must be non-empty and contain no whitespace or control
+/// characters: labels are used verbatim as Tauri webview keys and in emitted
+/// events, so a stray newline or NUL would break lookups and event payloads.
+fn validate_webview_label(label: &str) -> Result<(), String> {
+    if label.is_empty() {
+        return Err("label must not be empty".to_string());
+    }
+    if label.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(format!(
+            "label must not contain whitespace or control characters: {:?}",
+            label
+        ));
+    }
+    Ok(())
+}
+
+/// Coordinates passed to bounds/zoom commands must be finite numbers; NaN or
+/// infinity would silently corrupt `Rect`/`LogicalSize` math. The error names
+/// the argument so the caller sees exactly which value was rejected.
+fn finite_coord(name: &str, value: f64) -> Result<(), String> {
+    if !value.is_finite() {
+        return Err(format!("{} must be a finite number", name));
+    }
+    Ok(())
+}
+
+/// Filesystem path arguments must be non-empty (after trimming) and free of
+/// NUL bytes; a NUL would truncate the path at the OS layer and silently
+/// address a different file.
+fn validate_path_arg(path: &str) -> Result<(), String> {
+    if path.is_empty() || path.trim().is_empty() {
+        return Err("path must not be empty".to_string());
+    }
+    if path.bytes().any(|b| b == 0) {
+        return Err("path must not contain NUL bytes".to_string());
+    }
+    Ok(())
+}
+
 fn notes_dir() -> PathBuf {
     let base = dirs::data_dir().unwrap_or_else(|| PathBuf::from("."));
     let d = base.join("topos").join("notes");
@@ -424,11 +468,13 @@ async fn llm_chat(base: String, key: String, body: serde_json::Value) -> Result<
 
 #[tauri::command]
 fn read_file(path: String) -> Result<String, String> {
+    validate_path_arg(&path)?;
     fs::read_to_string(&path).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn write_file(path: String, content: String) -> Result<(), String> {
+    validate_path_arg(&path)?;
     if let Some(parent) = PathBuf::from(&path).parent() {
         let _ = fs::create_dir_all(parent);
     }
@@ -521,6 +567,11 @@ async fn webview_create(
     height: f64,
     visible: bool,
 ) -> Result<(), String> {
+    validate_webview_label(&label)?;
+    finite_coord("x", x)?;
+    finite_coord("y", y)?;
+    finite_coord("width", width)?;
+    finite_coord("height", height)?;
     let parsed = parse_webview_url(&url)?;
 
     if let Some(existing) = app.get_webview(&label) {
@@ -604,27 +655,36 @@ async fn webview_create(
 
 #[tauri::command]
 fn webview_navigate(app: tauri::AppHandle, label: String, url: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     let webview = find_webview(&app, &label)?;
     webview.navigate(parse_webview_url(&url)?).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_set_bounds(app: tauri::AppHandle, label: String, x: f64, y: f64, width: f64, height: f64) -> Result<(), String> {
+    validate_webview_label(&label)?;
+    finite_coord("x", x)?;
+    finite_coord("y", y)?;
+    finite_coord("width", width)?;
+    finite_coord("height", height)?;
     find_webview(&app, &label)?.set_bounds(logical_rect(x, y, width, height)).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_show(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.show().map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_hide(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.hide().map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_close(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     if let Some(webview) = app.get_webview(&label) {
         webview.close().map_err(|e| e.to_string())?;
     }
@@ -633,21 +693,26 @@ fn webview_close(app: tauri::AppHandle, label: String) -> Result<(), String> {
 
 #[tauri::command]
 fn webview_back(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.eval("history.back();").map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_forward(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.eval("history.forward();").map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_reload(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.reload().map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn webview_set_zoom(app: tauri::AppHandle, label: String, scale: f64) -> Result<(), String> {
+    validate_webview_label(&label)?;
+    finite_coord("scale", scale)?;
     find_webview(&app, &label)?.set_zoom(scale).map_err(|e| e.to_string())
 }
 
@@ -716,6 +781,7 @@ fn find_script(query: &str) -> String {
 
 #[tauri::command]
 async fn webview_find(app: tauri::AppHandle, label: String, query: String) -> Result<usize, String> {
+    validate_webview_label(&label)?;
     let webview = find_webview(&app, &label)?;
     let raw = eval_script_blocking(&webview, find_script(&query))?;
     Ok(parse_eval_number(&raw).max(0.0) as usize)
@@ -723,6 +789,7 @@ async fn webview_find(app: tauri::AppHandle, label: String, query: String) -> Re
 
 #[tauri::command]
 async fn webview_get_scroll(app: tauri::AppHandle, label: String) -> Result<f64, String> {
+    validate_webview_label(&label)?;
     let webview = find_webview(&app, &label)?;
     let raw = eval_script_blocking(&webview, "String(Math.max(0, window.scrollY || document.documentElement.scrollTop || 0))".into())?;
     Ok(parse_eval_number(&raw))
@@ -730,6 +797,8 @@ async fn webview_get_scroll(app: tauri::AppHandle, label: String) -> Result<f64,
 
 #[tauri::command]
 fn webview_set_scroll(app: tauri::AppHandle, label: String, y: f64) -> Result<(), String> {
+    validate_webview_label(&label)?;
+    finite_coord("y", y)?;
     find_webview(&app, &label)?
         .eval(format!("window.scrollTo(0, {});", y.max(0.0).round()))
         .map_err(|e| e.to_string())
@@ -737,6 +806,7 @@ fn webview_set_scroll(app: tauri::AppHandle, label: String, y: f64) -> Result<()
 
 #[tauri::command]
 fn webview_url(app: tauri::AppHandle, label: String) -> Result<String, String> {
+    validate_webview_label(&label)?;
     find_webview(&app, &label)?.url().map(|url| url.to_string()).map_err(|e| e.to_string())
 }
 
@@ -872,6 +942,66 @@ mod tests {
         assert!(parse_webview_url("https://example.com").is_ok());
         assert!(parse_webview_url("file:///etc/passwd").is_err());
         assert!(parse_webview_url("javascript:alert(1)").is_err());
+    }
+
+    #[test]
+    fn validates_webview_labels() {
+        assert!(validate_webview_label("main-content").is_ok());
+        assert!(validate_webview_label("tab_0").is_ok());
+        assert!(validate_webview_label("").is_err());
+        assert!(validate_webview_label("   ").is_err());
+        assert!(validate_webview_label("tab\nmain").is_err());
+        assert!(validate_webview_label("tab\tmain").is_err());
+        assert!(validate_webview_label("tab\u{0}main").is_err());
+    }
+
+    #[test]
+    fn label_errors_name_the_argument() {
+        let err = validate_webview_label("").unwrap_err();
+        assert!(err.contains("label"), "error must name the argument: {err}");
+        let err = validate_webview_label("a b").unwrap_err();
+        assert!(err.contains("label"), "error must name the argument: {err}");
+        let err = validate_webview_label("a\u{7}b").unwrap_err();
+        assert!(err.contains("label"), "error must name the argument: {err}");
+    }
+
+    #[test]
+    fn rejects_non_finite_coordinates() {
+        assert!(finite_coord("x", 0.0).is_ok());
+        assert!(finite_coord("width", 1.5).is_ok());
+        assert!(finite_coord("scale", 128.0).is_ok());
+        assert!(finite_coord("x", f64::NAN).is_err());
+        assert!(finite_coord("y", f64::INFINITY).is_err());
+        assert!(finite_coord("height", f64::NEG_INFINITY).is_err());
+    }
+
+    #[test]
+    fn coordinate_errors_name_the_argument() {
+        let err = finite_coord("width", f64::NAN).unwrap_err();
+        assert!(err.contains("width"), "error must name the argument: {err}");
+        let err = finite_coord("scale", f64::INFINITY).unwrap_err();
+        assert!(err.contains("scale"), "error must name the argument: {err}");
+        let err = finite_coord("y", f64::NEG_INFINITY).unwrap_err();
+        assert!(err.contains("y"), "error must name the argument: {err}");
+    }
+
+    #[test]
+    fn validates_path_arguments() {
+        assert!(validate_path_arg("C:\\notes\\a.md").is_ok());
+        assert!(validate_path_arg("relative/path.md").is_ok());
+        assert!(validate_path_arg("").is_err());
+        assert!(validate_path_arg("   ").is_err());
+        assert!(validate_path_arg("a\u{0}b").is_err());
+    }
+
+    #[test]
+    fn path_errors_name_the_argument() {
+        let err = validate_path_arg("").unwrap_err();
+        assert!(err.contains("path"), "error must name the argument: {err}");
+        let err = validate_path_arg("a\u{0}b").unwrap_err();
+        assert!(err.contains("path"), "error must name the argument: {err}");
+        let err = validate_path_arg("  ").unwrap_err();
+        assert!(err.contains("path"), "error must name the argument: {err}");
     }
 
     /// Live end-to-end verification. Run with: cargo test live_search -- --ignored --nocapture
