@@ -150,10 +150,17 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
 .findbar .cap{margin-left:auto}
 .page-viewport{flex:1;min-height:0;overflow:auto;background:transparent;scrollbar-color:var(--border-color) transparent;position:relative}
 .page-viewport > div{height:100%;min-height:100%}
-.page{height:100%;min-height:100%;padding:18px 22px 24px;animation:pageIn 420ms var(--spring-ease) both}
+/* View open is one spring padding motion (W7 item 1): the page mounts at the
+   spring rest pad and transitions to the open pad on --spring-duration/--spring-ease.
+   No opacity or transform takes part, so content is visible on the first frame.
+   Full-bleed variants keep their own padding, so the starting style never
+   changes it and they stay still. */
+.page{height:100%;min-height:100%;padding:var(--spring-pad-open);transition:padding var(--spring-duration) var(--spring-ease)}
+@starting-style{.page{padding:var(--spring-pad-rest)}}
 .page.page-web{padding:0;min-height:100%;display:flex;flex-direction:column}
 .page.page-home{display:flex;flex-direction:column;padding:0;min-height:100%}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
+/* Overlays reuse pageIn without the old opacity-0 start: they slide, never fade in. */
+@keyframes pageIn{from{transform:translateY(10px) scale(.994)}to{transform:none}}
 /* work-fill (change.polish.w2.one.work.surface.1): one unbroken
    definite-height chain — .page-viewport > .page (height:100%;
    min-height:100% inside the #pageViewport scroller) → work root
@@ -166,12 +173,21 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
    flex children that fill it (min-height:0 keeps the chain unbroken). */
 .page > .module.canvas-module,.page > .module.notes{min-height:0}
 
+/* Rows (W7 item 32): search hits, note rows and palette rows share one
+   transform entrance on --spring-ease at 200ms, no opacity. The static stagger
+   covers at most the first four rows of a list; rows 5+ never wait. */
+@keyframes rowIn{from{transform:translateY(4px)}to{transform:none}}
+.result,.result-card,.note-item,.pitem{animation:rowIn 200ms var(--spring-ease) backwards}
+:is(.search-classic,.search-compact,.search-cards,.search-magazine-grid,.search-split-list,.search-reader)>:nth-child(2),.pgroup>:nth-child(3),.notes-list>:nth-child(4){animation-delay:40ms}
+:is(.search-classic,.search-compact,.search-cards,.search-magazine-grid,.search-split-list,.search-reader)>:nth-child(3),.pgroup>:nth-child(4),.notes-list>:nth-child(5){animation-delay:80ms}
+:is(.search-classic,.search-compact,.search-cards,.search-magazine-grid,.search-split-list,.search-reader)>:nth-child(4),.pgroup>:nth-child(5),.notes-list>:nth-child(6){animation-delay:120ms}
+
 /* new tab page */
 .nt{display:flex;flex-direction:column;align-items:center;min-height:100%;padding:var(--space-6) var(--space-5) 48px;text-align:center}
 .nt-brand{display:flex;align-items:center;gap:var(--space-3);font:400 28px/1 var(--brand-font);letter-spacing:.02em;color:var(--function)}
-.nt-brand i{width:12px;height:12px;border-radius:50%;background:var(--function);box-shadow:0 0 0 4px var(--accent-soft);animation:breathe 3.2s var(--spring-ease) infinite}
+.nt-brand i{width:12px;height:12px;border-radius:50%;background:var(--function);box-shadow:0 0 0 4px var(--accent-soft)}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 4px var(--accent-soft)}50%{box-shadow:0 0 0 7px var(--accent-soft)}}
-.nt-omni{flex:0 0 44px;max-height:44px;width:min(680px,94%);height:44px;min-height:44px;margin:var(--space-6) 0 var(--space-5);padding:0 var(--spring-pad-rest);text-align:left;font:13px var(--body-font);cursor:text;background:var(--card-bg);box-shadow:0 6px 22px rgba(21,49,47,.06)}
+.nt-omni{flex:0 0 44px;max-height:44px;width:min(680px,94%);height:44px;min-height:44px;margin:var(--space-6) 0 var(--space-5);padding:0 var(--spring-pad-rest);transition:padding var(--spring-duration) var(--spring-ease);text-align:left;font:13px var(--body-font);cursor:text;background:var(--card-bg);box-shadow:0 6px 22px rgba(21,49,47,.06)}
 .nt-omni:hover,.nt-omni:focus-visible{padding-inline:var(--spring-pad-open);transform:scale(1.012);border-color:var(--function);box-shadow:0 10px 30px rgba(21,49,47,.10);color:var(--text-normal)}
 .nt-omni .lead{display:grid;place-items:center;width:var(--icon-m);height:var(--icon-m);flex:0 0 var(--icon-m)}
 .nt-omni svg{width:var(--icon-m);height:var(--icon-m);flex:0 0 var(--icon-m);stroke:var(--function);stroke-width:var(--icon-stroke);fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -384,8 +400,8 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .layout-switch button:hover{border-color:var(--function);color:var(--function)}
 .layout-switch button[aria-pressed="true"]{border-color:var(--function);background:var(--sidebar-active-bg);color:var(--function)}
 .search-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-content:start}
-.result-card{display:flex;gap:8px;min-width:0;transition:transform var(--spring-duration) var(--spring-ease),border-color var(--duration)}
-.result-card:hover{border-color:var(--function);transform:translateY(-1px)}
+.result-card{display:flex;gap:8px;min-width:0;transition:border-color var(--duration)}
+.result-card:hover{border-color:var(--function)}
 .result-rank{font:700 10px var(--code-font);color:var(--function);padding-top:2px;font-variant-numeric:tabular-nums}
 .result-body{flex:1;min-width:0}
 .search-compact{display:flex;flex-direction:column;gap:0}

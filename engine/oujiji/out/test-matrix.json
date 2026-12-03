@@ -1026,6 +1026,7 @@
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
@@ -1047,6 +1048,7 @@
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
@@ -1068,6 +1070,7 @@
       "canvas engine > resolves note nodes through the injected note source",
       "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
     ],
     "covered": true,
@@ -1289,6 +1292,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -1340,6 +1344,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -1391,6 +1396,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -2450,6 +2456,7 @@
       "find in page > counts case-insensitive matches and keeps the original text",
       "find in page > replaces previous highlights and handles empty or missing roots",
       "find in page > scrolls the first match into view while the count stays available",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
@@ -2485,6 +2492,7 @@
       "find in page > counts case-insensitive matches and keeps the original text",
       "find in page > replaces previous highlights and handles empty or missing roots",
       "find in page > scrolls the first match into view while the count stays available",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "page tools portal > falls back inline when the shell host is absent",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
@@ -2521,6 +2529,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -2572,6 +2581,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -2611,6 +2621,7 @@
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
       "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
@@ -2625,6 +2636,7 @@
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
       "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
     "covered": true,
@@ -2790,7 +2802,9 @@
     "id": "flow.transform",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
+    "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -2798,7 +2812,9 @@
     "id": "flow.transform",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
+    "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -3121,6 +3137,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -3172,6 +3189,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -4611,6 +4629,7 @@
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "test validator > passes a probe whose expected value matches its real run result",
@@ -4898,6 +4917,7 @@
       "ludvig design customization > applies design knobs idempotently from the baseline theme",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
       "registry spine helpers > applies every theme token and clears background images",
       "registry spine helpers > applies optional per-surface token overrides"
     ],
@@ -5209,6 +5229,7 @@
     "tests": [
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
       "Wave 4: chrome gets out of the work > test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
       "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
     ],
@@ -5976,6 +5997,7 @@
       "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
       "oujiji validation > merges config with defaults deterministically",
@@ -6116,6 +6138,7 @@
     "kind": "function",
     "source": "src/PageViews.w2.test.tsx",
     "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
@@ -6136,6 +6159,13 @@
       "docs emitter > keeps the changelog header and rows and appends its key once",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
       "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
       "oujiji validation > fails when a change contract is not valid JSON",
       "profile menu > reports theme, opacity, provider, layout and design changes",
@@ -6540,9 +6570,11 @@
     "id": "src/lib/brain.ts#shared",
     "kind": "function",
     "source": "src/lib/brain.ts",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/lib/brain.ts#toggleMemoryPin",
@@ -7368,6 +7400,89 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/motion.test.ts#blocks",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#compounds",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#declPairs",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#declValue",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#parseRules",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#rule",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#ruleTouches",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#springPadTransitionSelectors",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#stripComments",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/motion.test.ts#tokenMatches",
+    "kind": "function",
+    "source": "src/lib/motion.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/panels.ts#clampPanel",
     "kind": "function",
     "source": "src/lib/panels.ts",
@@ -7555,6 +7670,8 @@
       "docs emitter > throws an error naming the file when a marker is missing",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "oujiji emit framework > throws when either marker is absent and matches the name verbatim",
       "oujiji emit framework > throws with both emitter ids when two emitters return the same path",
       "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
@@ -8571,6 +8688,8 @@
       "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
       "workspace persistence > adds a web tab with a stable id and derived label/url"
     ],
@@ -9017,6 +9136,7 @@
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "test validator > passes a probe whose expected value matches its real run result",
@@ -9207,6 +9327,7 @@
     "kind": "function",
     "source": "src/modules/Code.test.tsx",
     "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
@@ -9535,6 +9656,7 @@
       "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
       "oujiji validation > merges config with defaults deterministically",
@@ -9610,6 +9732,7 @@
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "polish wave 6 paint > test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -9866,6 +9989,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
@@ -9876,6 +10000,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
@@ -9993,6 +10118,7 @@
       "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
       "oujiji validation > merges config with defaults deterministically",

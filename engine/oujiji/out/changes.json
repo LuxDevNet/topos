@@ -1331,6 +1331,66 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/motion.test.ts#blocks",
+      "detail": "functions src/lib/motion.test.ts#blocks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#compounds",
+      "detail": "functions src/lib/motion.test.ts#compounds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#declPairs",
+      "detail": "functions src/lib/motion.test.ts#declPairs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#declValue",
+      "detail": "functions src/lib/motion.test.ts#declValue is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#parseRules",
+      "detail": "functions src/lib/motion.test.ts#parseRules is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#rule",
+      "detail": "functions src/lib/motion.test.ts#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#ruleTouches",
+      "detail": "functions src/lib/motion.test.ts#ruleTouches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#springPadTransitionSelectors",
+      "detail": "functions src/lib/motion.test.ts#springPadTransitionSelectors is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#stripComments",
+      "detail": "functions src/lib/motion.test.ts#stripComments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/motion.test.ts#tokenMatches",
+      "detail": "functions src/lib/motion.test.ts#tokenMatches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/panels.ts#clampPanel",
       "detail": "functions src/lib/panels.ts#clampPanel is new"
     },
@@ -7381,6 +7441,48 @@
       "domain": "tests",
       "id": "src/lib/menu.test.ts:context menu helpers > exposes tab-group controls on tabs and on group headers",
       "detail": "tests src/lib/menu.test.ts:context menu helpers > exposes tab-group controls on tabs and on group headers is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
+      "detail": "tests src/lib/motion.test.ts:motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame is new"
     },
     {
       "kind": "added",
