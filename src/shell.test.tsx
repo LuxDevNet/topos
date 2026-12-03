@@ -10,6 +10,7 @@ import Code from "./modules/Code";
 import { SideDownloadsView } from "./PageViews";
 import { clearSearchCache } from "./lib/searchCache";
 import { loadDownloads } from "./lib/downloads";
+import { saveNote } from "./lib/storage";
 
 const winApi = vi.hoisted(() => ({
   minimize: vi.fn(async () => {}),
@@ -866,6 +867,64 @@ describe("Workspace continuity and window snapping", () => {
     act(() => { root.render(<SideDownloadsView />); });
     await flush();
     expect(host.textContent).toContain("brief.md");
+  });
+});
+
+describe("Shell quiet-the-lies guards", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    clearSearchCache();
+    call.mockReset();
+    call.mockResolvedValue([]);
+    Object.values(winApi).forEach((fn) => fn.mockReset());
+    winApi.isMaximized.mockResolvedValue(false);
+    winApi.onResized.mockResolvedValue(() => {});
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(() => {
+    try { unmount(); } catch { /* already unmounted */ }
+    host.remove();
+  });
+
+  it("test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only", async () => {
+    localStorage.setItem("topos.history.log.v1", JSON.stringify([
+      { id: "h1", kind: "search", query: "seed query", time: 1700000000000, provider: "google" },
+    ]));
+    saveNote({ id: "note.seed", title: "Seed note", body: "measured", tags: [] });
+    mount();
+    await flush();
+    const status = host.querySelector(".bb-status")!.textContent || "";
+    expect(status).toContain("Ready");
+    expect(status).toContain("NODES");
+    // The counts are the real storage lengths, not fixed samples.
+    expect(status).toContain("HISTORY 1");
+    expect(status).toContain("NOTES 1");
+    // The fake token/wall figures never return.
+    expect(status).not.toContain("TOKENS");
+    expect(status).not.toContain("WALL");
+    expect(status).not.toContain("12.4k");
+    expect(status).not.toContain("30:00");
+  });
+
+  it("test.polish.w1.widget.hintGone: the widget page renders without the drag hint", async () => {
+    mount();
+    await flush();
+    act(() => {
+      window.dispatchEvent(new CustomEvent("topos:place-widget", {
+        detail: { title: "Widget", query: "Widget", body: "" },
+      }));
+    });
+    await flush();
+    const widgetTab = [...host.querySelectorAll(".ws-tab")]
+      .find((t) => (t.getAttribute("data-tab") || "").startsWith("widget."));
+    expect(widgetTab).not.toBeUndefined();
+    click(widgetTab!);
+    await flush();
+    expect(host.querySelector(".ws-tab.active")?.getAttribute("data-tab")).toMatch(/^widget\./);
+    expect(host.textContent).not.toContain("Drag the widget");
   });
 });
 
