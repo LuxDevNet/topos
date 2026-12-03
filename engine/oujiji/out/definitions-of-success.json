@@ -570,6 +570,69 @@
       "line": 46
     },
     {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:104",
+      "source": "doc",
+      "statement": "do not replace it with a new metric | `.bb-status` numbers are measured (`graph.nodes.length`, `historyEntries.length`, `allNotes.length`); settings facts are live counts; Brain counts are computed from storage; no fake figures found in `sr",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 104
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:115",
+      "source": "doc",
+      "statement": "never authors this work.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 115
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:121",
+      "source": "doc",
+      "statement": "do not exist.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 121
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:122",
+      "source": "doc",
+      "statement": "do not exist (the surface is `src/modules/History.tsx`, outside Wave 1's expected file list).",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 122
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:132",
+      "source": "doc",
+      "statement": "never hand-edits.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 132
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:139",
+      "source": "doc",
+      "statement": "never edited, by this change.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 139
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:140",
+      "source": "doc",
+      "statement": "never hand-edited.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 140
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:146",
+      "source": "doc",
+      "statement": "do not approve while the rule and id disagree.",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 146
+    },
+    {
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:88",
+      "source": "doc",
+      "statement": "never renders a \"Why it feels good\" string. | `src/PageViews.test.tsx` (new) |",
+      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "line": 88
+    },
+    {
       "id": "runbook/contracts/definition-of-success-contract.md:12",
       "source": "doc",
       "statement": "acceptance criteria\",",
@@ -1366,6 +1429,48 @@
       "statement": "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "file": "src/PageTools.test.tsx",
       "line": 31
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:111",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+      "file": "src/PageViews.test.tsx",
+      "line": 111
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:123",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
+      "file": "src/PageViews.test.tsx",
+      "line": 123
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:131",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "file": "src/PageViews.test.tsx",
+      "line": 131
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:49",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "file": "src/PageViews.test.tsx",
+      "line": 49
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:57",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "file": "src/PageViews.test.tsx",
+      "line": 57
+    },
+    {
+      "id": "test:src/PageViews.test.tsx:90",
+      "source": "test",
+      "statement": "Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column",
+      "file": "src/PageViews.test.tsx",
+      "line": 90
     },
     {
       "id": "test:src/ProfileMenu.test.tsx:34",
@@ -2516,319 +2621,333 @@
       "line": 83
     },
     {
-      "id": "test:src/shell.test.tsx:119",
+      "id": "test:src/shell.test.tsx:120",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "file": "src/shell.test.tsx",
-      "line": 119
+      "line": 120
     },
     {
-      "id": "test:src/shell.test.tsx:128",
+      "id": "test:src/shell.test.tsx:129",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
       "file": "src/shell.test.tsx",
-      "line": 128
+      "line": 129
     },
     {
-      "id": "test:src/shell.test.tsx:137",
+      "id": "test:src/shell.test.tsx:138",
       "source": "test",
       "statement": "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
       "file": "src/shell.test.tsx",
-      "line": 137
+      "line": 138
     },
     {
-      "id": "test:src/shell.test.tsx:152",
+      "id": "test:src/shell.test.tsx:153",
       "source": "test",
       "statement": "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
       "file": "src/shell.test.tsx",
-      "line": 152
+      "line": 153
     },
     {
-      "id": "test:src/shell.test.tsx:161",
+      "id": "test:src/shell.test.tsx:162",
       "source": "test",
       "statement": "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "file": "src/shell.test.tsx",
-      "line": 161
+      "line": 162
     },
     {
-      "id": "test:src/shell.test.tsx:184",
+      "id": "test:src/shell.test.tsx:185",
       "source": "test",
       "statement": "Shell window management > test.window.scale.adapts: the settings A+ control raises --ui-scale",
       "file": "src/shell.test.tsx",
-      "line": 184
+      "line": 185
     },
     {
-      "id": "test:src/shell.test.tsx:195",
+      "id": "test:src/shell.test.tsx:196",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "file": "src/shell.test.tsx",
-      "line": 195
+      "line": 196
     },
     {
-      "id": "test:src/shell.test.tsx:205",
+      "id": "test:src/shell.test.tsx:206",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "file": "src/shell.test.tsx",
-      "line": 205
+      "line": 206
     },
     {
-      "id": "test:src/shell.test.tsx:215",
+      "id": "test:src/shell.test.tsx:216",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: rejected window actions are announced",
       "file": "src/shell.test.tsx",
-      "line": 215
+      "line": 216
     },
     {
-      "id": "test:src/shell.test.tsx:223",
+      "id": "test:src/shell.test.tsx:224",
       "source": "test",
       "statement": "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount",
       "file": "src/shell.test.tsx",
-      "line": 223
+      "line": 224
     },
     {
-      "id": "test:src/shell.test.tsx:246",
+      "id": "test:src/shell.test.tsx:247",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "file": "src/shell.test.tsx",
-      "line": 246
+      "line": 247
     },
     {
-      "id": "test:src/shell.test.tsx:253",
+      "id": "test:src/shell.test.tsx:254",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "file": "src/shell.test.tsx",
-      "line": 253
+      "line": 254
     },
     {
-      "id": "test:src/shell.test.tsx:271",
+      "id": "test:src/shell.test.tsx:272",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 271
+      "line": 272
     },
     {
-      "id": "test:src/shell.test.tsx:285",
+      "id": "test:src/shell.test.tsx:286",
       "source": "test",
       "statement": "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "file": "src/shell.test.tsx",
-      "line": 285
+      "line": 286
     },
     {
-      "id": "test:src/shell.test.tsx:320",
+      "id": "test:src/shell.test.tsx:321",
       "source": "test",
       "statement": "test.layout.fullbleed: the central pane reaches the window edges",
       "file": "src/shell.test.tsx",
-      "line": 320
+      "line": 321
     },
     {
-      "id": "test:src/shell.test.tsx:341",
+      "id": "test:src/shell.test.tsx:342",
       "source": "test",
       "statement": "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
       "file": "src/shell.test.tsx",
-      "line": 341
+      "line": 342
     },
     {
-      "id": "test:src/shell.test.tsx:361",
+      "id": "test:src/shell.test.tsx:362",
       "source": "test",
       "statement": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too",
       "file": "src/shell.test.tsx",
-      "line": 361
+      "line": 362
     },
     {
-      "id": "test:src/shell.test.tsx:371",
+      "id": "test:src/shell.test.tsx:372",
       "source": "test",
       "statement": "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
       "file": "src/shell.test.tsx",
-      "line": 371
+      "line": 372
     },
     {
-      "id": "test:src/shell.test.tsx:386",
+      "id": "test:src/shell.test.tsx:387",
       "source": "test",
       "statement": "test.panels.resize.persist: the right separator resizes the side panel",
       "file": "src/shell.test.tsx",
-      "line": 386
+      "line": 387
     },
     {
-      "id": "test:src/shell.test.tsx:401",
+      "id": "test:src/shell.test.tsx:402",
       "source": "test",
       "statement": "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
       "file": "src/shell.test.tsx",
-      "line": 401
+      "line": 402
     },
     {
-      "id": "test:src/shell.test.tsx:443",
+      "id": "test:src/shell.test.tsx:444",
       "source": "test",
       "statement": "Shell flattened chrome > test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout",
       "file": "src/shell.test.tsx",
-      "line": 443
+      "line": 444
     },
     {
-      "id": "test:src/shell.test.tsx:473",
+      "id": "test:src/shell.test.tsx:474",
       "source": "test",
       "statement": "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "file": "src/shell.test.tsx",
-      "line": 473
+      "line": 474
     },
     {
-      "id": "test:src/shell.test.tsx:484",
+      "id": "test:src/shell.test.tsx:485",
       "source": "test",
       "statement": "Shell flattened chrome > test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge",
       "file": "src/shell.test.tsx",
-      "line": 484
+      "line": 485
     },
     {
-      "id": "test:src/shell.test.tsx:497",
+      "id": "test:src/shell.test.tsx:498",
       "source": "test",
       "statement": "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
       "file": "src/shell.test.tsx",
-      "line": 497
+      "line": 498
     },
     {
-      "id": "test:src/shell.test.tsx:504",
+      "id": "test:src/shell.test.tsx:505",
       "source": "test",
       "statement": "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "file": "src/shell.test.tsx",
-      "line": 504
+      "line": 505
     },
     {
-      "id": "test:src/shell.test.tsx:515",
+      "id": "test:src/shell.test.tsx:516",
       "source": "test",
       "statement": "Shell flattened chrome > test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel",
       "file": "src/shell.test.tsx",
-      "line": 515
+      "line": 516
     },
     {
-      "id": "test:src/shell.test.tsx:534",
+      "id": "test:src/shell.test.tsx:535",
       "source": "test",
       "statement": "Shell flattened chrome > test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout",
       "file": "src/shell.test.tsx",
-      "line": 534
+      "line": 535
     },
     {
-      "id": "test:src/shell.test.tsx:546",
+      "id": "test:src/shell.test.tsx:547",
       "source": "test",
       "statement": "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "file": "src/shell.test.tsx",
-      "line": 546
+      "line": 547
     },
     {
-      "id": "test:src/shell.test.tsx:564",
+      "id": "test:src/shell.test.tsx:565",
       "source": "test",
       "statement": "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
       "file": "src/shell.test.tsx",
-      "line": 564
+      "line": 565
     },
     {
-      "id": "test:src/shell.test.tsx:588",
+      "id": "test:src/shell.test.tsx:589",
       "source": "test",
       "statement": "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "file": "src/shell.test.tsx",
-      "line": 588
+      "line": 589
     },
     {
-      "id": "test:src/shell.test.tsx:625",
+      "id": "test:src/shell.test.tsx:626",
       "source": "test",
       "statement": "Shell flattened chrome > test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples",
       "file": "src/shell.test.tsx",
-      "line": 625
+      "line": 626
     },
     {
-      "id": "test:src/shell.test.tsx:651",
+      "id": "test:src/shell.test.tsx:652",
       "source": "test",
       "statement": "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
       "file": "src/shell.test.tsx",
-      "line": 651
+      "line": 652
     },
     {
-      "id": "test:src/shell.test.tsx:682",
+      "id": "test:src/shell.test.tsx:683",
       "source": "test",
       "statement": "Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves",
       "file": "src/shell.test.tsx",
-      "line": 682
+      "line": 683
     },
     {
-      "id": "test:src/shell.test.tsx:696",
+      "id": "test:src/shell.test.tsx:697",
       "source": "test",
       "statement": "Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
       "file": "src/shell.test.tsx",
-      "line": 696
+      "line": 697
     },
     {
-      "id": "test:src/shell.test.tsx:705",
+      "id": "test:src/shell.test.tsx:706",
       "source": "test",
       "statement": "Shell flattened chrome > test.nav.per-tab: back and forward follow the active tab's own stack",
       "file": "src/shell.test.tsx",
-      "line": 705
+      "line": 706
     },
     {
-      "id": "test:src/shell.test.tsx:725",
+      "id": "test:src/shell.test.tsx:726",
       "source": "test",
       "statement": "Shell flattened chrome > test.workspace.restore: open tabs and the active page survive a relaunch",
       "file": "src/shell.test.tsx",
-      "line": 725
+      "line": 726
     },
     {
-      "id": "test:src/shell.test.tsx:745",
+      "id": "test:src/shell.test.tsx:746",
       "source": "test",
       "statement": "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
       "file": "src/shell.test.tsx",
-      "line": 745
+      "line": 746
     },
     {
-      "id": "test:src/shell.test.tsx:768",
+      "id": "test:src/shell.test.tsx:769",
       "source": "test",
       "statement": "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
       "file": "src/shell.test.tsx",
-      "line": 768
+      "line": 769
     },
     {
-      "id": "test:src/shell.test.tsx:779",
+      "id": "test:src/shell.test.tsx:780",
       "source": "test",
       "statement": "Shell flattened chrome > test.find.in.page: the count stays and the first match is highlighted",
       "file": "src/shell.test.tsx",
-      "line": 779
+      "line": 780
     },
     {
-      "id": "test:src/shell.test.tsx:799",
+      "id": "test:src/shell.test.tsx:800",
       "source": "test",
       "statement": "Shell flattened chrome > test.search.summary.pane: multi-word searches show a summary card and right-edge pane",
       "file": "src/shell.test.tsx",
-      "line": 799
+      "line": 800
     },
     {
-      "id": "test:src/shell.test.tsx:824",
+      "id": "test:src/shell.test.tsx:825",
       "source": "test",
       "statement": "Shell flattened chrome > test.plugin.execute: a registered manifest performs its declared action after a grant",
       "file": "src/shell.test.tsx",
-      "line": 824
+      "line": 825
     },
     {
-      "id": "test:src/shell.test.tsx:844",
+      "id": "test:src/shell.test.tsx:845",
       "source": "test",
       "statement": "Shell flattened chrome > test.downloads.webview: finished native downloads are recorded",
       "file": "src/shell.test.tsx",
-      "line": 844
+      "line": 845
     },
     {
-      "id": "test:src/shell.test.tsx:857",
+      "id": "test:src/shell.test.tsx:858",
       "source": "test",
       "statement": "Shell flattened chrome > test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel",
       "file": "src/shell.test.tsx",
-      "line": 857
+      "line": 858
     },
     {
-      "id": "test:src/shell.test.tsx:893",
+      "id": "test:src/shell.test.tsx:892",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only",
+      "file": "src/shell.test.tsx",
+      "line": 892
+    },
+    {
+      "id": "test:src/shell.test.tsx:912",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "file": "src/shell.test.tsx",
+      "line": 912
+    },
+    {
+      "id": "test:src/shell.test.tsx:952",
       "source": "test",
       "statement": "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
       "file": "src/shell.test.tsx",
-      "line": 893
+      "line": 952
     },
     {
-      "id": "test:src/shell.test.tsx:904",
+      "id": "test:src/shell.test.tsx:963",
       "source": "test",
       "statement": "Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
       "file": "src/shell.test.tsx",
-      "line": 904
+      "line": 963
     },
     {
       "id": "test:src/ui.test.tsx:109",
@@ -3021,7 +3140,7 @@
     }
   ],
   "counts": {
-    "docs": 116,
-    "tests": 315
+    "docs": 125,
+    "tests": 323
   }
 }

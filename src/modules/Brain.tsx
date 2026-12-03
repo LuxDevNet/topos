@@ -159,7 +159,6 @@ export default function BrainView() {
         <div>
           <span className="cap">Context &amp; memory</span>
           <h1>Brain</h1>
-          <p>Local knowledge, contacts, objects and sources for the research agent.</p>
         </div>
         <div className="brain-stats">
           <span><b>{brain.nodes.length}</b> nodes</span>

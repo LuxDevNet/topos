@@ -98,10 +98,10 @@ export function SettingsView({ ethosMode, setEthosMode, design, provider, onProv
   version: string;
 }) {
   const p = REG.policy;
-  const [tab, setTab] = useState<"general" | "search" | "privacy" | "advanced">("general");
+  const [tab, setTab] = useState<"general" | "search" | "privacy">("general");
   const tabs = [
     ["general", "General"], ["search", "Search"],
-    ["privacy", "Privacy & data"], ["advanced", "Advanced"],
+    ["privacy", "Privacy & data"],
   ] as const;
 
   return (
@@ -110,7 +110,6 @@ export function SettingsView({ ethosMode, setEthosMode, design, provider, onProv
         <div>
           <span className="cap">Settings</span>
           <h1>Settings</h1>
-          <p>Workspace behavior, search, appearance, accessibility and local data.</p>
         </div>
         <span className="settings-version">Topos {version}</span>
       </header>
@@ -141,11 +140,6 @@ export function SettingsView({ ethosMode, setEthosMode, design, provider, onProv
               <button onClick={() => onScale(-1)} aria-label="Decrease text size">A−</button>
               <span>{Math.round(design.scale * 100)}%</span>
               <button onClick={() => onScale(1)} aria-label="Increase text size">A+</button>
-            </div>
-            <div className="settings-facts">
-              <span>Focus ring <b>{p.accessibility.focusRingPx}px</b></span>
-              <span>Min target <b>{p.accessibility.minimumTargetPx}px</b></span>
-              <span>Target <b>{a11y.hc ? p.accessibility.enhancedTarget : p.accessibility.target}</b></span>
             </div>
           </section>
 
@@ -202,41 +196,6 @@ export function SettingsView({ ethosMode, setEthosMode, design, provider, onProv
             <div className="settings-actions">
               <button onClick={onClearHistory}>Clear history</button>
               <button onClick={onResetBookmarks}>Reset bookmarks to registry</button>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {tab === "advanced" && (
-        <div className="settings-sections">
-          <section className="settings-section">
-            <div className="settings-section-head"><h2>Grants</h2><span>Authority</span></div>
-            <table className="tbl">
-              <thead><tr><th>Subject</th><th>Capability</th><th>Scope</th><th>State</th></tr></thead>
-              <tbody>
-                <tr><td>Agent</td><td>tool.call</td><td>workspace</td><td className="hl">granted</td></tr>
-                <tr><td>Canvas</td><td>graph.run</td><td>workspace</td><td className="hl">approval</td></tr>
-                <tr><td>Extensions</td><td>ui.adapt</td><td>surfaces</td><td className="fn">grant required</td></tr>
-              </tbody>
-            </table>
-          </section>
-          <section className="settings-section">
-            <div className="settings-section-head"><h2>Resource limits</h2><span>Agent runs</span></div>
-            <div className="settings-facts settings-grid-facts">
-              <span>Nodes / run <b>{p.limits.nodesPerRun}</b></span>
-              <span>Depth <b>{p.limits.maxDepth}</b></span>
-              <span>Concurrency <b>{p.limits.concurrentCallsPerNode} / node</b></span>
-              <span>Wall clock <b>{p.limits.wallClockMinutes} min</b></span>
-              <span>Memory <b>{p.limits.memoryMb} MB</b></span>
-              <span>Tokens <b>{p.limits.tokensPerRun.toLocaleString()}</b></span>
-            </div>
-          </section>
-          <section className="settings-section">
-            <div className="settings-section-head"><h2>Motion</h2><span>Signature</span></div>
-            <div className="settings-facts">
-              <span>Signature <b>{p.motion.signature}</b></span>
-              <span>Spring <b>{p.motion.springPadding.restPx}px / {p.motion.springPadding.expandedPx}px</b></span>
-              <span>Duration <b>{p.motion.springPadding.durationMs}ms</b></span>
             </div>
           </section>
         </div>
@@ -417,11 +376,10 @@ export function ExtensionsView({ regTab, setRegTab, grants, onSetGrant, onGrantC
             {view === "table" ? (
               <div className="ext-table-wrap">
                 <table className="ext-table">
-                  <thead><tr><th>ID</th><th>Label</th><th>Group</th><th>Details</th><th>Permissions</th><th /></tr></thead>
+                  <thead><tr><th>Label</th><th>Group</th><th>Details</th><th>Permissions</th><th /></tr></thead>
                   <tbody>
                     {items.map((entity) => (
                       <tr key={entity.id}>
-                        <td><code>{entity.id}</code></td>
                         <td><Icon name={entity.icon} /> {entity.label}</td>
                         <td className="mut">{entity.group}</td>
                         <td className="mut">{entity.meta.join(" · ")}</td>

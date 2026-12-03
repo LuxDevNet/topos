@@ -1603,9 +1603,7 @@ export default function App() {
   function renderPage() {
     if (widgetIdFromTab(activeTabId)) {
       return (
-        <div className="page work-board">
-          <p className="hint">Drag the widget by its title. Leave it where you want it.</p>
-        </div>
+        <div className="page work-board"></div>
       );
     }
     if (externalUrl) {

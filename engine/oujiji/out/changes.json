@@ -653,6 +653,18 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/PageViews.test.tsx#all",
+      "detail": "functions src/PageViews.test.tsx#all is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageViews.test.tsx#render",
+      "detail": "functions src/PageViews.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/PageViews.tsx#addManifest",
       "detail": "functions src/PageViews.tsx#addManifest is new"
     },
@@ -6575,6 +6587,12 @@
     {
       "kind": "added",
       "domain": "docs",
+      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+      "detail": "docs runbook/contracts/change.polish.w1.quiet.the.lies.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
       "id": "runbook/skills/browser-pool.md",
       "detail": "docs runbook/skills/browser-pool.md is new"
     },
@@ -6715,6 +6733,42 @@
       "domain": "tests",
       "id": "src/PageTools.test.tsx:page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "detail": "tests src/PageTools.test.tsx:page tools portal > moves the toolbar into the shell sub-menu when the host exists is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows is new"
     },
     {
       "kind": "added",
@@ -7453,6 +7507,18 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell flattened chrome > test.plugin.execute: a registered manifest performs its declared action after a grant",
       "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.plugin.execute: a registered manifest performs its declared action after a grant is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint is new"
     },
     {
       "kind": "added",
