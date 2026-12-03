@@ -3039,6 +3039,8 @@
     "source": "design/registry.ludvig.json",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -3054,6 +3056,8 @@
     "source": "src/assets/design/registry.json",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -3078,6 +3082,7 @@
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > parses and normalizes colors",
       "ludvig design customization > returns a clean default and persists a round trip",
+      "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
       "oujiji scanners > treats design/reference samples as reference material, not blobs",
       "profile menu > reports theme, opacity, provider, layout and design changes",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -3101,6 +3106,7 @@
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > parses and normalizes colors",
       "ludvig design customization > returns a clean default and persists a round trip",
+      "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
       "oujiji scanners > treats design/reference samples as reference material, not blobs",
       "profile menu > reports theme, opacity, provider, layout and design changes",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -3353,42 +3359,6 @@
       "browser-storage notes > survives corrupt note storage",
       "default tools > notes highlight search finds saved notes",
       "history store and grouping > builds projects from notes and a canvas"
-    ],
-    "covered": true,
-    "status": "covered"
-  },
-  {
-    "id": "cm-smoke.tmp.tsx#check",
-    "kind": "function",
-    "source": "cm-smoke.tmp.tsx",
-    "tests": [
-      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once"
-    ],
-    "covered": true,
-    "status": "covered"
-  },
-  {
-    "id": "cm-smoke.tmp.tsx#q",
-    "kind": "function",
-    "source": "cm-smoke.tmp.tsx",
-    "tests": [
-      "AI summary builder > extracts query-relevant sentences deterministically",
-      "AI summary builder > only summarizes queries longer than one word",
-      "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
-      "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
-      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
-      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
-      "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
-      "context menu helpers > fuzzy matches subsequences and rejects misses",
-      "history store and grouping > clusters query words locally inside a time window",
-      "history store and grouping > filters across query, url, host, provider and project",
-      "history store and grouping > tokenizes queries without stopwords or numbers",
-      "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
-      "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
-      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
-      "search result cache > keys by provider, instance and normalized query",
-      "spine emitter > declares exactly the spine outputs and the required metadata",
-      "test validator > declares unique probe ids with a non-vague desired outcome and a linked title"
     ],
     "covered": true,
     "status": "covered"
@@ -3545,6 +3515,7 @@
     "kind": "function",
     "source": "engine/oujiji/src/emit-ludvig.test.ts",
     "tests": [
+      "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "ludvig emitter > derives tokenGroups as the sorted union of groups across blobs without inventing groups",
       "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
@@ -4091,6 +4062,14 @@
   },
   {
     "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4794,6 +4773,23 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#close",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "Topos surfaces > navigates context menu submenus and closes on Escape",
+      "context menu helpers > closes missing plugin capabilities by default",
+      "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "profile menu > stays closed until opened",
+      "workspace persistence > closes a tab and picks a valid neighbour"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/App.tsx#closeTab",
@@ -6090,6 +6086,14 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/designCustom.test.ts#walkPresetsKeys",
+    "kind": "function",
+    "source": "src/lib/designCustom.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/designCustom.ts#applyDesign",
     "kind": "function",
     "source": "src/lib/designCustom.ts",
@@ -6816,6 +6820,22 @@
     "status": "untested"
   },
   {
+    "id": "src/lib/phoneLayout.ts#phoneLayoutQuery",
+    "kind": "function",
+    "source": "src/lib/phoneLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/phoneLayout.ts#readPhoneShell",
+    "kind": "function",
+    "source": "src/lib/phoneLayout.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/pluginActions.test.ts#deps",
     "kind": "function",
     "source": "src/lib/pluginActions.test.ts",
@@ -7261,6 +7281,14 @@
     "status": "untested"
   },
   {
+    "id": "src/lib/webview.ts#childWebviewsAllowed",
+    "kind": "function",
+    "source": "src/lib/webview.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/webview.ts#isTauriRuntime",
     "kind": "function",
     "source": "src/lib/webview.ts",
@@ -7270,6 +7298,14 @@
   },
   {
     "id": "src/lib/webview.ts#sameBounds",
+    "kind": "function",
+    "source": "src/lib/webview.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/webview.ts#supportsChildWebviews",
     "kind": "function",
     "source": "src/lib/webview.ts",
     "tests": [],
@@ -7631,6 +7667,8 @@
     "source": "src/modules/Agent.tsx",
     "tests": [
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -7865,7 +7903,8 @@
       "browser-storage notes > saves, reads, updates and deletes notes",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
-      "browser-storage notes > survives corrupt note storage"
+      "browser-storage notes > survives corrupt note storage",
+      "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews"
     ],
     "covered": true,
     "status": "covered"
@@ -8323,6 +8362,14 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Code.test.tsx#flush",
+    "kind": "function",
+    "source": "src/modules/Code.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Code.test.tsx#openPath",
     "kind": "function",
     "source": "src/modules/Code.test.tsx",
@@ -8402,7 +8449,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Code.tsx#languageExtensionFor",
+    "id": "src/modules/Code.tsx#languageFor",
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [],
@@ -8410,7 +8457,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Code.tsx#languageFor",
+    "id": "src/modules/Code.tsx#languageLoaderFor",
     "kind": "function",
     "source": "src/modules/Code.tsx",
     "tests": [],
@@ -8807,6 +8854,14 @@
     "status": "covered"
   },
   {
+    "id": "src/shell.test.tsx#setAgent",
+    "kind": "function",
+    "source": "src/shell.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/shell.test.tsx#settle",
     "kind": "function",
     "source": "src/shell.test.tsx",
@@ -8914,6 +8969,7 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",

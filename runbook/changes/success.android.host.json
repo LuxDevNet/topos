@@ -1,0 +1,17 @@
+{
+  "id": "success.android.host",
+  "title": "Android host acceptance criteria",
+  "source": "feature.android.host",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "assertions": [
+    "Android and iOS user agents do not host child webviews",
+    "Desktop Tauri user agents still host child webviews",
+    "The desktop Rust library tests pass with menus and child webviews still compiled in"
+  ],
+  "tests": ["test.android.childwebview"],
+  "success": {
+    "assertions": ["All listed assertions observed"],
+    "evidence": ["bun run test", "bun run validate", "cargo test --lib"]
+  }
+}

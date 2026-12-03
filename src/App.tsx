@@ -49,6 +49,7 @@ import { recordDownload } from "./lib/downloads";
 import { clearFindHighlights, highlightFindMatches, scrollToFindHit } from "./lib/findInPage";
 import { describePluginAction, executePluginAction } from "./lib/pluginActions";
 import { isTauriRuntime, webviewLabel } from "./lib/webview";
+import { phoneLayoutQuery, readPhoneShell } from "./lib/phoneLayout";
 import { appendNode, appendTextNode, NODE_DEFS, NODE_KINDS } from "./lib/graph";
 import type { NodeKind } from "./lib/types";
 import { loadGraph } from "./lib/graph";
@@ -72,6 +73,12 @@ export default function App() {
   const [groupDialog, setGroupDialog] = useState<{ mode: "create" | "rename"; groupId?: string; tabIds: string[]; name: string } | null>(null);
   const [sidePanel, setSidePanel] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [phone, setPhone] = useState(() => readPhoneShell(
+    typeof navigator === "undefined" ? "" : navigator.userAgent || "",
+    typeof window === "undefined" ? 0 : window.innerWidth || 0,
+    false,
+  ));
+  const [drawer, setDrawer] = useState(false);
   const [panelWidths, setPanelWidths] = useState(() => ({ left: loadPanelWidth("left"), right: loadPanelWidth("right") }));
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(() => loadBookmarks());
   const [bookmarksVisible, setBookmarksVisible] = useState<boolean>(() => kvGet("bookmarks.visible", false));
@@ -479,6 +486,7 @@ export default function App() {
   }
 
   function openSurface(id: string) {
+    if (phone) setDrawer(false);
     const s = REG.surfaces[id];
     if (!s) return;
     // Search and history are full pages so their real content has room.
@@ -643,7 +651,44 @@ export default function App() {
     if (v) setBottombarPinned(false);
     announce(v ? "Bottom bar collapsed" : "Bottom bar restored");
   }
-  function toggleSidebar() { setSidebarOpen((v) => !v); }
+  function toggleSidebar() {
+    if (phone) setDrawer((open) => !open);
+    else setSidebarOpen((v) => !v);
+  }
+
+  useEffect(() => {
+    const query = typeof window.matchMedia === "function" ? window.matchMedia(phoneLayoutQuery()) : null;
+    const update = () => {
+      setPhone(readPhoneShell(navigator.userAgent || "", window.innerWidth || 0, !!query?.matches));
+    };
+    update();
+    query?.addEventListener("change", update);
+    window.addEventListener("resize", update);
+    return () => {
+      query?.removeEventListener("change", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (phone) document.documentElement.dataset.phone = "1";
+    else {
+      delete document.documentElement.dataset.phone;
+      setDrawer(false);
+    }
+    return () => { delete document.documentElement.dataset.phone; };
+  }, [phone]);
+
+  useEffect(() => {
+    if (!phone || !drawer) return;
+    function close(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("[data-phone-menu]")) return;
+      setDrawer(false);
+    }
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [phone, drawer]);
   function toggleBookmarksBar() {
     const next = !bookmarksVisible;
     setBookmarksVisible(next);
@@ -1114,7 +1159,7 @@ export default function App() {
   // targets (buttons, links, tabs) keep their own behavior. No JS runs while
   // the window moves, so there is nothing to lag or displace.
   function titlebarMouseDown(e: ReactMouseEvent<HTMLElement>) {
-    if (e.button !== 0) return;
+    if (phone || e.button !== 0) return;
     const target = e.target as HTMLElement | null;
     if (target?.closest?.("button, input, a, select, textarea, [role='tab'], [role='button'], [data-no-drag], .ws-group")) return;
     e.preventDefault();
@@ -1122,6 +1167,7 @@ export default function App() {
   }
 
   function titlebarDoubleClick(e: ReactMouseEvent<HTMLElement>) {
+    if (phone) return;
     if ((e.target as HTMLElement).closest?.("button, input, a, select, textarea, [role='tab'], [role='button'], [data-no-drag], .ws-group")) return;
     win.toggleMaximize().catch(() => {});
   }
@@ -1453,6 +1499,7 @@ export default function App() {
               recentSearches={recentSearches}
               onRunSearch={runSearch}
               onOpenPalette={togglePalette}
+              showHints={!phone}
             />
           </div>
         );
@@ -1540,7 +1587,7 @@ export default function App() {
       default:
         return (
           <div className="page page-home">
-            <NewTabView recentSearches={recentSearches} onRunSearch={runSearch} onOpenPalette={togglePalette} />
+            <NewTabView recentSearches={recentSearches} onRunSearch={runSearch} onOpenPalette={togglePalette} showHints={!phone} />
           </div>
         );
     }
@@ -1577,8 +1624,11 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#pageViewport">Skip to page content</a>
-      <div className="app-frame" id="shell" onContextMenu={openContextMenu}>
-        <div className="win-edges" aria-hidden="true">
+      <div className={"app-frame" + (phone ? " phone" : "")} id="shell" onContextMenu={openContextMenu}>
+        {phone && drawer && (
+          <button className="phone-scrim" aria-label="Close workspace menu" onClick={() => setDrawer(false)} />
+        )}
+        {!phone && <div className="win-edges" aria-hidden="true">
           <div className="win-edge win-edge-top" onMouseDown={(e) => windowEdgeMouseDown(e, "North")} />
           <div className="win-edge win-edge-left" onMouseDown={(e) => windowEdgeMouseDown(e, "West")} />
           <div className="win-edge win-edge-right" onMouseDown={(e) => windowEdgeMouseDown(e, "East")} />
@@ -1587,11 +1637,11 @@ export default function App() {
           <div className="win-edge win-edge-ne" onMouseDown={(e) => windowEdgeMouseDown(e, "NorthEast")} />
           <div className="win-edge win-edge-sw" onMouseDown={(e) => windowEdgeMouseDown(e, "SouthWest")} />
           <div className="win-edge win-edge-se" onMouseDown={(e) => windowEdgeMouseDown(e, "SouthEast")} />
-        </div>
+        </div>}
         <header className="titlebar" onMouseDown={titlebarMouseDown} onDoubleClick={titlebarDoubleClick}>
           <div className="titlebar-left-actions">
             <button className="title-brand" onClick={goHome} title="Topos home">topos</button>
-            <button className="icon-btn" onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={sidebarOpen} title="Toggle sidebar card (Ctrl+Shift+B)"><Icon name="sidebar" /></button>
+            <button className="icon-btn" data-phone-menu onClick={toggleSidebar} aria-label="Toggle sidebar card" aria-expanded={phone ? drawer : sidebarOpen} aria-controls="workspaceMenu" title={phone ? "Workspace menu" : "Toggle sidebar card (Ctrl+Shift+B)"}><Icon name="sidebar" /></button>
             <button className="icon-btn" onClick={togglePalette} aria-label="Open command palette" title="Command palette (Ctrl+K)"><Icon name="command" /></button>
           </div>
           <div className="workspace-tabstrip">
@@ -1663,24 +1713,25 @@ export default function App() {
             <button className="icon-btn profile-btn" onClick={() => setProfileOpen((o) => !o)} aria-label="Profile and appearance"
               aria-expanded={profileOpen} aria-haspopup="dialog" title="Profile and appearance"><Icon name="user" /></button>
           </div>
-          <div className="win-controls" data-no-drag role="group" aria-label="Window controls">
+          {!phone && <div className="win-controls" data-no-drag role="group" aria-label="Window controls">
             <button className="win-btn" onClick={() => winAction("minimize")} aria-label="Minimize window" title="Minimize"><Icon name="windowMin" /></button>
             <button className="win-btn" onClick={() => winAction("maximize")} aria-label={maximized ? "Restore window" : "Maximize window"} title={maximized ? "Restore" : "Maximize"}><Icon name={maximized ? "windowRestore" : "windowMax"} /></button>
             <button className="win-btn close" onClick={() => winAction("close")} aria-label="Close window" title="Close"><Icon name="close" /></button>
-          </div>
+          </div>}
         </header>
 
         <div className="workspace-body">
+          <div className={"nav-drawer" + (phone && drawer ? " open" : "")} id="workspaceMenu">
           <aside className="workspace-ribbon" aria-label="Workspace ribbon">
             {Object.entries(REG.surfaces)
               .filter(([id]) => !["browser.viewport", "browser.search", "browser.history", "browser.bookmarks"].includes(id))
               .map(([id, s]) => (
                 <button key={id} className={"icon-btn" + (id === activeTab ? " active" : "")}
-                  data-ribbon={id} title={s.label} aria-label={s.label} onClick={() => openSurface(id)}><Icon name={s.icon} /></button>
+                  data-ribbon={id} title={s.label} aria-label={s.label} onClick={() => openSurface(id)}><Icon name={s.icon} /><span className="ribbon-label">{s.label}</span></button>
               ))}
             <button className="icon-btn ribbon-bottom" aria-label="Toggle bottom toolbar"
               aria-pressed={!bottombarCollapsed} title="Show or hide the bottom toolbar"
-              onClick={() => collapseBottombar(!bottombarCollapsed)}><Icon name="panel-bottom" /></button>
+              onClick={() => collapseBottombar(!bottombarCollapsed)}><Icon name="panel-bottom" /><span className="ribbon-label">Toolbar</span></button>
           </aside>
 
           <aside className={"sidebar-card" + (sidebarOpen ? "" : " collapsed")} aria-label="Workspace index"
@@ -1734,6 +1785,7 @@ export default function App() {
             <div className="sidebar-footer"><span className="vault-name"><i></i> Topos / workspace</span><span className="cap">v5</span></div>
           </aside>
           {sidebarOpen && panelResizer("left", "Resize workspace sidebar")}
+          </div>
 
           <main className="browser-card" aria-label="Browser">
             <div className="nav-bar" role="toolbar" aria-label="Navigation">
@@ -1977,7 +2029,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <div className="pfoot">Up and Down move / Enter execute / Esc close</div>
+            {!phone && <div className="pfoot">Up and Down move / Enter execute / Esc close</div>}
           </div>
         </div>
       )}

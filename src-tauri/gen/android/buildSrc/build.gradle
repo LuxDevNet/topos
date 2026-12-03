@@ -1,0 +1,15 @@
+// Groovy build so this project does not download the kotlin-dsl plugin
+// (published only on plugins.gradle.org). The plugin classes match the
+// Tauri Android template's RustPlugin / BuildTask behavior.
+apply plugin: "groovy"
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation localGroovy()
+    implementation gradleApi()
+    implementation "com.android.tools.build:gradle:9.3.1"
+}

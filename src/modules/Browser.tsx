@@ -2,11 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { boundsFromRect, isTauriRuntime, sameBounds, webviewLabel, type WebviewBounds } from "../lib/webview";
+import { boundsFromRect, sameBounds, supportsChildWebviews, webviewLabel, type WebviewBounds } from "../lib/webview";
 import { loadScrollMap, saveScrollMap } from "../lib/workspace";
 
 /** Open a URL in a native Topos WebView (falls back to the system browser). */
 export function openPopout(url: string) {
+  if (!supportsChildWebviews()) {
+    void openUrl(url).catch(() => {});
+    return;
+  }
   try {
     new WebviewWindow(`web_${Date.now()}`, {
       url,
@@ -38,7 +42,7 @@ export type BrowserProps = {
  */
 export default function Browser({ initialUrl, tabId, suspended = false, onNativeError }: BrowserProps = {}) {
   const start = initialUrl || "https://www.google.com";
-  const native = isTauriRuntime();
+  const native = supportsChildWebviews();
   const [input, setInput] = useState(start);
   const [frameUrl, setFrameUrl] = useState(start);
   const [error, setError] = useState("");

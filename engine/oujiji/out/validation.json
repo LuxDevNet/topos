@@ -42,7 +42,7 @@
     {
       "id": "doc.ok.README.md",
       "status": "pass",
-      "message": "README.md: 37 lines, 4 headings",
+      "message": "README.md: 50 lines, 4 headings",
       "evidence": [
         "README.md"
       ]
@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 51 lines, 0 headings",
+      "message": "docs/changelog.csv: 52 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -216,7 +216,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "39 change contract(s) parse",
+      "message": "47 change contract(s) parse",
       "evidence": []
     },
     {
@@ -306,21 +306,19 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "299 deterministic tests discovered",
+      "message": "308 deterministic tests discovered",
       "evidence": []
     },
     {
       "id": "tests.coverage",
-      "status": "warn",
-      "message": "1 source file(s) have no direct test companion",
-      "evidence": [
-        "cm-smoke.tmp.tsx"
-      ]
+      "status": "pass",
+      "message": "Every source file has a direct test companion",
+      "evidence": []
     }
   ],
   "counts": {
-    "pass": 39,
-    "warn": 1,
+    "pass": 40,
+    "warn": 0,
     "fail": 0
   }
 }

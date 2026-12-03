@@ -21,6 +21,19 @@ bun run check        # build + tests + validation + emitted-artifact drift
 bun tauri build      # production installers
 ```
 
+Android (Tauri 2, sideload APK). Requires JDK 17, the Android SDK, and NDK 29.
+`minSdk` is 24 and `targetSdk` is 37. Menus, the tray, and child webviews stay
+on the desktop host; on Android the shell launches and web tabs use an iframe
+plus the system browser. The generated Gradle `buildSrc` is Groovy so the
+project resolves the Android and Kotlin plugins from Google Maven and Maven
+Central. A debug build is signed with the local Android debug keystore, which
+is not committed.
+
+```bash
+bun tauri android init
+bun tauri android build --debug --apk --target aarch64 --target x86_64
+```
+
 Bun is the package manager and script runner. Vite is the frontend dev server and
 bundler that Tauri calls; `bun run dev` and `bun run build` execute Vite. There is
 no npm install path and no second package manager in this repo.

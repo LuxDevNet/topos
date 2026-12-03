@@ -28,10 +28,11 @@ export function PageHead({ id, url }: { id: string; url?: string }) {
   );
 }
 
-export function NewTabView({ recentSearches, onRunSearch, onOpenPalette }: {
+export function NewTabView({ recentSearches, onRunSearch, onOpenPalette, showHints = true }: {
   recentSearches: string[];
   onRunSearch: (q: string) => void;
   onOpenPalette: () => void;
+  showHints?: boolean;
 }) {
   const [query, setQuery] = useState("");
   return (
@@ -47,7 +48,7 @@ export function NewTabView({ recentSearches, onRunSearch, onOpenPalette }: {
         <span className="lead"><Icon name="search" /></span>
         <input aria-label="Home search" placeholder={REG.chrome.omniboxPlaceholder}
           value={query} onChange={(e) => setQuery(e.target.value)} />
-        <kbd>Ctrl L</kbd>
+        {showHints && <kbd>Ctrl L</kbd>}
       </form>
       {recentSearches.length > 0 && (
         <div className="nt-recent">
@@ -57,10 +58,12 @@ export function NewTabView({ recentSearches, onRunSearch, onOpenPalette }: {
           ))}
         </div>
       )}
-      <div className="nt-foot">
-        <span>Ctrl L searches</span>
-        <button onClick={onOpenPalette}>Ctrl K opens everything</button>
-      </div>
+      {showHints && (
+        <div className="nt-foot">
+          <span>Ctrl L searches</span>
+          <button onClick={onOpenPalette}>Ctrl K opens everything</button>
+        </div>
+      )}
     </div>
   );
 }

@@ -5,18 +5,6 @@
     {
       "kind": "added",
       "domain": "functions",
-      "id": "cm-smoke.tmp.tsx#check",
-      "detail": "functions cm-smoke.tmp.tsx#check is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
-      "id": "cm-smoke.tmp.tsx#q",
-      "detail": "functions cm-smoke.tmp.tsx#q is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
       "id": "engine/oujiji/src/files.ts#isSeparateRepo",
       "detail": "functions engine/oujiji/src/files.ts#isSeparateRepo is new"
     },
@@ -25,6 +13,12 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
       "detail": "functions src-tauri/src/lib.rs#caps_merged_results_at_the_limit is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
+      "detail": "functions src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement is new"
     },
     {
       "kind": "added",
@@ -307,6 +301,12 @@
       "domain": "functions",
       "id": "src/App.tsx#clearHistoryLog",
       "detail": "functions src/App.tsx#clearHistoryLog is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#close",
+      "detail": "functions src/App.tsx#close is new"
     },
     {
       "kind": "added",
@@ -791,6 +791,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/designCustom.test.ts#walkPresetsKeys",
+      "detail": "functions src/lib/designCustom.test.ts#walkPresetsKeys is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/downloads.ts#basename",
       "detail": "functions src/lib/downloads.ts#basename is new"
     },
@@ -1133,6 +1139,18 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/phoneLayout.ts#phoneLayoutQuery",
+      "detail": "functions src/lib/phoneLayout.ts#phoneLayoutQuery is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/phoneLayout.ts#readPhoneShell",
+      "detail": "functions src/lib/phoneLayout.ts#readPhoneShell is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/pluginActions.test.ts#deps",
       "detail": "functions src/lib/pluginActions.test.ts#deps is new"
     },
@@ -1337,6 +1355,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/webview.ts#childWebviewsAllowed",
+      "detail": "functions src/lib/webview.ts#childWebviewsAllowed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/webview.ts#isTauriRuntime",
       "detail": "functions src/lib/webview.ts#isTauriRuntime is new"
     },
@@ -1345,6 +1369,12 @@
       "domain": "functions",
       "id": "src/lib/webview.ts#sameBounds",
       "detail": "functions src/lib/webview.ts#sameBounds is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/webview.ts#supportsChildWebviews",
+      "detail": "functions src/lib/webview.ts#supportsChildWebviews is new"
     },
     {
       "kind": "added",
@@ -1931,6 +1961,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.test.tsx#flush",
+      "detail": "functions src/modules/Code.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.test.tsx#openPath",
       "detail": "functions src/modules/Code.test.tsx#openPath is new"
     },
@@ -1961,14 +1997,14 @@
     {
       "kind": "added",
       "domain": "functions",
-      "id": "src/modules/Code.tsx#languageExtensionFor",
-      "detail": "functions src/modules/Code.tsx#languageExtensionFor is new"
+      "id": "src/modules/Code.tsx#languageFor",
+      "detail": "functions src/modules/Code.tsx#languageFor is new"
     },
     {
       "kind": "added",
       "domain": "functions",
-      "id": "src/modules/Code.tsx#languageFor",
-      "detail": "functions src/modules/Code.tsx#languageFor is new"
+      "id": "src/modules/Code.tsx#languageLoaderFor",
+      "detail": "functions src/modules/Code.tsx#languageLoaderFor is new"
     },
     {
       "kind": "added",
@@ -2113,6 +2149,12 @@
       "domain": "functions",
       "id": "src/shell.test.tsx#rule",
       "detail": "functions src/shell.test.tsx#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/shell.test.tsx#setAgent",
+      "detail": "functions src/shell.test.tsx#setAgent is new"
     },
     {
       "kind": "added",
@@ -5993,6 +6035,12 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/designCustom.test.ts:ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths",
       "detail": "tests src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths is new"
     },
@@ -6173,6 +6221,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "detail": "tests src/lib/phoneLayout.test.ts:phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type",
       "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > executes each declared action type is new"
     },
@@ -6305,6 +6371,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/workspace.test.ts:workspace persistence > adds a web tab with a stable id and derived label/url",
       "detail": "tests src/lib/workspace.test.ts:workspace persistence > adds a web tab with a stable id and derived label/url is new"
     },
@@ -6409,6 +6493,18 @@
       "domain": "tests",
       "id": "src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "detail": "tests src/shell.test.tsx:Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/shell.test.tsx:Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "detail": "tests src/shell.test.tsx:Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer is new"
     },
     {
       "kind": "added",

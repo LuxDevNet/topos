@@ -4,24 +4,6 @@
   "project": "topos",
   "functions": [
     {
-      "id": "cm-smoke.tmp.tsx#check",
-      "file": "cm-smoke.tmp.tsx",
-      "line": 39,
-      "name": "check",
-      "language": "tsx",
-      "exported": false,
-      "signature": "function check(name: string, condition: unknown, detail = \"\")"
-    },
-    {
-      "id": "cm-smoke.tmp.tsx#q",
-      "file": "cm-smoke.tmp.tsx",
-      "line": 42,
-      "name": "q",
-      "language": "tsx",
-      "exported": false,
-      "signature": "function q(selector: string)"
-    },
-    {
       "id": "engine/oujiji/src/cli.ts#snapshot",
       "file": "engine/oujiji/src/cli.ts",
       "line": 40,
@@ -663,7 +645,7 @@
     {
       "id": "src-tauri/src/lib.rs#build_native_menus",
       "file": "src-tauri/src/lib.rs",
-      "line": 1027,
+      "line": 1083,
       "name": "build_native_menus",
       "language": "rust",
       "exported": false,
@@ -672,16 +654,25 @@
     {
       "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
       "file": "src-tauri/src/lib.rs",
-      "line": 907,
+      "line": 956,
       "name": "caps_merged_results_at_the_limit",
       "language": "rust",
       "exported": false,
       "signature": "fn caps_merged_results_at_the_limit()"
     },
     {
+      "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
+      "file": "src-tauri/src/lib.rs",
+      "line": 990,
+      "name": "child_webview_commands_name_the_desktop_requirement",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn child_webview_commands_name_the_desktop_requirement()"
+    },
+    {
       "id": "src-tauri/src/lib.rs#coordinate_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 979,
+      "line": 1033,
       "name": "coordinate_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -690,7 +681,7 @@
     {
       "id": "src-tauri/src/lib.rs#data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 531,
+      "line": 538,
       "name": "data_dir",
       "language": "rust",
       "exported": false,
@@ -699,7 +690,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_bing_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 391,
+      "line": 398,
       "name": "decode_bing_url",
       "language": "rust",
       "exported": false,
@@ -708,7 +699,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_google_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 250,
+      "line": 257,
       "name": "decode_google_url",
       "language": "rust",
       "exported": false,
@@ -717,7 +708,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_uddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 378,
+      "line": 385,
       "name": "decode_uddg",
       "language": "rust",
       "exported": false,
@@ -726,7 +717,7 @@
     {
       "id": "src-tauri/src/lib.rs#decodes_encoded_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 878,
+      "line": 927,
       "name": "decodes_encoded_urls",
       "language": "rust",
       "exported": false,
@@ -735,7 +726,7 @@
     {
       "id": "src-tauri/src/lib.rs#delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 524,
+      "line": 531,
       "name": "delete_note",
       "language": "rust",
       "exported": false,
@@ -744,7 +735,7 @@
     {
       "id": "src-tauri/src/lib.rs#emit_menu_id",
       "file": "src-tauri/src/lib.rs",
-      "line": 1022,
+      "line": 1077,
       "name": "emit_menu_id",
       "language": "rust",
       "exported": false,
@@ -753,7 +744,7 @@
     {
       "id": "src-tauri/src/lib.rs#eval_script_blocking",
       "file": "src-tauri/src/lib.rs",
-      "line": 719,
+      "line": 768,
       "name": "eval_script_blocking",
       "language": "rust",
       "exported": false,
@@ -762,7 +753,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_script",
       "file": "src-tauri/src/lib.rs",
-      "line": 732,
+      "line": 781,
       "name": "find_script",
       "language": "rust",
       "exported": false,
@@ -771,7 +762,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_webview",
       "file": "src-tauri/src/lib.rs",
-      "line": 547,
+      "line": 555,
       "name": "find_webview",
       "language": "rust",
       "exported": false,
@@ -780,7 +771,7 @@
     {
       "id": "src-tauri/src/lib.rs#finite_coord",
       "file": "src-tauri/src/lib.rs",
-      "line": 49,
+      "line": 56,
       "name": "finite_coord",
       "language": "rust",
       "exported": false,
@@ -789,7 +780,7 @@
     {
       "id": "src-tauri/src/lib.rs#hex_val",
       "file": "src-tauri/src/lib.rs",
-      "line": 423,
+      "line": 430,
       "name": "hex_val",
       "language": "rust",
       "exported": false,
@@ -798,7 +789,7 @@
     {
       "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 959,
+      "line": 1013,
       "name": "label_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -807,7 +798,7 @@
     {
       "id": "src-tauri/src/lib.rs#list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 487,
+      "line": 494,
       "name": "list_notes",
       "language": "rust",
       "exported": false,
@@ -816,7 +807,7 @@
     {
       "id": "src-tauri/src/lib.rs#live_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 1010,
+      "line": 1064,
       "name": "live_search",
       "language": "rust",
       "exported": false,
@@ -825,7 +816,7 @@
     {
       "id": "src-tauri/src/lib.rs#llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 447,
+      "line": 454,
       "name": "llm_chat",
       "language": "rust",
       "exported": false,
@@ -834,7 +825,7 @@
     {
       "id": "src-tauri/src/lib.rs#load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 519,
+      "line": 526,
       "name": "load_note",
       "language": "rust",
       "exported": false,
@@ -843,7 +834,7 @@
     {
       "id": "src-tauri/src/lib.rs#logical_rect",
       "file": "src-tauri/src/lib.rs",
-      "line": 540,
+      "line": 548,
       "name": "logical_rect",
       "language": "rust",
       "exported": false,
@@ -852,7 +843,7 @@
     {
       "id": "src-tauri/src/lib.rs#merge_results",
       "file": "src-tauri/src/lib.rs",
-      "line": 143,
+      "line": 150,
       "name": "merge_results",
       "language": "rust",
       "exported": false,
@@ -861,7 +852,7 @@
     {
       "id": "src-tauri/src/lib.rs#merges_search_results_without_duplicate_destinations",
       "file": "src-tauri/src/lib.rs",
-      "line": 888,
+      "line": 937,
       "name": "merges_search_results_without_duplicate_destinations",
       "language": "rust",
       "exported": false,
@@ -870,7 +861,7 @@
     {
       "id": "src-tauri/src/lib.rs#normalize_result_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 156,
+      "line": 163,
       "name": "normalize_result_url",
       "language": "rust",
       "exported": false,
@@ -879,7 +870,7 @@
     {
       "id": "src-tauri/src/lib.rs#notes_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 69,
+      "line": 76,
       "name": "notes_dir",
       "language": "rust",
       "exported": false,
@@ -888,7 +879,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 357,
+      "line": 364,
       "name": "parse_bing_html",
       "language": "rust",
       "exported": false,
@@ -897,7 +888,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_ddg_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 336,
+      "line": 343,
       "name": "parse_ddg_html",
       "language": "rust",
       "exported": false,
@@ -906,7 +897,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_eval_number",
       "file": "src-tauri/src/lib.rs",
-      "line": 728,
+      "line": 777,
       "name": "parse_eval_number",
       "language": "rust",
       "exported": false,
@@ -915,7 +906,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_google_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 199,
+      "line": 206,
       "name": "parse_google_html",
       "language": "rust",
       "exported": false,
@@ -924,7 +915,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 314,
+      "line": 321,
       "name": "parse_searx_html",
       "language": "rust",
       "exported": false,
@@ -933,7 +924,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 551,
+      "line": 559,
       "name": "parse_webview_url",
       "language": "rust",
       "exported": false,
@@ -942,7 +933,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 847,
+      "line": 896,
       "name": "parses_bing_html",
       "language": "rust",
       "exported": false,
@@ -951,7 +942,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_duckduckgo_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 827,
+      "line": 876,
       "name": "parses_duckduckgo_html",
       "language": "rust",
       "exported": false,
@@ -960,7 +951,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_eval_numbers_from_webview_callbacks",
       "file": "src-tauri/src/lib.rs",
-      "line": 933,
+      "line": 982,
       "name": "parses_eval_numbers_from_webview_callbacks",
       "language": "rust",
       "exported": false,
@@ -969,7 +960,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_google_html_pages",
       "file": "src-tauri/src/lib.rs",
-      "line": 917,
+      "line": 966,
       "name": "parses_google_html_pages",
       "language": "rust",
       "exported": false,
@@ -978,7 +969,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 863,
+      "line": 912,
       "name": "parses_searx_html",
       "language": "rust",
       "exported": false,
@@ -987,7 +978,7 @@
     {
       "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 998,
+      "line": 1052,
       "name": "path_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -996,7 +987,7 @@
     {
       "id": "src-tauri/src/lib.rs#percent_decode",
       "file": "src-tauri/src/lib.rs",
-      "line": 405,
+      "line": 412,
       "name": "percent_decode",
       "language": "rust",
       "exported": false,
@@ -1005,7 +996,7 @@
     {
       "id": "src-tauri/src/lib.rs#read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 470,
+      "line": 477,
       "name": "read_file",
       "language": "rust",
       "exported": false,
@@ -1014,7 +1005,7 @@
     {
       "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
       "file": "src-tauri/src/lib.rs",
-      "line": 969,
+      "line": 1023,
       "name": "rejects_non_finite_coordinates",
       "language": "rust",
       "exported": false,
@@ -1023,7 +1014,7 @@
     {
       "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 941,
+      "line": 995,
       "name": "rejects_non_http_webview_urls",
       "language": "rust",
       "exported": false,
@@ -1032,7 +1023,7 @@
     {
       "id": "src-tauri/src/lib.rs#run",
       "file": "src-tauri/src/lib.rs",
-      "line": 1129,
+      "line": 1185,
       "name": "run",
       "language": "rust",
       "exported": true,
@@ -1041,7 +1032,7 @@
     {
       "id": "src-tauri/src/lib.rs#safe_note_name",
       "file": "src-tauri/src/lib.rs",
-      "line": 506,
+      "line": 513,
       "name": "safe_note_name",
       "language": "rust",
       "exported": false,
@@ -1050,7 +1041,7 @@
     {
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "file": "src-tauri/src/lib.rs",
-      "line": 819,
+      "line": 868,
       "name": "sanitizes_note_titles",
       "language": "rust",
       "exported": false,
@@ -1059,7 +1050,7 @@
     {
       "id": "src-tauri/src/lib.rs#save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 512,
+      "line": 519,
       "name": "save_note",
       "language": "rust",
       "exported": false,
@@ -1068,7 +1059,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_bing",
       "file": "src-tauri/src/lib.rs",
-      "line": 273,
+      "line": 280,
       "name": "search_bing",
       "language": "rust",
       "exported": false,
@@ -1077,7 +1068,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_ddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 266,
+      "line": 273,
       "name": "search_ddg",
       "language": "rust",
       "exported": false,
@@ -1086,7 +1077,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_google",
       "file": "src-tauri/src/lib.rs",
-      "line": 174,
+      "line": 181,
       "name": "search_google",
       "language": "rust",
       "exported": false,
@@ -1095,7 +1086,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_searx",
       "file": "src-tauri/src/lib.rs",
-      "line": 280,
+      "line": 287,
       "name": "search_searx",
       "language": "rust",
       "exported": false,
@@ -1104,7 +1095,7 @@
     {
       "id": "src-tauri/src/lib.rs#urlencode",
       "file": "src-tauri/src/lib.rs",
-      "line": 432,
+      "line": 439,
       "name": "urlencode",
       "language": "rust",
       "exported": false,
@@ -1113,7 +1104,7 @@
     {
       "id": "src-tauri/src/lib.rs#validate_path_arg",
       "file": "src-tauri/src/lib.rs",
-      "line": 59,
+      "line": 66,
       "name": "validate_path_arg",
       "language": "rust",
       "exported": false,
@@ -1122,7 +1113,7 @@
     {
       "id": "src-tauri/src/lib.rs#validate_webview_label",
       "file": "src-tauri/src/lib.rs",
-      "line": 33,
+      "line": 40,
       "name": "validate_webview_label",
       "language": "rust",
       "exported": false,
@@ -1131,7 +1122,7 @@
     {
       "id": "src-tauri/src/lib.rs#validates_path_arguments",
       "file": "src-tauri/src/lib.rs",
-      "line": 989,
+      "line": 1043,
       "name": "validates_path_arguments",
       "language": "rust",
       "exported": false,
@@ -1140,7 +1131,7 @@
     {
       "id": "src-tauri/src/lib.rs#validates_webview_labels",
       "file": "src-tauri/src/lib.rs",
-      "line": 948,
+      "line": 1002,
       "name": "validates_webview_labels",
       "language": "rust",
       "exported": false,
@@ -1149,7 +1140,7 @@
     {
       "id": "src-tauri/src/lib.rs#web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 97,
+      "line": 104,
       "name": "web_search",
       "language": "rust",
       "exported": false,
@@ -1158,7 +1149,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 695,
+      "line": 744,
       "name": "webview_back",
       "language": "rust",
       "exported": false,
@@ -1167,7 +1158,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 686,
+      "line": 726,
       "name": "webview_close",
       "language": "rust",
       "exported": false,
@@ -1176,7 +1167,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 560,
+      "line": 568,
       "name": "webview_create",
       "language": "rust",
       "exported": false,
@@ -1185,7 +1176,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 783,
+      "line": 832,
       "name": "webview_find",
       "language": "rust",
       "exported": false,
@@ -1194,7 +1185,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 701,
+      "line": 750,
       "name": "webview_forward",
       "language": "rust",
       "exported": false,
@@ -1203,7 +1194,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 791,
+      "line": 840,
       "name": "webview_get_scroll",
       "language": "rust",
       "exported": false,
@@ -1212,7 +1203,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 680,
+      "line": 712,
       "name": "webview_hide",
       "language": "rust",
       "exported": false,
@@ -1221,7 +1212,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 657,
+      "line": 673,
       "name": "webview_navigate",
       "language": "rust",
       "exported": false,
@@ -1230,7 +1221,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 707,
+      "line": 756,
       "name": "webview_reload",
       "language": "rust",
       "exported": false,
@@ -1239,7 +1230,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 664,
+      "line": 680,
       "name": "webview_set_bounds",
       "language": "rust",
       "exported": false,
@@ -1248,7 +1239,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 799,
+      "line": 848,
       "name": "webview_set_scroll",
       "language": "rust",
       "exported": false,
@@ -1257,7 +1248,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 713,
+      "line": 762,
       "name": "webview_set_zoom",
       "language": "rust",
       "exported": false,
@@ -1266,7 +1257,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 674,
+      "line": 698,
       "name": "webview_show",
       "language": "rust",
       "exported": false,
@@ -1275,7 +1266,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 808,
+      "line": 857,
       "name": "webview_url",
       "language": "rust",
       "exported": false,
@@ -1284,7 +1275,7 @@
     {
       "id": "src-tauri/src/lib.rs#write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 476,
+      "line": 483,
       "name": "write_file",
       "language": "rust",
       "exported": false,
@@ -1302,7 +1293,7 @@
     {
       "id": "src/App.tsx#App",
       "file": "src/App.tsx",
-      "line": 67,
+      "line": 68,
       "name": "App",
       "language": "tsx",
       "exported": true,
@@ -1311,7 +1302,7 @@
     {
       "id": "src/App.tsx#activateTabId",
       "file": "src/App.tsx",
-      "line": 338,
+      "line": 345,
       "name": "activateTabId",
       "language": "tsx",
       "exported": false,
@@ -1320,7 +1311,7 @@
     {
       "id": "src/App.tsx#addManifestFromRaw",
       "file": "src/App.tsx",
-      "line": 713,
+      "line": 758,
       "name": "addManifestFromRaw",
       "language": "tsx",
       "exported": false,
@@ -1329,7 +1320,7 @@
     {
       "id": "src/App.tsx#announce",
       "file": "src/App.tsx",
-      "line": 149,
+      "line": 156,
       "name": "announce",
       "language": "tsx",
       "exported": false,
@@ -1338,7 +1329,7 @@
     {
       "id": "src/App.tsx#applyOmniSuggestion",
       "file": "src/App.tsx",
-      "line": 617,
+      "line": 625,
       "name": "applyOmniSuggestion",
       "language": "tsx",
       "exported": false,
@@ -1347,7 +1338,7 @@
     {
       "id": "src/App.tsx#applyWorkspace",
       "file": "src/App.tsx",
-      "line": 323,
+      "line": 330,
       "name": "applyWorkspace",
       "language": "tsx",
       "exported": false,
@@ -1356,7 +1347,7 @@
     {
       "id": "src/App.tsx#beginPanelResize",
       "file": "src/App.tsx",
-      "line": 1137,
+      "line": 1183,
       "name": "beginPanelResize",
       "language": "tsx",
       "exported": false,
@@ -1365,7 +1356,7 @@
     {
       "id": "src/App.tsx#buildContext",
       "file": "src/App.tsx",
-      "line": 757,
+      "line": 802,
       "name": "buildContext",
       "language": "tsx",
       "exported": false,
@@ -1374,7 +1365,7 @@
     {
       "id": "src/App.tsx#bump",
       "file": "src/App.tsx",
-      "line": 661,
+      "line": 706,
       "name": "bump",
       "language": "tsx",
       "exported": false,
@@ -1383,7 +1374,7 @@
     {
       "id": "src/App.tsx#changeLayout",
       "file": "src/App.tsx",
-      "line": 545,
+      "line": 553,
       "name": "changeLayout",
       "language": "tsx",
       "exported": false,
@@ -1392,7 +1383,7 @@
     {
       "id": "src/App.tsx#changeOpacity",
       "file": "src/App.tsx",
-      "line": 556,
+      "line": 564,
       "name": "changeOpacity",
       "language": "tsx",
       "exported": false,
@@ -1401,7 +1392,7 @@
     {
       "id": "src/App.tsx#changeProvider",
       "file": "src/App.tsx",
-      "line": 538,
+      "line": 546,
       "name": "changeProvider",
       "language": "tsx",
       "exported": false,
@@ -1410,7 +1401,7 @@
     {
       "id": "src/App.tsx#changeTheme",
       "file": "src/App.tsx",
-      "line": 551,
+      "line": 559,
       "name": "changeTheme",
       "language": "tsx",
       "exported": false,
@@ -1419,16 +1410,25 @@
     {
       "id": "src/App.tsx#clearHistoryLog",
       "file": "src/App.tsx",
-      "line": 591,
+      "line": 599,
       "name": "clearHistoryLog",
       "language": "tsx",
       "exported": false,
       "signature": "function clearHistoryLog()"
     },
     {
+      "id": "src/App.tsx#close",
+      "file": "src/App.tsx",
+      "line": 684,
+      "name": "close",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function close(event: MouseEvent)"
+    },
+    {
       "id": "src/App.tsx#closeTab",
       "file": "src/App.tsx",
-      "line": 469,
+      "line": 476,
       "name": "closeTab",
       "language": "tsx",
       "exported": false,
@@ -1437,7 +1437,7 @@
     {
       "id": "src/App.tsx#collapseBottombar",
       "file": "src/App.tsx",
-      "line": 641,
+      "line": 649,
       "name": "collapseBottombar",
       "language": "tsx",
       "exported": false,
@@ -1446,7 +1446,7 @@
     {
       "id": "src/App.tsx#copyText",
       "file": "src/App.tsx",
-      "line": 669,
+      "line": 714,
       "name": "copyText",
       "language": "tsx",
       "exported": false,
@@ -1455,7 +1455,7 @@
     {
       "id": "src/App.tsx#createProject",
       "file": "src/App.tsx",
-      "line": 560,
+      "line": 568,
       "name": "createProject",
       "language": "tsx",
       "exported": false,
@@ -1464,7 +1464,7 @@
     {
       "id": "src/App.tsx#cycleTheme",
       "file": "src/App.tsx",
-      "line": 630,
+      "line": 638,
       "name": "cycleTheme",
       "language": "tsx",
       "exported": false,
@@ -1473,7 +1473,7 @@
     {
       "id": "src/App.tsx#dispatch",
       "file": "src/App.tsx",
-      "line": 875,
+      "line": 920,
       "name": "dispatch",
       "language": "tsx",
       "exported": false,
@@ -1482,7 +1482,7 @@
     {
       "id": "src/App.tsx#execPal",
       "file": "src/App.tsx",
-      "line": 1340,
+      "line": 1386,
       "name": "execPal",
       "language": "tsx",
       "exported": false,
@@ -1491,7 +1491,7 @@
     {
       "id": "src/App.tsx#focusOmni",
       "file": "src/App.tsx",
-      "line": 638,
+      "line": 646,
       "name": "focusOmni",
       "language": "tsx",
       "exported": false,
@@ -1500,7 +1500,7 @@
     {
       "id": "src/App.tsx#fuzzy",
       "file": "src/App.tsx",
-      "line": 1293,
+      "line": 1339,
       "name": "fuzzy",
       "language": "tsx",
       "exported": false,
@@ -1509,7 +1509,7 @@
     {
       "id": "src/App.tsx#goBack",
       "file": "src/App.tsx",
-      "line": 425,
+      "line": 432,
       "name": "goBack",
       "language": "tsx",
       "exported": false,
@@ -1518,7 +1518,7 @@
     {
       "id": "src/App.tsx#goForward",
       "file": "src/App.tsx",
-      "line": 432,
+      "line": 439,
       "name": "goForward",
       "language": "tsx",
       "exported": false,
@@ -1527,7 +1527,7 @@
     {
       "id": "src/App.tsx#goHome",
       "file": "src/App.tsx",
-      "line": 439,
+      "line": 446,
       "name": "goHome",
       "language": "tsx",
       "exported": false,
@@ -1536,7 +1536,7 @@
     {
       "id": "src/App.tsx#grantCapability",
       "file": "src/App.tsx",
-      "line": 698,
+      "line": 743,
       "name": "grantCapability",
       "language": "tsx",
       "exported": false,
@@ -1545,7 +1545,7 @@
     {
       "id": "src/App.tsx#handlePageScroll",
       "file": "src/App.tsx",
-      "line": 1219,
+      "line": 1265,
       "name": "handlePageScroll",
       "language": "tsx",
       "exported": false,
@@ -1554,7 +1554,7 @@
     {
       "id": "src/App.tsx#handlePick",
       "file": "src/App.tsx",
-      "line": 804,
+      "line": 849,
       "name": "handlePick",
       "language": "tsx",
       "exported": false,
@@ -1563,7 +1563,7 @@
     {
       "id": "src/App.tsx#navigate",
       "file": "src/App.tsx",
-      "line": 365,
+      "line": 372,
       "name": "navigate",
       "language": "tsx",
       "exported": false,
@@ -1572,7 +1572,7 @@
     {
       "id": "src/App.tsx#navigateCurrentSurface",
       "file": "src/App.tsx",
-      "line": 343,
+      "line": 350,
       "name": "navigateCurrentSurface",
       "language": "tsx",
       "exported": false,
@@ -1581,7 +1581,7 @@
     {
       "id": "src/App.tsx#navigateSurface",
       "file": "src/App.tsx",
-      "line": 352,
+      "line": 359,
       "name": "navigateSurface",
       "language": "tsx",
       "exported": false,
@@ -1590,7 +1590,7 @@
     {
       "id": "src/App.tsx#newTab",
       "file": "src/App.tsx",
-      "line": 442,
+      "line": 449,
       "name": "newTab",
       "language": "tsx",
       "exported": false,
@@ -1599,7 +1599,7 @@
     {
       "id": "src/App.tsx#omniForTab",
       "file": "src/App.tsx",
-      "line": 314,
+      "line": 321,
       "name": "omniForTab",
       "language": "tsx",
       "exported": false,
@@ -1608,7 +1608,7 @@
     {
       "id": "src/App.tsx#onDownload",
       "file": "src/App.tsx",
-      "line": 240,
+      "line": 247,
       "name": "onDownload",
       "language": "tsx",
       "exported": false,
@@ -1617,7 +1617,7 @@
     {
       "id": "src/App.tsx#onNative",
       "file": "src/App.tsx",
-      "line": 1430,
+      "line": 1476,
       "name": "onNative",
       "language": "tsx",
       "exported": false,
@@ -1626,7 +1626,7 @@
     {
       "id": "src/App.tsx#onNewWindow",
       "file": "src/App.tsx",
-      "line": 236,
+      "line": 243,
       "name": "onNewWindow",
       "language": "tsx",
       "exported": false,
@@ -1635,7 +1635,7 @@
     {
       "id": "src/App.tsx#onPage",
       "file": "src/App.tsx",
-      "line": 217,
+      "line": 224,
       "name": "onPage",
       "language": "tsx",
       "exported": false,
@@ -1644,7 +1644,7 @@
     {
       "id": "src/App.tsx#onSummary",
       "file": "src/App.tsx",
-      "line": 212,
+      "line": 219,
       "name": "onSummary",
       "language": "tsx",
       "exported": false,
@@ -1653,7 +1653,7 @@
     {
       "id": "src/App.tsx#onSummaryOpen",
       "file": "src/App.tsx",
-      "line": 216,
+      "line": 223,
       "name": "onSummaryOpen",
       "language": "tsx",
       "exported": false,
@@ -1662,7 +1662,7 @@
     {
       "id": "src/App.tsx#onTabClick",
       "file": "src/App.tsx",
-      "line": 1178,
+      "line": 1224,
       "name": "onTabClick",
       "language": "tsx",
       "exported": false,
@@ -1671,7 +1671,7 @@
     {
       "id": "src/App.tsx#onTabContextMenu",
       "file": "src/App.tsx",
-      "line": 1197,
+      "line": 1243,
       "name": "onTabContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1680,7 +1680,7 @@
     {
       "id": "src/App.tsx#onTitle",
       "file": "src/App.tsx",
-      "line": 229,
+      "line": 236,
       "name": "onTitle",
       "language": "tsx",
       "exported": false,
@@ -1689,7 +1689,7 @@
     {
       "id": "src/App.tsx#openBookmark",
       "file": "src/App.tsx",
-      "line": 517,
+      "line": 525,
       "name": "openBookmark",
       "language": "tsx",
       "exported": false,
@@ -1698,7 +1698,7 @@
     {
       "id": "src/App.tsx#openContextMenu",
       "file": "src/App.tsx",
-      "line": 799,
+      "line": 844,
       "name": "openContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1707,7 +1707,7 @@
     {
       "id": "src/App.tsx#openExternal",
       "file": "src/App.tsx",
-      "line": 392,
+      "line": 399,
       "name": "openExternal",
       "language": "tsx",
       "exported": false,
@@ -1716,7 +1716,7 @@
     {
       "id": "src/App.tsx#openHistoryEntry",
       "file": "src/App.tsx",
-      "line": 597,
+      "line": 605,
       "name": "openHistoryEntry",
       "language": "tsx",
       "exported": false,
@@ -1725,7 +1725,7 @@
     {
       "id": "src/App.tsx#openMenuAt",
       "file": "src/App.tsx",
-      "line": 793,
+      "line": 838,
       "name": "openMenuAt",
       "language": "tsx",
       "exported": false,
@@ -1734,7 +1734,7 @@
     {
       "id": "src/App.tsx#openSurface",
       "file": "src/App.tsx",
-      "line": 481,
+      "line": 488,
       "name": "openSurface",
       "language": "tsx",
       "exported": false,
@@ -1743,7 +1743,7 @@
     {
       "id": "src/App.tsx#openTab",
       "file": "src/App.tsx",
-      "line": 369,
+      "line": 376,
       "name": "openTab",
       "language": "tsx",
       "exported": false,
@@ -1752,7 +1752,7 @@
     {
       "id": "src/App.tsx#palData",
       "file": "src/App.tsx",
-      "line": 1301,
+      "line": 1347,
       "name": "palData",
       "language": "tsx",
       "exported": false,
@@ -1761,7 +1761,7 @@
     {
       "id": "src/App.tsx#panelKeyDown",
       "file": "src/App.tsx",
-      "line": 1156,
+      "line": 1202,
       "name": "panelKeyDown",
       "language": "tsx",
       "exported": false,
@@ -1770,7 +1770,7 @@
     {
       "id": "src/App.tsx#panelResizer",
       "file": "src/App.tsx",
-      "line": 1162,
+      "line": 1208,
       "name": "panelResizer",
       "language": "tsx",
       "exported": false,
@@ -1779,7 +1779,7 @@
     {
       "id": "src/App.tsx#pinBottombar",
       "file": "src/App.tsx",
-      "line": 640,
+      "line": 648,
       "name": "pinBottombar",
       "language": "tsx",
       "exported": false,
@@ -1788,7 +1788,7 @@
     {
       "id": "src/App.tsx#record",
       "file": "src/App.tsx",
-      "line": 377,
+      "line": 384,
       "name": "record",
       "language": "tsx",
       "exported": false,
@@ -1797,7 +1797,7 @@
     {
       "id": "src/App.tsx#reload",
       "file": "src/App.tsx",
-      "line": 498,
+      "line": 506,
       "name": "reload",
       "language": "tsx",
       "exported": false,
@@ -1806,7 +1806,7 @@
     {
       "id": "src/App.tsx#removeMacro",
       "file": "src/App.tsx",
-      "line": 731,
+      "line": 776,
       "name": "removeMacro",
       "language": "tsx",
       "exported": false,
@@ -1815,7 +1815,7 @@
     {
       "id": "src/App.tsx#removeManifest",
       "file": "src/App.tsx",
-      "line": 724,
+      "line": 769,
       "name": "removeManifest",
       "language": "tsx",
       "exported": false,
@@ -1824,7 +1824,7 @@
     {
       "id": "src/App.tsx#removeSavedBookmark",
       "file": "src/App.tsx",
-      "line": 524,
+      "line": 532,
       "name": "removeSavedBookmark",
       "language": "tsx",
       "exported": false,
@@ -1833,7 +1833,7 @@
     {
       "id": "src/App.tsx#renameProject",
       "file": "src/App.tsx",
-      "line": 577,
+      "line": 585,
       "name": "renameProject",
       "language": "tsx",
       "exported": false,
@@ -1842,7 +1842,7 @@
     {
       "id": "src/App.tsx#renameTopic",
       "file": "src/App.tsx",
-      "line": 584,
+      "line": 592,
       "name": "renameTopic",
       "language": "tsx",
       "exported": false,
@@ -1851,7 +1851,7 @@
     {
       "id": "src/App.tsx#renderPage",
       "file": "src/App.tsx",
-      "line": 1438,
+      "line": 1484,
       "name": "renderPage",
       "language": "tsx",
       "exported": false,
@@ -1860,7 +1860,7 @@
     {
       "id": "src/App.tsx#requestDesignEdit",
       "file": "src/App.tsx",
-      "line": 745,
+      "line": 790,
       "name": "requestDesignEdit",
       "language": "tsx",
       "exported": false,
@@ -1869,7 +1869,7 @@
     {
       "id": "src/App.tsx#resetBookmarks",
       "file": "src/App.tsx",
-      "line": 531,
+      "line": 539,
       "name": "resetBookmarks",
       "language": "tsx",
       "exported": false,
@@ -1878,7 +1878,7 @@
     {
       "id": "src/App.tsx#revertDesign",
       "file": "src/App.tsx",
-      "line": 738,
+      "line": 783,
       "name": "revertDesign",
       "language": "tsx",
       "exported": false,
@@ -1887,7 +1887,7 @@
     {
       "id": "src/App.tsx#runCommand",
       "file": "src/App.tsx",
-      "line": 1238,
+      "line": 1284,
       "name": "runCommand",
       "language": "tsx",
       "exported": false,
@@ -1896,7 +1896,7 @@
     {
       "id": "src/App.tsx#runMacro",
       "file": "src/App.tsx",
-      "line": 811,
+      "line": 856,
       "name": "runMacro",
       "language": "tsx",
       "exported": false,
@@ -1905,7 +1905,7 @@
     {
       "id": "src/App.tsx#runPluginItem",
       "file": "src/App.tsx",
-      "line": 822,
+      "line": 867,
       "name": "runPluginItem",
       "language": "tsx",
       "exported": false,
@@ -1914,7 +1914,7 @@
     {
       "id": "src/App.tsx#runSearch",
       "file": "src/App.tsx",
-      "line": 454,
+      "line": 461,
       "name": "runSearch",
       "language": "tsx",
       "exported": false,
@@ -1923,7 +1923,7 @@
     {
       "id": "src/App.tsx#selectProject",
       "file": "src/App.tsx",
-      "line": 570,
+      "line": 578,
       "name": "selectProject",
       "language": "tsx",
       "exported": false,
@@ -1932,7 +1932,7 @@
     {
       "id": "src/App.tsx#setGrantMode",
       "file": "src/App.tsx",
-      "line": 688,
+      "line": 733,
       "name": "setGrantMode",
       "language": "tsx",
       "exported": false,
@@ -1941,7 +1941,7 @@
     {
       "id": "src/App.tsx#snapWindow",
       "file": "src/App.tsx",
-      "line": 1098,
+      "line": 1143,
       "name": "snapWindow",
       "language": "tsx",
       "exported": false,
@@ -1950,7 +1950,7 @@
     {
       "id": "src/App.tsx#submitGroupDialog",
       "file": "src/App.tsx",
-      "line": 1204,
+      "line": 1250,
       "name": "submitGroupDialog",
       "language": "tsx",
       "exported": false,
@@ -1959,7 +1959,7 @@
     {
       "id": "src/App.tsx#submitOmni",
       "file": "src/App.tsx",
-      "line": 601,
+      "line": 609,
       "name": "submitOmni",
       "language": "tsx",
       "exported": false,
@@ -1968,7 +1968,7 @@
     {
       "id": "src/App.tsx#tabGroupFor",
       "file": "src/App.tsx",
-      "line": 1174,
+      "line": 1220,
       "name": "tabGroupFor",
       "language": "tsx",
       "exported": false,
@@ -1977,7 +1977,7 @@
     {
       "id": "src/App.tsx#titlebarDoubleClick",
       "file": "src/App.tsx",
-      "line": 1124,
+      "line": 1169,
       "name": "titlebarDoubleClick",
       "language": "tsx",
       "exported": false,
@@ -1986,7 +1986,7 @@
     {
       "id": "src/App.tsx#titlebarMouseDown",
       "file": "src/App.tsx",
-      "line": 1116,
+      "line": 1161,
       "name": "titlebarMouseDown",
       "language": "tsx",
       "exported": false,
@@ -1995,7 +1995,7 @@
     {
       "id": "src/App.tsx#toggleBookmarksBar",
       "file": "src/App.tsx",
-      "line": 647,
+      "line": 692,
       "name": "toggleBookmarksBar",
       "language": "tsx",
       "exported": false,
@@ -2004,7 +2004,7 @@
     {
       "id": "src/App.tsx#toggleContrast",
       "file": "src/App.tsx",
-      "line": 653,
+      "line": 698,
       "name": "toggleContrast",
       "language": "tsx",
       "exported": false,
@@ -2013,7 +2013,7 @@
     {
       "id": "src/App.tsx#toggleFind",
       "file": "src/App.tsx",
-      "line": 639,
+      "line": 647,
       "name": "toggleFind",
       "language": "tsx",
       "exported": false,
@@ -2022,7 +2022,7 @@
     {
       "id": "src/App.tsx#toggleMotion",
       "file": "src/App.tsx",
-      "line": 654,
+      "line": 699,
       "name": "toggleMotion",
       "language": "tsx",
       "exported": false,
@@ -2031,7 +2031,7 @@
     {
       "id": "src/App.tsx#togglePalette",
       "file": "src/App.tsx",
-      "line": 652,
+      "line": 697,
       "name": "togglePalette",
       "language": "tsx",
       "exported": false,
@@ -2040,7 +2040,7 @@
     {
       "id": "src/App.tsx#toggleSidebar",
       "file": "src/App.tsx",
-      "line": 646,
+      "line": 654,
       "name": "toggleSidebar",
       "language": "tsx",
       "exported": false,
@@ -2049,7 +2049,7 @@
     {
       "id": "src/App.tsx#toggleStar",
       "file": "src/App.tsx",
-      "line": 509,
+      "line": 517,
       "name": "toggleStar",
       "language": "tsx",
       "exported": false,
@@ -2058,7 +2058,7 @@
     {
       "id": "src/App.tsx#updateScale",
       "file": "src/App.tsx",
-      "line": 655,
+      "line": 700,
       "name": "updateScale",
       "language": "tsx",
       "exported": false,
@@ -2067,7 +2067,7 @@
     {
       "id": "src/App.tsx#winAction",
       "file": "src/App.tsx",
-      "line": 1092,
+      "line": 1137,
       "name": "winAction",
       "language": "tsx",
       "exported": false,
@@ -2076,7 +2076,7 @@
     {
       "id": "src/App.tsx#windowEdgeMouseDown",
       "file": "src/App.tsx",
-      "line": 1129,
+      "line": 1175,
       "name": "windowEdgeMouseDown",
       "language": "tsx",
       "exported": false,
@@ -2328,7 +2328,7 @@
     {
       "id": "src/PageViews.tsx#ExtensionsView",
       "file": "src/PageViews.tsx",
-      "line": 256,
+      "line": 259,
       "name": "ExtensionsView",
       "language": "tsx",
       "exported": true,
@@ -2337,7 +2337,7 @@
     {
       "id": "src/PageViews.tsx#MemoryView",
       "file": "src/PageViews.tsx",
-      "line": 68,
+      "line": 71,
       "name": "MemoryView",
       "language": "tsx",
       "exported": true,
@@ -2364,7 +2364,7 @@
     {
       "id": "src/PageViews.tsx#SettingsView",
       "file": "src/PageViews.tsx",
-      "line": 72,
+      "line": 75,
       "name": "SettingsView",
       "language": "tsx",
       "exported": true,
@@ -2373,7 +2373,7 @@
     {
       "id": "src/PageViews.tsx#SideBookmarksView",
       "file": "src/PageViews.tsx",
-      "line": 516,
+      "line": 519,
       "name": "SideBookmarksView",
       "language": "tsx",
       "exported": true,
@@ -2382,7 +2382,7 @@
     {
       "id": "src/PageViews.tsx#SideDownloadsView",
       "file": "src/PageViews.tsx",
-      "line": 537,
+      "line": 540,
       "name": "SideDownloadsView",
       "language": "tsx",
       "exported": true,
@@ -2391,7 +2391,7 @@
     {
       "id": "src/PageViews.tsx#addManifest",
       "file": "src/PageViews.tsx",
-      "line": 344,
+      "line": 347,
       "name": "addManifest",
       "language": "tsx",
       "exported": false,
@@ -2794,9 +2794,18 @@
       "signature": "export function walkTokens(obj: unknown, fn: (key: string, value: string)"
     },
     {
+      "id": "src/lib/designCustom.test.ts#walkPresetsKeys",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 81,
+      "name": "walkPresetsKeys",
+      "language": "ts",
+      "exported": false,
+      "signature": "function walkPresetsKeys(value: unknown, visit: (key: string)"
+    },
+    {
       "id": "src/lib/designCustom.ts#applyDesign",
       "file": "src/lib/designCustom.ts",
-      "line": 206,
+      "line": 262,
       "name": "applyDesign",
       "language": "ts",
       "exported": true,
@@ -2805,7 +2814,7 @@
     {
       "id": "src/lib/designCustom.ts#hslToRgb",
       "file": "src/lib/designCustom.ts",
-      "line": 174,
+      "line": 230,
       "name": "hslToRgb",
       "language": "ts",
       "exported": false,
@@ -2814,7 +2823,7 @@
     {
       "id": "src/lib/designCustom.ts#isColor",
       "file": "src/lib/designCustom.ts",
-      "line": 149,
+      "line": 205,
       "name": "isColor",
       "language": "ts",
       "exported": true,
@@ -2823,7 +2832,7 @@
     {
       "id": "src/lib/designCustom.ts#loadDesign",
       "file": "src/lib/designCustom.ts",
-      "line": 35,
+      "line": 36,
       "name": "loadDesign",
       "language": "ts",
       "exported": true,
@@ -2832,7 +2841,7 @@
     {
       "id": "src/lib/designCustom.ts#parseColor",
       "file": "src/lib/designCustom.ts",
-      "line": 128,
+      "line": 184,
       "name": "parseColor",
       "language": "ts",
       "exported": false,
@@ -2841,7 +2850,7 @@
     {
       "id": "src/lib/designCustom.ts#rgbToHsl",
       "file": "src/lib/designCustom.ts",
-      "line": 159,
+      "line": 215,
       "name": "rgbToHsl",
       "language": "ts",
       "exported": false,
@@ -2850,7 +2859,7 @@
     {
       "id": "src/lib/designCustom.ts#saturate",
       "file": "src/lib/designCustom.ts",
-      "line": 183,
+      "line": 239,
       "name": "saturate",
       "language": "ts",
       "exported": false,
@@ -2859,7 +2868,7 @@
     {
       "id": "src/lib/designCustom.ts#saveDesign",
       "file": "src/lib/designCustom.ts",
-      "line": 65,
+      "line": 66,
       "name": "saveDesign",
       "language": "ts",
       "exported": true,
@@ -2868,7 +2877,7 @@
     {
       "id": "src/lib/designCustom.ts#themeTokens",
       "file": "src/lib/designCustom.ts",
-      "line": 196,
+      "line": 252,
       "name": "themeTokens",
       "language": "ts",
       "exported": true,
@@ -2877,7 +2886,7 @@
     {
       "id": "src/lib/designCustom.ts#toHex",
       "file": "src/lib/designCustom.ts",
-      "line": 153,
+      "line": 209,
       "name": "toHex",
       "language": "ts",
       "exported": true,
@@ -3595,6 +3604,24 @@
       "signature": "function storageKey(side: PanelSide)"
     },
     {
+      "id": "src/lib/phoneLayout.ts#phoneLayoutQuery",
+      "file": "src/lib/phoneLayout.ts",
+      "line": 4,
+      "name": "phoneLayoutQuery",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function phoneLayoutQuery()"
+    },
+    {
+      "id": "src/lib/phoneLayout.ts#readPhoneShell",
+      "file": "src/lib/phoneLayout.ts",
+      "line": 12,
+      "name": "readPhoneShell",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function readPhoneShell(userAgent: string, viewportWidth: number, narrowQuery: boolean)"
+    },
+    {
       "id": "src/lib/pluginActions.test.ts#deps",
       "file": "src/lib/pluginActions.test.ts",
       "line": 5,
@@ -4065,11 +4092,20 @@
     {
       "id": "src/lib/webview.ts#boundsFromRect",
       "file": "src/lib/webview.ts",
-      "line": 19,
+      "line": 34,
       "name": "boundsFromRect",
       "language": "ts",
       "exported": true,
       "signature": "export function boundsFromRect(rect: Pick<DOMRect, \"left\" | \"top\" | \"width\" | \"height\"> | null | undefined)"
+    },
+    {
+      "id": "src/lib/webview.ts#childWebviewsAllowed",
+      "file": "src/lib/webview.ts",
+      "line": 20,
+      "name": "childWebviewsAllowed",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function childWebviewsAllowed(tauri: boolean, userAgent: string)"
     },
     {
       "id": "src/lib/webview.ts#isTauriRuntime",
@@ -4083,16 +4119,25 @@
     {
       "id": "src/lib/webview.ts#sameBounds",
       "file": "src/lib/webview.ts",
-      "line": 29,
+      "line": 44,
       "name": "sameBounds",
       "language": "ts",
       "exported": true,
       "signature": "export function sameBounds(a: WebviewBounds | null, b: WebviewBounds | null)"
     },
     {
+      "id": "src/lib/webview.ts#supportsChildWebviews",
+      "file": "src/lib/webview.ts",
+      "line": 25,
+      "name": "supportsChildWebviews",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function supportsChildWebviews()"
+    },
+    {
       "id": "src/lib/webview.ts#webviewLabel",
       "file": "src/lib/webview.ts",
-      "line": 15,
+      "line": 30,
       "name": "webviewLabel",
       "language": "ts",
       "exported": true,
@@ -4650,7 +4695,7 @@
     {
       "id": "src/modules/Browser.tsx#Browser",
       "file": "src/modules/Browser.tsx",
-      "line": 39,
+      "line": 43,
       "name": "Browser",
       "language": "tsx",
       "exported": true,
@@ -4659,7 +4704,7 @@
     {
       "id": "src/modules/Browser.tsx#go",
       "file": "src/modules/Browser.tsx",
-      "line": 54,
+      "line": 58,
       "name": "go",
       "language": "tsx",
       "exported": false,
@@ -4668,7 +4713,7 @@
     {
       "id": "src/modules/Browser.tsx#onPage",
       "file": "src/modules/Browser.tsx",
-      "line": 144,
+      "line": 148,
       "name": "onPage",
       "language": "tsx",
       "exported": false,
@@ -4677,7 +4722,7 @@
     {
       "id": "src/modules/Browser.tsx#openInWindow",
       "file": "src/modules/Browser.tsx",
-      "line": 63,
+      "line": 67,
       "name": "openInWindow",
       "language": "tsx",
       "exported": false,
@@ -5100,11 +5145,20 @@
     {
       "id": "src/modules/Code.test.tsx#cmView",
       "file": "src/modules/Code.test.tsx",
-      "line": 36,
+      "line": 42,
       "name": "cmView",
       "language": "tsx",
       "exported": false,
       "signature": "function cmView()"
+    },
+    {
+      "id": "src/modules/Code.test.tsx#flush",
+      "file": "src/modules/Code.test.tsx",
+      "line": 38,
+      "name": "flush",
+      "language": "tsx",
+      "exported": false,
+      "signature": "async function flush()"
     },
     {
       "id": "src/modules/Code.test.tsx#openPath",
@@ -5154,7 +5208,7 @@
     {
       "id": "src/modules/Code.tsx#extensionOf",
       "file": "src/modules/Code.tsx",
-      "line": 42,
+      "line": 43,
       "name": "extensionOf",
       "language": "tsx",
       "exported": false,
@@ -5170,22 +5224,22 @@
       "signature": "async function formatCurrent()"
     },
     {
-      "id": "src/modules/Code.tsx#languageExtensionFor",
-      "file": "src/modules/Code.tsx",
-      "line": 50,
-      "name": "languageExtensionFor",
-      "language": "tsx",
-      "exported": false,
-      "signature": "function languageExtensionFor(path: string)"
-    },
-    {
       "id": "src/modules/Code.tsx#languageFor",
       "file": "src/modules/Code.tsx",
-      "line": 46,
+      "line": 47,
       "name": "languageFor",
       "language": "tsx",
       "exported": false,
       "signature": "function languageFor(path: string)"
+    },
+    {
+      "id": "src/modules/Code.tsx#languageLoaderFor",
+      "file": "src/modules/Code.tsx",
+      "line": 51,
+      "name": "languageLoaderFor",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function languageLoaderFor(path: string)"
     },
     {
       "id": "src/modules/Code.tsx#loadRecent",
@@ -5510,6 +5564,15 @@
       "language": "tsx",
       "exported": false,
       "signature": "function rule(selector: string)"
+    },
+    {
+      "id": "src/shell.test.tsx#setAgent",
+      "file": "src/shell.test.tsx",
+      "line": 876,
+      "name": "setAgent",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function setAgent(agent: string)"
     },
     {
       "id": "src/shell.test.tsx#settle",
@@ -6409,6 +6472,8 @@
       ],
       "tests": [
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+        "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+        "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
         "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -6432,6 +6497,8 @@
       ],
       "tests": [
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+        "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+        "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
         "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
         "research agent loop > returns an empty follow-up list when the suggestion call fails",
@@ -6463,6 +6530,7 @@
         "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
         "ludvig design customization > parses and normalizes colors",
         "ludvig design customization > returns a clean default and persists a round trip",
+        "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
         "oujiji scanners > treats design/reference samples as reference material, not blobs",
         "profile menu > reports theme, opacity, provider, layout and design changes",
         "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -6493,6 +6561,7 @@
         "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
         "ludvig design customization > parses and normalizes colors",
         "ludvig design customization > returns a clean default and persists a round trip",
+        "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
         "oujiji scanners > treats design/reference samples as reference material, not blobs",
         "profile menu > reports theme, opacity, provider, layout and design changes",
         "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -7152,13 +7221,13 @@
     {
       "id": "bookmark.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1069,
+      "line": 1125,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "bookmark.toggle",
       "file": "src/App.tsx",
-      "line": 1248,
+      "line": 1294,
       "source": "src/App.tsx"
     },
     {
@@ -7170,7 +7239,7 @@
     {
       "id": "browser.back",
       "file": "src/App.tsx",
-      "line": 883,
+      "line": 928,
       "source": "src/App.tsx"
     },
     {
@@ -7182,7 +7251,7 @@
     {
       "id": "browser.bookmark",
       "file": "src/App.tsx",
-      "line": 884,
+      "line": 929,
       "source": "src/App.tsx"
     },
     {
@@ -7194,7 +7263,7 @@
     {
       "id": "browser.copy-link",
       "file": "src/App.tsx",
-      "line": 887,
+      "line": 932,
       "source": "src/App.tsx"
     },
     {
@@ -7206,7 +7275,7 @@
     {
       "id": "browser.copy",
       "file": "src/App.tsx",
-      "line": 886,
+      "line": 931,
       "source": "src/App.tsx"
     },
     {
@@ -7218,7 +7287,7 @@
     {
       "id": "browser.find",
       "file": "src/App.tsx",
-      "line": 884,
+      "line": 929,
       "source": "src/App.tsx"
     },
     {
@@ -7230,7 +7299,7 @@
     {
       "id": "browser.forward",
       "file": "src/App.tsx",
-      "line": 883,
+      "line": 928,
       "source": "src/App.tsx"
     },
     {
@@ -7242,13 +7311,13 @@
     {
       "id": "browser.history",
       "file": "src/App.tsx",
-      "line": 1477,
+      "line": 1524,
       "source": "src/App.tsx"
     },
     {
       "id": "browser.link-popout",
       "file": "src/App.tsx",
-      "line": 890,
+      "line": 935,
       "source": "src/App.tsx"
     },
     {
@@ -7260,7 +7329,7 @@
     {
       "id": "browser.link-system",
       "file": "src/App.tsx",
-      "line": 891,
+      "line": 936,
       "source": "src/App.tsx"
     },
     {
@@ -7272,7 +7341,7 @@
     {
       "id": "browser.link-tab",
       "file": "src/App.tsx",
-      "line": 889,
+      "line": 934,
       "source": "src/App.tsx"
     },
     {
@@ -7284,7 +7353,7 @@
     {
       "id": "browser.reload",
       "file": "src/App.tsx",
-      "line": 883,
+      "line": 928,
       "source": "src/App.tsx"
     },
     {
@@ -7296,7 +7365,7 @@
     {
       "id": "browser.search",
       "file": "src/App.tsx",
-      "line": 888,
+      "line": 933,
       "source": "src/App.tsx"
     },
     {
@@ -7308,13 +7377,13 @@
     {
       "id": "browser.viewport",
       "file": "src/App.tsx",
-      "line": 1449,
+      "line": 1495,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.input",
       "file": "src/App.tsx",
-      "line": 912,
+      "line": 957,
       "source": "src/App.tsx"
     },
     {
@@ -7326,19 +7395,19 @@
     {
       "id": "canvas.add.llm",
       "file": "src/App.tsx",
-      "line": 912,
+      "line": 957,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.note",
       "file": "src/App.tsx",
-      "line": 912,
+      "line": 957,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.search",
       "file": "src/App.tsx",
-      "line": 912,
+      "line": 957,
       "source": "src/App.tsx"
     },
     {
@@ -7350,13 +7419,13 @@
     {
       "id": "canvas.run",
       "file": "src-tauri/src/lib.rs",
-      "line": 1045,
+      "line": 1101,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "canvas.run",
       "file": "src/App.tsx",
-      "line": 1270,
+      "line": 1316,
       "source": "src/App.tsx"
     },
     {
@@ -7392,13 +7461,13 @@
     {
       "id": "contrast.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1060,
+      "line": 1116,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "contrast.toggle",
       "file": "src/App.tsx",
-      "line": 1252,
+      "line": 1298,
       "source": "src/App.tsx"
     },
     {
@@ -7428,19 +7497,19 @@
     {
       "id": "data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 530,
+      "line": 537,
       "source": "tauri"
     },
     {
       "id": "delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 523,
+      "line": 530,
       "source": "tauri"
     },
     {
       "id": "design.accent",
       "file": "src/App.tsx",
-      "line": 935,
+      "line": 980,
       "source": "src/App.tsx"
     },
     {
@@ -7452,19 +7521,19 @@
     {
       "id": "design.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1075,
+      "line": 1131,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "design.open",
       "file": "src/App.tsx",
-      "line": 1255,
+      "line": 1301,
       "source": "src/App.tsx"
     },
     {
       "id": "design.pick",
       "file": "src/App.tsx",
-      "line": 925,
+      "line": 970,
       "source": "src/App.tsx"
     },
     {
@@ -7476,7 +7545,7 @@
     {
       "id": "design.revert",
       "file": "src/App.tsx",
-      "line": 942,
+      "line": 987,
       "source": "src/App.tsx"
     },
     {
@@ -7488,7 +7557,7 @@
     {
       "id": "design.selector",
       "file": "src/App.tsx",
-      "line": 926,
+      "line": 971,
       "source": "src/App.tsx"
     },
     {
@@ -7500,7 +7569,7 @@
     {
       "id": "design.token",
       "file": "src/App.tsx",
-      "line": 927,
+      "line": 972,
       "source": "src/App.tsx"
     },
     {
@@ -7512,13 +7581,13 @@
     {
       "id": "extensions.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1048,
+      "line": 1104,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "extensions.open",
       "file": "src/App.tsx",
-      "line": 1256,
+      "line": 1302,
       "source": "src/App.tsx"
     },
     {
@@ -7530,13 +7599,13 @@
     {
       "id": "find.in.page",
       "file": "src-tauri/src/lib.rs",
-      "line": 1057,
+      "line": 1113,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "find.in.page",
       "file": "src/App.tsx",
-      "line": 1243,
+      "line": 1289,
       "source": "src/App.tsx"
     },
     {
@@ -7548,7 +7617,7 @@
     {
       "id": "group.close",
       "file": "src/App.tsx",
-      "line": 1003,
+      "line": 1048,
       "source": "src/App.tsx"
     },
     {
@@ -7560,7 +7629,7 @@
     {
       "id": "group.collapse",
       "file": "src/App.tsx",
-      "line": 991,
+      "line": 1036,
       "source": "src/App.tsx"
     },
     {
@@ -7572,7 +7641,7 @@
     {
       "id": "group.rename",
       "file": "src/App.tsx",
-      "line": 985,
+      "line": 1030,
       "source": "src/App.tsx"
     },
     {
@@ -7584,7 +7653,7 @@
     {
       "id": "group.ungroup",
       "file": "src/App.tsx",
-      "line": 997,
+      "line": 1042,
       "source": "src/App.tsx"
     },
     {
@@ -7602,13 +7671,13 @@
     {
       "id": "ide.new-page",
       "file": "src-tauri/src/lib.rs",
-      "line": 1043,
+      "line": 1099,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "ide.new-page",
       "file": "src/App.tsx",
-      "line": 1258,
+      "line": 1304,
       "source": "src/App.tsx"
     },
     {
@@ -7638,7 +7707,7 @@
     {
       "id": "list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 486,
+      "line": 493,
       "source": "tauri"
     },
     {
@@ -7656,19 +7725,19 @@
     {
       "id": "llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 446,
+      "line": 453,
       "source": "tauri"
     },
     {
       "id": "load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 518,
+      "line": 525,
       "source": "tauri"
     },
     {
       "id": "macro.record",
       "file": "src/App.tsx",
-      "line": 948,
+      "line": 993,
       "source": "src/App.tsx"
     },
     {
@@ -7680,7 +7749,7 @@
     {
       "id": "macro.stop",
       "file": "src/App.tsx",
-      "line": 949,
+      "line": 994,
       "source": "src/App.tsx"
     },
     {
@@ -7710,13 +7779,13 @@
     {
       "id": "motion.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1061,
+      "line": 1117,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "motion.toggle",
       "file": "src/App.tsx",
-      "line": 1253,
+      "line": 1299,
       "source": "src/App.tsx"
     },
     {
@@ -7734,13 +7803,13 @@
     {
       "id": "nav.back",
       "file": "src-tauri/src/lib.rs",
-      "line": 1065,
+      "line": 1121,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.back",
       "file": "src/App.tsx",
-      "line": 1244,
+      "line": 1290,
       "source": "src/App.tsx"
     },
     {
@@ -7758,13 +7827,13 @@
     {
       "id": "nav.forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 1066,
+      "line": 1122,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.forward",
       "file": "src/App.tsx",
-      "line": 1245,
+      "line": 1291,
       "source": "src/App.tsx"
     },
     {
@@ -7782,13 +7851,13 @@
     {
       "id": "nav.home",
       "file": "src-tauri/src/lib.rs",
-      "line": 1068,
+      "line": 1124,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.home",
       "file": "src/App.tsx",
-      "line": 1247,
+      "line": 1293,
       "source": "src/App.tsx"
     },
     {
@@ -7806,13 +7875,13 @@
     {
       "id": "nav.reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 1067,
+      "line": 1123,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.reload",
       "file": "src/App.tsx",
-      "line": 1246,
+      "line": 1292,
       "source": "src/App.tsx"
     },
     {
@@ -7830,13 +7899,13 @@
     {
       "id": "note.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 1044,
+      "line": 1100,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "note.new",
       "file": "src/App.tsx",
-      "line": 1257,
+      "line": 1303,
       "source": "src/App.tsx"
     },
     {
@@ -7872,13 +7941,13 @@
     {
       "id": "omnibox.focus",
       "file": "src-tauri/src/lib.rs",
-      "line": 1056,
+      "line": 1112,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "omnibox.focus",
       "file": "src/App.tsx",
-      "line": 1242,
+      "line": 1288,
       "source": "src/App.tsx"
     },
     {
@@ -7908,13 +7977,13 @@
     {
       "id": "overlay.close",
       "file": "src-tauri/src/lib.rs",
-      "line": 1071,
+      "line": 1127,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "overlay.close",
       "file": "src/App.tsx",
-      "line": 1272,
+      "line": 1318,
       "source": "src/App.tsx"
     },
     {
@@ -7932,13 +8001,13 @@
     {
       "id": "palette.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1076,
+      "line": 1132,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "palette.open",
       "file": "src/App.tsx",
-      "line": 1271,
+      "line": 1317,
       "source": "src/App.tsx"
     },
     {
@@ -7956,19 +8025,19 @@
     {
       "id": "read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 469,
+      "line": 476,
       "source": "tauri"
     },
     {
       "id": "registry.tools",
       "file": "src/App.tsx",
-      "line": 1534,
+      "line": 1581,
       "source": "src/App.tsx"
     },
     {
       "id": "save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 511,
+      "line": 518,
       "source": "tauri"
     },
     {
@@ -7986,7 +8055,7 @@
     {
       "id": "search.focus",
       "file": "src/App.tsx",
-      "line": 1242,
+      "line": 1288,
       "source": "src/App.tsx"
     },
     {
@@ -8016,25 +8085,25 @@
     {
       "id": "service.agent_host",
       "file": "src/App.tsx",
-      "line": 1502,
+      "line": 1549,
       "source": "src/App.tsx"
     },
     {
       "id": "service.design",
       "file": "src/App.tsx",
-      "line": 1530,
+      "line": 1577,
       "source": "src/App.tsx"
     },
     {
       "id": "service.memory",
       "file": "src/App.tsx",
-      "line": 1504,
+      "line": 1551,
       "source": "src/App.tsx"
     },
     {
       "id": "service.policy",
       "file": "src/App.tsx",
-      "line": 1506,
+      "line": 1553,
       "source": "src/App.tsx"
     },
     {
@@ -8046,13 +8115,13 @@
     {
       "id": "settings.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1047,
+      "line": 1103,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "settings.open",
       "file": "src/App.tsx",
-      "line": 1254,
+      "line": 1300,
       "source": "src/App.tsx"
     },
     {
@@ -8070,7 +8139,7 @@
     {
       "id": "shell.bookmarksbar.toggle",
       "file": "src/App.tsx",
-      "line": 1249,
+      "line": 1295,
       "source": "src/App.tsx"
     },
     {
@@ -8088,13 +8157,13 @@
     {
       "id": "shell.bottombar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1059,
+      "line": 1115,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "shell.bottombar.toggle",
       "file": "src/App.tsx",
-      "line": 1250,
+      "line": 1296,
       "source": "src/App.tsx"
     },
     {
@@ -8112,13 +8181,13 @@
     {
       "id": "shell.sidebar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1058,
+      "line": 1114,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "shell.sidebar.toggle",
       "file": "src/App.tsx",
-      "line": 1251,
+      "line": 1297,
       "source": "src/App.tsx"
     },
     {
@@ -8130,13 +8199,13 @@
     {
       "id": "summary.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1053,
+      "line": 1109,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "summary.toggle",
       "file": "src/App.tsx",
-      "line": 1273,
+      "line": 1319,
       "source": "src/App.tsx"
     },
     {
@@ -8148,7 +8217,7 @@
     {
       "id": "surface.next",
       "file": "src/App.tsx",
-      "line": 1277,
+      "line": 1323,
       "source": "src/App.tsx"
     },
     {
@@ -8166,7 +8235,7 @@
     {
       "id": "surface.previous",
       "file": "src/App.tsx",
-      "line": 1283,
+      "line": 1329,
       "source": "src/App.tsx"
     },
     {
@@ -8184,7 +8253,7 @@
     {
       "id": "tab.close",
       "file": "src/App.tsx",
-      "line": 956,
+      "line": 1001,
       "source": "src/App.tsx"
     },
     {
@@ -8202,7 +8271,7 @@
     {
       "id": "tab.group.new",
       "file": "src/App.tsx",
-      "line": 974,
+      "line": 1019,
       "source": "src/App.tsx"
     },
     {
@@ -8214,7 +8283,7 @@
     {
       "id": "tab.group.remove",
       "file": "src/App.tsx",
-      "line": 979,
+      "line": 1024,
       "source": "src/App.tsx"
     },
     {
@@ -8226,19 +8295,19 @@
     {
       "id": "tab.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 1042,
+      "line": 1098,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "tab.new",
       "file": "src/App.tsx",
-      "line": 1241,
+      "line": 1287,
       "source": "src/App.tsx"
     },
     {
       "id": "tab.others",
       "file": "src/App.tsx",
-      "line": 957,
+      "line": 1002,
       "source": "src/App.tsx"
     },
     {
@@ -8250,7 +8319,7 @@
     {
       "id": "tab.select.none",
       "file": "src/App.tsx",
-      "line": 973,
+      "line": 1018,
       "source": "src/App.tsx"
     },
     {
@@ -8262,7 +8331,7 @@
     {
       "id": "tab.select.range",
       "file": "src/App.tsx",
-      "line": 972,
+      "line": 1017,
       "source": "src/App.tsx"
     },
     {
@@ -8280,13 +8349,13 @@
     {
       "id": "theme.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1052,
+      "line": 1108,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "theme.toggle",
       "file": "src/App.tsx",
-      "line": 1240,
+      "line": 1286,
       "source": "src/App.tsx"
     },
     {
@@ -8298,7 +8367,7 @@
     {
       "id": "topos.agent",
       "file": "src/App.tsx",
-      "line": 905,
+      "line": 950,
       "source": "src/App.tsx"
     },
     {
@@ -8310,7 +8379,7 @@
     {
       "id": "topos.bottombar",
       "file": "src/App.tsx",
-      "line": 908,
+      "line": 953,
       "source": "src/App.tsx"
     },
     {
@@ -8322,7 +8391,7 @@
     {
       "id": "topos.canvas",
       "file": "src/App.tsx",
-      "line": 897,
+      "line": 942,
       "source": "src/App.tsx"
     },
     {
@@ -8334,7 +8403,7 @@
     {
       "id": "topos.design",
       "file": "src/App.tsx",
-      "line": 908,
+      "line": 953,
       "source": "src/App.tsx"
     },
     {
@@ -8346,7 +8415,7 @@
     {
       "id": "topos.extensions",
       "file": "src/App.tsx",
-      "line": 911,
+      "line": 956,
       "source": "src/App.tsx"
     },
     {
@@ -8358,7 +8427,7 @@
     {
       "id": "topos.note",
       "file": "src/App.tsx",
-      "line": 894,
+      "line": 939,
       "source": "src/App.tsx"
     },
     {
@@ -8370,7 +8439,7 @@
     {
       "id": "topos.sidebar",
       "file": "src/App.tsx",
-      "line": 908,
+      "line": 953,
       "source": "src/App.tsx"
     },
     {
@@ -8382,13 +8451,13 @@
     {
       "id": "topos.summary",
       "file": "src/App.tsx",
-      "line": 909,
+      "line": 954,
       "source": "src/App.tsx"
     },
     {
       "id": "topos.theme",
       "file": "src/App.tsx",
-      "line": 908,
+      "line": 953,
       "source": "src/App.tsx"
     },
     {
@@ -8412,103 +8481,103 @@
     {
       "id": "validate_webview_label",
       "file": "src-tauri/src/lib.rs",
-      "line": 26,
+      "line": 33,
       "source": "tauri"
     },
     {
       "id": "web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 96,
+      "line": 103,
       "source": "tauri"
     },
     {
       "id": "webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 694,
+      "line": 743,
       "source": "tauri"
     },
     {
       "id": "webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 685,
+      "line": 725,
       "source": "tauri"
     },
     {
       "id": "webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 559,
+      "line": 567,
       "source": "tauri"
     },
     {
       "id": "webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 782,
+      "line": 831,
       "source": "tauri"
     },
     {
       "id": "webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 700,
+      "line": 749,
       "source": "tauri"
     },
     {
       "id": "webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 790,
+      "line": 839,
       "source": "tauri"
     },
     {
       "id": "webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 679,
+      "line": 711,
       "source": "tauri"
     },
     {
       "id": "webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 656,
+      "line": 672,
       "source": "tauri"
     },
     {
       "id": "webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 706,
+      "line": 755,
       "source": "tauri"
     },
     {
       "id": "webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 663,
+      "line": 679,
       "source": "tauri"
     },
     {
       "id": "webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 798,
+      "line": 847,
       "source": "tauri"
     },
     {
       "id": "webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 712,
+      "line": 761,
       "source": "tauri"
     },
     {
       "id": "webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 673,
+      "line": 697,
       "source": "tauri"
     },
     {
       "id": "webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 807,
+      "line": 856,
       "source": "tauri"
     },
     {
       "id": "window.maximize",
       "file": "src/App.tsx",
-      "line": 923,
+      "line": 968,
       "source": "src/App.tsx"
     },
     {
@@ -8520,7 +8589,7 @@
     {
       "id": "window.minimize",
       "file": "src/App.tsx",
-      "line": 924,
+      "line": 969,
       "source": "src/App.tsx"
     },
     {
@@ -8532,13 +8601,13 @@
     {
       "id": "window.snap.left",
       "file": "src-tauri/src/lib.rs",
-      "line": 1054,
+      "line": 1110,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "window.snap.left",
       "file": "src/App.tsx",
-      "line": 921,
+      "line": 966,
       "source": "src/App.tsx"
     },
     {
@@ -8550,19 +8619,19 @@
     {
       "id": "window.snap.max",
       "file": "src/App.tsx",
-      "line": 1276,
+      "line": 1322,
       "source": "src/App.tsx"
     },
     {
       "id": "window.snap.right",
       "file": "src-tauri/src/lib.rs",
-      "line": 1055,
+      "line": 1111,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "window.snap.right",
       "file": "src/App.tsx",
-      "line": 922,
+      "line": 967,
       "source": "src/App.tsx"
     },
     {
@@ -8574,25 +8643,25 @@
     {
       "id": "workspace.canvas",
       "file": "src/App.tsx",
-      "line": 1498,
+      "line": 1545,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.code",
       "file": "src/App.tsx",
-      "line": 1500,
+      "line": 1547,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.notes",
       "file": "src/App.tsx",
-      "line": 1496,
+      "line": 1543,
       "source": "src/App.tsx"
     },
     {
       "id": "write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 475,
+      "line": 482,
       "source": "tauri"
     },
     {
@@ -14534,7 +14603,7 @@
     {
       "path": "README.md",
       "title": "Topos",
-      "lines": 37,
+      "lines": 50,
       "headings": [
         "Topos",
         "Start here",
@@ -14747,7 +14816,7 @@
     {
       "path": "docs/changelog.csv",
       "title": "changelog.csv",
-      "lines": 51,
+      "lines": 52,
       "headings": [],
       "todo": 0,
       "links": []
@@ -16665,21 +16734,21 @@
       "suite": "Code IDE CodeMirror editor",
       "name": "test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "file": "src/modules/Code.test.tsx",
-      "line": 73
+      "line": 83
     },
     {
       "id": "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "suite": "Code IDE CodeMirror editor",
       "name": "test.code.codemirror-language: the language extension follows the file extension",
       "file": "src/modules/Code.test.tsx",
-      "line": 92
+      "line": 102
     },
     {
       "id": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "suite": "Code IDE CodeMirror editor",
       "name": "test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "file": "src/modules/Code.test.tsx",
-      "line": 56
+      "line": 62
     },
     {
       "id": "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
@@ -16708,6 +16777,20 @@
       "name": "test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "file": "src/shell.test.tsx",
       "line": 253
+    },
+    {
+      "id": "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "suite": "Shell flattened chrome",
+      "name": "test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "file": "src/shell.test.tsx",
+      "line": 893
+    },
+    {
+      "id": "Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "suite": "Shell flattened chrome",
+      "name": "test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "file": "src/shell.test.tsx",
+      "line": 904
     },
     {
       "id": "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
@@ -17375,6 +17458,27 @@
       "line": 12
     },
     {
+      "id": "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 16
+    },
+    {
+      "id": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 5
+    },
+    {
+      "id": "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "suite": "child webview host",
+      "name": "test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 10
+    },
+    {
       "id": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
       "suite": "context menu helpers",
       "name": "adds tab actions only for tab targets and promotes frequent items",
@@ -17813,56 +17917,63 @@
       "suite": "ludvig design customization",
       "name": "applies design knobs idempotently from the baseline theme",
       "file": "src/lib/designCustom.test.ts",
-      "line": 59
+      "line": 163
     },
     {
       "id": "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "suite": "ludvig design customization",
       "name": "applies saturation and whole-app opacity deterministically",
       "file": "src/lib/designCustom.test.ts",
-      "line": 83
+      "line": 187
     },
     {
       "id": "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
       "suite": "ludvig design customization",
       "name": "exposes theme tokens with color flags and skips non-paint tokens",
       "file": "src/lib/designCustom.test.ts",
-      "line": 50
+      "line": 154
     },
     {
       "id": "ludvig design customization > falls back on corrupt storage",
       "suite": "ludvig design customization",
       "name": "falls back on corrupt storage",
       "file": "src/lib/designCustom.test.ts",
-      "line": 35
+      "line": 117
     },
     {
       "id": "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
       "suite": "ludvig design customization",
       "name": "lets explicit token overrides win and sanitizes custom backgrounds",
       "file": "src/lib/designCustom.test.ts",
-      "line": 76
+      "line": 180
     },
     {
       "id": "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "suite": "ludvig design customization",
       "name": "migrates v1 saturation and clamps every persisted knob",
       "file": "src/lib/designCustom.test.ts",
-      "line": 21
+      "line": 103
     },
     {
       "id": "ludvig design customization > parses and normalizes colors",
       "suite": "ludvig design customization",
       "name": "parses and normalizes colors",
       "file": "src/lib/designCustom.test.ts",
-      "line": 40
+      "line": 122
     },
     {
       "id": "ludvig design customization > returns a clean default and persists a round trip",
       "suite": "ludvig design customization",
       "name": "returns a clean default and persists a round trip",
       "file": "src/lib/designCustom.test.ts",
-      "line": 14
+      "line": 96
+    },
+    {
+      "id": "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "suite": "ludvig design customization",
+      "name": "test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 132
     },
     {
       "id": "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -18171,6 +18282,27 @@
       "name": "moves the toolbar into the shell sub-menu when the host exists",
       "file": "src/PageTools.test.tsx",
       "line": 31
+    },
+    {
+      "id": "phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "suite": "phone shell detection",
+      "name": "test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 21
+    },
+    {
+      "id": "phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "suite": "phone shell detection",
+      "name": "test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 8
+    },
+    {
+      "id": "phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "suite": "phone shell detection",
+      "name": "test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 13
     },
     {
       "id": "plugin action execution > executes each declared action type",
@@ -20191,60 +20323,67 @@
       "line": 55
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:14",
-      "source": "test",
-      "statement": "ludvig design customization > returns a clean default and persists a round trip",
-      "file": "src/lib/designCustom.test.ts",
-      "line": 14
-    },
-    {
-      "id": "test:src/lib/designCustom.test.ts:21",
+      "id": "test:src/lib/designCustom.test.ts:103",
       "source": "test",
       "statement": "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "file": "src/lib/designCustom.test.ts",
-      "line": 21
+      "line": 103
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:35",
+      "id": "test:src/lib/designCustom.test.ts:117",
       "source": "test",
       "statement": "ludvig design customization > falls back on corrupt storage",
       "file": "src/lib/designCustom.test.ts",
-      "line": 35
+      "line": 117
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:40",
+      "id": "test:src/lib/designCustom.test.ts:122",
       "source": "test",
       "statement": "ludvig design customization > parses and normalizes colors",
       "file": "src/lib/designCustom.test.ts",
-      "line": 40
+      "line": 122
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:50",
+      "id": "test:src/lib/designCustom.test.ts:132",
+      "source": "test",
+      "statement": "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 132
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:154",
       "source": "test",
       "statement": "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
       "file": "src/lib/designCustom.test.ts",
-      "line": 50
+      "line": 154
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:59",
+      "id": "test:src/lib/designCustom.test.ts:163",
       "source": "test",
       "statement": "ludvig design customization > applies design knobs idempotently from the baseline theme",
       "file": "src/lib/designCustom.test.ts",
-      "line": 59
+      "line": 163
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:76",
+      "id": "test:src/lib/designCustom.test.ts:180",
       "source": "test",
       "statement": "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
       "file": "src/lib/designCustom.test.ts",
-      "line": 76
+      "line": 180
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:83",
+      "id": "test:src/lib/designCustom.test.ts:187",
       "source": "test",
       "statement": "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "file": "src/lib/designCustom.test.ts",
-      "line": 83
+      "line": 187
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:96",
+      "source": "test",
+      "statement": "ludvig design customization > returns a clean default and persists a round trip",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 96
     },
     {
       "id": "test:src/lib/downloads.test.ts:18",
@@ -20660,6 +20799,27 @@
       "line": 45
     },
     {
+      "id": "test:src/lib/phoneLayout.test.ts:13",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 13
+    },
+    {
+      "id": "test:src/lib/phoneLayout.test.ts:21",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.android: an Android handset uses the phone shell at any reported width",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/phoneLayout.test.ts:8",
+      "source": "test",
+      "statement": "phone shell detection > test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell",
+      "file": "src/lib/phoneLayout.test.ts",
+      "line": 8
+    },
+    {
       "id": "test:src/lib/pluginActions.test.ts:21",
       "source": "test",
       "statement": "plugin action execution > parses declared actions and infers obvious types",
@@ -20954,6 +21114,27 @@
       "line": 99
     },
     {
+      "id": "test:src/lib/webview.test.ts:10",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:16",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 16
+    },
+    {
+      "id": "test:src/lib/webview.test.ts:5",
+      "source": "test",
+      "statement": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
+      "file": "src/lib/webview.test.ts",
+      "line": 5
+    },
+    {
       "id": "test:src/lib/workspace.test.ts:105",
       "source": "test",
       "statement": "workspace persistence > adds a web tab with a stable id and derived label/url",
@@ -21031,25 +21212,25 @@
       "line": 97
     },
     {
-      "id": "test:src/modules/Code.test.tsx:56",
-      "source": "test",
-      "statement": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
-      "file": "src/modules/Code.test.tsx",
-      "line": 56
-    },
-    {
-      "id": "test:src/modules/Code.test.tsx:73",
-      "source": "test",
-      "statement": "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
-      "file": "src/modules/Code.test.tsx",
-      "line": 73
-    },
-    {
-      "id": "test:src/modules/Code.test.tsx:92",
+      "id": "test:src/modules/Code.test.tsx:102",
       "source": "test",
       "statement": "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "file": "src/modules/Code.test.tsx",
-      "line": 92
+      "line": 102
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:62",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "file": "src/modules/Code.test.tsx",
+      "line": 62
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:83",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "file": "src/modules/Code.test.tsx",
+      "line": 83
     },
     {
       "id": "test:src/shell.test.tsx:119",
@@ -21353,6 +21534,20 @@
       "line": 857
     },
     {
+      "id": "test:src/shell.test.tsx:893",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
+      "file": "src/shell.test.tsx",
+      "line": 893
+    },
+    {
+      "id": "test:src/shell.test.tsx:904",
+      "source": "test",
+      "statement": "Shell flattened chrome > test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer",
+      "file": "src/shell.test.tsx",
+      "line": 904
+    },
+    {
       "id": "test:src/ui.test.tsx:109",
       "source": "test",
       "statement": "Topos surfaces > renders results without a second search chrome",
@@ -21544,16 +21739,16 @@
   ],
   "gaps": [],
   "counts": {
-    "functions": 622,
+    "functions": 629,
     "features": 76,
     "commands": 245,
     "tokens": 738,
     "docs": 86,
     "spineBlobs": 23,
     "ludvigBlobs": 21,
-    "tests": 299,
-    "successCriteria": 404,
-    "coverageGaps": 386,
+    "tests": 308,
+    "successCriteria": 413,
+    "coverageGaps": 388,
     "planned": 10,
     "gaps": 0
   }

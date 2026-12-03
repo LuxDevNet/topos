@@ -1,0 +1,18 @@
+{
+  "id": "feature.android.phone",
+  "title": "Phone frame for the Topos shell",
+  "source": "feature.android.host",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "surfaces": ["module.browser"],
+  "nodes": [],
+  "grants": ["No new Ethos grant. The phone frame only changes presentation."],
+  "tests": ["test.android.phone"],
+  "success": {
+    "assertions": [
+      "A wide desktop window keeps window controls and keyboard hints",
+      "A phone-width window and an Android user agent hide window controls and keyboard hints and open the workspace menu as a drawer"
+    ],
+    "evidence": ["bun run test", "bun run validate"]
+  }
+}
