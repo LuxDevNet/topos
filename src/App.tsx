@@ -537,7 +537,7 @@ export default function App() {
     if (findSurfaceTab(workspace, tabId)) {
       applyWorkspace(wsActivate(workspace, tabId));
     } else {
-      const tab = makeSurfaceTab(tabId, { title: widget.title });
+      const tab = makeSurfaceTab(tabId, { id: tabId, title: widget.title });
       applyWorkspace(wsActivate(wsAddTab(workspace, tab), tabId));
     }
     setFocusWidget(widget.id);
