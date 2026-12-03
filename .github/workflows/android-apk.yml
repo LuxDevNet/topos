@@ -22,9 +22,11 @@ jobs:
       matrix:
         include:
           - name: aarch64
-            target: aarch64-linux-android
+            target: aarch64
+            rust-target: aarch64-linux-android
           - name: armv7
-            target: armv7-linux-androideabi
+            target: armv7
+            rust-target: armv7-linux-androideabi
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +41,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.rust-target }}
 
       - name: Install cargo-ndk (Tauri Android driver)
         run: cargo install cargo-ndk --locked
