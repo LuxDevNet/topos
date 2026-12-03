@@ -113,7 +113,7 @@ export function cssSelector(el: Element): string {
 
 /** Match a computed color to the closest theme token. */
 export function matchToken(values: string[], tokens: Array<{ key: string; value: string; color: boolean }>): string | null {
-  const usable = values.filter(isColor).map(toHex);
+  const usable = values.filter(isColor).map((v) => toHex(v));
   for (const v of usable) {
     const hit = tokens.find((t) => t.color && toHex(t.value).toLowerCase() === v.toLowerCase());
     if (hit) return hit.key;

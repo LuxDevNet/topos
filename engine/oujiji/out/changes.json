@@ -53,6 +53,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#href_above",
+      "detail": "functions src-tauri/src/lib.rs#href_above is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
       "detail": "functions src-tauri/src/lib.rs#label_errors_name_the_argument is new"
     },
@@ -113,6 +119,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#parses_google_html_without_crossing_snippets",
+      "detail": "functions src-tauri/src/lib.rs#parses_google_html_without_crossing_snippets is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
       "detail": "functions src-tauri/src/lib.rs#path_errors_name_the_argument is new"
     },
@@ -139,6 +151,24 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "detail": "functions src-tauri/src/lib.rs#sanitizes_note_titles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#snippet_in_result",
+      "detail": "functions src-tauri/src/lib.rs#snippet_in_result is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#tidy_text",
+      "detail": "functions src-tauri/src/lib.rs#tidy_text is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#tidy_text_collapses_space_and_clips",
+      "detail": "functions src-tauri/src/lib.rs#tidy_text_collapses_space_and_clips is new"
     },
     {
       "kind": "added",
@@ -311,6 +341,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#closeWidget",
+      "detail": "functions src/App.tsx#closeWidget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#createProject",
       "detail": "functions src/App.tsx#createProject is new"
     },
@@ -319,6 +355,12 @@
       "domain": "functions",
       "id": "src/App.tsx#handlePageScroll",
       "detail": "functions src/App.tsx#handlePageScroll is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#moveWidget",
+      "detail": "functions src/App.tsx#moveWidget is new"
     },
     {
       "kind": "added",
@@ -361,6 +403,12 @@
       "domain": "functions",
       "id": "src/App.tsx#onPage",
       "detail": "functions src/App.tsx#onPage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#onPlace",
+      "detail": "functions src/App.tsx#onPlace is new"
     },
     {
       "kind": "added",
@@ -413,6 +461,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/App.tsx#openWidgetTab",
+      "detail": "functions src/App.tsx#openWidgetTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/App.tsx#panelKeyDown",
       "detail": "functions src/App.tsx#panelKeyDown is new"
     },
@@ -421,6 +475,18 @@
       "domain": "functions",
       "id": "src/App.tsx#panelResizer",
       "detail": "functions src/App.tsx#panelResizer is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#placeFromAsk",
+      "detail": "functions src/App.tsx#placeFromAsk is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#placeWidget",
+      "detail": "functions src/App.tsx#placeWidget is new"
     },
     {
       "kind": "added",
@@ -451,6 +517,12 @@
       "domain": "functions",
       "id": "src/App.tsx#resetBookmarks",
       "detail": "functions src/App.tsx#resetBookmarks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#resizeWidget",
+      "detail": "functions src/App.tsx#resizeWidget is new"
     },
     {
       "kind": "added",
@@ -601,6 +673,30 @@
       "domain": "functions",
       "id": "src/ProfileMenu.tsx#ProfileMenu",
       "detail": "functions src/ProfileMenu.tsx#ProfileMenu is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.tsx#WidgetBoard",
+      "detail": "functions src/WidgetBoard.tsx#WidgetBoard is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.tsx#pointerDown",
+      "detail": "functions src/WidgetBoard.tsx#pointerDown is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.tsx#pointerMove",
+      "detail": "functions src/WidgetBoard.tsx#pointerMove is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.tsx#pointerUp",
+      "detail": "functions src/WidgetBoard.tsx#pointerUp is new"
     },
     {
       "kind": "added",
@@ -787,6 +883,24 @@
       "domain": "functions",
       "id": "src/lib/canvasLayout.ts#graphDepths",
       "detail": "functions src/lib/canvasLayout.ts#graphDepths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/design.ts#applyChrome",
+      "detail": "functions src/lib/design.ts#applyChrome is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/design.ts#applyContrast",
+      "detail": "functions src/lib/design.ts#applyContrast is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/design.ts#chromeBlob",
+      "detail": "functions src/lib/design.ts#chromeBlob is new"
     },
     {
       "kind": "added",
@@ -1223,6 +1337,42 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/lib/searchView.test.ts#row",
+      "detail": "functions src/lib/searchView.test.ts#row is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchView.ts#canonical",
+      "detail": "functions src/lib/searchView.ts#canonical is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchView.ts#cleanText",
+      "detail": "functions src/lib/searchView.ts#cleanText is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchView.ts#clip",
+      "detail": "functions src/lib/searchView.ts#clip is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchView.ts#hostOf",
+      "detail": "functions src/lib/searchView.ts#hostOf is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/searchView.ts#presentResults",
+      "detail": "functions src/lib/searchView.ts#presentResults is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/lib/summary.ts#buildSummary",
       "detail": "functions src/lib/summary.ts#buildSummary is new"
     },
@@ -1381,6 +1531,60 @@
       "domain": "functions",
       "id": "src/lib/webview.ts#webviewLabel",
       "detail": "functions src/lib/webview.ts#webviewLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#cleanTopic",
+      "detail": "functions src/lib/widgets.ts#cleanTopic is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#loadWidgets",
+      "detail": "functions src/lib/widgets.ts#loadWidgets is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#makeWidget",
+      "detail": "functions src/lib/widgets.ts#makeWidget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#manifestFor",
+      "detail": "functions src/lib/widgets.ts#manifestFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#parseWidgetAsk",
+      "detail": "functions src/lib/widgets.ts#parseWidgetAsk is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#saveWidgets",
+      "detail": "functions src/lib/widgets.ts#saveWidgets is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#snap",
+      "detail": "functions src/lib/widgets.ts#snap is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#tabIdFor",
+      "detail": "functions src/lib/widgets.ts#tabIdFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/widgets.ts#widgetIdFromTab",
+      "detail": "functions src/lib/widgets.ts#widgetIdFromTab is new"
     },
     {
       "kind": "added",
@@ -4133,6 +4337,324 @@
     {
       "kind": "added",
       "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-aurora-size=cover",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-aurora-size=cover is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-aurora=radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--function) 20%, transparent), transparent 62%),radial-gradient(760px 420px at 100% 0%, color-mix(in srgb, var(--highlights) 16%, transparent), transparent 58%)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-aurora=radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--function) 20%, transparent), transparent 62%),radial-gradient(760px 420px at 100% 0%, color-mix(in srgb, var(--highlights) 16%, transparent), transparent 58%) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-dots-size=18px 18px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-dots-size=18px 18px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-dots=radial-gradient(color-mix(in srgb, var(--function) 22%, transparent) 1px, transparent 1px)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-dots=radial-gradient(color-mix(in srgb, var(--function) 22%, transparent) 1px, transparent 1px) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-grid-size=26px 26px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-grid-size=26px 26px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-grid=linear-gradient(color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-grid=linear-gradient(color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-image=none",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-image=none is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-none-size=auto",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-none-size=auto is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-none=none",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-none=none is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-size=auto",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-size=auto is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-weave-size=auto",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-weave-size=auto is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--bg-weave=repeating-linear-gradient(45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--bg-weave=repeating-linear-gradient(45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--card-radius=12px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--card-radius=12px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--control-h=28px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--control-h=28px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--control-radius=6px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--control-radius=6px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--duration=140ms",
+      "detail": "tokens src/assets/design/theme.chrome.json:--duration=140ms is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--edge=var(--border-color)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--edge=var(--border-color) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-btn-pad=7px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-btn-pad=7px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-btn-size=32px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-btn-size=32px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-l=22px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-l=22px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-m=16px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-m=16px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-s=14px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-s=14px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--icon-stroke=2",
+      "detail": "tokens src/assets/design/theme.chrome.json:--icon-stroke=2 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--pal-radius=11px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--pal-radius=11px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--picker-fill=color-mix(in srgb, var(--function) 10%, transparent)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--picker-fill=color-mix(in srgb, var(--function) 10%, transparent) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--picker-radius=4px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--picker-radius=4px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--picker-ring=rgba(9,24,25,.6)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--picker-ring=rgba(9,24,25,.6) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--picker-veil=rgba(9,24,25,.28)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--picker-veil=rgba(9,24,25,.28) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--pill-radius=999px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--pill-radius=999px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--scrim=rgba(15,35,36,.72)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--scrim=rgba(15,35,36,.72) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-a11y=0 10px 28px rgba(0,0,0,.08)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-a11y=0 10px 28px rgba(0,0,0,.08) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-approve=0 20px 60px rgba(0,0,0,.3)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-approve=0 20px 60px rgba(0,0,0,.3) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-banner=0 8px 24px rgba(0,0,0,.24)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-banner=0 8px 24px rgba(0,0,0,.24) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-menu=0 18px 48px rgba(0,0,0,.38)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-menu=0 18px 48px rgba(0,0,0,.38) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-pal=0 20px 60px rgba(0,0,0,.18)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-pal=0 20px 60px rgba(0,0,0,.18) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-restore=0 -3px 10px rgba(0,0,0,.08)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-restore=0 -3px 10px rgba(0,0,0,.08) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-search-focus=0 10px 30px rgba(21,49,47,.10)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-search-focus=0 10px 30px rgba(21,49,47,.10) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-search=0 6px 22px rgba(21,49,47,.05)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-search=0 6px 22px rgba(21,49,47,.05) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-tip=0 8px 20px rgba(0,0,0,.28)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-tip=0 8px 20px rgba(0,0,0,.28) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-widget-focus=0 22px 56px rgba(0,0,0,.36), 0 0 0 1px var(--function)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-widget-focus=0 22px 56px rgba(0,0,0,.36), 0 0 0 1px var(--function) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--shadow-widget=0 18px 48px rgba(0,0,0,.28)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--shadow-widget=0 18px 48px rgba(0,0,0,.28) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-1=4px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-1=4px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-2=6px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-2=6px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-3=8px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-3=8px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-4=10px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-4=10px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-5=12px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-5=12px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--space-6=16px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--space-6=16px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--spring-duration=460ms",
+      "detail": "tokens src/assets/design/theme.chrome.json:--spring-duration=460ms is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--spring-ease=linear(0,0.006,0.025,0.06 4%,0.22 14%,0.52 30%,0.82 48%,1.03 66%,0.985 84%,1 100%)",
+      "detail": "tokens src/assets/design/theme.chrome.json:--spring-ease=linear(0,0.006,0.025,0.06 4%,0.22 14%,0.52 30%,0.82 48%,1.03 66%,0.985 84%,1 100%) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--spring-pad-open=13px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--spring-pad-open=13px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--spring-pad-rest=8px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--spring-pad-rest=8px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--tile-radius=9px",
+      "detail": "tokens src/assets/design/theme.chrome.json:--tile-radius=9px is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.chrome.json:--ui-scale=1",
+      "detail": "tokens src/assets/design/theme.chrome.json:--ui-scale=1 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
       "id": "src/assets/design/theme.ember.json:--accent-highlight=#c9a9b8",
       "detail": "tokens src/assets/design/theme.ember.json:--accent-highlight=#c9a9b8 is new"
     },
@@ -4609,6 +5131,198 @@
       "domain": "tokens",
       "id": "src/assets/design/theme.forest.json:--text-normal=#cfe4d4",
       "detail": "tokens src/assets/design/theme.forest.json:--text-normal=#cfe4d4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--accent-highlight=#ffd1f4",
+      "detail": "tokens src/assets/design/theme.hc.json:--accent-highlight=#ffd1f4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--accent-soft=#12302d",
+      "detail": "tokens src/assets/design/theme.hc.json:--accent-soft=#12302d is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--active-tab-bg=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--active-tab-bg=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--background-mode=flat",
+      "detail": "tokens src/assets/design/theme.hc.json:--background-mode=flat is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--background-one=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--background-one=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--background-two=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--background-two=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--body=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--body=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--border-color=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--border-color=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--border-subtle=#ccc",
+      "detail": "tokens src/assets/design/theme.hc.json:--border-subtle=#ccc is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--card-bg-elevated=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--card-bg-elevated=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--card-bg-hover=#0a0a0a",
+      "detail": "tokens src/assets/design/theme.hc.json:--card-bg-hover=#0a0a0a is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--card-bg=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--card-bg=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--contrast=high",
+      "detail": "tokens src/assets/design/theme.hc.json:--contrast=high is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--danger=#ffb3c0",
+      "detail": "tokens src/assets/design/theme.hc.json:--danger=#ffb3c0 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--density=compact",
+      "detail": "tokens src/assets/design/theme.hc.json:--density=compact is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--edge=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--edge=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--edges=hairline",
+      "detail": "tokens src/assets/design/theme.hc.json:--edges=hairline is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--frame-bg-subtle=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--frame-bg-subtle=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--frame-bg=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--frame-bg=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--function=#b9f0e4",
+      "detail": "tokens src/assets/design/theme.hc.json:--function=#b9f0e4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--headers=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--headers=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--highlights=#ffd1f4",
+      "detail": "tokens src/assets/design/theme.hc.json:--highlights=#ffd1f4 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--intensity=quiet",
+      "detail": "tokens src/assets/design/theme.hc.json:--intensity=quiet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--menu=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--menu=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--muted=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--muted=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--on-highlight=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--on-highlight=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--sidebar-active-bg=#111",
+      "detail": "tokens src/assets/design/theme.hc.json:--sidebar-active-bg=#111 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--sidebar-hover-bg=#151515",
+      "detail": "tokens src/assets/design/theme.hc.json:--sidebar-hover-bg=#151515 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--surface=#000",
+      "detail": "tokens src/assets/design/theme.hc.json:--surface=#000 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--text-faint=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--text-faint=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--text-muted=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--text-muted=#fff is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.hc.json:--text-normal=#fff",
+      "detail": "tokens src/assets/design/theme.hc.json:--text-normal=#fff is new"
     },
     {
       "kind": "added",
@@ -5572,6 +6286,102 @@
     },
     {
       "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--body-font=\"Instrument Sans\", \"Bricolage Grotesque\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--body-font=\"Instrument Sans\", \"Bricolage Grotesque\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--body-font=\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--body-font=\"Inter\", system-ui, sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--body-font=\"Inter\", system-ui, sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--body-font=Georgia, \"Times New Roman\", serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--body-font=Georgia, \"Times New Roman\", serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--body-font=system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--body-font=system-ui, -apple-system, \"Segoe UI\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/type.ludvig.json:--code-font=\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--code-font=\"Cascadia Code\", Consolas, monospace",
+      "detail": "tokens src/assets/design/type.ludvig.json:--code-font=\"Cascadia Code\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--code-font=\"JetBrains Mono\", \"Cascadia Code\", monospace",
+      "detail": "tokens src/assets/design/type.ludvig.json:--code-font=\"JetBrains Mono\", \"Cascadia Code\", monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--code-font=\"JetBrains Mono\", Consolas, monospace",
+      "detail": "tokens src/assets/design/type.ludvig.json:--code-font=\"JetBrains Mono\", Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--code-font=ui-monospace, Consolas, monospace",
+      "detail": "tokens src/assets/design/type.ludvig.json:--code-font=ui-monospace, Consolas, monospace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--header-font=\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--header-font=\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--header-font=\"Inter\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--header-font=\"Inter\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--header-font=\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--header-font=Georgia, \"Times New Roman\", serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--header-font=Georgia, \"Times New Roman\", serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/type.ludvig.json:--header-font=system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "detail": "tokens src/assets/design/type.ludvig.json:--header-font=system-ui, -apple-system, \"Segoe UI\", sans-serif is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "ISSUES.md",
+      "detail": "docs ISSUES.md is new"
+    },
+    {
+      "kind": "added",
       "domain": "docs",
       "id": "docs/DESIGN.md",
       "detail": "docs docs/DESIGN.md is new"
@@ -5779,12 +6589,6 @@
       "domain": "docs",
       "id": "DESIGN.md",
       "detail": "docs DESIGN.md disappeared"
-    },
-    {
-      "kind": "removed",
-      "domain": "docs",
-      "id": "PLAN.md",
-      "detail": "docs PLAN.md disappeared"
     },
     {
       "kind": "removed",
@@ -6299,6 +7103,24 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/searchView.test.ts:search result presentation > drops empty, non-http, and duplicate urls",
+      "detail": "tests src/lib/searchView.test.ts:search result presentation > drops empty, non-http, and duplicate urls is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchView.test.ts:search result presentation > keeps a short title, host, and snippet in source order",
+      "detail": "tests src/lib/searchView.test.ts:search result presentation > keeps a short title, host, and snippet in source order is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/searchView.test.ts:search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "detail": "tests src/lib/searchView.test.ts:search result presentation > strips markup, collapses space, and clips a long snippet on a word is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/summary.test.ts:AI summary builder > extracts query-relevant sentences deterministically",
       "detail": "tests src/lib/summary.test.ts:AI summary builder > extracts query-relevant sentences deterministically is new"
     },
@@ -6365,8 +7187,38 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > exposes the tool set and hides a disabled tool",
+      "detail": "tests src/lib/tools.test.ts:default tools > exposes the tool set and hides a disabled tool is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > node map search returns the matching node and nothing else",
+      "detail": "tests src/lib/tools.test.ts:default tools > node map search returns the matching node and nothing else is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > notes highlight search returns the snippet and skips misses",
+      "detail": "tests src/lib/tools.test.ts:default tools > notes highlight search returns the snippet and skips misses is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "detail": "tests src/lib/tools.test.ts:default tools > reads LLM settings from the Agent surface with legacy key fallbacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > rejects an unknown tool and a widget with no query",
+      "detail": "tests src/lib/tools.test.ts:default tools > rejects an unknown tool and a widget with no query is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > scheduled search stores the query and cron",
+      "detail": "tests src/lib/tools.test.ts:default tools > scheduled search stores the query and cron is new"
     },
     {
       "kind": "added",
@@ -6385,6 +7237,24 @@
       "domain": "tests",
       "id": "src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "detail": "tests src/lib/webview.test.ts:child webview host > test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/widgets.test.ts:widget harness > persists a placed widget and its manifest",
+      "detail": "tests src/lib/widgets.test.ts:widget harness > persists a placed widget and its manifest is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/widgets.test.ts:widget harness > reads a direct display request and ignores ordinary navigation",
+      "detail": "tests src/lib/widgets.test.ts:widget harness > reads a direct display request and ignores ordinary navigation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/widgets.test.ts:widget harness > reads the xAI market sentence as a widget topic",
+      "detail": "tests src/lib/widgets.test.ts:widget harness > reads the xAI market sentence as a widget topic is new"
     },
     {
       "kind": "added",
@@ -6865,6 +7735,30 @@
       "domain": "tests",
       "id": "src/lib/designCustom.test.ts:ludvig design customization > applies saturation and opacity deterministically",
       "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > applies saturation and opacity deterministically disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > exposes the expected tool set, all enabled",
+      "detail": "tests src/lib/tools.test.ts:default tools > exposes the expected tool set, all enabled disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > node map search finds canvas nodes and truncates values",
+      "detail": "tests src/lib/tools.test.ts:default tools > node map search finds canvas nodes and truncates values disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > notes highlight search finds saved notes",
+      "detail": "tests src/lib/tools.test.ts:default tools > notes highlight search finds saved notes disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > unknown tools return an error string",
+      "detail": "tests src/lib/tools.test.ts:default tools > unknown tools return an error string disappeared"
     },
     {
       "kind": "removed",

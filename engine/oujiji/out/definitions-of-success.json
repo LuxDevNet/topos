@@ -38,6 +38,83 @@
       "line": 9
     },
     {
+      "id": "ISSUES.md:206",
+      "source": "doc",
+      "statement": "do not use the 13 / 15 / 18 ramp.",
+      "file": "ISSUES.md",
+      "line": 206
+    },
+    {
+      "id": "ISSUES.md:22",
+      "source": "doc",
+      "statement": "do not use `--spring-pad`. Bookmark hover animates `--space-3` to `--space-4`.",
+      "file": "ISSUES.md",
+      "line": 22
+    },
+    {
+      "id": "ISSUES.md:226",
+      "source": "doc",
+      "statement": "Do not add an image load",
+      "file": "ISSUES.md",
+      "line": 226
+    },
+    {
+      "id": "ISSUES.md:258",
+      "source": "doc",
+      "statement": "do not arrive",
+      "file": "ISSUES.md",
+      "line": 258
+    },
+    {
+      "id": "ISSUES.md:90",
+      "source": "doc",
+      "statement": "do not match the chrome",
+      "file": "ISSUES.md",
+      "line": 90
+    },
+    {
+      "id": "PLAN.md:34",
+      "source": "doc",
+      "statement": "do not use `--spring-pad`. Bookmarks animate `--space-3` to `--space-4`. | `registry.json` `policy.motion`, `App.css` | `appliesTo` matches the selectors that actually transition `--spring-pad-rest` to `--spring-pad-open`. |",
+      "file": "PLAN.md",
+      "line": 34
+    },
+    {
+      "id": "PLAN.md:35",
+      "source": "doc",
+      "statement": "do not fill the window. | `App.css` `.page`, `.module` | Those four modules are `height: 100%` flex children. The textarea and the canvas pane take the leftover space. |",
+      "file": "PLAN.md",
+      "line": 35
+    },
+    {
+      "id": "PLAN.md:43",
+      "source": "doc",
+      "statement": "do not exist. Ctrl+N opens Notes. Ctrl+Enter is labeled \"Run canvas\" and only opens the canvas. | `App.tsx` key handler, `registry.json` `commands` | Ctrl+T opens the new tab surface. Ctrl+W closes the active tab. Ctrl+Enter on the canvas r",
+      "file": "PLAN.md",
+      "line": 43
+    },
+    {
+      "id": "PLAN.md:60",
+      "source": "doc",
+      "statement": "Do not replace it with a new metric. |",
+      "file": "PLAN.md",
+      "line": 60
+    },
+    {
+      "id": "PLAN.md:62",
+      "source": "doc",
+      "statement": "Do not add a shadow token. |",
+      "file": "PLAN.md",
+      "line": 62
+    },
+    {
+      "id": "PLAN.md:73",
+      "source": "doc",
+      "statement": "do not do twice",
+      "file": "PLAN.md",
+      "line": 73
+    },
+    {
       "id": "docs/DESIGN.md:67",
       "source": "doc",
       "statement": "never clip.",
@@ -1823,60 +1900,60 @@
       "line": 93
     },
     {
-      "id": "test:src/lib/menu.test.ts:101",
+      "id": "test:src/lib/menu.test.ts:102",
       "source": "test",
       "statement": "context menu helpers > exposes tab-group controls on tabs and on group headers",
       "file": "src/lib/menu.test.ts",
-      "line": 101
+      "line": 102
     },
     {
-      "id": "test:src/lib/menu.test.ts:117",
+      "id": "test:src/lib/menu.test.ts:118",
       "source": "test",
       "statement": "context menu helpers > persists macros",
       "file": "src/lib/menu.test.ts",
-      "line": 117
+      "line": 118
     },
     {
-      "id": "test:src/lib/menu.test.ts:125",
+      "id": "test:src/lib/menu.test.ts:126",
       "source": "test",
       "statement": "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
       "file": "src/lib/menu.test.ts",
-      "line": 125
+      "line": 126
     },
     {
-      "id": "test:src/lib/menu.test.ts:133",
+      "id": "test:src/lib/menu.test.ts:134",
       "source": "test",
       "statement": "context menu helpers > persists plugin manifests and ignores malformed ones",
       "file": "src/lib/menu.test.ts",
-      "line": 133
+      "line": 134
     },
     {
-      "id": "test:src/lib/menu.test.ts:141",
+      "id": "test:src/lib/menu.test.ts:142",
       "source": "test",
       "statement": "context menu helpers > closes missing plugin capabilities by default",
       "file": "src/lib/menu.test.ts",
-      "line": 141
+      "line": 142
     },
     {
-      "id": "test:src/lib/menu.test.ts:148",
+      "id": "test:src/lib/menu.test.ts:149",
       "source": "test",
       "statement": "context menu helpers > disables selection items without a selection and exposes submenus",
       "file": "src/lib/menu.test.ts",
-      "line": 148
+      "line": 149
     },
     {
-      "id": "test:src/lib/menu.test.ts:161",
+      "id": "test:src/lib/menu.test.ts:162",
       "source": "test",
       "statement": "context menu helpers > promotes picked design actions and respects approval grants",
       "file": "src/lib/menu.test.ts",
-      "line": 161
+      "line": 162
     },
     {
-      "id": "test:src/lib/menu.test.ts:173",
+      "id": "test:src/lib/menu.test.ts:174",
       "source": "test",
       "statement": "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "file": "src/lib/menu.test.ts",
-      "line": 173
+      "line": 174
     },
     {
       "id": "test:src/lib/menu.test.ts:29",
@@ -1900,25 +1977,25 @@
       "line": 49
     },
     {
-      "id": "test:src/lib/menu.test.ts:62",
+      "id": "test:src/lib/menu.test.ts:63",
       "source": "test",
       "statement": "context menu helpers > validates plugin manifests and strips invalid items",
       "file": "src/lib/menu.test.ts",
-      "line": 62
+      "line": 63
     },
     {
-      "id": "test:src/lib/menu.test.ts:76",
+      "id": "test:src/lib/menu.test.ts:77",
       "source": "test",
       "statement": "context menu helpers > gates plugin items behind grants and ranks by context",
       "file": "src/lib/menu.test.ts",
-      "line": 76
+      "line": 77
     },
     {
-      "id": "test:src/lib/menu.test.ts:93",
+      "id": "test:src/lib/menu.test.ts:94",
       "source": "test",
       "statement": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
       "file": "src/lib/menu.test.ts",
-      "line": 93
+      "line": 94
     },
     {
       "id": "test:src/lib/panels.test.ts:12",
@@ -2045,6 +2122,27 @@
       "statement": "search result layouts > rejects unknown stored values",
       "file": "src/lib/searchLayout.test.ts",
       "line": 23
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:10",
+      "source": "test",
+      "statement": "search result presentation > keeps a short title, host, and snippet in source order",
+      "file": "src/lib/searchView.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:21",
+      "source": "test",
+      "statement": "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "file": "src/lib/searchView.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:31",
+      "source": "test",
+      "statement": "search result presentation > drops empty, non-http, and duplicate urls",
+      "file": "src/lib/searchView.test.ts",
+      "line": 31
     },
     {
       "id": "test:src/lib/storage.test.ts:18",
@@ -2175,98 +2273,105 @@
     {
       "id": "test:src/lib/tools.test.ts:108",
       "source": "test",
-      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
       "file": "src/lib/tools.test.ts",
       "line": 108
     },
     {
-      "id": "test:src/lib/tools.test.ts:116",
+      "id": "test:src/lib/tools.test.ts:117",
+      "source": "test",
+      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "file": "src/lib/tools.test.ts",
+      "line": 117
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:125",
       "source": "test",
       "statement": "search provider settings and IPC > wraps Rust failures with a stable message",
       "file": "src/lib/tools.test.ts",
-      "line": 116
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:121",
-      "source": "test",
-      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
-      "file": "src/lib/tools.test.ts",
-      "line": 121
+      "line": 125
     },
     {
       "id": "test:src/lib/tools.test.ts:130",
       "source": "test",
-      "statement": "search provider settings and IPC > persists schedules",
+      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
       "file": "src/lib/tools.test.ts",
       "line": 130
     },
     {
+      "id": "test:src/lib/tools.test.ts:139",
+      "source": "test",
+      "statement": "search provider settings and IPC > persists schedules",
+      "file": "src/lib/tools.test.ts",
+      "line": 139
+    },
+    {
       "id": "test:src/lib/tools.test.ts:31",
       "source": "test",
-      "statement": "default tools > exposes the expected tool set, all enabled",
+      "statement": "default tools > exposes the tool set and hides a disabled tool",
       "file": "src/lib/tools.test.ts",
       "line": 31
     },
     {
-      "id": "test:src/lib/tools.test.ts:42",
+      "id": "test:src/lib/tools.test.ts:41",
       "source": "test",
       "statement": "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "file": "src/lib/tools.test.ts",
-      "line": 42
+      "line": 41
     },
     {
-      "id": "test:src/lib/tools.test.ts:52",
+      "id": "test:src/lib/tools.test.ts:51",
       "source": "test",
-      "statement": "default tools > node map search finds canvas nodes and truncates values",
+      "statement": "default tools > node map search returns the matching node and nothing else",
       "file": "src/lib/tools.test.ts",
-      "line": 52
+      "line": 51
     },
     {
-      "id": "test:src/lib/tools.test.ts:59",
+      "id": "test:src/lib/tools.test.ts:58",
       "source": "test",
-      "statement": "default tools > notes highlight search finds saved notes",
+      "statement": "default tools > notes highlight search returns the snippet and skips misses",
       "file": "src/lib/tools.test.ts",
-      "line": 59
+      "line": 58
     },
     {
       "id": "test:src/lib/tools.test.ts:67",
       "source": "test",
-      "statement": "default tools > scheduled search records a schedule with a default cron",
+      "statement": "default tools > scheduled search stores the query and cron",
       "file": "src/lib/tools.test.ts",
       "line": 67
     },
     {
       "id": "test:src/lib/tools.test.ts:75",
       "source": "test",
-      "statement": "default tools > canvas_run delegates to the injected runner",
+      "statement": "default tools > scheduled search records a schedule with a default cron",
       "file": "src/lib/tools.test.ts",
       "line": 75
     },
     {
-      "id": "test:src/lib/tools.test.ts:79",
+      "id": "test:src/lib/tools.test.ts:83",
       "source": "test",
-      "statement": "default tools > unknown tools return an error string",
+      "statement": "default tools > canvas_run delegates to the injected runner",
       "file": "src/lib/tools.test.ts",
-      "line": 79
+      "line": 83
     },
     {
-      "id": "test:src/lib/tools.test.ts:84",
+      "id": "test:src/lib/tools.test.ts:87",
+      "source": "test",
+      "statement": "default tools > rejects an unknown tool and a widget with no query",
+      "file": "src/lib/tools.test.ts",
+      "line": 87
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:93",
       "source": "test",
       "statement": "default tools > does not expose disabled tools and reports disabled invocations",
       "file": "src/lib/tools.test.ts",
-      "line": 84
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:90",
-      "source": "test",
-      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
-      "file": "src/lib/tools.test.ts",
-      "line": 90
+      "line": 93
     },
     {
       "id": "test:src/lib/tools.test.ts:99",
       "source": "test",
-      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
       "file": "src/lib/tools.test.ts",
       "line": 99
     },
@@ -2290,6 +2395,27 @@
       "statement": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
       "file": "src/lib/webview.test.ts",
       "line": 5
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:13",
+      "source": "test",
+      "statement": "widget harness > reads a direct display request and ignores ordinary navigation",
+      "file": "src/lib/widgets.test.ts",
+      "line": 13
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:23",
+      "source": "test",
+      "statement": "widget harness > persists a placed widget and its manifest",
+      "file": "src/lib/widgets.test.ts",
+      "line": 23
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:8",
+      "source": "test",
+      "statement": "widget harness > reads the xAI market sentence as a widget topic",
+      "file": "src/lib/widgets.test.ts",
+      "line": 8
     },
     {
       "id": "test:src/lib/workspace.test.ts:105",
@@ -2895,7 +3021,7 @@
     }
   ],
   "counts": {
-    "docs": 105,
-    "tests": 308
+    "docs": 116,
+    "tests": 315
   }
 }

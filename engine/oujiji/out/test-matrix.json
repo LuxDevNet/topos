@@ -1011,7 +1011,7 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -1031,7 +1031,7 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -1051,7 +1051,7 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > resolves note nodes through the injected note source",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -1266,9 +1266,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -1286,7 +1287,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -1305,9 +1309,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -1325,7 +1330,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -1344,9 +1352,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -1364,7 +1373,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -1968,6 +1980,7 @@
       "history store and grouping > filters across query, url, host, provider and project",
       "registry spine helpers > maps registry ids to stable urls and labels",
       "saved bookmark store > describes the current surface or external URL for starring",
+      "search result presentation > drops empty, non-http, and duplicate urls",
       "workspace persistence > adds a web tab with a stable id and derived label/url"
     ],
     "covered": true,
@@ -2245,7 +2258,9 @@
     "id": "api.http",
     "kind": "feature",
     "source": "design/registry.ludvig.json",
-    "tests": [],
+    "tests": [
+      "search result presentation > drops empty, non-http, and duplicate urls"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -2253,7 +2268,9 @@
     "id": "api.http",
     "kind": "feature",
     "source": "src/assets/design/registry.json",
-    "tests": [],
+    "tests": [
+      "search result presentation > drops empty, non-http, and duplicate urls"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -2415,9 +2432,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -2435,7 +2453,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -2454,9 +2475,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -2474,7 +2496,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -2808,7 +2833,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "default tools > node map search finds canvas nodes and truncates values"
+      "default tools > node map search returns the matching node and nothing else"
     ],
     "covered": true,
     "status": "covered"
@@ -2818,7 +2843,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "default tools > node map search finds canvas nodes and truncates values"
+      "default tools > node map search returns the matching node and nothing else"
     ],
     "covered": true,
     "status": "covered"
@@ -2828,7 +2853,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search returns the snippet and skips misses"
     ],
     "covered": true,
     "status": "covered"
@@ -2838,7 +2863,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "default tools > notes highlight search finds saved notes"
+      "default tools > notes highlight search returns the snippet and skips misses"
     ],
     "covered": true,
     "status": "covered"
@@ -2940,7 +2965,8 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "default tools > scheduled search records a schedule with a default cron"
+      "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron"
     ],
     "covered": true,
     "status": "covered"
@@ -2950,7 +2976,8 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "default tools > scheduled search records a schedule with a default cron"
+      "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron"
     ],
     "covered": true,
     "status": "covered"
@@ -2969,9 +2996,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -2989,7 +3017,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -3008,9 +3039,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -3028,7 +3060,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -3247,7 +3282,6 @@
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -3291,7 +3325,6 @@
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -3338,7 +3371,7 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -3357,7 +3390,7 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -4181,6 +4214,14 @@
     "status": "untested"
   },
   {
+    "id": "src-tauri/src/lib.rs#href_above",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4341,6 +4382,14 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#parses_google_html_without_crossing_snippets",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#parses_searx_html",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4399,7 +4448,6 @@
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -4465,6 +4513,30 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#snippet_in_result",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#tidy_text",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#tidy_text_collapses_space_and_clips",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src-tauri/src/lib.rs#urlencode",
@@ -4800,6 +4872,14 @@
     "status": "covered"
   },
   {
+    "id": "src/App.tsx#closeWidget",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#collapseBottombar",
     "kind": "function",
     "source": "src/App.tsx",
@@ -4916,6 +4996,14 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#moveWidget",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#navigate",
     "kind": "function",
     "source": "src/App.tsx",
@@ -4987,6 +5075,14 @@
   },
   {
     "id": "src/App.tsx#onPage",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#onPlace",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -5090,6 +5186,14 @@
     "status": "untested"
   },
   {
+    "id": "src/App.tsx#openWidgetTab",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/App.tsx#palData",
     "kind": "function",
     "source": "src/App.tsx",
@@ -5115,6 +5219,22 @@
   },
   {
     "id": "src/App.tsx#pinBottombar",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#placeFromAsk",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/App.tsx#placeWidget",
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [],
@@ -5209,6 +5329,14 @@
     "tests": [],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#resizeWidget",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/App.tsx#revertDesign",
@@ -5751,6 +5879,38 @@
     "status": "covered"
   },
   {
+    "id": "src/WidgetBoard.tsx#WidgetBoard",
+    "kind": "function",
+    "source": "src/WidgetBoard.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/WidgetBoard.tsx#pointerDown",
+    "kind": "function",
+    "source": "src/WidgetBoard.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.tsx#pointerMove",
+    "kind": "function",
+    "source": "src/WidgetBoard.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.tsx#pointerUp",
+    "kind": "function",
+    "source": "src/WidgetBoard.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/agent.test.ts#completion",
     "kind": "function",
     "source": "src/lib/agent.test.ts",
@@ -6036,12 +6196,36 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/design.ts#applyChrome",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/design.ts#applyContrast",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/lib/design.ts#applyTheme",
     "kind": "function",
     "source": "src/lib/design.ts",
     "tests": [],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/lib/design.ts#chromeBlob",
+    "kind": "function",
+    "source": "src/lib/design.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/lib/design.ts#labelFor",
@@ -6247,6 +6431,7 @@
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "registry spine helpers > exposes the nine ludvig themes in launch order",
+      "search result presentation > keeps a short title, host, and snippet in source order",
       "test validator > produces a byte-stable report regardless of probe order"
     ],
     "covered": true,
@@ -6934,6 +7119,88 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/searchView.test.ts#row",
+    "kind": "function",
+    "source": "src/lib/searchView.test.ts",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "browser-storage notes > escapes HTML before inserting highlight markup",
+      "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
+      "browser-storage notes > returns title-only matches with a snippet and ignores empty queries",
+      "browser-storage notes > saves, reads, updates and deletes notes",
+      "browser-storage notes > searches notes with scoring and highlights matches",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "browser-storage notes > survives corrupt note storage",
+      "canvas engine > captures node errors without throwing",
+      "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "default tools > returns synchronous tool throw messages rather than rejecting",
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "docs emitter > keeps the changelog header and rows and appends its key once",
+      "docs emitter > never copies narrative rows into an empty marked region",
+      "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "docs emitter > throws an error naming the file when a marker is missing",
+      "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "oujiji emit framework > throws when either marker is absent and matches the name verbatim",
+      "oujiji emit framework > throws with both emitter ids when two emitters return the same path",
+      "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
+      "oujiji scanners > does not throw on malformed blobs and records the parse error",
+      "oujiji scanners > finds exported TS functions, arrows and Rust commands",
+      "phone shell detection > test.android.phone.detect.narrow: a phone-width window uses the phone shell",
+      "spine emitter > throws with the input path when the registry is missing or unparseable",
+      "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
+      "workspace panel widths > steps with arrow keys in the direction the separator moves"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchView.ts#canonical",
+    "kind": "function",
+    "source": "src/lib/searchView.ts",
+    "tests": [
+      "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "docs emitter > uses the full canonical row when the changelog already has three columns"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchView.ts#cleanText",
+    "kind": "function",
+    "source": "src/lib/searchView.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/searchView.ts#clip",
+    "kind": "function",
+    "source": "src/lib/searchView.ts",
+    "tests": [
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchView.ts#hostOf",
+    "kind": "function",
+    "source": "src/lib/searchView.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/searchView.ts#presentResults",
+    "kind": "function",
+    "source": "src/lib/searchView.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/storage.ts#deleteNote",
     "kind": "function",
     "source": "src/lib/storage.ts",
@@ -6965,7 +7232,7 @@
       "Shell flattened chrome > test.find.in.page: the count stays and the first match is highlighted",
       "browser-storage notes > escapes HTML before inserting highlight markup",
       "browser-storage notes > searches notes with scoring and highlights matches",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "find in page > replaces previous highlights and handles empty or missing roots"
     ],
     "covered": true,
@@ -6991,7 +7258,9 @@
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "search provider settings and IPC > reads and writes files through the native bridge",
-      "test validator > env read"
+      "test validator > env read",
+      "widget harness > reads a direct display request and ignores ordinary navigation",
+      "widget harness > reads the xAI market sentence as a widget topic"
     ],
     "covered": true,
     "status": "covered"
@@ -7316,6 +7585,80 @@
     "id": "src/lib/webview.ts#webviewLabel",
     "kind": "function",
     "source": "src/lib/webview.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/widgets.ts#cleanTopic",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/widgets.ts#loadWidgets",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#makeWidget",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#manifestFor",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#parseWidgetAsk",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#saveWidgets",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#snap",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [
+      "Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#tabIdFor",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/widgets.ts#widgetIdFromTab",
+    "kind": "function",
+    "source": "src/lib/widgets.ts",
     "tests": [],
     "covered": false,
     "status": "untested"
@@ -7981,7 +8324,6 @@
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -8222,7 +8564,6 @@
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "default tools > canvas_run delegates to the injected runner",
-      "default tools > node map search finds canvas nodes and truncates values",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
@@ -8582,7 +8923,7 @@
       "browser-storage notes > searches notes with scoring and highlights matches",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "history store and grouping > builds projects from notes and a canvas"
     ],
     "covered": true,
@@ -8645,6 +8986,7 @@
       "search provider settings and IPC > persists schedules",
       "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
       "test.panels.resize.persist: the right separator resizes the side panel",
+      "widget harness > persists a placed widget and its manifest",
       "workspace panel widths > persists each side independently",
       "workspace persistence > adds a web tab with a stable id and derived label/url",
       "workspace persistence > closes a tab and picks a valid neighbour",
@@ -8696,9 +9038,10 @@
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "browser-storage notes > searches notes with scoring and highlights matches",
       "canvas engine > uses injected search and llm deps",
-      "default tools > node map search finds canvas nodes and truncates values",
-      "default tools > notes highlight search finds saved notes",
+      "default tools > node map search returns the matching node and nothing else",
+      "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -8716,7 +9059,10 @@
       "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
       "search result layouts > defaults to cards and keeps classic as an explicit backup",
       "search result layouts > rejects unknown stored values",
-      "search result layouts > round-trips a chosen layout"
+      "search result layouts > round-trips a chosen layout",
+      "search result presentation > drops empty, non-http, and duplicate urls",
+      "search result presentation > keeps a short title, host, and snippet in source order",
+      "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
     ],
     "covered": true,
     "status": "covered"
@@ -8915,7 +9261,6 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
-      "default tools > exposes the expected tool set, all enabled",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",

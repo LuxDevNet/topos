@@ -22,6 +22,9 @@ import Notes from "./modules/Notes";
 import Code from "./modules/Code";
 import Agent from "./modules/Agent";
 import { kvGet, kvSet, listNotes, saveNote } from "./lib/storage";
+import { loadWidgets, saveWidgets, makeWidget, parseWidgetAsk, manifestFor, tabIdFor, widgetIdFromTab, type Widget } from "./lib/widgets";
+import { webSearch } from "./lib/tools";
+import WidgetBoard from "./WidgetBoard";
 import { PANEL_LIMITS, dragPanelWidth, loadPanelWidth, savePanelWidth, stepPanelWidth, type PanelSide } from "./lib/panels";
 import { themeTokens } from "./lib/designCustom";
 import { searchProvider, setSearchProvider, type SearchProvider } from "./lib/tools";
@@ -141,6 +144,11 @@ export default function App() {
   const [grants, setGrants] = useState<Grant[]>(() => loadGrants());
   const [manifests, setManifests] = useState<PluginManifest[]>(() => loadManifests());
   const [macros, setMacros] = useState<Macro[]>(() => loadMacros());
+  const [widgets, setWidgets] = useState<Widget[]>(() => loadWidgets());
+  const [focusWidget, setFocusWidget] = useState<string | null>(null);
+  const widgetsRef = useRef<Widget[]>(widgets);
+  widgetsRef.current = widgets;
+
   const [counts, setCounts] = useState<Record<string, number>>(() => kvGet("menu.counts", {}));
   const [recording, setRecording] = useState<string[] | null>(null);
   const [approval, setApproval] = useState<{ title: string; before: string; after: string; apply: () => void } | null>(null);
@@ -171,7 +179,7 @@ export default function App() {
     applyDesign(design);
     surfaceOverride(activeTab);
     saveDesign(design);
-  }, [design, activeTab]);
+  }, [design, activeTab, a11y.hc]);
 
   // Bookmarks bar visibility is a user preference, hidden until explicitly shown.
   useEffect(() => {
@@ -474,6 +482,8 @@ export default function App() {
   }
 
   function closeTab(id: string) {
+    const widgetId = widgetIdFromTab(id);
+    if (widgetId) { closeWidget(widgetId); return; }
     if (tabs.length === 1) return;
     const closing = tabs.find((tab) => tab.id === id);
     if (closing?.location.kind === "web" && isTauriRuntime()) {
@@ -520,6 +530,79 @@ export default function App() {
     setBookmarks(next);
     saveBookmarks(next);
     announce(on ? "Bookmark removed" : "Bookmarked " + currentBookmark.label);
+  }
+
+  function openWidgetTab(widget: Widget) {
+    const tabId = tabIdFor(widget);
+    if (findSurfaceTab(workspace, tabId)) {
+      applyWorkspace(wsActivate(workspace, tabId));
+    } else {
+      const tab = makeSurfaceTab(tabId, { title: widget.title });
+      applyWorkspace(wsActivate(wsAddTab(workspace, tab), tabId));
+    }
+    setFocusWidget(widget.id);
+  }
+
+  function placeWidget(input: { title: string; query: string; body: string }) {
+    const widget = makeWidget(input, widgetsRef.current.length);
+    const next = [...widgetsRef.current, widget];
+    widgetsRef.current = next;
+    setWidgets(next);
+    saveWidgets(next);
+    openWidgetTab(widget);
+    addManifestFromRaw(manifestFor(widget));
+    grantCapability("Widget", "widget.focus");
+    announce("Placed widget " + widget.title);
+  }
+
+  async function placeFromAsk(text: string) {
+    const ask = parseWidgetAsk(text);
+    if (!ask) return;
+    announce("Building a widget for " + ask.topic);
+    let body = "";
+    try {
+      const results = await webSearch(ask.topic, 6);
+      body = results.map((r, i) => `${i + 1}. ${r.title}\n${r.url}\n${r.content}`).join("\n\n") || "No results.";
+    } catch (e: any) {
+      body = "Search did not run in this window.\n" + (e?.message || String(e));
+    }
+    placeWidget({ title: ask.topic, query: ask.topic, body });
+  }
+
+  function moveWidget(id: string, x: number, y: number) {
+    setWidgets((list) => {
+      const next = list.map((w) => w.id === id ? { ...w, x, y } : w);
+      widgetsRef.current = next;
+      saveWidgets(next);
+      return next;
+    });
+  }
+
+  function resizeWidget(id: string, w: number, h: number) {
+    setWidgets((list) => {
+      const next = list.map((item) => item.id === id ? { ...item, w, h } : item);
+      widgetsRef.current = next;
+      saveWidgets(next);
+      return next;
+    });
+  }
+
+  function closeWidget(id: string) {
+    const next = widgetsRef.current.filter((w) => w.id !== id);
+    widgetsRef.current = next;
+    setWidgets(next);
+    saveWidgets(next);
+    const tab = "widget." + id;
+    removeManifest("widget." + id);
+    if (focusWidget === id) setFocusWidget(null);
+    if (findSurfaceTab(workspace, tab)) {
+      let state = workspace;
+      if (workspace.tabs.length === 1) {
+        state = wsActivate(wsAddTab(workspace, makeSurfaceTab("browser.viewport")), "browser.viewport");
+      }
+      applyWorkspace(closeTabState(state, tab));
+    }
+    announce("Widget closed");
   }
 
   function openBookmark(b: Bookmark) {
@@ -619,6 +702,14 @@ export default function App() {
       return;
     }
     if (/^https?:\/\//i.test(q)) { openExternal(q, { query: "" }); return; }
+    const widgetUrl = q.match(/^topos:\/\/widget\/(.+)$/i);
+    if (widgetUrl) {
+      let title = widgetUrl[1];
+      try { title = decodeURIComponent(widgetUrl[1]); } catch { /* keep the raw title */ }
+      const found = widgetsRef.current.find((w) => w.title === title);
+      if (found) { openWidgetTab(found); return; }
+    }
+    if (parseWidgetAsk(q)) { void placeFromAsk(q); return; }
     runSearch(q);
   }
 
@@ -1010,6 +1101,14 @@ export default function App() {
           }
           const nav = { [keep]: workspace.nav[keep] || { entries: [locationKey(keepTab.location)], index: 0 } };
           applyWorkspace({ ...workspace, tabs: [keepTab], nav, activeTabId: keep });
+          const drop = widgetsRef.current.filter((w) => tabIdFor(w) !== keep);
+          if (drop.length) {
+            const nextWidgets = widgetsRef.current.filter((w) => tabIdFor(w) === keep);
+            widgetsRef.current = nextWidgets;
+            setWidgets(nextWidgets);
+            saveWidgets(nextWidgets);
+            drop.forEach((w) => removeManifest("widget." + w.id));
+          }
           announce("Other tabs closed");
         }
         break;
@@ -1075,7 +1174,10 @@ export default function App() {
             announce("Tab added to group");
           }
         } else if (item.id.startsWith("plugin.")) {
-          runPluginItem(item);
+          const show = /^(widget\.[a-zA-Z0-9._-]+):show$/.exec(item.payload || "");
+          const widget = show ? widgetsRef.current.find((w) => tabIdFor(w) === show[1]) : undefined;
+          if (widget && show) { openWidgetTab(widget); announce("Show widget " + widget.title); }
+          else runPluginItem(item);
         }
         break;
     }
@@ -1375,6 +1477,7 @@ export default function App() {
         },
       })),
       ...Object.entries(REG.tools).map(([, t]) => ({ label: t.label, source: "tool", action: () => navigate("service.agent_host") })),
+      ...widgetsRef.current.map((w) => ({ label: "Show widget " + w.title, source: "plugin", action: () => navigate(tabIdFor(w)) })),
     ];
   }
 
@@ -1481,7 +1584,30 @@ export default function App() {
     return () => window.removeEventListener("topos:native-menu", onNative);
   }, []);
 
+  const placeRef = useRef(placeWidget);
+  placeRef.current = placeWidget;
+  useEffect(() => {
+    function onPlace(e: Event) {
+      const detail = (e as CustomEvent<{ title?: string; query?: string; body?: string }>).detail;
+      if (!detail?.query && !detail?.title) return;
+      placeRef.current({
+        title: detail.title || detail.query || "Widget",
+        query: detail.query || detail.title || "",
+        body: detail.body || "",
+      });
+    }
+    window.addEventListener("topos:place-widget", onPlace);
+    return () => window.removeEventListener("topos:place-widget", onPlace);
+  }, []);
+
   function renderPage() {
+    if (widgetIdFromTab(activeTabId)) {
+      return (
+        <div className="page work-board">
+          <p className="hint">Drag the widget by its title. Leave it where you want it.</p>
+        </div>
+      );
+    }
     if (externalUrl) {
       return (
         <div className="page page-web">
@@ -1888,6 +2014,16 @@ export default function App() {
 
             <div className={"page-viewport" + (summaryOpen ? " with-summary" : "")} id="pageViewport" ref={pageViewportRef} tabIndex={-1} onScroll={handlePageScroll}>
               <div ref={pageContentRef}>{renderPage()}</div>
+              {widgetIdFromTab(activeTabId) && (
+                <WidgetBoard
+                  widgets={widgets.filter((w) => tabIdFor(w) === activeTabId)}
+                  activeId={focusWidget}
+                  onMove={moveWidget}
+                  onResize={resizeWidget}
+                  onClose={closeWidget}
+                  onFocus={setFocusWidget}
+                />
+              )}
             </div>
           </main>
 

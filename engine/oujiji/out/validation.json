@@ -128,7 +128,7 @@
     {
       "id": "ludvig.present",
       "status": "pass",
-      "message": "21 ludvig blob(s) found",
+      "message": "23 ludvig blob(s) found",
       "evidence": [
         "design/theme.deep.ludvig.json",
         "design/theme.ember.ludvig.json",
@@ -142,9 +142,11 @@
         "ludvig/layout.json",
         "ludvig/ludvig.json",
         "ludvig/themes/theme.json",
+        "src/assets/design/theme.chrome.json",
         "src/assets/design/theme.deep.json",
         "src/assets/design/theme.ember.json",
         "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.hc.json",
         "src/assets/design/theme.ink.json",
         "src/assets/design/theme.plum.json",
         "src/assets/design/theme.roses.json",
@@ -209,9 +211,48 @@
     },
     {
       "id": "ludvig.tokens",
-      "status": "pass",
-      "message": "738 ludvig tokens discovered and referenced",
-      "evidence": []
+      "status": "warn",
+      "message": "38 of 839 tokens are not referenced in source",
+      "evidence": [
+        "src/assets/design/theme.chrome.json:--bg-aurora",
+        "src/assets/design/theme.chrome.json:--bg-aurora-size",
+        "src/assets/design/theme.chrome.json:--bg-dots",
+        "src/assets/design/theme.chrome.json:--bg-dots-size",
+        "src/assets/design/theme.chrome.json:--bg-grid",
+        "src/assets/design/theme.chrome.json:--bg-grid-size",
+        "src/assets/design/theme.chrome.json:--bg-none",
+        "src/assets/design/theme.chrome.json:--bg-none-size",
+        "src/assets/design/theme.chrome.json:--bg-weave",
+        "src/assets/design/theme.chrome.json:--bg-weave-size",
+        "src/assets/design/theme.chrome.json:--control-h",
+        "src/assets/design/theme.chrome.json:--icon-btn-pad",
+        "src/assets/design/theme.chrome.json:--icon-btn-size",
+        "src/assets/design/theme.chrome.json:--icon-l",
+        "src/assets/design/theme.chrome.json:--pal-radius",
+        "src/assets/design/theme.chrome.json:--picker-fill",
+        "src/assets/design/theme.chrome.json:--picker-radius",
+        "src/assets/design/theme.chrome.json:--picker-ring",
+        "src/assets/design/theme.chrome.json:--picker-veil",
+        "src/assets/design/theme.chrome.json:--pill-radius",
+        "src/assets/design/theme.chrome.json:--scrim",
+        "src/assets/design/theme.chrome.json:--shadow-a11y",
+        "src/assets/design/theme.chrome.json:--shadow-approve",
+        "src/assets/design/theme.chrome.json:--shadow-banner",
+        "src/assets/design/theme.chrome.json:--shadow-menu",
+        "src/assets/design/theme.chrome.json:--shadow-pal",
+        "src/assets/design/theme.chrome.json:--shadow-restore",
+        "src/assets/design/theme.chrome.json:--shadow-search",
+        "src/assets/design/theme.chrome.json:--shadow-search-focus",
+        "src/assets/design/theme.chrome.json:--shadow-tip",
+        "src/assets/design/theme.chrome.json:--shadow-widget",
+        "src/assets/design/theme.chrome.json:--shadow-widget-focus",
+        "src/assets/design/theme.chrome.json:--space-1",
+        "src/assets/design/theme.chrome.json:--space-2",
+        "src/assets/design/theme.chrome.json:--space-3",
+        "src/assets/design/theme.chrome.json:--space-4",
+        "src/assets/design/theme.chrome.json:--space-5",
+        "src/assets/design/theme.chrome.json:--space-6"
+      ]
     },
     {
       "id": "runbook.changes.parse",
@@ -246,7 +287,7 @@
     {
       "id": "spine.present",
       "status": "pass",
-      "message": "23 spine blob(s) found",
+      "message": "26 spine blob(s) found",
       "evidence": [
         "design/preview.html",
         "design/registry.ludvig.json",
@@ -262,15 +303,18 @@
         "spine/spine.json",
         "spine/spine.yaml",
         "src/assets/design/registry.json",
+        "src/assets/design/theme.chrome.json",
         "src/assets/design/theme.deep.json",
         "src/assets/design/theme.ember.json",
         "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.hc.json",
         "src/assets/design/theme.ink.json",
         "src/assets/design/theme.plum.json",
         "src/assets/design/theme.roses.json",
         "src/assets/design/theme.sand.json",
         "src/assets/design/theme.sky.json",
-        "src/assets/design/theme.wash.json"
+        "src/assets/design/theme.wash.json",
+        "src/assets/design/type.ludvig.json"
       ]
     },
     {
@@ -306,19 +350,21 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "308 deterministic tests discovered",
+      "message": "315 deterministic tests discovered",
       "evidence": []
     },
     {
       "id": "tests.coverage",
-      "status": "pass",
-      "message": "Every source file has a direct test companion",
-      "evidence": []
+      "status": "warn",
+      "message": "1 source file(s) have no direct test companion",
+      "evidence": [
+        "src/WidgetBoard.tsx"
+      ]
     }
   ],
   "counts": {
-    "pass": 40,
-    "warn": 0,
+    "pass": 38,
+    "warn": 2,
     "fail": 0
   }
 }

@@ -1,7 +1,9 @@
 use serde::{Deserialize, Serialize};
-use scraper::{Html, Selector};
+use scraper::{ElementRef, Html, Selector};
 use std::fs;
+use std::future::Future;
 use std::path::PathBuf;
+use std::time::Duration;
 
 #[cfg(desktop)]
 use tauri::webview::{DownloadEvent, NewWindowResponse};
@@ -206,50 +208,52 @@ async fn search_google(client: &reqwest::Client, query: &str, limit: usize) -> O
 fn parse_google_html(html: &str, limit: usize) -> Vec<SearchResult> {
     let doc = Html::parse_document(html);
     let Ok(h3_sel) = Selector::parse("h3") else { return Vec::new() };
-    let snippet_sel = Selector::parse("div.VwiC3b, span.aCOpRe, div.IsZvec, div.TryZSa, div.yDYNvb").ok();
-    let snippets: Vec<String> = snippet_sel
-        .map(|s| doc.select(&s)
-            .map(|e| e.text().collect::<String>().trim().to_string())
-            .filter(|t| !t.is_empty())
-            .collect())
-        .unwrap_or_default();
-
+    let Ok(snip_sel) = Selector::parse("div.VwiC3b, span.aCOpRe, div.IsZvec, div.TryZSa, div.yDYNvb") else { return Vec::new() };
     let mut out = Vec::new();
-    for (i, h3) in doc.select(&h3_sel).enumerate() {
-        let title = h3.text().collect::<String>().trim().to_string();
+    for h3 in doc.select(&h3_sel) {
+        let title = tidy_text(&h3.text().collect::<String>());
         if title.is_empty() { continue; }
-
-        // Walk up to the enclosing anchor and decode Google's /url?q= redirect.
-        let mut href = String::new();
-        let mut node = h3.parent();
-        while let Some(n) = node {
-            if let Some(el) = n.value().as_element() {
-                if let Some(h) = el.attr("href") {
-                    if h.starts_with("/url?") || h.starts_with("http") {
-                        href = h.to_string();
-                        break;
-                    }
-                }
-            }
-            node = n.parent();
-        }
+        let href = href_above(h3);
         let url = decode_google_url(&href);
         if url.is_empty() { continue; }
-
-        let mut content = snippets.get(i).cloned().unwrap_or_default();
-        if content.is_empty() {
-            if let Some(container) = h3.parent().and_then(|n| n.parent()).and_then(scraper::ElementRef::wrap) {
-                content = container.text().collect::<String>().trim().to_string();
-                if let Some(pos) = content.find(&title) {
-                    content.replace_range(pos..pos + title.len(), "");
-                }
-                content = content.trim().to_string();
-            }
-        }
+        let content = snippet_in_result(h3, &h3_sel, &snip_sel);
         out.push(SearchResult { title, url, content, engine: "google".into() });
         if out.len() >= limit { break; }
     }
     out
+}
+
+fn href_above(h3: ElementRef) -> String {
+    let mut node = h3.parent();
+    while let Some(n) = node {
+        if let Some(el) = n.value().as_element() {
+            if let Some(h) = el.attr("href") {
+                if h.starts_with("/url?") || h.starts_with("http") {
+                    return h.to_string();
+                }
+            }
+        }
+        node = n.parent();
+    }
+    String::new()
+}
+
+/// Snippet that belongs to this hit. Stop walking once the ancestor contains
+/// another title, so a later result does not inherit the first snippet.
+fn snippet_in_result(h3: ElementRef, h3_sel: &Selector, snip_sel: &Selector) -> String {
+    let mut node = h3.parent();
+    let mut block = None;
+    for _ in 0..8 {
+        let Some(n) = node else { break };
+        let Some(el) = ElementRef::wrap(n) else { break };
+        if el.select(h3_sel).count() > 1 { break; }
+        block = Some(el);
+        node = n.parent();
+    }
+    let Some(el) = block else { return String::new() };
+    el.select(snip_sel).next()
+        .map(|hit| tidy_text(&hit.text().collect::<String>()))
+        .unwrap_or_default()
 }
 
 /// Extract the destination from Google's /url?q=<encoded> links, or pass
@@ -294,12 +298,17 @@ async fn search_searx(client: &reqwest::Client, query: &str, instance: &str, lim
             if let Some(ct) = resp.headers().get("content-type").and_then(|v| v.to_str().ok()) {
                 if ct.contains("json") {
                     if let Ok(data) = resp.json::<SearxJson>().await {
-                        let out: Vec<SearchResult> = data.results.unwrap_or_default().into_iter().take(limit).map(|r| SearchResult {
-                            title: r.title.unwrap_or_default(),
-                            url: r.url.unwrap_or_default(),
-                            content: r.content.unwrap_or_default(),
-                            engine: r.engine.unwrap_or_else(|| "searxng".into()),
-                        }).collect();
+                        let out: Vec<SearchResult> = data.results.unwrap_or_default().into_iter().filter_map(|r| {
+                            let title = tidy_text(&r.title.unwrap_or_default());
+                            let url = r.url.unwrap_or_default();
+                            if title.is_empty() || !url.starts_with("http") { return None; }
+                            Some(SearchResult {
+                                title,
+                                url,
+                                content: tidy_text(&r.content.unwrap_or_default()),
+                                engine: r.engine.unwrap_or_else(|| "searxng".into()),
+                            })
+                        }).take(limit).collect();
                         if !out.is_empty() { return Some(out); }
                     }
                 }
@@ -326,13 +335,13 @@ fn parse_searx_html(html: &str, limit: usize) -> Vec<SearchResult> {
     let url_sel = Selector::parse(".url_wrapper .url, .url, a.url_header").unwrap();
     let mut out = Vec::new();
     for el in doc.select(&result_sel) {
-        let title = el.select(&title_sel).next().map(|a| a.text().collect::<String>()).unwrap_or_default().trim().to_string();
+        let title = tidy_text(&el.select(&title_sel).next().map(|a| a.text().collect::<String>()).unwrap_or_default());
         let url = el.select(&url_sel).next()
             .and_then(|a| a.value().attr("href"))
             .map(|s| s.to_string())
             .or_else(|| el.select(&title_sel).next().and_then(|a| a.value().attr("href")).map(|s| s.to_string()))
             .unwrap_or_default();
-        let content = el.select(&content_sel).next().map(|c| c.text().collect::<String>()).unwrap_or_default().trim().to_string();
+        let content = tidy_text(&el.select(&content_sel).next().map(|c| c.text().collect::<String>()).unwrap_or_default());
         if title.is_empty() || url.is_empty() { continue; }
         out.push(SearchResult { title, url, content, engine: "searxng-html".into() });
         if out.len() >= limit { break; }
@@ -348,13 +357,13 @@ fn parse_ddg_html(html: &str, limit: usize) -> Vec<SearchResult> {
     let mut out = Vec::new();
     for el in doc.select(&result_sel) {
         let title_el = match el.select(&title_sel).next() { Some(a) => a, None => continue };
-        let title = title_el.text().collect::<String>().trim().to_string();
+        let title = tidy_text(&title_el.text().collect::<String>());
         let href = title_el.value().attr("href").unwrap_or("");
         let url = decode_uddg(href);
         if title.is_empty() || url.is_empty() { continue; }
-        let content = el.select(&snippet_sel).next()
+        let content = tidy_text(&el.select(&snippet_sel).next()
             .map(|c| c.text().collect::<String>())
-            .unwrap_or_default().trim().to_string();
+            .unwrap_or_default());
         out.push(SearchResult { title, url, content, engine: "duckduckgo".into() });
         if out.len() >= limit { break; }
     }
@@ -369,12 +378,12 @@ fn parse_bing_html(html: &str, limit: usize) -> Vec<SearchResult> {
     let mut out = Vec::new();
     for el in doc.select(&result_sel) {
         let title_el = match el.select(&title_sel).next() { Some(a) => a, None => continue };
-        let title = title_el.text().collect::<String>().trim().to_string();
+        let title = tidy_text(&title_el.text().collect::<String>());
         let url = decode_bing_url(title_el.value().attr("href").unwrap_or(""));
         if title.is_empty() || url.is_empty() { continue; }
-        let content = el.select(&caption_sel).next()
+        let content = tidy_text(&el.select(&caption_sel).next()
             .map(|c| c.text().collect::<String>())
-            .unwrap_or_default().trim().to_string();
+            .unwrap_or_default());
         out.push(SearchResult { title, url, content, engine: "bing".into() });
         if out.len() >= limit { break; }
     }
@@ -434,6 +443,28 @@ fn hex_val(b: u8) -> Option<u8> {
         b'A'..=b'F' => Some(b - b'A' + 10),
         _ => None,
     }
+}
+
+fn tidy_text(s: &str) -> String {
+    let mut out = String::new();
+    let mut space = false;
+    for ch in s.chars() {
+        if ch.is_whitespace() {
+            space = true;
+            continue;
+        }
+        if space && !out.is_empty() { out.push(' '); }
+        space = false;
+        out.push(ch);
+        if out.chars().count() >= 180 { break; }
+    }
+    if out.chars().count() >= 180 {
+        if let Some(i) = out.rfind(' ') {
+            if i > 90 { out.truncate(i); }
+        }
+        out.push('…');
+    }
+    out
 }
 
 fn urlencode(s: &str) -> String {
@@ -920,6 +951,43 @@ mod tests {
         assert_eq!(out.len(), 1);
         assert_eq!(out[0].title, "Example Page");
         assert_eq!(out[0].engine, "searxng-html");
+    }
+
+    #[test]
+    fn parses_google_html_without_crossing_snippets() {
+        let html = r#"
+            <div>
+              <div class="g">
+                <a href="/url?q=https%3A%2F%2Fa.example%2F1&amp;sa=U"><h3>First result</h3></a>
+                <div class="VwiC3b">Snippet one.</div>
+                <div>People also ask junk</div>
+              </div>
+              <div class="g">
+                <a href="/url?q=https%3A%2F%2Fb.example%2F2&amp;sa=U"><h3>Second result</h3></a>
+                <div class="VwiC3b">Snippet two.</div>
+              </div>
+              <h3>Images</h3>
+            </div>
+        "#;
+        let out = parse_google_html(html, 8);
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0].title, "First result");
+        assert_eq!(out[0].url, "https://a.example/1");
+        assert_eq!(out[0].content, "Snippet one.");
+        assert_eq!(out[1].title, "Second result");
+        assert_eq!(out[1].url, "https://b.example/2");
+        assert_eq!(out[1].content, "Snippet two.");
+        assert!(!out[0].content.contains("junk"));
+        assert!(!out[0].content.contains("Second"));
+    }
+
+    #[test]
+    fn tidy_text_collapses_space_and_clips() {
+        assert_eq!(tidy_text("  hello   world \n"), "hello world");
+        let long = tidy_text(&"word ".repeat(80));
+        assert!(long.ends_with('…'));
+        assert!(long.chars().count() <= 181);
+        assert!(!long.contains("  "));
     }
 
     #[test]

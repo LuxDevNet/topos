@@ -152,6 +152,26 @@ export function createTools(ctx: ToolContext): ToolDef[] {
         return `Wrote ${a.path}`;
       },
     },
+    {
+      name: "place_widget",
+      description: "Create a draggable widget pane in the Topos window and fill it with current search results. Use this when the user asks to display something in a widget.",
+      parameters: { type: "object", properties: { title: { type: "string" }, query: { type: "string" } }, required: ["query"] },
+      enabled: true,
+      run: async (a) => {
+        const query = String(a.query || a.title || "").trim();
+        if (!query) return "Error: query is required";
+        const title = String(a.title || query).slice(0, 80);
+        let body = "";
+        try {
+          const results = await webSearch(query, 6);
+          body = results.map((r, i) => `${i + 1}. ${r.title}\n${r.url}\n${r.content}`).join("\n\n") || "No results.";
+        } catch (e: any) {
+          body = `Search failed: ${e?.message || e}`;
+        }
+        window.dispatchEvent(new CustomEvent("topos:place-widget", { detail: { title, query, body } }));
+        return `Placed widget “${title}” on the board.`;
+      },
+    },
   ];
 }
 

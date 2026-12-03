@@ -645,7 +645,7 @@
     {
       "id": "src-tauri/src/lib.rs#build_native_menus",
       "file": "src-tauri/src/lib.rs",
-      "line": 1083,
+      "line": 1151,
       "name": "build_native_menus",
       "language": "rust",
       "exported": false,
@@ -654,7 +654,7 @@
     {
       "id": "src-tauri/src/lib.rs#caps_merged_results_at_the_limit",
       "file": "src-tauri/src/lib.rs",
-      "line": 956,
+      "line": 1023,
       "name": "caps_merged_results_at_the_limit",
       "language": "rust",
       "exported": false,
@@ -663,7 +663,7 @@
     {
       "id": "src-tauri/src/lib.rs#child_webview_commands_name_the_desktop_requirement",
       "file": "src-tauri/src/lib.rs",
-      "line": 990,
+      "line": 1057,
       "name": "child_webview_commands_name_the_desktop_requirement",
       "language": "rust",
       "exported": false,
@@ -672,7 +672,7 @@
     {
       "id": "src-tauri/src/lib.rs#coordinate_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 1033,
+      "line": 1101,
       "name": "coordinate_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -681,7 +681,7 @@
     {
       "id": "src-tauri/src/lib.rs#data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 538,
+      "line": 569,
       "name": "data_dir",
       "language": "rust",
       "exported": false,
@@ -690,7 +690,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_bing_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 398,
+      "line": 407,
       "name": "decode_bing_url",
       "language": "rust",
       "exported": false,
@@ -699,7 +699,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_google_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 257,
+      "line": 261,
       "name": "decode_google_url",
       "language": "rust",
       "exported": false,
@@ -708,7 +708,7 @@
     {
       "id": "src-tauri/src/lib.rs#decode_uddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 385,
+      "line": 394,
       "name": "decode_uddg",
       "language": "rust",
       "exported": false,
@@ -717,7 +717,7 @@
     {
       "id": "src-tauri/src/lib.rs#decodes_encoded_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 927,
+      "line": 994,
       "name": "decodes_encoded_urls",
       "language": "rust",
       "exported": false,
@@ -726,7 +726,7 @@
     {
       "id": "src-tauri/src/lib.rs#delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 531,
+      "line": 562,
       "name": "delete_note",
       "language": "rust",
       "exported": false,
@@ -735,7 +735,7 @@
     {
       "id": "src-tauri/src/lib.rs#emit_menu_id",
       "file": "src-tauri/src/lib.rs",
-      "line": 1077,
+      "line": 1145,
       "name": "emit_menu_id",
       "language": "rust",
       "exported": false,
@@ -744,7 +744,7 @@
     {
       "id": "src-tauri/src/lib.rs#eval_script_blocking",
       "file": "src-tauri/src/lib.rs",
-      "line": 768,
+      "line": 798,
       "name": "eval_script_blocking",
       "language": "rust",
       "exported": false,
@@ -753,7 +753,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_script",
       "file": "src-tauri/src/lib.rs",
-      "line": 781,
+      "line": 811,
       "name": "find_script",
       "language": "rust",
       "exported": false,
@@ -762,7 +762,7 @@
     {
       "id": "src-tauri/src/lib.rs#find_webview",
       "file": "src-tauri/src/lib.rs",
-      "line": 555,
+      "line": 586,
       "name": "find_webview",
       "language": "rust",
       "exported": false,
@@ -771,7 +771,7 @@
     {
       "id": "src-tauri/src/lib.rs#finite_coord",
       "file": "src-tauri/src/lib.rs",
-      "line": 56,
+      "line": 58,
       "name": "finite_coord",
       "language": "rust",
       "exported": false,
@@ -780,16 +780,25 @@
     {
       "id": "src-tauri/src/lib.rs#hex_val",
       "file": "src-tauri/src/lib.rs",
-      "line": 430,
+      "line": 439,
       "name": "hex_val",
       "language": "rust",
       "exported": false,
       "signature": "fn hex_val(b: u8)"
     },
     {
+      "id": "src-tauri/src/lib.rs#href_above",
+      "file": "src-tauri/src/lib.rs",
+      "line": 226,
+      "name": "href_above",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn href_above(h3: ElementRef)"
+    },
+    {
       "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 1013,
+      "line": 1081,
       "name": "label_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -798,7 +807,7 @@
     {
       "id": "src-tauri/src/lib.rs#list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 494,
+      "line": 525,
       "name": "list_notes",
       "language": "rust",
       "exported": false,
@@ -807,7 +816,7 @@
     {
       "id": "src-tauri/src/lib.rs#live_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 1064,
+      "line": 1132,
       "name": "live_search",
       "language": "rust",
       "exported": false,
@@ -816,7 +825,7 @@
     {
       "id": "src-tauri/src/lib.rs#llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 454,
+      "line": 485,
       "name": "llm_chat",
       "language": "rust",
       "exported": false,
@@ -825,7 +834,7 @@
     {
       "id": "src-tauri/src/lib.rs#load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 526,
+      "line": 557,
       "name": "load_note",
       "language": "rust",
       "exported": false,
@@ -834,7 +843,7 @@
     {
       "id": "src-tauri/src/lib.rs#logical_rect",
       "file": "src-tauri/src/lib.rs",
-      "line": 548,
+      "line": 579,
       "name": "logical_rect",
       "language": "rust",
       "exported": false,
@@ -843,7 +852,7 @@
     {
       "id": "src-tauri/src/lib.rs#merge_results",
       "file": "src-tauri/src/lib.rs",
-      "line": 150,
+      "line": 152,
       "name": "merge_results",
       "language": "rust",
       "exported": false,
@@ -852,7 +861,7 @@
     {
       "id": "src-tauri/src/lib.rs#merges_search_results_without_duplicate_destinations",
       "file": "src-tauri/src/lib.rs",
-      "line": 937,
+      "line": 1004,
       "name": "merges_search_results_without_duplicate_destinations",
       "language": "rust",
       "exported": false,
@@ -861,7 +870,7 @@
     {
       "id": "src-tauri/src/lib.rs#normalize_result_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 163,
+      "line": 165,
       "name": "normalize_result_url",
       "language": "rust",
       "exported": false,
@@ -870,7 +879,7 @@
     {
       "id": "src-tauri/src/lib.rs#notes_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 76,
+      "line": 78,
       "name": "notes_dir",
       "language": "rust",
       "exported": false,
@@ -879,7 +888,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 364,
+      "line": 373,
       "name": "parse_bing_html",
       "language": "rust",
       "exported": false,
@@ -888,7 +897,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_ddg_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 343,
+      "line": 352,
       "name": "parse_ddg_html",
       "language": "rust",
       "exported": false,
@@ -897,7 +906,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_eval_number",
       "file": "src-tauri/src/lib.rs",
-      "line": 777,
+      "line": 807,
       "name": "parse_eval_number",
       "language": "rust",
       "exported": false,
@@ -906,7 +915,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_google_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 206,
+      "line": 208,
       "name": "parse_google_html",
       "language": "rust",
       "exported": false,
@@ -915,7 +924,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 321,
+      "line": 330,
       "name": "parse_searx_html",
       "language": "rust",
       "exported": false,
@@ -924,7 +933,7 @@
     {
       "id": "src-tauri/src/lib.rs#parse_webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 559,
+      "line": 590,
       "name": "parse_webview_url",
       "language": "rust",
       "exported": false,
@@ -933,7 +942,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_bing_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 896,
+      "line": 926,
       "name": "parses_bing_html",
       "language": "rust",
       "exported": false,
@@ -942,7 +951,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_duckduckgo_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 876,
+      "line": 906,
       "name": "parses_duckduckgo_html",
       "language": "rust",
       "exported": false,
@@ -951,7 +960,7 @@
     {
       "id": "src-tauri/src/lib.rs#parses_eval_numbers_from_webview_callbacks",
       "file": "src-tauri/src/lib.rs",
-      "line": 982,
+      "line": 1049,
       "name": "parses_eval_numbers_from_webview_callbacks",
       "language": "rust",
       "exported": false,
@@ -960,16 +969,25 @@
     {
       "id": "src-tauri/src/lib.rs#parses_google_html_pages",
       "file": "src-tauri/src/lib.rs",
-      "line": 966,
+      "line": 1033,
       "name": "parses_google_html_pages",
       "language": "rust",
       "exported": false,
       "signature": "fn parses_google_html_pages()"
     },
     {
+      "id": "src-tauri/src/lib.rs#parses_google_html_without_crossing_snippets",
+      "file": "src-tauri/src/lib.rs",
+      "line": 957,
+      "name": "parses_google_html_without_crossing_snippets",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn parses_google_html_without_crossing_snippets()"
+    },
+    {
       "id": "src-tauri/src/lib.rs#parses_searx_html",
       "file": "src-tauri/src/lib.rs",
-      "line": 912,
+      "line": 942,
       "name": "parses_searx_html",
       "language": "rust",
       "exported": false,
@@ -978,7 +996,7 @@
     {
       "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
       "file": "src-tauri/src/lib.rs",
-      "line": 1052,
+      "line": 1120,
       "name": "path_errors_name_the_argument",
       "language": "rust",
       "exported": false,
@@ -987,7 +1005,7 @@
     {
       "id": "src-tauri/src/lib.rs#percent_decode",
       "file": "src-tauri/src/lib.rs",
-      "line": 412,
+      "line": 421,
       "name": "percent_decode",
       "language": "rust",
       "exported": false,
@@ -996,7 +1014,7 @@
     {
       "id": "src-tauri/src/lib.rs#read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 477,
+      "line": 508,
       "name": "read_file",
       "language": "rust",
       "exported": false,
@@ -1005,7 +1023,7 @@
     {
       "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
       "file": "src-tauri/src/lib.rs",
-      "line": 1023,
+      "line": 1091,
       "name": "rejects_non_finite_coordinates",
       "language": "rust",
       "exported": false,
@@ -1014,7 +1032,7 @@
     {
       "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
       "file": "src-tauri/src/lib.rs",
-      "line": 995,
+      "line": 1063,
       "name": "rejects_non_http_webview_urls",
       "language": "rust",
       "exported": false,
@@ -1023,7 +1041,7 @@
     {
       "id": "src-tauri/src/lib.rs#run",
       "file": "src-tauri/src/lib.rs",
-      "line": 1185,
+      "line": 1253,
       "name": "run",
       "language": "rust",
       "exported": true,
@@ -1032,7 +1050,7 @@
     {
       "id": "src-tauri/src/lib.rs#safe_note_name",
       "file": "src-tauri/src/lib.rs",
-      "line": 513,
+      "line": 544,
       "name": "safe_note_name",
       "language": "rust",
       "exported": false,
@@ -1041,7 +1059,7 @@
     {
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "file": "src-tauri/src/lib.rs",
-      "line": 868,
+      "line": 898,
       "name": "sanitizes_note_titles",
       "language": "rust",
       "exported": false,
@@ -1050,7 +1068,7 @@
     {
       "id": "src-tauri/src/lib.rs#save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 519,
+      "line": 550,
       "name": "save_note",
       "language": "rust",
       "exported": false,
@@ -1059,7 +1077,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_bing",
       "file": "src-tauri/src/lib.rs",
-      "line": 280,
+      "line": 284,
       "name": "search_bing",
       "language": "rust",
       "exported": false,
@@ -1068,7 +1086,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_ddg",
       "file": "src-tauri/src/lib.rs",
-      "line": 273,
+      "line": 277,
       "name": "search_ddg",
       "language": "rust",
       "exported": false,
@@ -1077,7 +1095,7 @@
     {
       "id": "src-tauri/src/lib.rs#search_google",
       "file": "src-tauri/src/lib.rs",
-      "line": 181,
+      "line": 183,
       "name": "search_google",
       "language": "rust",
       "exported": false,
@@ -1086,16 +1104,43 @@
     {
       "id": "src-tauri/src/lib.rs#search_searx",
       "file": "src-tauri/src/lib.rs",
-      "line": 287,
+      "line": 291,
       "name": "search_searx",
       "language": "rust",
       "exported": false,
       "signature": "async fn search_searx(client: &reqwest::Client, query: &str, instance: &str, limit: usize)"
     },
     {
+      "id": "src-tauri/src/lib.rs#snippet_in_result",
+      "file": "src-tauri/src/lib.rs",
+      "line": 243,
+      "name": "snippet_in_result",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn snippet_in_result(h3: ElementRef, h3_sel: &Selector, snip_sel: &Selector)"
+    },
+    {
+      "id": "src-tauri/src/lib.rs#tidy_text",
+      "file": "src-tauri/src/lib.rs",
+      "line": 448,
+      "name": "tidy_text",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn tidy_text(s: &str)"
+    },
+    {
+      "id": "src-tauri/src/lib.rs#tidy_text_collapses_space_and_clips",
+      "file": "src-tauri/src/lib.rs",
+      "line": 985,
+      "name": "tidy_text_collapses_space_and_clips",
+      "language": "rust",
+      "exported": false,
+      "signature": "fn tidy_text_collapses_space_and_clips()"
+    },
+    {
       "id": "src-tauri/src/lib.rs#urlencode",
       "file": "src-tauri/src/lib.rs",
-      "line": 439,
+      "line": 470,
       "name": "urlencode",
       "language": "rust",
       "exported": false,
@@ -1104,7 +1149,7 @@
     {
       "id": "src-tauri/src/lib.rs#validate_path_arg",
       "file": "src-tauri/src/lib.rs",
-      "line": 66,
+      "line": 68,
       "name": "validate_path_arg",
       "language": "rust",
       "exported": false,
@@ -1113,7 +1158,7 @@
     {
       "id": "src-tauri/src/lib.rs#validate_webview_label",
       "file": "src-tauri/src/lib.rs",
-      "line": 40,
+      "line": 42,
       "name": "validate_webview_label",
       "language": "rust",
       "exported": false,
@@ -1122,7 +1167,7 @@
     {
       "id": "src-tauri/src/lib.rs#validates_path_arguments",
       "file": "src-tauri/src/lib.rs",
-      "line": 1043,
+      "line": 1111,
       "name": "validates_path_arguments",
       "language": "rust",
       "exported": false,
@@ -1131,7 +1176,7 @@
     {
       "id": "src-tauri/src/lib.rs#validates_webview_labels",
       "file": "src-tauri/src/lib.rs",
-      "line": 1002,
+      "line": 1070,
       "name": "validates_webview_labels",
       "language": "rust",
       "exported": false,
@@ -1140,7 +1185,7 @@
     {
       "id": "src-tauri/src/lib.rs#web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 104,
+      "line": 106,
       "name": "web_search",
       "language": "rust",
       "exported": false,
@@ -1149,7 +1194,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 744,
+      "line": 774,
       "name": "webview_back",
       "language": "rust",
       "exported": false,
@@ -1158,7 +1203,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 726,
+      "line": 757,
       "name": "webview_close",
       "language": "rust",
       "exported": false,
@@ -1167,7 +1212,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 568,
+      "line": 599,
       "name": "webview_create",
       "language": "rust",
       "exported": false,
@@ -1176,7 +1221,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 832,
+      "line": 862,
       "name": "webview_find",
       "language": "rust",
       "exported": false,
@@ -1185,7 +1230,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 750,
+      "line": 780,
       "name": "webview_forward",
       "language": "rust",
       "exported": false,
@@ -1194,7 +1239,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 840,
+      "line": 870,
       "name": "webview_get_scroll",
       "language": "rust",
       "exported": false,
@@ -1203,7 +1248,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 712,
+      "line": 743,
       "name": "webview_hide",
       "language": "rust",
       "exported": false,
@@ -1212,7 +1257,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 673,
+      "line": 704,
       "name": "webview_navigate",
       "language": "rust",
       "exported": false,
@@ -1221,7 +1266,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 756,
+      "line": 786,
       "name": "webview_reload",
       "language": "rust",
       "exported": false,
@@ -1230,7 +1275,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 680,
+      "line": 711,
       "name": "webview_set_bounds",
       "language": "rust",
       "exported": false,
@@ -1239,7 +1284,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 848,
+      "line": 878,
       "name": "webview_set_scroll",
       "language": "rust",
       "exported": false,
@@ -1248,7 +1293,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 762,
+      "line": 792,
       "name": "webview_set_zoom",
       "language": "rust",
       "exported": false,
@@ -1257,7 +1302,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 698,
+      "line": 729,
       "name": "webview_show",
       "language": "rust",
       "exported": false,
@@ -1266,7 +1311,7 @@
     {
       "id": "src-tauri/src/lib.rs#webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 857,
+      "line": 887,
       "name": "webview_url",
       "language": "rust",
       "exported": false,
@@ -1275,7 +1320,7 @@
     {
       "id": "src-tauri/src/lib.rs#write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 483,
+      "line": 514,
       "name": "write_file",
       "language": "rust",
       "exported": false,
@@ -1293,7 +1338,7 @@
     {
       "id": "src/App.tsx#App",
       "file": "src/App.tsx",
-      "line": 68,
+      "line": 71,
       "name": "App",
       "language": "tsx",
       "exported": true,
@@ -1302,7 +1347,7 @@
     {
       "id": "src/App.tsx#activateTabId",
       "file": "src/App.tsx",
-      "line": 345,
+      "line": 353,
       "name": "activateTabId",
       "language": "tsx",
       "exported": false,
@@ -1311,7 +1356,7 @@
     {
       "id": "src/App.tsx#addManifestFromRaw",
       "file": "src/App.tsx",
-      "line": 758,
+      "line": 849,
       "name": "addManifestFromRaw",
       "language": "tsx",
       "exported": false,
@@ -1320,7 +1365,7 @@
     {
       "id": "src/App.tsx#announce",
       "file": "src/App.tsx",
-      "line": 156,
+      "line": 164,
       "name": "announce",
       "language": "tsx",
       "exported": false,
@@ -1329,7 +1374,7 @@
     {
       "id": "src/App.tsx#applyOmniSuggestion",
       "file": "src/App.tsx",
-      "line": 625,
+      "line": 716,
       "name": "applyOmniSuggestion",
       "language": "tsx",
       "exported": false,
@@ -1338,7 +1383,7 @@
     {
       "id": "src/App.tsx#applyWorkspace",
       "file": "src/App.tsx",
-      "line": 330,
+      "line": 338,
       "name": "applyWorkspace",
       "language": "tsx",
       "exported": false,
@@ -1347,7 +1392,7 @@
     {
       "id": "src/App.tsx#beginPanelResize",
       "file": "src/App.tsx",
-      "line": 1183,
+      "line": 1285,
       "name": "beginPanelResize",
       "language": "tsx",
       "exported": false,
@@ -1356,7 +1401,7 @@
     {
       "id": "src/App.tsx#buildContext",
       "file": "src/App.tsx",
-      "line": 802,
+      "line": 893,
       "name": "buildContext",
       "language": "tsx",
       "exported": false,
@@ -1365,7 +1410,7 @@
     {
       "id": "src/App.tsx#bump",
       "file": "src/App.tsx",
-      "line": 706,
+      "line": 797,
       "name": "bump",
       "language": "tsx",
       "exported": false,
@@ -1374,7 +1419,7 @@
     {
       "id": "src/App.tsx#changeLayout",
       "file": "src/App.tsx",
-      "line": 553,
+      "line": 636,
       "name": "changeLayout",
       "language": "tsx",
       "exported": false,
@@ -1383,7 +1428,7 @@
     {
       "id": "src/App.tsx#changeOpacity",
       "file": "src/App.tsx",
-      "line": 564,
+      "line": 647,
       "name": "changeOpacity",
       "language": "tsx",
       "exported": false,
@@ -1392,7 +1437,7 @@
     {
       "id": "src/App.tsx#changeProvider",
       "file": "src/App.tsx",
-      "line": 546,
+      "line": 629,
       "name": "changeProvider",
       "language": "tsx",
       "exported": false,
@@ -1401,7 +1446,7 @@
     {
       "id": "src/App.tsx#changeTheme",
       "file": "src/App.tsx",
-      "line": 559,
+      "line": 642,
       "name": "changeTheme",
       "language": "tsx",
       "exported": false,
@@ -1410,7 +1455,7 @@
     {
       "id": "src/App.tsx#clearHistoryLog",
       "file": "src/App.tsx",
-      "line": 599,
+      "line": 682,
       "name": "clearHistoryLog",
       "language": "tsx",
       "exported": false,
@@ -1419,7 +1464,7 @@
     {
       "id": "src/App.tsx#close",
       "file": "src/App.tsx",
-      "line": 684,
+      "line": 775,
       "name": "close",
       "language": "tsx",
       "exported": false,
@@ -1428,16 +1473,25 @@
     {
       "id": "src/App.tsx#closeTab",
       "file": "src/App.tsx",
-      "line": 476,
+      "line": 484,
       "name": "closeTab",
       "language": "tsx",
       "exported": false,
       "signature": "function closeTab(id: string)"
     },
     {
+      "id": "src/App.tsx#closeWidget",
+      "file": "src/App.tsx",
+      "line": 590,
+      "name": "closeWidget",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function closeWidget(id: string)"
+    },
+    {
       "id": "src/App.tsx#collapseBottombar",
       "file": "src/App.tsx",
-      "line": 649,
+      "line": 740,
       "name": "collapseBottombar",
       "language": "tsx",
       "exported": false,
@@ -1446,7 +1500,7 @@
     {
       "id": "src/App.tsx#copyText",
       "file": "src/App.tsx",
-      "line": 714,
+      "line": 805,
       "name": "copyText",
       "language": "tsx",
       "exported": false,
@@ -1455,7 +1509,7 @@
     {
       "id": "src/App.tsx#createProject",
       "file": "src/App.tsx",
-      "line": 568,
+      "line": 651,
       "name": "createProject",
       "language": "tsx",
       "exported": false,
@@ -1464,7 +1518,7 @@
     {
       "id": "src/App.tsx#cycleTheme",
       "file": "src/App.tsx",
-      "line": 638,
+      "line": 729,
       "name": "cycleTheme",
       "language": "tsx",
       "exported": false,
@@ -1473,7 +1527,7 @@
     {
       "id": "src/App.tsx#dispatch",
       "file": "src/App.tsx",
-      "line": 920,
+      "line": 1011,
       "name": "dispatch",
       "language": "tsx",
       "exported": false,
@@ -1482,7 +1536,7 @@
     {
       "id": "src/App.tsx#execPal",
       "file": "src/App.tsx",
-      "line": 1386,
+      "line": 1489,
       "name": "execPal",
       "language": "tsx",
       "exported": false,
@@ -1491,7 +1545,7 @@
     {
       "id": "src/App.tsx#focusOmni",
       "file": "src/App.tsx",
-      "line": 646,
+      "line": 737,
       "name": "focusOmni",
       "language": "tsx",
       "exported": false,
@@ -1500,7 +1554,7 @@
     {
       "id": "src/App.tsx#fuzzy",
       "file": "src/App.tsx",
-      "line": 1339,
+      "line": 1441,
       "name": "fuzzy",
       "language": "tsx",
       "exported": false,
@@ -1509,7 +1563,7 @@
     {
       "id": "src/App.tsx#goBack",
       "file": "src/App.tsx",
-      "line": 432,
+      "line": 440,
       "name": "goBack",
       "language": "tsx",
       "exported": false,
@@ -1518,7 +1572,7 @@
     {
       "id": "src/App.tsx#goForward",
       "file": "src/App.tsx",
-      "line": 439,
+      "line": 447,
       "name": "goForward",
       "language": "tsx",
       "exported": false,
@@ -1527,7 +1581,7 @@
     {
       "id": "src/App.tsx#goHome",
       "file": "src/App.tsx",
-      "line": 446,
+      "line": 454,
       "name": "goHome",
       "language": "tsx",
       "exported": false,
@@ -1536,7 +1590,7 @@
     {
       "id": "src/App.tsx#grantCapability",
       "file": "src/App.tsx",
-      "line": 743,
+      "line": 834,
       "name": "grantCapability",
       "language": "tsx",
       "exported": false,
@@ -1545,7 +1599,7 @@
     {
       "id": "src/App.tsx#handlePageScroll",
       "file": "src/App.tsx",
-      "line": 1265,
+      "line": 1367,
       "name": "handlePageScroll",
       "language": "tsx",
       "exported": false,
@@ -1554,16 +1608,25 @@
     {
       "id": "src/App.tsx#handlePick",
       "file": "src/App.tsx",
-      "line": 849,
+      "line": 940,
       "name": "handlePick",
       "language": "tsx",
       "exported": false,
       "signature": "function handlePick(p: PickedElement)"
     },
     {
+      "id": "src/App.tsx#moveWidget",
+      "file": "src/App.tsx",
+      "line": 572,
+      "name": "moveWidget",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function moveWidget(id: string, x: number, y: number)"
+    },
+    {
       "id": "src/App.tsx#navigate",
       "file": "src/App.tsx",
-      "line": 372,
+      "line": 380,
       "name": "navigate",
       "language": "tsx",
       "exported": false,
@@ -1572,7 +1635,7 @@
     {
       "id": "src/App.tsx#navigateCurrentSurface",
       "file": "src/App.tsx",
-      "line": 350,
+      "line": 358,
       "name": "navigateCurrentSurface",
       "language": "tsx",
       "exported": false,
@@ -1581,7 +1644,7 @@
     {
       "id": "src/App.tsx#navigateSurface",
       "file": "src/App.tsx",
-      "line": 359,
+      "line": 367,
       "name": "navigateSurface",
       "language": "tsx",
       "exported": false,
@@ -1590,7 +1653,7 @@
     {
       "id": "src/App.tsx#newTab",
       "file": "src/App.tsx",
-      "line": 449,
+      "line": 457,
       "name": "newTab",
       "language": "tsx",
       "exported": false,
@@ -1599,7 +1662,7 @@
     {
       "id": "src/App.tsx#omniForTab",
       "file": "src/App.tsx",
-      "line": 321,
+      "line": 329,
       "name": "omniForTab",
       "language": "tsx",
       "exported": false,
@@ -1608,7 +1671,7 @@
     {
       "id": "src/App.tsx#onDownload",
       "file": "src/App.tsx",
-      "line": 247,
+      "line": 255,
       "name": "onDownload",
       "language": "tsx",
       "exported": false,
@@ -1617,7 +1680,7 @@
     {
       "id": "src/App.tsx#onNative",
       "file": "src/App.tsx",
-      "line": 1476,
+      "line": 1579,
       "name": "onNative",
       "language": "tsx",
       "exported": false,
@@ -1626,7 +1689,7 @@
     {
       "id": "src/App.tsx#onNewWindow",
       "file": "src/App.tsx",
-      "line": 243,
+      "line": 251,
       "name": "onNewWindow",
       "language": "tsx",
       "exported": false,
@@ -1635,16 +1698,25 @@
     {
       "id": "src/App.tsx#onPage",
       "file": "src/App.tsx",
-      "line": 224,
+      "line": 232,
       "name": "onPage",
       "language": "tsx",
       "exported": false,
       "signature": "function onPage(event: Event)"
     },
     {
+      "id": "src/App.tsx#onPlace",
+      "file": "src/App.tsx",
+      "line": 1590,
+      "name": "onPlace",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function onPlace(e: Event)"
+    },
+    {
       "id": "src/App.tsx#onSummary",
       "file": "src/App.tsx",
-      "line": 219,
+      "line": 227,
       "name": "onSummary",
       "language": "tsx",
       "exported": false,
@@ -1653,7 +1725,7 @@
     {
       "id": "src/App.tsx#onSummaryOpen",
       "file": "src/App.tsx",
-      "line": 223,
+      "line": 231,
       "name": "onSummaryOpen",
       "language": "tsx",
       "exported": false,
@@ -1662,7 +1734,7 @@
     {
       "id": "src/App.tsx#onTabClick",
       "file": "src/App.tsx",
-      "line": 1224,
+      "line": 1326,
       "name": "onTabClick",
       "language": "tsx",
       "exported": false,
@@ -1671,7 +1743,7 @@
     {
       "id": "src/App.tsx#onTabContextMenu",
       "file": "src/App.tsx",
-      "line": 1243,
+      "line": 1345,
       "name": "onTabContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1680,7 +1752,7 @@
     {
       "id": "src/App.tsx#onTitle",
       "file": "src/App.tsx",
-      "line": 236,
+      "line": 244,
       "name": "onTitle",
       "language": "tsx",
       "exported": false,
@@ -1689,7 +1761,7 @@
     {
       "id": "src/App.tsx#openBookmark",
       "file": "src/App.tsx",
-      "line": 525,
+      "line": 608,
       "name": "openBookmark",
       "language": "tsx",
       "exported": false,
@@ -1698,7 +1770,7 @@
     {
       "id": "src/App.tsx#openContextMenu",
       "file": "src/App.tsx",
-      "line": 844,
+      "line": 935,
       "name": "openContextMenu",
       "language": "tsx",
       "exported": false,
@@ -1707,7 +1779,7 @@
     {
       "id": "src/App.tsx#openExternal",
       "file": "src/App.tsx",
-      "line": 399,
+      "line": 407,
       "name": "openExternal",
       "language": "tsx",
       "exported": false,
@@ -1716,7 +1788,7 @@
     {
       "id": "src/App.tsx#openHistoryEntry",
       "file": "src/App.tsx",
-      "line": 605,
+      "line": 688,
       "name": "openHistoryEntry",
       "language": "tsx",
       "exported": false,
@@ -1725,7 +1797,7 @@
     {
       "id": "src/App.tsx#openMenuAt",
       "file": "src/App.tsx",
-      "line": 838,
+      "line": 929,
       "name": "openMenuAt",
       "language": "tsx",
       "exported": false,
@@ -1734,7 +1806,7 @@
     {
       "id": "src/App.tsx#openSurface",
       "file": "src/App.tsx",
-      "line": 488,
+      "line": 498,
       "name": "openSurface",
       "language": "tsx",
       "exported": false,
@@ -1743,16 +1815,25 @@
     {
       "id": "src/App.tsx#openTab",
       "file": "src/App.tsx",
-      "line": 376,
+      "line": 384,
       "name": "openTab",
       "language": "tsx",
       "exported": false,
       "signature": "function openTab(id: string)"
     },
     {
+      "id": "src/App.tsx#openWidgetTab",
+      "file": "src/App.tsx",
+      "line": 535,
+      "name": "openWidgetTab",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function openWidgetTab(widget: Widget)"
+    },
+    {
       "id": "src/App.tsx#palData",
       "file": "src/App.tsx",
-      "line": 1347,
+      "line": 1449,
       "name": "palData",
       "language": "tsx",
       "exported": false,
@@ -1761,7 +1842,7 @@
     {
       "id": "src/App.tsx#panelKeyDown",
       "file": "src/App.tsx",
-      "line": 1202,
+      "line": 1304,
       "name": "panelKeyDown",
       "language": "tsx",
       "exported": false,
@@ -1770,7 +1851,7 @@
     {
       "id": "src/App.tsx#panelResizer",
       "file": "src/App.tsx",
-      "line": 1208,
+      "line": 1310,
       "name": "panelResizer",
       "language": "tsx",
       "exported": false,
@@ -1779,16 +1860,34 @@
     {
       "id": "src/App.tsx#pinBottombar",
       "file": "src/App.tsx",
-      "line": 648,
+      "line": 739,
       "name": "pinBottombar",
       "language": "tsx",
       "exported": false,
       "signature": "function pinBottombar(force?: boolean)"
     },
     {
+      "id": "src/App.tsx#placeFromAsk",
+      "file": "src/App.tsx",
+      "line": 558,
+      "name": "placeFromAsk",
+      "language": "tsx",
+      "exported": false,
+      "signature": "async function placeFromAsk(text: string)"
+    },
+    {
+      "id": "src/App.tsx#placeWidget",
+      "file": "src/App.tsx",
+      "line": 546,
+      "name": "placeWidget",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function placeWidget(input: { title: string; query: string; body: string })"
+    },
+    {
       "id": "src/App.tsx#record",
       "file": "src/App.tsx",
-      "line": 384,
+      "line": 392,
       "name": "record",
       "language": "tsx",
       "exported": false,
@@ -1797,7 +1896,7 @@
     {
       "id": "src/App.tsx#reload",
       "file": "src/App.tsx",
-      "line": 506,
+      "line": 516,
       "name": "reload",
       "language": "tsx",
       "exported": false,
@@ -1806,7 +1905,7 @@
     {
       "id": "src/App.tsx#removeMacro",
       "file": "src/App.tsx",
-      "line": 776,
+      "line": 867,
       "name": "removeMacro",
       "language": "tsx",
       "exported": false,
@@ -1815,7 +1914,7 @@
     {
       "id": "src/App.tsx#removeManifest",
       "file": "src/App.tsx",
-      "line": 769,
+      "line": 860,
       "name": "removeManifest",
       "language": "tsx",
       "exported": false,
@@ -1824,7 +1923,7 @@
     {
       "id": "src/App.tsx#removeSavedBookmark",
       "file": "src/App.tsx",
-      "line": 532,
+      "line": 615,
       "name": "removeSavedBookmark",
       "language": "tsx",
       "exported": false,
@@ -1833,7 +1932,7 @@
     {
       "id": "src/App.tsx#renameProject",
       "file": "src/App.tsx",
-      "line": 585,
+      "line": 668,
       "name": "renameProject",
       "language": "tsx",
       "exported": false,
@@ -1842,7 +1941,7 @@
     {
       "id": "src/App.tsx#renameTopic",
       "file": "src/App.tsx",
-      "line": 592,
+      "line": 675,
       "name": "renameTopic",
       "language": "tsx",
       "exported": false,
@@ -1851,7 +1950,7 @@
     {
       "id": "src/App.tsx#renderPage",
       "file": "src/App.tsx",
-      "line": 1484,
+      "line": 1603,
       "name": "renderPage",
       "language": "tsx",
       "exported": false,
@@ -1860,7 +1959,7 @@
     {
       "id": "src/App.tsx#requestDesignEdit",
       "file": "src/App.tsx",
-      "line": 790,
+      "line": 881,
       "name": "requestDesignEdit",
       "language": "tsx",
       "exported": false,
@@ -1869,16 +1968,25 @@
     {
       "id": "src/App.tsx#resetBookmarks",
       "file": "src/App.tsx",
-      "line": 539,
+      "line": 622,
       "name": "resetBookmarks",
       "language": "tsx",
       "exported": false,
       "signature": "function resetBookmarks()"
     },
     {
+      "id": "src/App.tsx#resizeWidget",
+      "file": "src/App.tsx",
+      "line": 581,
+      "name": "resizeWidget",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function resizeWidget(id: string, w: number, h: number)"
+    },
+    {
       "id": "src/App.tsx#revertDesign",
       "file": "src/App.tsx",
-      "line": 783,
+      "line": 874,
       "name": "revertDesign",
       "language": "tsx",
       "exported": false,
@@ -1887,7 +1995,7 @@
     {
       "id": "src/App.tsx#runCommand",
       "file": "src/App.tsx",
-      "line": 1284,
+      "line": 1386,
       "name": "runCommand",
       "language": "tsx",
       "exported": false,
@@ -1896,7 +2004,7 @@
     {
       "id": "src/App.tsx#runMacro",
       "file": "src/App.tsx",
-      "line": 856,
+      "line": 947,
       "name": "runMacro",
       "language": "tsx",
       "exported": false,
@@ -1905,7 +2013,7 @@
     {
       "id": "src/App.tsx#runPluginItem",
       "file": "src/App.tsx",
-      "line": 867,
+      "line": 958,
       "name": "runPluginItem",
       "language": "tsx",
       "exported": false,
@@ -1914,7 +2022,7 @@
     {
       "id": "src/App.tsx#runSearch",
       "file": "src/App.tsx",
-      "line": 461,
+      "line": 469,
       "name": "runSearch",
       "language": "tsx",
       "exported": false,
@@ -1923,7 +2031,7 @@
     {
       "id": "src/App.tsx#selectProject",
       "file": "src/App.tsx",
-      "line": 578,
+      "line": 661,
       "name": "selectProject",
       "language": "tsx",
       "exported": false,
@@ -1932,7 +2040,7 @@
     {
       "id": "src/App.tsx#setGrantMode",
       "file": "src/App.tsx",
-      "line": 733,
+      "line": 824,
       "name": "setGrantMode",
       "language": "tsx",
       "exported": false,
@@ -1941,7 +2049,7 @@
     {
       "id": "src/App.tsx#snapWindow",
       "file": "src/App.tsx",
-      "line": 1143,
+      "line": 1245,
       "name": "snapWindow",
       "language": "tsx",
       "exported": false,
@@ -1950,7 +2058,7 @@
     {
       "id": "src/App.tsx#submitGroupDialog",
       "file": "src/App.tsx",
-      "line": 1250,
+      "line": 1352,
       "name": "submitGroupDialog",
       "language": "tsx",
       "exported": false,
@@ -1959,7 +2067,7 @@
     {
       "id": "src/App.tsx#submitOmni",
       "file": "src/App.tsx",
-      "line": 609,
+      "line": 692,
       "name": "submitOmni",
       "language": "tsx",
       "exported": false,
@@ -1968,7 +2076,7 @@
     {
       "id": "src/App.tsx#tabGroupFor",
       "file": "src/App.tsx",
-      "line": 1220,
+      "line": 1322,
       "name": "tabGroupFor",
       "language": "tsx",
       "exported": false,
@@ -1977,7 +2085,7 @@
     {
       "id": "src/App.tsx#titlebarDoubleClick",
       "file": "src/App.tsx",
-      "line": 1169,
+      "line": 1271,
       "name": "titlebarDoubleClick",
       "language": "tsx",
       "exported": false,
@@ -1986,7 +2094,7 @@
     {
       "id": "src/App.tsx#titlebarMouseDown",
       "file": "src/App.tsx",
-      "line": 1161,
+      "line": 1263,
       "name": "titlebarMouseDown",
       "language": "tsx",
       "exported": false,
@@ -1995,7 +2103,7 @@
     {
       "id": "src/App.tsx#toggleBookmarksBar",
       "file": "src/App.tsx",
-      "line": 692,
+      "line": 783,
       "name": "toggleBookmarksBar",
       "language": "tsx",
       "exported": false,
@@ -2004,7 +2112,7 @@
     {
       "id": "src/App.tsx#toggleContrast",
       "file": "src/App.tsx",
-      "line": 698,
+      "line": 789,
       "name": "toggleContrast",
       "language": "tsx",
       "exported": false,
@@ -2013,7 +2121,7 @@
     {
       "id": "src/App.tsx#toggleFind",
       "file": "src/App.tsx",
-      "line": 647,
+      "line": 738,
       "name": "toggleFind",
       "language": "tsx",
       "exported": false,
@@ -2022,7 +2130,7 @@
     {
       "id": "src/App.tsx#toggleMotion",
       "file": "src/App.tsx",
-      "line": 699,
+      "line": 790,
       "name": "toggleMotion",
       "language": "tsx",
       "exported": false,
@@ -2031,7 +2139,7 @@
     {
       "id": "src/App.tsx#togglePalette",
       "file": "src/App.tsx",
-      "line": 697,
+      "line": 788,
       "name": "togglePalette",
       "language": "tsx",
       "exported": false,
@@ -2040,7 +2148,7 @@
     {
       "id": "src/App.tsx#toggleSidebar",
       "file": "src/App.tsx",
-      "line": 654,
+      "line": 745,
       "name": "toggleSidebar",
       "language": "tsx",
       "exported": false,
@@ -2049,7 +2157,7 @@
     {
       "id": "src/App.tsx#toggleStar",
       "file": "src/App.tsx",
-      "line": 517,
+      "line": 527,
       "name": "toggleStar",
       "language": "tsx",
       "exported": false,
@@ -2058,7 +2166,7 @@
     {
       "id": "src/App.tsx#updateScale",
       "file": "src/App.tsx",
-      "line": 700,
+      "line": 791,
       "name": "updateScale",
       "language": "tsx",
       "exported": false,
@@ -2067,7 +2175,7 @@
     {
       "id": "src/App.tsx#winAction",
       "file": "src/App.tsx",
-      "line": 1137,
+      "line": 1239,
       "name": "winAction",
       "language": "tsx",
       "exported": false,
@@ -2076,7 +2184,7 @@
     {
       "id": "src/App.tsx#windowEdgeMouseDown",
       "file": "src/App.tsx",
-      "line": 1175,
+      "line": 1277,
       "name": "windowEdgeMouseDown",
       "language": "tsx",
       "exported": false,
@@ -2425,6 +2533,42 @@
       "signature": "onClose: ()"
     },
     {
+      "id": "src/WidgetBoard.tsx#WidgetBoard",
+      "file": "src/WidgetBoard.tsx",
+      "line": 5,
+      "name": "WidgetBoard",
+      "language": "tsx",
+      "exported": true,
+      "signature": "onMove: (id: string, x: number, y: number)"
+    },
+    {
+      "id": "src/WidgetBoard.tsx#pointerDown",
+      "file": "src/WidgetBoard.tsx",
+      "line": 22,
+      "name": "pointerDown",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function pointerDown(e: React.PointerEvent, widget: Widget, mode: \"move\" | \"resize\")"
+    },
+    {
+      "id": "src/WidgetBoard.tsx#pointerMove",
+      "file": "src/WidgetBoard.tsx",
+      "line": 31,
+      "name": "pointerMove",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function pointerMove(e: React.PointerEvent)"
+    },
+    {
+      "id": "src/WidgetBoard.tsx#pointerUp",
+      "file": "src/WidgetBoard.tsx",
+      "line": 40,
+      "name": "pointerUp",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function pointerUp()"
+    },
+    {
       "id": "src/lib/agent.test.ts#completion",
       "file": "src/lib/agent.test.ts",
       "line": 19,
@@ -2436,7 +2580,7 @@
     {
       "id": "src/lib/agent.ts#extractSources",
       "file": "src/lib/agent.ts",
-      "line": 48,
+      "line": 49,
       "name": "extractSources",
       "language": "ts",
       "exported": false,
@@ -2445,7 +2589,7 @@
     {
       "id": "src/lib/agent.ts#llmRequest",
       "file": "src/lib/agent.ts",
-      "line": 33,
+      "line": 34,
       "name": "llmRequest",
       "language": "ts",
       "exported": true,
@@ -2454,7 +2598,7 @@
     {
       "id": "src/lib/agent.ts#runAgent",
       "file": "src/lib/agent.ts",
-      "line": 67,
+      "line": 68,
       "name": "runAgent",
       "language": "ts",
       "exported": true,
@@ -2740,18 +2884,45 @@
       "signature": "export function graphDepths(graph: CanvasGraph)"
     },
     {
+      "id": "src/lib/design.ts#applyChrome",
+      "file": "src/lib/design.ts",
+      "line": 132,
+      "name": "applyChrome",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function applyChrome()"
+    },
+    {
+      "id": "src/lib/design.ts#applyContrast",
+      "file": "src/lib/design.ts",
+      "line": 137,
+      "name": "applyContrast",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function applyContrast()"
+    },
+    {
       "id": "src/lib/design.ts#applyTheme",
       "file": "src/lib/design.ts",
-      "line": 119,
+      "line": 125,
       "name": "applyTheme",
       "language": "ts",
       "exported": true,
       "signature": "export function applyTheme(name: ThemeName)"
     },
     {
+      "id": "src/lib/design.ts#chromeBlob",
+      "file": "src/lib/design.ts",
+      "line": 121,
+      "name": "chromeBlob",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function chromeBlob()"
+    },
+    {
       "id": "src/lib/design.ts#labelFor",
       "file": "src/lib/design.ts",
-      "line": 99,
+      "line": 101,
       "name": "labelFor",
       "language": "ts",
       "exported": true,
@@ -2760,7 +2931,7 @@
     {
       "id": "src/lib/design.ts#surfaceOverride",
       "file": "src/lib/design.ts",
-      "line": 125,
+      "line": 141,
       "name": "surfaceOverride",
       "language": "ts",
       "exported": true,
@@ -2769,7 +2940,7 @@
     {
       "id": "src/lib/design.ts#themeBlob",
       "file": "src/lib/design.ts",
-      "line": 115,
+      "line": 117,
       "name": "themeBlob",
       "language": "ts",
       "exported": true,
@@ -2778,7 +2949,7 @@
     {
       "id": "src/lib/design.ts#urlFor",
       "file": "src/lib/design.ts",
-      "line": 95,
+      "line": 97,
       "name": "urlFor",
       "language": "ts",
       "exported": true,
@@ -2787,7 +2958,7 @@
     {
       "id": "src/lib/design.ts#walkTokens",
       "file": "src/lib/design.ts",
-      "line": 104,
+      "line": 106,
       "name": "walkTokens",
       "language": "ts",
       "exported": true,
@@ -3730,6 +3901,60 @@
       "signature": "export function saveSearchLayout(layout: SearchLayout)"
     },
     {
+      "id": "src/lib/searchView.test.ts#row",
+      "file": "src/lib/searchView.test.ts",
+      "line": 5,
+      "name": "row",
+      "language": "ts",
+      "exported": false,
+      "signature": "function row(over: Partial<SearchResult>)"
+    },
+    {
+      "id": "src/lib/searchView.ts#canonical",
+      "file": "src/lib/searchView.ts",
+      "line": 44,
+      "name": "canonical",
+      "language": "ts",
+      "exported": false,
+      "signature": "function canonical(url: string)"
+    },
+    {
+      "id": "src/lib/searchView.ts#cleanText",
+      "file": "src/lib/searchView.ts",
+      "line": 14,
+      "name": "cleanText",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function cleanText(value: string)"
+    },
+    {
+      "id": "src/lib/searchView.ts#clip",
+      "file": "src/lib/searchView.ts",
+      "line": 27,
+      "name": "clip",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function clip(value: string, max: number)"
+    },
+    {
+      "id": "src/lib/searchView.ts#hostOf",
+      "file": "src/lib/searchView.ts",
+      "line": 36,
+      "name": "hostOf",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function hostOf(url: string)"
+    },
+    {
+      "id": "src/lib/searchView.ts#presentResults",
+      "file": "src/lib/searchView.ts",
+      "line": 49,
+      "name": "presentResults",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function presentResults(results: SearchResult[])"
+    },
+    {
       "id": "src/lib/storage.ts#deleteNote",
       "file": "src/lib/storage.ts",
       "line": 38,
@@ -4020,7 +4245,7 @@
     {
       "id": "src/lib/tools.ts#loadSchedules",
       "file": "src/lib/tools.ts",
-      "line": 176,
+      "line": 196,
       "name": "loadSchedules",
       "language": "ts",
       "exported": true,
@@ -4029,7 +4254,7 @@
     {
       "id": "src/lib/tools.ts#runTool",
       "file": "src/lib/tools.ts",
-      "line": 165,
+      "line": 185,
       "name": "runTool",
       "language": "ts",
       "exported": true,
@@ -4038,7 +4263,7 @@
     {
       "id": "src/lib/tools.ts#saveSchedules",
       "file": "src/lib/tools.ts",
-      "line": 180,
+      "line": 200,
       "name": "saveSchedules",
       "language": "ts",
       "exported": true,
@@ -4074,7 +4299,7 @@
     {
       "id": "src/lib/tools.ts#toolsForApi",
       "file": "src/lib/tools.ts",
-      "line": 158,
+      "line": 178,
       "name": "toolsForApi",
       "language": "ts",
       "exported": true,
@@ -4142,6 +4367,87 @@
       "language": "ts",
       "exported": true,
       "signature": "export function webviewLabel(tabId: string)"
+    },
+    {
+      "id": "src/lib/widgets.ts#cleanTopic",
+      "file": "src/lib/widgets.ts",
+      "line": 56,
+      "name": "cleanTopic",
+      "language": "ts",
+      "exported": false,
+      "signature": "function cleanTopic(value: string)"
+    },
+    {
+      "id": "src/lib/widgets.ts#loadWidgets",
+      "file": "src/lib/widgets.ts",
+      "line": 17,
+      "name": "loadWidgets",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function loadWidgets()"
+    },
+    {
+      "id": "src/lib/widgets.ts#makeWidget",
+      "file": "src/lib/widgets.ts",
+      "line": 60,
+      "name": "makeWidget",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function makeWidget(input: { title: string; query: string; body: string }, index: number)"
+    },
+    {
+      "id": "src/lib/widgets.ts#manifestFor",
+      "file": "src/lib/widgets.ts",
+      "line": 76,
+      "name": "manifestFor",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function manifestFor(widget: Widget)"
+    },
+    {
+      "id": "src/lib/widgets.ts#parseWidgetAsk",
+      "file": "src/lib/widgets.ts",
+      "line": 35,
+      "name": "parseWidgetAsk",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function parseWidgetAsk(text: string)"
+    },
+    {
+      "id": "src/lib/widgets.ts#saveWidgets",
+      "file": "src/lib/widgets.ts",
+      "line": 22,
+      "name": "saveWidgets",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function saveWidgets(widgets: Widget[])"
+    },
+    {
+      "id": "src/lib/widgets.ts#snap",
+      "file": "src/lib/widgets.ts",
+      "line": 85,
+      "name": "snap",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function snap(n: number)"
+    },
+    {
+      "id": "src/lib/widgets.ts#tabIdFor",
+      "file": "src/lib/widgets.ts",
+      "line": 26,
+      "name": "tabIdFor",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function tabIdFor(widget: Widget)"
+    },
+    {
+      "id": "src/lib/widgets.ts#widgetIdFromTab",
+      "file": "src/lib/widgets.ts",
+      "line": 30,
+      "name": "widgetIdFromTab",
+      "language": "ts",
+      "exported": true,
+      "signature": "export function widgetIdFromTab(tabId: string)"
     },
     {
       "id": "src/lib/workspace.ts#activateTab",
@@ -5678,7 +5984,9 @@
         "net.write",
         "user.approval.for_call"
       ],
-      "tests": []
+      "tests": [
+        "search result presentation > drops empty, non-http, and duplicate urls"
+      ]
     },
     {
       "id": "api.http",
@@ -5692,7 +6000,9 @@
         "net.write",
         "user.approval.for_call"
       ],
-      "tests": []
+      "tests": [
+        "search result presentation > drops empty, non-http, and duplicate urls"
+      ]
     },
     {
       "id": "browser.page",
@@ -6095,9 +6405,10 @@
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
         "browser-storage notes > searches notes with scoring and highlights matches",
         "canvas engine > uses injected search and llm deps",
-        "default tools > node map search finds canvas nodes and truncates values",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > node map search returns the matching node and nothing else",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -6115,7 +6426,10 @@
         "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
         "search result layouts > defaults to cards and keeps classic as an explicit backup",
         "search result layouts > rejects unknown stored values",
-        "search result layouts > round-trips a chosen layout"
+        "search result layouts > round-trips a chosen layout",
+        "search result presentation > drops empty, non-http, and duplicate urls",
+        "search result presentation > keeps a short title, host, and snippet in source order",
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
       ]
     },
     {
@@ -6139,9 +6453,10 @@
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
         "browser-storage notes > searches notes with scoring and highlights matches",
         "canvas engine > uses injected search and llm deps",
-        "default tools > node map search finds canvas nodes and truncates values",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > node map search returns the matching node and nothing else",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -6159,7 +6474,10 @@
         "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
         "search result layouts > defaults to cards and keeps classic as an explicit backup",
         "search result layouts > rejects unknown stored values",
-        "search result layouts > round-trips a chosen layout"
+        "search result layouts > round-trips a chosen layout",
+        "search result presentation > drops empty, non-http, and duplicate urls",
+        "search result presentation > keeps a short title, host, and snippet in source order",
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
       ]
     },
     {
@@ -6315,9 +6633,10 @@
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
         "browser-storage notes > searches notes with scoring and highlights matches",
         "canvas engine > uses injected search and llm deps",
-        "default tools > node map search finds canvas nodes and truncates values",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > node map search returns the matching node and nothing else",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -6335,7 +6654,10 @@
         "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
         "search result layouts > defaults to cards and keeps classic as an explicit backup",
         "search result layouts > rejects unknown stored values",
-        "search result layouts > round-trips a chosen layout"
+        "search result layouts > round-trips a chosen layout",
+        "search result presentation > drops empty, non-http, and duplicate urls",
+        "search result presentation > keeps a short title, host, and snippet in source order",
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
       ]
     },
     {
@@ -6361,9 +6683,10 @@
         "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
         "browser-storage notes > searches notes with scoring and highlights matches",
         "canvas engine > uses injected search and llm deps",
-        "default tools > node map search finds canvas nodes and truncates values",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > node map search returns the matching node and nothing else",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron",
         "external and surface tabs > parses full in-app addresses, aliases and search state",
         "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
         "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -6381,7 +6704,10 @@
         "search result cache > test.search.cache.ttl: expires entries after the TTL and drops them",
         "search result layouts > defaults to cards and keeps classic as an explicit backup",
         "search result layouts > rejects unknown stored values",
-        "search result layouts > round-trips a chosen layout"
+        "search result layouts > round-trips a chosen layout",
+        "search result presentation > drops empty, non-http, and duplicate urls",
+        "search result presentation > keeps a short title, host, and snippet in source order",
+        "search result presentation > strips markup, collapses space, and clips a long snippet on a word"
       ]
     },
     {
@@ -6719,7 +7045,6 @@
         "canvas prompt templates > parses variables and round-trips them",
         "canvas prompt templates > renders input, variables and node references",
         "default tools > canvas_run delegates to the injected runner",
-        "default tools > node map search finds canvas nodes and truncates values",
         "history store and grouping > builds projects from notes and a canvas"
       ]
     },
@@ -6770,7 +7095,6 @@
         "canvas prompt templates > parses variables and round-trips them",
         "canvas prompt templates > renders input, variables and node references",
         "default tools > canvas_run delegates to the injected runner",
-        "default tools > node map search finds canvas nodes and truncates values",
         "history store and grouping > builds projects from notes and a canvas"
       ]
     },
@@ -6842,7 +7166,7 @@
         "browser-storage notes > searches notes with scoring and highlights matches",
         "browser-storage notes > stores generic key/values and falls back on corrupt data",
         "browser-storage notes > survives corrupt note storage",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "history store and grouping > builds projects from notes and a canvas"
       ]
     },
@@ -6868,7 +7192,7 @@
         "browser-storage notes > searches notes with scoring and highlights matches",
         "browser-storage notes > stores generic key/values and falls back on corrupt data",
         "browser-storage notes > survives corrupt note storage",
-        "default tools > notes highlight search finds saved notes",
+        "default tools > notes highlight search returns the snippet and skips misses",
         "history store and grouping > builds projects from notes and a canvas"
       ]
     },
@@ -7076,7 +7400,7 @@
       ],
       "permissions": [],
       "tests": [
-        "default tools > node map search finds canvas nodes and truncates values"
+        "default tools > node map search returns the matching node and nothing else"
       ]
     },
     {
@@ -7089,7 +7413,7 @@
       ],
       "permissions": [],
       "tests": [
-        "default tools > node map search finds canvas nodes and truncates values"
+        "default tools > node map search returns the matching node and nothing else"
       ]
     },
     {
@@ -7104,7 +7428,7 @@
         "localstorage.read"
       ],
       "tests": [
-        "default tools > notes highlight search finds saved notes"
+        "default tools > notes highlight search returns the snippet and skips misses"
       ]
     },
     {
@@ -7119,7 +7443,7 @@
         "localstorage.read"
       ],
       "tests": [
-        "default tools > notes highlight search finds saved notes"
+        "default tools > notes highlight search returns the snippet and skips misses"
       ]
     },
     {
@@ -7160,7 +7484,8 @@
         "localstorage.write"
       ],
       "tests": [
-        "default tools > scheduled search records a schedule with a default cron"
+        "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron"
       ]
     },
     {
@@ -7175,7 +7500,8 @@
         "localstorage.write"
       ],
       "tests": [
-        "default tools > scheduled search records a schedule with a default cron"
+        "default tools > scheduled search records a schedule with a default cron",
+        "default tools > scheduled search stores the query and cron"
       ]
     },
     {
@@ -7221,13 +7547,13 @@
     {
       "id": "bookmark.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1125,
+      "line": 1193,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "bookmark.toggle",
       "file": "src/App.tsx",
-      "line": 1294,
+      "line": 1396,
       "source": "src/App.tsx"
     },
     {
@@ -7239,7 +7565,7 @@
     {
       "id": "browser.back",
       "file": "src/App.tsx",
-      "line": 928,
+      "line": 1019,
       "source": "src/App.tsx"
     },
     {
@@ -7251,7 +7577,7 @@
     {
       "id": "browser.bookmark",
       "file": "src/App.tsx",
-      "line": 929,
+      "line": 1020,
       "source": "src/App.tsx"
     },
     {
@@ -7263,7 +7589,7 @@
     {
       "id": "browser.copy-link",
       "file": "src/App.tsx",
-      "line": 932,
+      "line": 1023,
       "source": "src/App.tsx"
     },
     {
@@ -7275,7 +7601,7 @@
     {
       "id": "browser.copy",
       "file": "src/App.tsx",
-      "line": 931,
+      "line": 1022,
       "source": "src/App.tsx"
     },
     {
@@ -7287,7 +7613,7 @@
     {
       "id": "browser.find",
       "file": "src/App.tsx",
-      "line": 929,
+      "line": 1020,
       "source": "src/App.tsx"
     },
     {
@@ -7299,7 +7625,7 @@
     {
       "id": "browser.forward",
       "file": "src/App.tsx",
-      "line": 928,
+      "line": 1019,
       "source": "src/App.tsx"
     },
     {
@@ -7311,13 +7637,13 @@
     {
       "id": "browser.history",
       "file": "src/App.tsx",
-      "line": 1524,
+      "line": 1650,
       "source": "src/App.tsx"
     },
     {
       "id": "browser.link-popout",
       "file": "src/App.tsx",
-      "line": 935,
+      "line": 1026,
       "source": "src/App.tsx"
     },
     {
@@ -7329,7 +7655,7 @@
     {
       "id": "browser.link-system",
       "file": "src/App.tsx",
-      "line": 936,
+      "line": 1027,
       "source": "src/App.tsx"
     },
     {
@@ -7341,7 +7667,7 @@
     {
       "id": "browser.link-tab",
       "file": "src/App.tsx",
-      "line": 934,
+      "line": 1025,
       "source": "src/App.tsx"
     },
     {
@@ -7353,7 +7679,7 @@
     {
       "id": "browser.reload",
       "file": "src/App.tsx",
-      "line": 928,
+      "line": 1019,
       "source": "src/App.tsx"
     },
     {
@@ -7365,7 +7691,7 @@
     {
       "id": "browser.search",
       "file": "src/App.tsx",
-      "line": 933,
+      "line": 1024,
       "source": "src/App.tsx"
     },
     {
@@ -7377,13 +7703,13 @@
     {
       "id": "browser.viewport",
       "file": "src/App.tsx",
-      "line": 1495,
+      "line": 1621,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.input",
       "file": "src/App.tsx",
-      "line": 957,
+      "line": 1048,
       "source": "src/App.tsx"
     },
     {
@@ -7395,19 +7721,19 @@
     {
       "id": "canvas.add.llm",
       "file": "src/App.tsx",
-      "line": 957,
+      "line": 1048,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.note",
       "file": "src/App.tsx",
-      "line": 957,
+      "line": 1048,
       "source": "src/App.tsx"
     },
     {
       "id": "canvas.add.search",
       "file": "src/App.tsx",
-      "line": 957,
+      "line": 1048,
       "source": "src/App.tsx"
     },
     {
@@ -7419,13 +7745,13 @@
     {
       "id": "canvas.run",
       "file": "src-tauri/src/lib.rs",
-      "line": 1101,
+      "line": 1169,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "canvas.run",
       "file": "src/App.tsx",
-      "line": 1316,
+      "line": 1418,
       "source": "src/App.tsx"
     },
     {
@@ -7461,13 +7787,13 @@
     {
       "id": "contrast.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1116,
+      "line": 1184,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "contrast.toggle",
       "file": "src/App.tsx",
-      "line": 1298,
+      "line": 1400,
       "source": "src/App.tsx"
     },
     {
@@ -7497,19 +7823,19 @@
     {
       "id": "data_dir",
       "file": "src-tauri/src/lib.rs",
-      "line": 537,
+      "line": 568,
       "source": "tauri"
     },
     {
       "id": "delete_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 530,
+      "line": 561,
       "source": "tauri"
     },
     {
       "id": "design.accent",
       "file": "src/App.tsx",
-      "line": 980,
+      "line": 1071,
       "source": "src/App.tsx"
     },
     {
@@ -7521,19 +7847,19 @@
     {
       "id": "design.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1131,
+      "line": 1199,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "design.open",
       "file": "src/App.tsx",
-      "line": 1301,
+      "line": 1403,
       "source": "src/App.tsx"
     },
     {
       "id": "design.pick",
       "file": "src/App.tsx",
-      "line": 970,
+      "line": 1061,
       "source": "src/App.tsx"
     },
     {
@@ -7545,7 +7871,7 @@
     {
       "id": "design.revert",
       "file": "src/App.tsx",
-      "line": 987,
+      "line": 1078,
       "source": "src/App.tsx"
     },
     {
@@ -7557,7 +7883,7 @@
     {
       "id": "design.selector",
       "file": "src/App.tsx",
-      "line": 971,
+      "line": 1062,
       "source": "src/App.tsx"
     },
     {
@@ -7569,7 +7895,7 @@
     {
       "id": "design.token",
       "file": "src/App.tsx",
-      "line": 972,
+      "line": 1063,
       "source": "src/App.tsx"
     },
     {
@@ -7581,13 +7907,13 @@
     {
       "id": "extensions.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1104,
+      "line": 1172,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "extensions.open",
       "file": "src/App.tsx",
-      "line": 1302,
+      "line": 1404,
       "source": "src/App.tsx"
     },
     {
@@ -7599,13 +7925,13 @@
     {
       "id": "find.in.page",
       "file": "src-tauri/src/lib.rs",
-      "line": 1113,
+      "line": 1181,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "find.in.page",
       "file": "src/App.tsx",
-      "line": 1289,
+      "line": 1391,
       "source": "src/App.tsx"
     },
     {
@@ -7617,7 +7943,7 @@
     {
       "id": "group.close",
       "file": "src/App.tsx",
-      "line": 1048,
+      "line": 1147,
       "source": "src/App.tsx"
     },
     {
@@ -7629,7 +7955,7 @@
     {
       "id": "group.collapse",
       "file": "src/App.tsx",
-      "line": 1036,
+      "line": 1135,
       "source": "src/App.tsx"
     },
     {
@@ -7641,7 +7967,7 @@
     {
       "id": "group.rename",
       "file": "src/App.tsx",
-      "line": 1030,
+      "line": 1129,
       "source": "src/App.tsx"
     },
     {
@@ -7653,7 +7979,7 @@
     {
       "id": "group.ungroup",
       "file": "src/App.tsx",
-      "line": 1042,
+      "line": 1141,
       "source": "src/App.tsx"
     },
     {
@@ -7671,13 +7997,13 @@
     {
       "id": "ide.new-page",
       "file": "src-tauri/src/lib.rs",
-      "line": 1099,
+      "line": 1167,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "ide.new-page",
       "file": "src/App.tsx",
-      "line": 1304,
+      "line": 1406,
       "source": "src/App.tsx"
     },
     {
@@ -7707,7 +8033,7 @@
     {
       "id": "list_notes",
       "file": "src-tauri/src/lib.rs",
-      "line": 493,
+      "line": 524,
       "source": "tauri"
     },
     {
@@ -7725,19 +8051,19 @@
     {
       "id": "llm_chat",
       "file": "src-tauri/src/lib.rs",
-      "line": 453,
+      "line": 484,
       "source": "tauri"
     },
     {
       "id": "load_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 525,
+      "line": 556,
       "source": "tauri"
     },
     {
       "id": "macro.record",
       "file": "src/App.tsx",
-      "line": 993,
+      "line": 1084,
       "source": "src/App.tsx"
     },
     {
@@ -7749,7 +8075,7 @@
     {
       "id": "macro.stop",
       "file": "src/App.tsx",
-      "line": 994,
+      "line": 1085,
       "source": "src/App.tsx"
     },
     {
@@ -7779,13 +8105,13 @@
     {
       "id": "motion.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1117,
+      "line": 1185,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "motion.toggle",
       "file": "src/App.tsx",
-      "line": 1299,
+      "line": 1401,
       "source": "src/App.tsx"
     },
     {
@@ -7803,13 +8129,13 @@
     {
       "id": "nav.back",
       "file": "src-tauri/src/lib.rs",
-      "line": 1121,
+      "line": 1189,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.back",
       "file": "src/App.tsx",
-      "line": 1290,
+      "line": 1392,
       "source": "src/App.tsx"
     },
     {
@@ -7827,13 +8153,13 @@
     {
       "id": "nav.forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 1122,
+      "line": 1190,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.forward",
       "file": "src/App.tsx",
-      "line": 1291,
+      "line": 1393,
       "source": "src/App.tsx"
     },
     {
@@ -7851,13 +8177,13 @@
     {
       "id": "nav.home",
       "file": "src-tauri/src/lib.rs",
-      "line": 1124,
+      "line": 1192,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.home",
       "file": "src/App.tsx",
-      "line": 1293,
+      "line": 1395,
       "source": "src/App.tsx"
     },
     {
@@ -7875,13 +8201,13 @@
     {
       "id": "nav.reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 1123,
+      "line": 1191,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "nav.reload",
       "file": "src/App.tsx",
-      "line": 1292,
+      "line": 1394,
       "source": "src/App.tsx"
     },
     {
@@ -7899,13 +8225,13 @@
     {
       "id": "note.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 1100,
+      "line": 1168,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "note.new",
       "file": "src/App.tsx",
-      "line": 1303,
+      "line": 1405,
       "source": "src/App.tsx"
     },
     {
@@ -7941,13 +8267,13 @@
     {
       "id": "omnibox.focus",
       "file": "src-tauri/src/lib.rs",
-      "line": 1112,
+      "line": 1180,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "omnibox.focus",
       "file": "src/App.tsx",
-      "line": 1288,
+      "line": 1390,
       "source": "src/App.tsx"
     },
     {
@@ -7977,13 +8303,13 @@
     {
       "id": "overlay.close",
       "file": "src-tauri/src/lib.rs",
-      "line": 1127,
+      "line": 1195,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "overlay.close",
       "file": "src/App.tsx",
-      "line": 1318,
+      "line": 1420,
       "source": "src/App.tsx"
     },
     {
@@ -8001,13 +8327,13 @@
     {
       "id": "palette.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1132,
+      "line": 1200,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "palette.open",
       "file": "src/App.tsx",
-      "line": 1317,
+      "line": 1419,
       "source": "src/App.tsx"
     },
     {
@@ -8025,19 +8351,19 @@
     {
       "id": "read_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 476,
+      "line": 507,
       "source": "tauri"
     },
     {
       "id": "registry.tools",
       "file": "src/App.tsx",
-      "line": 1581,
+      "line": 1707,
       "source": "src/App.tsx"
     },
     {
       "id": "save_note",
       "file": "src-tauri/src/lib.rs",
-      "line": 518,
+      "line": 549,
       "source": "tauri"
     },
     {
@@ -8055,7 +8381,7 @@
     {
       "id": "search.focus",
       "file": "src/App.tsx",
-      "line": 1288,
+      "line": 1390,
       "source": "src/App.tsx"
     },
     {
@@ -8085,25 +8411,25 @@
     {
       "id": "service.agent_host",
       "file": "src/App.tsx",
-      "line": 1549,
+      "line": 1675,
       "source": "src/App.tsx"
     },
     {
       "id": "service.design",
       "file": "src/App.tsx",
-      "line": 1577,
+      "line": 1703,
       "source": "src/App.tsx"
     },
     {
       "id": "service.memory",
       "file": "src/App.tsx",
-      "line": 1551,
+      "line": 1677,
       "source": "src/App.tsx"
     },
     {
       "id": "service.policy",
       "file": "src/App.tsx",
-      "line": 1553,
+      "line": 1679,
       "source": "src/App.tsx"
     },
     {
@@ -8115,13 +8441,13 @@
     {
       "id": "settings.open",
       "file": "src-tauri/src/lib.rs",
-      "line": 1103,
+      "line": 1171,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "settings.open",
       "file": "src/App.tsx",
-      "line": 1300,
+      "line": 1402,
       "source": "src/App.tsx"
     },
     {
@@ -8139,7 +8465,7 @@
     {
       "id": "shell.bookmarksbar.toggle",
       "file": "src/App.tsx",
-      "line": 1295,
+      "line": 1397,
       "source": "src/App.tsx"
     },
     {
@@ -8157,13 +8483,13 @@
     {
       "id": "shell.bottombar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1115,
+      "line": 1183,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "shell.bottombar.toggle",
       "file": "src/App.tsx",
-      "line": 1296,
+      "line": 1398,
       "source": "src/App.tsx"
     },
     {
@@ -8181,13 +8507,13 @@
     {
       "id": "shell.sidebar.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1114,
+      "line": 1182,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "shell.sidebar.toggle",
       "file": "src/App.tsx",
-      "line": 1297,
+      "line": 1399,
       "source": "src/App.tsx"
     },
     {
@@ -8199,13 +8525,13 @@
     {
       "id": "summary.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1109,
+      "line": 1177,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "summary.toggle",
       "file": "src/App.tsx",
-      "line": 1319,
+      "line": 1421,
       "source": "src/App.tsx"
     },
     {
@@ -8217,7 +8543,7 @@
     {
       "id": "surface.next",
       "file": "src/App.tsx",
-      "line": 1323,
+      "line": 1425,
       "source": "src/App.tsx"
     },
     {
@@ -8235,7 +8561,7 @@
     {
       "id": "surface.previous",
       "file": "src/App.tsx",
-      "line": 1329,
+      "line": 1431,
       "source": "src/App.tsx"
     },
     {
@@ -8253,7 +8579,7 @@
     {
       "id": "tab.close",
       "file": "src/App.tsx",
-      "line": 1001,
+      "line": 1092,
       "source": "src/App.tsx"
     },
     {
@@ -8271,7 +8597,7 @@
     {
       "id": "tab.group.new",
       "file": "src/App.tsx",
-      "line": 1019,
+      "line": 1118,
       "source": "src/App.tsx"
     },
     {
@@ -8283,7 +8609,7 @@
     {
       "id": "tab.group.remove",
       "file": "src/App.tsx",
-      "line": 1024,
+      "line": 1123,
       "source": "src/App.tsx"
     },
     {
@@ -8295,19 +8621,19 @@
     {
       "id": "tab.new",
       "file": "src-tauri/src/lib.rs",
-      "line": 1098,
+      "line": 1166,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "tab.new",
       "file": "src/App.tsx",
-      "line": 1287,
+      "line": 1389,
       "source": "src/App.tsx"
     },
     {
       "id": "tab.others",
       "file": "src/App.tsx",
-      "line": 1002,
+      "line": 1093,
       "source": "src/App.tsx"
     },
     {
@@ -8319,7 +8645,7 @@
     {
       "id": "tab.select.none",
       "file": "src/App.tsx",
-      "line": 1018,
+      "line": 1117,
       "source": "src/App.tsx"
     },
     {
@@ -8331,7 +8657,7 @@
     {
       "id": "tab.select.range",
       "file": "src/App.tsx",
-      "line": 1017,
+      "line": 1116,
       "source": "src/App.tsx"
     },
     {
@@ -8349,13 +8675,13 @@
     {
       "id": "theme.toggle",
       "file": "src-tauri/src/lib.rs",
-      "line": 1108,
+      "line": 1176,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "theme.toggle",
       "file": "src/App.tsx",
-      "line": 1286,
+      "line": 1388,
       "source": "src/App.tsx"
     },
     {
@@ -8367,7 +8693,7 @@
     {
       "id": "topos.agent",
       "file": "src/App.tsx",
-      "line": 950,
+      "line": 1041,
       "source": "src/App.tsx"
     },
     {
@@ -8379,7 +8705,7 @@
     {
       "id": "topos.bottombar",
       "file": "src/App.tsx",
-      "line": 953,
+      "line": 1044,
       "source": "src/App.tsx"
     },
     {
@@ -8391,7 +8717,7 @@
     {
       "id": "topos.canvas",
       "file": "src/App.tsx",
-      "line": 942,
+      "line": 1033,
       "source": "src/App.tsx"
     },
     {
@@ -8403,7 +8729,7 @@
     {
       "id": "topos.design",
       "file": "src/App.tsx",
-      "line": 953,
+      "line": 1044,
       "source": "src/App.tsx"
     },
     {
@@ -8415,7 +8741,7 @@
     {
       "id": "topos.extensions",
       "file": "src/App.tsx",
-      "line": 956,
+      "line": 1047,
       "source": "src/App.tsx"
     },
     {
@@ -8427,7 +8753,7 @@
     {
       "id": "topos.note",
       "file": "src/App.tsx",
-      "line": 939,
+      "line": 1030,
       "source": "src/App.tsx"
     },
     {
@@ -8439,7 +8765,7 @@
     {
       "id": "topos.sidebar",
       "file": "src/App.tsx",
-      "line": 953,
+      "line": 1044,
       "source": "src/App.tsx"
     },
     {
@@ -8451,13 +8777,13 @@
     {
       "id": "topos.summary",
       "file": "src/App.tsx",
-      "line": 954,
+      "line": 1045,
       "source": "src/App.tsx"
     },
     {
       "id": "topos.theme",
       "file": "src/App.tsx",
-      "line": 953,
+      "line": 1044,
       "source": "src/App.tsx"
     },
     {
@@ -8481,103 +8807,103 @@
     {
       "id": "validate_webview_label",
       "file": "src-tauri/src/lib.rs",
-      "line": 33,
+      "line": 35,
       "source": "tauri"
     },
     {
       "id": "web_search",
       "file": "src-tauri/src/lib.rs",
-      "line": 103,
+      "line": 105,
       "source": "tauri"
     },
     {
       "id": "webview_back",
       "file": "src-tauri/src/lib.rs",
-      "line": 743,
+      "line": 773,
       "source": "tauri"
     },
     {
       "id": "webview_close",
       "file": "src-tauri/src/lib.rs",
-      "line": 725,
+      "line": 756,
       "source": "tauri"
     },
     {
       "id": "webview_create",
       "file": "src-tauri/src/lib.rs",
-      "line": 567,
+      "line": 598,
       "source": "tauri"
     },
     {
       "id": "webview_find",
       "file": "src-tauri/src/lib.rs",
-      "line": 831,
+      "line": 861,
       "source": "tauri"
     },
     {
       "id": "webview_forward",
       "file": "src-tauri/src/lib.rs",
-      "line": 749,
+      "line": 779,
       "source": "tauri"
     },
     {
       "id": "webview_get_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 839,
+      "line": 869,
       "source": "tauri"
     },
     {
       "id": "webview_hide",
       "file": "src-tauri/src/lib.rs",
-      "line": 711,
+      "line": 742,
       "source": "tauri"
     },
     {
       "id": "webview_navigate",
       "file": "src-tauri/src/lib.rs",
-      "line": 672,
+      "line": 703,
       "source": "tauri"
     },
     {
       "id": "webview_reload",
       "file": "src-tauri/src/lib.rs",
-      "line": 755,
+      "line": 785,
       "source": "tauri"
     },
     {
       "id": "webview_set_bounds",
       "file": "src-tauri/src/lib.rs",
-      "line": 679,
+      "line": 710,
       "source": "tauri"
     },
     {
       "id": "webview_set_scroll",
       "file": "src-tauri/src/lib.rs",
-      "line": 847,
+      "line": 877,
       "source": "tauri"
     },
     {
       "id": "webview_set_zoom",
       "file": "src-tauri/src/lib.rs",
-      "line": 761,
+      "line": 791,
       "source": "tauri"
     },
     {
       "id": "webview_show",
       "file": "src-tauri/src/lib.rs",
-      "line": 697,
+      "line": 728,
       "source": "tauri"
     },
     {
       "id": "webview_url",
       "file": "src-tauri/src/lib.rs",
-      "line": 856,
+      "line": 886,
       "source": "tauri"
     },
     {
       "id": "window.maximize",
       "file": "src/App.tsx",
-      "line": 968,
+      "line": 1059,
       "source": "src/App.tsx"
     },
     {
@@ -8589,7 +8915,7 @@
     {
       "id": "window.minimize",
       "file": "src/App.tsx",
-      "line": 969,
+      "line": 1060,
       "source": "src/App.tsx"
     },
     {
@@ -8601,13 +8927,13 @@
     {
       "id": "window.snap.left",
       "file": "src-tauri/src/lib.rs",
-      "line": 1110,
+      "line": 1178,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "window.snap.left",
       "file": "src/App.tsx",
-      "line": 966,
+      "line": 1057,
       "source": "src/App.tsx"
     },
     {
@@ -8619,19 +8945,19 @@
     {
       "id": "window.snap.max",
       "file": "src/App.tsx",
-      "line": 1322,
+      "line": 1424,
       "source": "src/App.tsx"
     },
     {
       "id": "window.snap.right",
       "file": "src-tauri/src/lib.rs",
-      "line": 1111,
+      "line": 1179,
       "source": "src-tauri/src/lib.rs"
     },
     {
       "id": "window.snap.right",
       "file": "src/App.tsx",
-      "line": 967,
+      "line": 1058,
       "source": "src/App.tsx"
     },
     {
@@ -8643,25 +8969,25 @@
     {
       "id": "workspace.canvas",
       "file": "src/App.tsx",
-      "line": 1545,
+      "line": 1671,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.code",
       "file": "src/App.tsx",
-      "line": 1547,
+      "line": 1673,
       "source": "src/App.tsx"
     },
     {
       "id": "workspace.notes",
       "file": "src/App.tsx",
-      "line": 1543,
+      "line": 1669,
       "source": "src/App.tsx"
     },
     {
       "id": "write_file",
       "file": "src-tauri/src/lib.rs",
-      "line": 482,
+      "line": 513,
       "source": "tauri"
     },
     {
@@ -11631,6 +11957,430 @@
       "color": true
     },
     {
+      "key": "--bg-aurora",
+      "value": "radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--function) 20%, transparent), transparent 62%),radial-gradient(760px 420px at 100% 0%, color-mix(in srgb, var(--highlights) 16%, transparent), transparent 58%)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 57,
+      "color": false
+    },
+    {
+      "key": "--bg-aurora-size",
+      "value": "cover",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 58,
+      "color": false
+    },
+    {
+      "key": "--bg-dots",
+      "value": "radial-gradient(color-mix(in srgb, var(--function) 22%, transparent) 1px, transparent 1px)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 55,
+      "color": false
+    },
+    {
+      "key": "--bg-dots-size",
+      "value": "18px 18px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 56,
+      "color": false
+    },
+    {
+      "key": "--bg-grid",
+      "value": "linear-gradient(color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--function) 10%, transparent) 1px, transparent 1px)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 53,
+      "color": false
+    },
+    {
+      "key": "--bg-grid-size",
+      "value": "26px 26px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 54,
+      "color": false
+    },
+    {
+      "key": "--bg-image",
+      "value": "none",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 28,
+      "color": false
+    },
+    {
+      "key": "--bg-none",
+      "value": "none",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 51,
+      "color": false
+    },
+    {
+      "key": "--bg-none-size",
+      "value": "auto",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 52,
+      "color": false
+    },
+    {
+      "key": "--bg-size",
+      "value": "auto",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 29,
+      "color": false
+    },
+    {
+      "key": "--bg-weave",
+      "value": "repeating-linear-gradient(45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, color-mix(in srgb, var(--function) 5%, transparent) 0 2px, transparent 2px 8px)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 59,
+      "color": false
+    },
+    {
+      "key": "--bg-weave-size",
+      "value": "auto",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 60,
+      "color": false
+    },
+    {
+      "key": "--card-radius",
+      "value": "12px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 15,
+      "color": false
+    },
+    {
+      "key": "--control-h",
+      "value": "28px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 10,
+      "color": false
+    },
+    {
+      "key": "--control-radius",
+      "value": "6px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 17,
+      "color": false
+    },
+    {
+      "key": "--duration",
+      "value": "140ms",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 21,
+      "color": false
+    },
+    {
+      "key": "--edge",
+      "value": "var(--border-color)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 31,
+      "color": false
+    },
+    {
+      "key": "--icon-btn-pad",
+      "value": "7px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 27,
+      "color": false
+    },
+    {
+      "key": "--icon-btn-size",
+      "value": "32px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 26,
+      "color": false
+    },
+    {
+      "key": "--icon-l",
+      "value": "22px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 24,
+      "color": false
+    },
+    {
+      "key": "--icon-m",
+      "value": "16px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 23,
+      "color": false
+    },
+    {
+      "key": "--icon-s",
+      "value": "14px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 22,
+      "color": false
+    },
+    {
+      "key": "--icon-stroke",
+      "value": "2",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 25,
+      "color": false
+    },
+    {
+      "key": "--pal-radius",
+      "value": "11px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 18,
+      "color": false
+    },
+    {
+      "key": "--picker-fill",
+      "value": "color-mix(in srgb, var(--function) 10%, transparent)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 43,
+      "color": true
+    },
+    {
+      "key": "--picker-radius",
+      "value": "4px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 20,
+      "color": false
+    },
+    {
+      "key": "--picker-ring",
+      "value": "rgba(9,24,25,.6)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 44,
+      "color": true
+    },
+    {
+      "key": "--picker-veil",
+      "value": "rgba(9,24,25,.28)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 41,
+      "color": true
+    },
+    {
+      "key": "--pill-radius",
+      "value": "999px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 19,
+      "color": false
+    },
+    {
+      "key": "--scrim",
+      "value": "rgba(15,35,36,.72)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 38,
+      "color": true
+    },
+    {
+      "key": "--shadow-a11y",
+      "value": "0 10px 28px rgba(0,0,0,.08)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 34,
+      "color": false
+    },
+    {
+      "key": "--shadow-approve",
+      "value": "0 20px 60px rgba(0,0,0,.3)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 46,
+      "color": false
+    },
+    {
+      "key": "--shadow-banner",
+      "value": "0 8px 24px rgba(0,0,0,.24)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 42,
+      "color": false
+    },
+    {
+      "key": "--shadow-menu",
+      "value": "0 18px 48px rgba(0,0,0,.38)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 40,
+      "color": false
+    },
+    {
+      "key": "--shadow-pal",
+      "value": "0 20px 60px rgba(0,0,0,.18)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 39,
+      "color": false
+    },
+    {
+      "key": "--shadow-restore",
+      "value": "0 -3px 10px rgba(0,0,0,.08)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 37,
+      "color": false
+    },
+    {
+      "key": "--shadow-search",
+      "value": "0 6px 22px rgba(21,49,47,.05)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 35,
+      "color": false
+    },
+    {
+      "key": "--shadow-search-focus",
+      "value": "0 10px 30px rgba(21,49,47,.10)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 36,
+      "color": false
+    },
+    {
+      "key": "--shadow-tip",
+      "value": "0 8px 20px rgba(0,0,0,.28)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 45,
+      "color": false
+    },
+    {
+      "key": "--shadow-widget",
+      "value": "0 18px 48px rgba(0,0,0,.28)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 47,
+      "color": false
+    },
+    {
+      "key": "--shadow-widget-focus",
+      "value": "0 22px 56px rgba(0,0,0,.36), 0 0 0 1px var(--function)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 48,
+      "color": false
+    },
+    {
+      "key": "--space-1",
+      "value": "4px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 4,
+      "color": false
+    },
+    {
+      "key": "--space-2",
+      "value": "6px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 5,
+      "color": false
+    },
+    {
+      "key": "--space-3",
+      "value": "8px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 6,
+      "color": false
+    },
+    {
+      "key": "--space-4",
+      "value": "10px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--space-5",
+      "value": "12px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--space-6",
+      "value": "16px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 9,
+      "color": false
+    },
+    {
+      "key": "--spring-duration",
+      "value": "460ms",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 11,
+      "color": false
+    },
+    {
+      "key": "--spring-ease",
+      "value": "linear(0,0.006,0.025,0.06 4%,0.22 14%,0.52 30%,0.82 48%,1.03 66%,0.985 84%,1 100%)",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 12,
+      "color": false
+    },
+    {
+      "key": "--spring-pad-open",
+      "value": "13px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 14,
+      "color": false
+    },
+    {
+      "key": "--spring-pad-rest",
+      "value": "8px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 13,
+      "color": false
+    },
+    {
+      "key": "--tile-radius",
+      "value": "9px",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 16,
+      "color": false
+    },
+    {
+      "key": "--ui-scale",
+      "value": "1",
+      "blob": "src/assets/design/theme.chrome.json",
+      "file": "src/assets/design/theme.chrome.json",
+      "line": 30,
+      "color": false
+    },
+    {
       "key": "--accent-highlight",
       "value": "#c6b2c4",
       "blob": "src/assets/design/theme.deep.json",
@@ -12611,6 +13361,270 @@
       "value": "#cfe4d4",
       "blob": "src/assets/design/theme.forest.json",
       "file": "src/assets/design/theme.forest.json",
+      "line": 30,
+      "color": true
+    },
+    {
+      "key": "--accent-highlight",
+      "value": "#ffd1f4",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 36,
+      "color": true
+    },
+    {
+      "key": "--accent-soft",
+      "value": "#12302d",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 37,
+      "color": true
+    },
+    {
+      "key": "--active-tab-bg",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 23,
+      "color": true
+    },
+    {
+      "key": "--background-mode",
+      "value": "flat",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 4,
+      "color": false
+    },
+    {
+      "key": "--background-one",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 5,
+      "color": true
+    },
+    {
+      "key": "--background-two",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 6,
+      "color": true
+    },
+    {
+      "key": "--body",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 29,
+      "color": true
+    },
+    {
+      "key": "--border-color",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 40,
+      "color": true
+    },
+    {
+      "key": "--border-subtle",
+      "value": "#ccc",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 41,
+      "color": true
+    },
+    {
+      "key": "--card-bg",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 20,
+      "color": true
+    },
+    {
+      "key": "--card-bg-elevated",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 21,
+      "color": true
+    },
+    {
+      "key": "--card-bg-hover",
+      "value": "#0a0a0a",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 22,
+      "color": true
+    },
+    {
+      "key": "--contrast",
+      "value": "high",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 44,
+      "color": false
+    },
+    {
+      "key": "--danger",
+      "value": "#ffb3c0",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 39,
+      "color": true
+    },
+    {
+      "key": "--density",
+      "value": "compact",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 43,
+      "color": false
+    },
+    {
+      "key": "--edge",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 47,
+      "color": true
+    },
+    {
+      "key": "--edges",
+      "value": "hairline",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 46,
+      "color": false
+    },
+    {
+      "key": "--frame-bg",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 18,
+      "color": true
+    },
+    {
+      "key": "--frame-bg-subtle",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 19,
+      "color": true
+    },
+    {
+      "key": "--function",
+      "value": "#b9f0e4",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 34,
+      "color": true
+    },
+    {
+      "key": "--headers",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 28,
+      "color": true
+    },
+    {
+      "key": "--highlights",
+      "value": "#ffd1f4",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 35,
+      "color": true
+    },
+    {
+      "key": "--intensity",
+      "value": "quiet",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 45,
+      "color": false
+    },
+    {
+      "key": "--menu",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 17,
+      "color": true
+    },
+    {
+      "key": "--menu",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 17,
+      "color": true
+    },
+    {
+      "key": "--muted",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 31,
+      "color": true
+    },
+    {
+      "key": "--on-highlight",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 38,
+      "color": true
+    },
+    {
+      "key": "--sidebar-active-bg",
+      "value": "#111",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 24,
+      "color": true
+    },
+    {
+      "key": "--sidebar-hover-bg",
+      "value": "#151515",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 25,
+      "color": true
+    },
+    {
+      "key": "--surface",
+      "value": "#000",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 16,
+      "color": true
+    },
+    {
+      "key": "--text-faint",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 33,
+      "color": true
+    },
+    {
+      "key": "--text-muted",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
+      "line": 32,
+      "color": true
+    },
+    {
+      "key": "--text-normal",
+      "value": "#fff",
+      "blob": "src/assets/design/theme.hc.json",
+      "file": "src/assets/design/theme.hc.json",
       "line": 30,
       "color": true
     },
@@ -14581,6 +15595,126 @@
       "file": "src/assets/design/theme.wash.json",
       "line": 30,
       "color": true
+    },
+    {
+      "key": "--body-font",
+      "value": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--body-font",
+      "value": "\"Instrument Sans\", \"Bricolage Grotesque\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--body-font",
+      "value": "\"Inter\", system-ui, sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--body-font",
+      "value": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--body-font",
+      "value": "Georgia, \"Times New Roman\", serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 7,
+      "color": false
+    },
+    {
+      "key": "--code-font",
+      "value": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--code-font",
+      "value": "\"JetBrains Mono\", \"Cascadia Code\", monospace",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--code-font",
+      "value": "\"JetBrains Mono\", Consolas, monospace",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--code-font",
+      "value": "ui-monospace, Consolas, monospace",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--code-font",
+      "value": "\"Cascadia Code\", Consolas, monospace",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 8,
+      "color": false
+    },
+    {
+      "key": "--header-font",
+      "value": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 6,
+      "color": false
+    },
+    {
+      "key": "--header-font",
+      "value": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 6,
+      "color": false
+    },
+    {
+      "key": "--header-font",
+      "value": "\"Inter\", \"Instrument Sans\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 6,
+      "color": false
+    },
+    {
+      "key": "--header-font",
+      "value": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 6,
+      "color": false
+    },
+    {
+      "key": "--header-font",
+      "value": "Georgia, \"Times New Roman\", serif",
+      "blob": "src/assets/design/type.ludvig.json",
+      "file": "src/assets/design/type.ludvig.json",
+      "line": 6,
+      "color": false
     }
   ],
   "docs": [
@@ -14599,6 +15733,64 @@
       "links": [
         "runbook/README.md"
       ]
+    },
+    {
+      "path": "ISSUES.md",
+      "title": "Topos polish issues",
+      "lines": 265,
+      "headings": [
+        "Topos polish issues",
+        "01 — Spring padding does not run on open",
+        "02 — Spring list does not match the CSS",
+        "03 — The work page does not fill the window",
+        "04 — Navigation focuses the wrapper",
+        "05 — PageHead repeats the tab",
+        "06 — Search has a second query field",
+        "07 — The provider row sits on the results",
+        "08 — Extensions is an id dump",
+        "09 — The Extensions card leaves the window empty",
+        "10 — Settings is a poster",
+        "11 — Hotkeys do not match the chrome",
+        "12 — Find counts and does not move",
+        "13 — The star does not change the bar",
+        "14 — Downloads are two fake files",
+        "15 — History pretends to be a browser history",
+        "16 — Memory numbers are canned",
+        "17 — Status numbers are painted",
+        "18 — New Tab explains the spring",
+        "19 — Code and canvas are insets, not the page",
+        "20 — Work type is 10–11px",
+        "21 — Six font families block first paint",
+        "22 — The work card has no shadow",
+        "23 — Chrome has no separation from the page",
+        "24 — Explanatory lines are still in the tools",
+        "25 — The type ramp is not applied",
+        "26 — The entrance hides the page, and the dot loops",
+        "27 — Search results are not the page",
+        "28 — Do not add an image load",
+        "29 — Focus rings disagree",
+        "30 — Unmeasured numbers stay on screen",
+        "31 — The bookmark bar repeats the rail",
+        "32 — Lists do not arrive"
+      ],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "PLAN.md",
+      "title": "Topos polish plan",
+      "lines": 86,
+      "headings": [
+        "Topos polish plan",
+        "Out of this plan",
+        "Order",
+        "The twenty failures",
+        "Twelve more, by impact",
+        "Same change, do not do twice",
+        "Check"
+      ],
+      "todo": 0,
+      "links": []
     },
     {
       "path": "README.md",
@@ -16350,6 +17542,16 @@
       ]
     },
     {
+      "path": "src/assets/design/theme.chrome.json",
+      "format": "json",
+      "keys": [
+        "backgrounds",
+        "theme"
+      ],
+      "tokens": 53,
+      "surfaces": []
+    },
+    {
       "path": "src/assets/design/theme.deep.json",
       "format": "json",
       "keys": [
@@ -16377,6 +17579,15 @@
         "theme"
       ],
       "tokens": 56,
+      "surfaces": []
+    },
+    {
+      "path": "src/assets/design/theme.hc.json",
+      "format": "json",
+      "keys": [
+        "theme"
+      ],
+      "tokens": 54,
       "surfaces": []
     },
     {
@@ -16437,6 +17648,19 @@
         "theme"
       ],
       "tokens": 56,
+      "surfaces": []
+    },
+    {
+      "path": "src/assets/design/type.ludvig.json",
+      "format": "json",
+      "keys": [
+        "borders",
+        "bricolage",
+        "inter",
+        "serif",
+        "system"
+      ],
+      "tokens": 15,
       "surfaces": []
     }
   ],
@@ -16596,6 +17820,16 @@
       "surfaces": []
     },
     {
+      "path": "src/assets/design/theme.chrome.json",
+      "format": "json",
+      "keys": [
+        "backgrounds",
+        "theme"
+      ],
+      "tokens": 53,
+      "surfaces": []
+    },
+    {
       "path": "src/assets/design/theme.deep.json",
       "format": "json",
       "keys": [
@@ -16623,6 +17857,15 @@
         "theme"
       ],
       "tokens": 56,
+      "surfaces": []
+    },
+    {
+      "path": "src/assets/design/theme.hc.json",
+      "format": "json",
+      "keys": [
+        "theme"
+      ],
+      "tokens": 54,
       "surfaces": []
     },
     {
@@ -17483,7 +18726,7 @@
       "suite": "context menu helpers",
       "name": "adds tab actions only for tab targets and promotes frequent items",
       "file": "src/lib/menu.test.ts",
-      "line": 93
+      "line": 94
     },
     {
       "id": "context menu helpers > builds a css selector and matches theme tokens",
@@ -17497,28 +18740,28 @@
       "suite": "context menu helpers",
       "name": "caps macro steps, supplies a label and ignores malformed storage",
       "file": "src/lib/menu.test.ts",
-      "line": 125
+      "line": 126
     },
     {
       "id": "context menu helpers > closes missing plugin capabilities by default",
       "suite": "context menu helpers",
       "name": "closes missing plugin capabilities by default",
       "file": "src/lib/menu.test.ts",
-      "line": 141
+      "line": 142
     },
     {
       "id": "context menu helpers > disables selection items without a selection and exposes submenus",
       "suite": "context menu helpers",
       "name": "disables selection items without a selection and exposes submenus",
       "file": "src/lib/menu.test.ts",
-      "line": 148
+      "line": 149
     },
     {
       "id": "context menu helpers > exposes tab-group controls on tabs and on group headers",
       "suite": "context menu helpers",
       "name": "exposes tab-group controls on tabs and on group headers",
       "file": "src/lib/menu.test.ts",
-      "line": 101
+      "line": 102
     },
     {
       "id": "context menu helpers > fuzzy matches subsequences and rejects misses",
@@ -17532,35 +18775,35 @@
       "suite": "context menu helpers",
       "name": "gates plugin items behind grants and ranks by context",
       "file": "src/lib/menu.test.ts",
-      "line": 76
+      "line": 77
     },
     {
       "id": "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "suite": "context menu helpers",
       "name": "matches colors only and builds selectors with nth-of-type",
       "file": "src/lib/menu.test.ts",
-      "line": 173
+      "line": 174
     },
     {
       "id": "context menu helpers > persists macros",
       "suite": "context menu helpers",
       "name": "persists macros",
       "file": "src/lib/menu.test.ts",
-      "line": 117
+      "line": 118
     },
     {
       "id": "context menu helpers > persists plugin manifests and ignores malformed ones",
       "suite": "context menu helpers",
       "name": "persists plugin manifests and ignores malformed ones",
       "file": "src/lib/menu.test.ts",
-      "line": 133
+      "line": 134
     },
     {
       "id": "context menu helpers > promotes picked design actions and respects approval grants",
       "suite": "context menu helpers",
       "name": "promotes picked design actions and respects approval grants",
       "file": "src/lib/menu.test.ts",
-      "line": 161
+      "line": 162
     },
     {
       "id": "context menu helpers > reads selection text and nearest link",
@@ -17574,70 +18817,77 @@
       "suite": "context menu helpers",
       "name": "validates plugin manifests and strips invalid items",
       "file": "src/lib/menu.test.ts",
-      "line": 62
+      "line": 63
     },
     {
       "id": "default tools > canvas_run delegates to the injected runner",
       "suite": "default tools",
       "name": "canvas_run delegates to the injected runner",
       "file": "src/lib/tools.test.ts",
-      "line": 75
+      "line": 83
     },
     {
       "id": "default tools > does not expose disabled tools and reports disabled invocations",
       "suite": "default tools",
       "name": "does not expose disabled tools and reports disabled invocations",
       "file": "src/lib/tools.test.ts",
-      "line": 84
+      "line": 93
     },
     {
-      "id": "default tools > exposes the expected tool set, all enabled",
+      "id": "default tools > exposes the tool set and hides a disabled tool",
       "suite": "default tools",
-      "name": "exposes the expected tool set, all enabled",
+      "name": "exposes the tool set and hides a disabled tool",
       "file": "src/lib/tools.test.ts",
       "line": 31
     },
     {
-      "id": "default tools > node map search finds canvas nodes and truncates values",
+      "id": "default tools > node map search returns the matching node and nothing else",
       "suite": "default tools",
-      "name": "node map search finds canvas nodes and truncates values",
+      "name": "node map search returns the matching node and nothing else",
       "file": "src/lib/tools.test.ts",
-      "line": 52
+      "line": 51
     },
     {
-      "id": "default tools > notes highlight search finds saved notes",
+      "id": "default tools > notes highlight search returns the snippet and skips misses",
       "suite": "default tools",
-      "name": "notes highlight search finds saved notes",
+      "name": "notes highlight search returns the snippet and skips misses",
       "file": "src/lib/tools.test.ts",
-      "line": 59
+      "line": 58
     },
     {
       "id": "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "suite": "default tools",
       "name": "reads LLM settings from the Agent surface with legacy key fallbacks",
       "file": "src/lib/tools.test.ts",
-      "line": 42
+      "line": 41
+    },
+    {
+      "id": "default tools > rejects an unknown tool and a widget with no query",
+      "suite": "default tools",
+      "name": "rejects an unknown tool and a widget with no query",
+      "file": "src/lib/tools.test.ts",
+      "line": 87
     },
     {
       "id": "default tools > returns synchronous tool throw messages rather than rejecting",
       "suite": "default tools",
       "name": "returns synchronous tool throw messages rather than rejecting",
       "file": "src/lib/tools.test.ts",
-      "line": 90
+      "line": 99
     },
     {
       "id": "default tools > scheduled search records a schedule with a default cron",
       "suite": "default tools",
       "name": "scheduled search records a schedule with a default cron",
       "file": "src/lib/tools.test.ts",
-      "line": 67
+      "line": 75
     },
     {
-      "id": "default tools > unknown tools return an error string",
+      "id": "default tools > scheduled search stores the query and cron",
       "suite": "default tools",
-      "name": "unknown tools return an error string",
+      "name": "scheduled search stores the query and cron",
       "file": "src/lib/tools.test.ts",
-      "line": 79
+      "line": 67
     },
     {
       "id": "demo helpers > alpha returns input",
@@ -18470,35 +19720,35 @@
       "suite": "search provider settings and IPC",
       "name": "defaults to Google and remembers a valid provider",
       "file": "src/lib/tools.test.ts",
-      "line": 99
+      "line": 108
     },
     {
       "id": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
       "suite": "search provider settings and IPC",
       "name": "passes query, provider, instance and limit to the Rust command",
       "file": "src/lib/tools.test.ts",
-      "line": 108
+      "line": 117
     },
     {
       "id": "search provider settings and IPC > persists schedules",
       "suite": "search provider settings and IPC",
       "name": "persists schedules",
       "file": "src/lib/tools.test.ts",
-      "line": 130
+      "line": 139
     },
     {
       "id": "search provider settings and IPC > reads and writes files through the native bridge",
       "suite": "search provider settings and IPC",
       "name": "reads and writes files through the native bridge",
       "file": "src/lib/tools.test.ts",
-      "line": 121
+      "line": 130
     },
     {
       "id": "search provider settings and IPC > wraps Rust failures with a stable message",
       "suite": "search provider settings and IPC",
       "name": "wraps Rust failures with a stable message",
       "file": "src/lib/tools.test.ts",
-      "line": 116
+      "line": 125
     },
     {
       "id": "search result cache > keys by provider, instance and normalized query",
@@ -18548,6 +19798,27 @@
       "name": "round-trips a chosen layout",
       "file": "src/lib/searchLayout.test.ts",
       "line": 17
+    },
+    {
+      "id": "search result presentation > drops empty, non-http, and duplicate urls",
+      "suite": "search result presentation",
+      "name": "drops empty, non-http, and duplicate urls",
+      "file": "src/lib/searchView.test.ts",
+      "line": 31
+    },
+    {
+      "id": "search result presentation > keeps a short title, host, and snippet in source order",
+      "suite": "search result presentation",
+      "name": "keeps a short title, host, and snippet in source order",
+      "file": "src/lib/searchView.test.ts",
+      "line": 10
+    },
+    {
+      "id": "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "suite": "search result presentation",
+      "name": "strips markup, collapses space, and clips a long snippet on a word",
+      "file": "src/lib/searchView.test.ts",
+      "line": 21
     },
     {
       "id": "spine emitter > declares exactly the spine outputs and the required metadata",
@@ -18732,6 +20003,27 @@
       "line": 341
     },
     {
+      "id": "widget harness > persists a placed widget and its manifest",
+      "suite": "widget harness",
+      "name": "persists a placed widget and its manifest",
+      "file": "src/lib/widgets.test.ts",
+      "line": 23
+    },
+    {
+      "id": "widget harness > reads a direct display request and ignores ordinary navigation",
+      "suite": "widget harness",
+      "name": "reads a direct display request and ignores ordinary navigation",
+      "file": "src/lib/widgets.test.ts",
+      "line": 13
+    },
+    {
+      "id": "widget harness > reads the xAI market sentence as a widget topic",
+      "suite": "widget harness",
+      "name": "reads the xAI market sentence as a widget topic",
+      "file": "src/lib/widgets.test.ts",
+      "line": 8
+    },
+    {
       "id": "workspace panel widths > clamps, rounds and falls back to the default",
       "suite": "workspace panel widths",
       "name": "clamps, rounds and falls back to the default",
@@ -18879,6 +20171,83 @@
       "statement": "Definition of success is explicit.** Every task states its `success` block (assertions + evidence commands) before work starts and is not done until that block is demonstrated.",
       "file": "AGENTS.md",
       "line": 9
+    },
+    {
+      "id": "ISSUES.md:206",
+      "source": "doc",
+      "statement": "do not use the 13 / 15 / 18 ramp.",
+      "file": "ISSUES.md",
+      "line": 206
+    },
+    {
+      "id": "ISSUES.md:22",
+      "source": "doc",
+      "statement": "do not use `--spring-pad`. Bookmark hover animates `--space-3` to `--space-4`.",
+      "file": "ISSUES.md",
+      "line": 22
+    },
+    {
+      "id": "ISSUES.md:226",
+      "source": "doc",
+      "statement": "Do not add an image load",
+      "file": "ISSUES.md",
+      "line": 226
+    },
+    {
+      "id": "ISSUES.md:258",
+      "source": "doc",
+      "statement": "do not arrive",
+      "file": "ISSUES.md",
+      "line": 258
+    },
+    {
+      "id": "ISSUES.md:90",
+      "source": "doc",
+      "statement": "do not match the chrome",
+      "file": "ISSUES.md",
+      "line": 90
+    },
+    {
+      "id": "PLAN.md:34",
+      "source": "doc",
+      "statement": "do not use `--spring-pad`. Bookmarks animate `--space-3` to `--space-4`. | `registry.json` `policy.motion`, `App.css` | `appliesTo` matches the selectors that actually transition `--spring-pad-rest` to `--spring-pad-open`. |",
+      "file": "PLAN.md",
+      "line": 34
+    },
+    {
+      "id": "PLAN.md:35",
+      "source": "doc",
+      "statement": "do not fill the window. | `App.css` `.page`, `.module` | Those four modules are `height: 100%` flex children. The textarea and the canvas pane take the leftover space. |",
+      "file": "PLAN.md",
+      "line": 35
+    },
+    {
+      "id": "PLAN.md:43",
+      "source": "doc",
+      "statement": "do not exist. Ctrl+N opens Notes. Ctrl+Enter is labeled \"Run canvas\" and only opens the canvas. | `App.tsx` key handler, `registry.json` `commands` | Ctrl+T opens the new tab surface. Ctrl+W closes the active tab. Ctrl+Enter on the canvas r",
+      "file": "PLAN.md",
+      "line": 43
+    },
+    {
+      "id": "PLAN.md:60",
+      "source": "doc",
+      "statement": "Do not replace it with a new metric. |",
+      "file": "PLAN.md",
+      "line": 60
+    },
+    {
+      "id": "PLAN.md:62",
+      "source": "doc",
+      "statement": "Do not add a shadow token. |",
+      "file": "PLAN.md",
+      "line": 62
+    },
+    {
+      "id": "PLAN.md:73",
+      "source": "doc",
+      "statement": "do not do twice",
+      "file": "PLAN.md",
+      "line": 73
     },
     {
       "id": "docs/DESIGN.md:67",
@@ -20666,60 +22035,60 @@
       "line": 93
     },
     {
-      "id": "test:src/lib/menu.test.ts:101",
+      "id": "test:src/lib/menu.test.ts:102",
       "source": "test",
       "statement": "context menu helpers > exposes tab-group controls on tabs and on group headers",
       "file": "src/lib/menu.test.ts",
-      "line": 101
+      "line": 102
     },
     {
-      "id": "test:src/lib/menu.test.ts:117",
+      "id": "test:src/lib/menu.test.ts:118",
       "source": "test",
       "statement": "context menu helpers > persists macros",
       "file": "src/lib/menu.test.ts",
-      "line": 117
+      "line": 118
     },
     {
-      "id": "test:src/lib/menu.test.ts:125",
+      "id": "test:src/lib/menu.test.ts:126",
       "source": "test",
       "statement": "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
       "file": "src/lib/menu.test.ts",
-      "line": 125
+      "line": 126
     },
     {
-      "id": "test:src/lib/menu.test.ts:133",
+      "id": "test:src/lib/menu.test.ts:134",
       "source": "test",
       "statement": "context menu helpers > persists plugin manifests and ignores malformed ones",
       "file": "src/lib/menu.test.ts",
-      "line": 133
+      "line": 134
     },
     {
-      "id": "test:src/lib/menu.test.ts:141",
+      "id": "test:src/lib/menu.test.ts:142",
       "source": "test",
       "statement": "context menu helpers > closes missing plugin capabilities by default",
       "file": "src/lib/menu.test.ts",
-      "line": 141
+      "line": 142
     },
     {
-      "id": "test:src/lib/menu.test.ts:148",
+      "id": "test:src/lib/menu.test.ts:149",
       "source": "test",
       "statement": "context menu helpers > disables selection items without a selection and exposes submenus",
       "file": "src/lib/menu.test.ts",
-      "line": 148
+      "line": 149
     },
     {
-      "id": "test:src/lib/menu.test.ts:161",
+      "id": "test:src/lib/menu.test.ts:162",
       "source": "test",
       "statement": "context menu helpers > promotes picked design actions and respects approval grants",
       "file": "src/lib/menu.test.ts",
-      "line": 161
+      "line": 162
     },
     {
-      "id": "test:src/lib/menu.test.ts:173",
+      "id": "test:src/lib/menu.test.ts:174",
       "source": "test",
       "statement": "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "file": "src/lib/menu.test.ts",
-      "line": 173
+      "line": 174
     },
     {
       "id": "test:src/lib/menu.test.ts:29",
@@ -20743,25 +22112,25 @@
       "line": 49
     },
     {
-      "id": "test:src/lib/menu.test.ts:62",
+      "id": "test:src/lib/menu.test.ts:63",
       "source": "test",
       "statement": "context menu helpers > validates plugin manifests and strips invalid items",
       "file": "src/lib/menu.test.ts",
-      "line": 62
+      "line": 63
     },
     {
-      "id": "test:src/lib/menu.test.ts:76",
+      "id": "test:src/lib/menu.test.ts:77",
       "source": "test",
       "statement": "context menu helpers > gates plugin items behind grants and ranks by context",
       "file": "src/lib/menu.test.ts",
-      "line": 76
+      "line": 77
     },
     {
-      "id": "test:src/lib/menu.test.ts:93",
+      "id": "test:src/lib/menu.test.ts:94",
       "source": "test",
       "statement": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
       "file": "src/lib/menu.test.ts",
-      "line": 93
+      "line": 94
     },
     {
       "id": "test:src/lib/panels.test.ts:12",
@@ -20888,6 +22257,27 @@
       "statement": "search result layouts > rejects unknown stored values",
       "file": "src/lib/searchLayout.test.ts",
       "line": 23
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:10",
+      "source": "test",
+      "statement": "search result presentation > keeps a short title, host, and snippet in source order",
+      "file": "src/lib/searchView.test.ts",
+      "line": 10
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:21",
+      "source": "test",
+      "statement": "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "file": "src/lib/searchView.test.ts",
+      "line": 21
+    },
+    {
+      "id": "test:src/lib/searchView.test.ts:31",
+      "source": "test",
+      "statement": "search result presentation > drops empty, non-http, and duplicate urls",
+      "file": "src/lib/searchView.test.ts",
+      "line": 31
     },
     {
       "id": "test:src/lib/storage.test.ts:18",
@@ -21018,98 +22408,105 @@
     {
       "id": "test:src/lib/tools.test.ts:108",
       "source": "test",
-      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
       "file": "src/lib/tools.test.ts",
       "line": 108
     },
     {
-      "id": "test:src/lib/tools.test.ts:116",
+      "id": "test:src/lib/tools.test.ts:117",
+      "source": "test",
+      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "file": "src/lib/tools.test.ts",
+      "line": 117
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:125",
       "source": "test",
       "statement": "search provider settings and IPC > wraps Rust failures with a stable message",
       "file": "src/lib/tools.test.ts",
-      "line": 116
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:121",
-      "source": "test",
-      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
-      "file": "src/lib/tools.test.ts",
-      "line": 121
+      "line": 125
     },
     {
       "id": "test:src/lib/tools.test.ts:130",
       "source": "test",
-      "statement": "search provider settings and IPC > persists schedules",
+      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
       "file": "src/lib/tools.test.ts",
       "line": 130
     },
     {
+      "id": "test:src/lib/tools.test.ts:139",
+      "source": "test",
+      "statement": "search provider settings and IPC > persists schedules",
+      "file": "src/lib/tools.test.ts",
+      "line": 139
+    },
+    {
       "id": "test:src/lib/tools.test.ts:31",
       "source": "test",
-      "statement": "default tools > exposes the expected tool set, all enabled",
+      "statement": "default tools > exposes the tool set and hides a disabled tool",
       "file": "src/lib/tools.test.ts",
       "line": 31
     },
     {
-      "id": "test:src/lib/tools.test.ts:42",
+      "id": "test:src/lib/tools.test.ts:41",
       "source": "test",
       "statement": "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "file": "src/lib/tools.test.ts",
-      "line": 42
+      "line": 41
     },
     {
-      "id": "test:src/lib/tools.test.ts:52",
+      "id": "test:src/lib/tools.test.ts:51",
       "source": "test",
-      "statement": "default tools > node map search finds canvas nodes and truncates values",
+      "statement": "default tools > node map search returns the matching node and nothing else",
       "file": "src/lib/tools.test.ts",
-      "line": 52
+      "line": 51
     },
     {
-      "id": "test:src/lib/tools.test.ts:59",
+      "id": "test:src/lib/tools.test.ts:58",
       "source": "test",
-      "statement": "default tools > notes highlight search finds saved notes",
+      "statement": "default tools > notes highlight search returns the snippet and skips misses",
       "file": "src/lib/tools.test.ts",
-      "line": 59
+      "line": 58
     },
     {
       "id": "test:src/lib/tools.test.ts:67",
       "source": "test",
-      "statement": "default tools > scheduled search records a schedule with a default cron",
+      "statement": "default tools > scheduled search stores the query and cron",
       "file": "src/lib/tools.test.ts",
       "line": 67
     },
     {
       "id": "test:src/lib/tools.test.ts:75",
       "source": "test",
-      "statement": "default tools > canvas_run delegates to the injected runner",
+      "statement": "default tools > scheduled search records a schedule with a default cron",
       "file": "src/lib/tools.test.ts",
       "line": 75
     },
     {
-      "id": "test:src/lib/tools.test.ts:79",
+      "id": "test:src/lib/tools.test.ts:83",
       "source": "test",
-      "statement": "default tools > unknown tools return an error string",
+      "statement": "default tools > canvas_run delegates to the injected runner",
       "file": "src/lib/tools.test.ts",
-      "line": 79
+      "line": 83
     },
     {
-      "id": "test:src/lib/tools.test.ts:84",
+      "id": "test:src/lib/tools.test.ts:87",
+      "source": "test",
+      "statement": "default tools > rejects an unknown tool and a widget with no query",
+      "file": "src/lib/tools.test.ts",
+      "line": 87
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:93",
       "source": "test",
       "statement": "default tools > does not expose disabled tools and reports disabled invocations",
       "file": "src/lib/tools.test.ts",
-      "line": 84
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:90",
-      "source": "test",
-      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
-      "file": "src/lib/tools.test.ts",
-      "line": 90
+      "line": 93
     },
     {
       "id": "test:src/lib/tools.test.ts:99",
       "source": "test",
-      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
       "file": "src/lib/tools.test.ts",
       "line": 99
     },
@@ -21133,6 +22530,27 @@
       "statement": "child webview host > test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews",
       "file": "src/lib/webview.test.ts",
       "line": 5
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:13",
+      "source": "test",
+      "statement": "widget harness > reads a direct display request and ignores ordinary navigation",
+      "file": "src/lib/widgets.test.ts",
+      "line": 13
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:23",
+      "source": "test",
+      "statement": "widget harness > persists a placed widget and its manifest",
+      "file": "src/lib/widgets.test.ts",
+      "line": 23
+    },
+    {
+      "id": "test:src/lib/widgets.test.ts:8",
+      "source": "test",
+      "statement": "widget harness > reads the xAI market sentence as a widget topic",
+      "file": "src/lib/widgets.test.ts",
+      "line": 8
     },
     {
       "id": "test:src/lib/workspace.test.ts:105",
@@ -21737,19 +23155,210 @@
       "line": 99
     }
   ],
-  "gaps": [],
+  "gaps": [
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-aurora",
+      "detail": "--bg-aurora is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-aurora-size",
+      "detail": "--bg-aurora-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-dots",
+      "detail": "--bg-dots is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-dots-size",
+      "detail": "--bg-dots-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-grid",
+      "detail": "--bg-grid is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-grid-size",
+      "detail": "--bg-grid-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-none",
+      "detail": "--bg-none is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-none-size",
+      "detail": "--bg-none-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-weave",
+      "detail": "--bg-weave is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--bg-weave-size",
+      "detail": "--bg-weave-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--control-h",
+      "detail": "--control-h is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--icon-btn-pad",
+      "detail": "--icon-btn-pad is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--icon-btn-size",
+      "detail": "--icon-btn-size is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--icon-l",
+      "detail": "--icon-l is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--pal-radius",
+      "detail": "--pal-radius is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--picker-fill",
+      "detail": "--picker-fill is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--picker-radius",
+      "detail": "--picker-radius is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--picker-ring",
+      "detail": "--picker-ring is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--picker-veil",
+      "detail": "--picker-veil is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--pill-radius",
+      "detail": "--pill-radius is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--scrim",
+      "detail": "--scrim is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-a11y",
+      "detail": "--shadow-a11y is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-approve",
+      "detail": "--shadow-approve is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-banner",
+      "detail": "--shadow-banner is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-menu",
+      "detail": "--shadow-menu is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-pal",
+      "detail": "--shadow-pal is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-restore",
+      "detail": "--shadow-restore is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-search",
+      "detail": "--shadow-search is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-search-focus",
+      "detail": "--shadow-search-focus is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-tip",
+      "detail": "--shadow-tip is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-widget",
+      "detail": "--shadow-widget is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--shadow-widget-focus",
+      "detail": "--shadow-widget-focus is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-1",
+      "detail": "--space-1 is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-2",
+      "detail": "--space-2 is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-3",
+      "detail": "--space-3 is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-4",
+      "detail": "--space-4 is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-5",
+      "detail": "--space-5 is not referenced by source"
+    },
+    {
+      "kind": "unreferenced-token",
+      "id": "--space-6",
+      "detail": "--space-6 is not referenced by source"
+    }
+  ],
   "counts": {
-    "functions": 629,
+    "functions": 663,
     "features": 76,
     "commands": 245,
-    "tokens": 738,
-    "docs": 86,
-    "spineBlobs": 23,
-    "ludvigBlobs": 21,
-    "tests": 308,
-    "successCriteria": 413,
-    "coverageGaps": 388,
+    "tokens": 839,
+    "docs": 88,
+    "spineBlobs": 26,
+    "ludvigBlobs": 23,
+    "tests": 315,
+    "successCriteria": 431,
+    "coverageGaps": 404,
     "planned": 10,
-    "gaps": 0
+    "gaps": 38
   }
 }

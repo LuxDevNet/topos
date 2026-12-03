@@ -1,0 +1,67 @@
+{
+  "theme": {
+    "base": {
+      "--background-mode": "flat",
+      "--background-one": "#000",
+      "--background-two": "#000",
+      "--gradient": {
+        "--gradient-one": "",
+        "--gradient-two": ""
+      },
+      "--pattern": {
+        "--pattern-style": "",
+        "--pattern-one": "",
+        "--pattern-two": ""
+      },
+      "--surface": "#000",
+      "--menu": "#000",
+      "--frame-bg": "#000",
+      "--frame-bg-subtle": "#000",
+      "--card-bg": "#000",
+      "--card-bg-elevated": "#000",
+      "--card-bg-hover": "#0a0a0a",
+      "--active-tab-bg": "#000",
+      "--sidebar-active-bg": "#111",
+      "--sidebar-hover-bg": "#151515"
+    },
+    "styling": {
+      "--headers": "#fff",
+      "--body": "#fff",
+      "--text-normal": "#fff",
+      "--muted": "#fff",
+      "--text-muted": "#fff",
+      "--text-faint": "#fff",
+      "--function": "#b9f0e4",
+      "--highlights": "#ffd1f4",
+      "--accent-highlight": "#ffd1f4",
+      "--accent-soft": "#12302d",
+      "--on-highlight": "#000",
+      "--danger": "#ffb3c0",
+      "--border-color": "#fff",
+      "--border-subtle": "#ccc",
+      "--menu": "#000",
+      "--density": "compact",
+      "--contrast": "high",
+      "--intensity": "quiet",
+      "--edges": "hairline",
+      "--edge": "#fff",
+      "--opacity": {
+        "--opacity-global": "",
+        "--opacity-background": "",
+        "--opacity-surface": "",
+        "--opacity-menus": "",
+        "--opacity-main": "",
+        "--opacity-headers": "",
+        "--opacity-body": "",
+        "--opacity-function": "",
+        "--opacity-highlights": ""
+      }
+    },
+    "typography": {
+      "--header-font": "",
+      "--body-font": "",
+      "--code-font": "",
+      "--alternative-font": ""
+    }
+  }
+}

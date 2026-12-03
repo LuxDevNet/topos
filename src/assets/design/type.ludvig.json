@@ -1,0 +1,52 @@
+{
+  "borders": {
+    "label": "Borders (Schibsted + Instrument)",
+    "theme": {
+      "typography": {
+        "--header-font": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+        "--body-font": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+        "--code-font": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace"
+      }
+    }
+  },
+  "bricolage": {
+    "label": "Bricolage Grotesque + Instrument",
+    "theme": {
+      "typography": {
+        "--header-font": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+        "--body-font": "\"Instrument Sans\", \"Bricolage Grotesque\", sans-serif",
+        "--code-font": "\"JetBrains Mono\", \"Cascadia Code\", monospace"
+      }
+    }
+  },
+  "inter": {
+    "label": "Inter",
+    "theme": {
+      "typography": {
+        "--header-font": "\"Inter\", \"Instrument Sans\", sans-serif",
+        "--body-font": "\"Inter\", system-ui, sans-serif",
+        "--code-font": "\"JetBrains Mono\", Consolas, monospace"
+      }
+    }
+  },
+  "system": {
+    "label": "System UI",
+    "theme": {
+      "typography": {
+        "--header-font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--body-font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--code-font": "ui-monospace, Consolas, monospace"
+      }
+    }
+  },
+  "serif": {
+    "label": "Editorial serif",
+    "theme": {
+      "typography": {
+        "--header-font": "Georgia, \"Times New Roman\", serif",
+        "--body-font": "Georgia, \"Times New Roman\", serif",
+        "--code-font": "\"Cascadia Code\", Consolas, monospace"
+      }
+    }
+  }
+}

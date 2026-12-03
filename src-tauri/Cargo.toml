@@ -27,6 +27,7 @@ chrono = { version = "0.4", features = ["serde"] }
 tauri-plugin-dialog = "2"
 scraper = "0.23"
 base64 = "0.22"
+tokio = { version = "1", features = ["macros"] }
 
 # Desktop keeps the tray and the system TLS stack. Android has no tray, and
 # native-tls pulls OpenSSL, which does not cross-compile cleanly for the NDK.
