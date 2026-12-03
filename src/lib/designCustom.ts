@@ -207,6 +207,21 @@ export function applyDesign(s: DesignSettings): void {
   const root = document.documentElement;
   applyTheme(s.theme);
 
+  // The Ludvig blob carries a codexTheme block (variant + semantic colors) that
+  // walkTokens skips because its keys are not `--` tokens. Apply it explicitly so
+  // the blob is fully leveraged instead of only its flat color tokens.
+  const codex = themeBlob(s.theme)?.codexTheme;
+  if (codex) {
+    if (codex.variant) root.dataset.variant = String(codex.variant);
+    const semantic = codex.semanticColors || {};
+    if (semantic.diffAdded) root.style.setProperty("--diff-added", semantic.diffAdded);
+    if (semantic.diffRemoved) root.style.setProperty("--diff-removed", semantic.diffRemoved);
+    if (semantic.skill) root.style.setProperty("--skill", semantic.skill);
+    if (codex.ink) root.style.setProperty("--ink", codex.ink);
+    if (codex.accent) root.style.setProperty("--codex-accent", codex.accent);
+    if (codex.surface) root.style.setProperty("--codex-surface", codex.surface);
+  }
+
   // The frame paints its own solid backdrop; the document stays transparent so
   // --app-opacity can reveal the desktop instead of a second solid layer.
   root.style.backgroundColor = "transparent";

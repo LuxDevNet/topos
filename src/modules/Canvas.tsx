@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import Icon from "../Icon";
-import PageTools from "../PageTools";
 import type { CanvasEdge, CanvasGraph, CanvasNode, NodeKind, RunEvent } from "../lib/types";
 import {
   appendTextNode, DEFAULT_GRAPH, loadGraph, newEdgeId, newNodeId, NODE_DEFS, NODE_KINDS, NODE_WIDTH, saveGraph,
@@ -121,6 +120,7 @@ export default function Canvas() {
   const style = canvasStyle;
   const setStyle = setCanvasStyle;
   const [addMenuOpen, setAddMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftLabel, setDraftLabel] = useState("");
   const [marquee, setMarquee] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
@@ -622,24 +622,8 @@ export default function Canvas() {
 
   return (
     <div className="module canvas-module">
-      <PageTools>
-        <div className="bar">
-          <button className="primary" onClick={run} disabled={running}>{running ? "Running..." : "Run"}</button>
-          <button onClick={undo} disabled={!undoStack.current.length} title="Undo (Ctrl+Z)">Undo</button>
-          <button onClick={redo} disabled={!redoStack.current.length} title="Redo (Ctrl+Shift+Z)">Redo</button>
-          <button onClick={() => commit(autoLayout(graph))}>Auto layout</button>
-          <span className="hint">drag to pan · wheel to zoom · shift-drag to select · drag from ● to connect</span>
-          <button onClick={() => zoomCenter(1 / 1.15)} aria-label="Zoom out">−</button>
-          <span className="zoom">{Math.round(view.zoom * 100)}%</span>
-          <button onClick={() => zoomCenter(1.15)} aria-label="Zoom in">+</button>
-          <button onClick={fitView}>Fit</button>
-          <button onClick={resetView}>100%</button>
-          <button aria-pressed={inspectorOpen} onClick={() => setInspectorOpen((v) => !v)}>Inspector</button>
-          <button aria-pressed={showJson} onClick={() => { setShowJson((v) => !v); setInspectorOpen(true); }}>JSON</button>
-        </div>
-      </PageTools>
       <div className={"canvas-body" + (inspectorOpen ? "" : " inspector-closed")}>
-        <aside className="canvas-palette" aria-label="Node palette">
+        <aside className={"canvas-palette" + (paletteOpen ? " open" : "")} aria-label="Node palette">
           <span className="cap">Nodes</span>
           {NODE_KINDS.map((kind) => (
             <button key={kind} className={"palette-node kind-" + kind} draggable
@@ -725,7 +709,7 @@ export default function Canvas() {
                     e.stopPropagation();
                     if (!e.shiftKey && !selectedIds.includes(n.id)) selectNode(n);
                   }}
-                  onDoubleClick={(e) => { e.stopPropagation(); selectNode(n); }}
+                  onDoubleClick={(e) => { e.stopPropagation(); selectNode(n); setInspectorOpen(true); startRename(n); }}
                   onContextMenu={(e) => openMenuAt(e, n)}
                 >
                   <span className="node-accent" style={{ background: accent }} />
@@ -775,33 +759,17 @@ export default function Canvas() {
               }} />
             )}
           </div>
-          <div className="canvas-toolbar rf-toolbar" onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()}>
-            <div className="rf-toolbar-title">CANVAS</div>
-            <button type="button" className="rf-toolbar-btn rf-toolbar-btn-primary" onClick={() => setAddMenuOpen((open) => !open)}>
-              <Icon name="plus" /> Add node
-            </button>
-            {addMenuOpen && (
-              <div className="canvas-add-kinds">
-                {NODE_KINDS.map((kind) => (
-                  <button key={kind} onClick={() => { addNode(kind); setAddMenuOpen(false); }}>
-                    <Icon name={NODE_DEFS[kind].icon} /> {NODE_DEFS[kind].label}
-                  </button>
-                ))}
-              </div>
-            )}
-            <button type="button" className="rf-toolbar-btn" disabled={!selectedIds.length && !selectedEdges.length} onClick={deleteSelected}>
-              <Icon name="trash" /> Delete selected
-            </button>
-            <button type="button" className="rf-toolbar-btn" onClick={resetGraph}>
-              <Icon name="reload" /> Reset to default
-            </button>
-          </div>
+          <button className={"canvas-left-tab" + (paletteOpen ? " open" : "")}
+            aria-label="Toggle node palette" aria-expanded={paletteOpen} title="Node palette"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => setPaletteOpen((open) => !open)}><Icon name="chevronRight" /></button>
           {style.controls === "tab" ? (
-            <button className="canvas-controls-tab" aria-label="Show canvas controls" onClick={() => setControls("expanded")}>
+            <button className="canvas-controls-tab" aria-label="Show canvas controls" title="Show canvas controls" onClick={() => setControls("expanded")}>
               <Icon name="sliders" />
             </button>
           ) : (
-            <div className="canvas-controls" data-state={style.controls} onPointerDown={(e) => e.stopPropagation()}>
+            <div className="canvas-controls" data-state={style.controls}
+              onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()}>
               <div className="canvas-controls-head">
                 {style.controls === "expanded" && <span className="mono">CANVAS</span>}
                 <div className="canvas-controls-head-btns">
@@ -810,30 +778,76 @@ export default function Canvas() {
                   <button aria-label="Hide controls" onClick={() => setControls("tab")} title="Hide controls"><Icon name="close" /></button>
                 </div>
               </div>
-              <div className="canvas-controls-row">
-                {style.controls === "expanded" && <label>Opacity</label>}
-                <input type="range" min="20" max="100" value={Math.round(style.opacity * 100)} aria-label="Node opacity"
-                  onChange={(e) => setStyle((current) => ({ ...current, opacity: Number(e.target.value) / 100 }))} />
-              </div>
-              <div className="canvas-controls-row">
-                {style.controls === "expanded" && <label>Radius</label>}
-                <input type="range" min="4" max="16" value={style.radius} aria-label="Node radius"
-                  onChange={(e) => setStyle((current) => ({ ...current, radius: Number(e.target.value) }))} />
-              </div>
-              <div className="canvas-controls-row">
-                {style.controls === "expanded" && <label>Scale</label>}
-                <input type="range" min="15" max="250" value={Math.round(view.zoom * 100)} aria-label="Canvas scale"
-                  onChange={(e) => setZoomPercent(Number(e.target.value))} />
-              </div>
-              <div className="canvas-controls-swatches">
-                {ACCENT_SWATCHES.map((swatch) => (
-                  <button key={swatch.label} className={"swatch" + (style.accent === swatch.value ? " active" : "")}
-                    style={{ background: swatch.value || "var(--function)" }} title={swatch.label}
-                    aria-label={"Accent " + swatch.label}
-                    onClick={() => setStyle((current) => ({ ...current, accent: swatch.value }))} />
-                ))}
-                <button className="fit-btn mono" onClick={fitView}>fit</button>
-              </div>
+
+              {style.controls === "expanded" && <>
+                <div className="canvas-controls-section">
+                  <div className="canvas-controls-btns">
+                    <button className="rf-toolbar-btn rf-toolbar-btn-primary" onClick={run} disabled={running}>{running ? "Running..." : "Run"}</button>
+                    <button className="rf-toolbar-btn" onClick={undo} disabled={!undoStack.current.length} title="Undo (Ctrl+Z)">Undo</button>
+                    <button className="rf-toolbar-btn" onClick={redo} disabled={!redoStack.current.length} title="Redo (Ctrl+Shift+Z)">Redo</button>
+                    <button className="rf-toolbar-btn" onClick={() => commit(autoLayout(graph))} title="Auto layout"><Icon name="layout" />Layout</button>
+                  </div>
+                </div>
+
+                <div className="canvas-controls-section">
+                  <div className="canvas-controls-btns">
+                    <button className="rf-toolbar-btn rf-toolbar-btn-primary" onClick={() => setAddMenuOpen((open) => !open)}><Icon name="plus" />Add node</button>
+                    <button className="rf-toolbar-btn" disabled={!selectedIds.length && !selectedEdges.length} onClick={deleteSelected}><Icon name="trash" />Delete selected</button>
+                    <button className="rf-toolbar-btn" onClick={resetGraph}><Icon name="reload" />Reset to default</button>
+                  </div>
+                  {addMenuOpen && (
+                    <div className="canvas-add-kinds">
+                      {NODE_KINDS.map((kind) => (
+                        <button key={kind} onClick={() => { addNode(kind); setAddMenuOpen(false); }}>
+                          <Icon name={NODE_DEFS[kind].icon} /> {NODE_DEFS[kind].label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="canvas-controls-section">
+                  <div className="canvas-controls-row">
+                    <label>Opacity</label>
+                    <input type="range" min="20" max="100" value={Math.round(style.opacity * 100)} aria-label="Node opacity"
+                      onChange={(e) => setStyle((current) => ({ ...current, opacity: Number(e.target.value) / 100 }))} />
+                  </div>
+                  <div className="canvas-controls-row">
+                    <label>Radius</label>
+                    <input type="range" min="4" max="16" value={style.radius} aria-label="Node radius"
+                      onChange={(e) => setStyle((current) => ({ ...current, radius: Number(e.target.value) }))} />
+                  </div>
+                  <div className="canvas-controls-row">
+                    <label>Scale</label>
+                    <input type="range" min="15" max="250" value={Math.round(view.zoom * 100)} aria-label="Canvas scale"
+                      onChange={(e) => setZoomPercent(Number(e.target.value))} />
+                  </div>
+                  <div className="canvas-controls-swatches">
+                    {ACCENT_SWATCHES.map((swatch) => (
+                      <button key={swatch.label} className={"swatch" + (style.accent === swatch.value ? " active" : "")}
+                        style={{ background: swatch.value || "var(--function)" }} title={swatch.label}
+                        aria-label={"Accent " + swatch.label}
+                        onClick={() => setStyle((current) => ({ ...current, accent: swatch.value }))} />
+                    ))}
+                    <button className="fit-btn mono" onClick={fitView}>fit</button>
+                  </div>
+                </div>
+
+                <div className="canvas-controls-section">
+                  <div className="canvas-controls-btns">
+                    <button className="rf-toolbar-btn" onClick={() => zoomCenter(1 / 1.15)} aria-label="Zoom out">−</button>
+                    <span className="zoom">{Math.round(view.zoom * 100)}%</span>
+                    <button className="rf-toolbar-btn" onClick={() => zoomCenter(1.15)} aria-label="Zoom in">+</button>
+                    <button className="rf-toolbar-btn" onClick={fitView}>Fit</button>
+                    <button className="rf-toolbar-btn" onClick={resetView}>100%</button>
+                  </div>
+                  <div className="canvas-controls-btns">
+                    <button className="rf-toolbar-btn" aria-pressed={inspectorOpen} onClick={() => setInspectorOpen((v) => !v)}>Inspector</button>
+                    <button className="rf-toolbar-btn" aria-pressed={showJson} onClick={() => { setShowJson((v) => !v); setInspectorOpen(true); }}>JSON</button>
+                  </div>
+                  <span className="hint">drag to pan · wheel to zoom · shift-drag to select · drag from ● to connect</span>
+                </div>
+              </>}
             </div>
           )}
           <div className="minimap" aria-label="Canvas minimap" onPointerDown={onMinimapPointerDown}>
