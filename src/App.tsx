@@ -1808,7 +1808,16 @@ export default function App() {
                   <input ref={omniboxRef} id="omnibox" type="text" spellCheck={false} autoComplete="off"
                     aria-label="Search or enter address" placeholder={REG.chrome.omniboxPlaceholder}
                     value={omnibox}
-                    onChange={(e) => { setOmnibox(e.target.value); setOmniPick(-1); setOmniFocus(true); }}
+                    onChange={(e) => {
+                      let next = e.target.value;
+                      // On a fresh new-tab the address bar shows topos://newtab; the
+                      // first keystroke clears that URL so typing lands in an empty box.
+                      const freshUrl = appUrlFor("browser.viewport");
+                      if (activeSurface === "browser.viewport" && omnibox === freshUrl && next.startsWith(freshUrl)) {
+                        next = next.slice(freshUrl.length);
+                      }
+                      setOmnibox(next); setOmniPick(-1); setOmniFocus(true);
+                    }}
                     onFocus={(e) => { e.currentTarget.select(); setOmniFocus(true); setOmniPick(-1); }}
                     onBlur={() => { setOmniFocus(false); setOmniPick(-1); setOmnibox(omniForTab(activeTabRecord)); }}
                     onKeyDown={(e) => {

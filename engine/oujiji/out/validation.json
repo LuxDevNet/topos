@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 51 lines, 0 headings",
+      "message": "docs/changelog.csv: 52 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -216,7 +216,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "43 change contract(s) parse",
+      "message": "47 change contract(s) parse",
       "evidence": []
     },
     {
@@ -306,7 +306,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "304 deterministic tests discovered",
+      "message": "308 deterministic tests discovered",
       "evidence": []
     },
     {

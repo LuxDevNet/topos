@@ -20,7 +20,7 @@ Status: design only. No application source changed by this document.
 | `design/theme.sky.ludvig.json` | Sky-daylight light cool alternate. |
 | `design/theme.ember.ludvig.json` | Ember-hearth dark warm alternate. |
 | `design/fonts/BlueOcean.ttf` | Wordmark/logo + terminal/log font. |
-| `design/reference/grotesk-font-json.json` | Font family reference (why Schibsted Grotesk). |
+| `research/design-reference/grotesk-font-json.json` | Font family reference (why Schibsted Grotesk). |
 | `C:\Users\gabri\Downloads\obsidian-html.html` | Primary visual driver — Borders theme export (chrome, spacing, icon language). |
 | `C:\Users\gabri\Downloads\Oujiji — tools.html` | Secondary reference (Instrument Sans pairing). |
 | `Z:\luxdev\ludvig\components\96220df5…png` | Attached Borders image reference. |

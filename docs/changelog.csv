@@ -48,3 +48,4 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-28,Consolidated Design into one page added frameless window snap and made registered plugin actions execute behind Ethos
 2026-11-28,Adapted the canvas-template node styling connectors toolbar controls marquee selection and minimap into the Topos canvas
 2026-11-28,Released v0.4.0 with native webviews workspace restore tab groups AI search summaries canvas template adaptation and IDE pages
+2026-12-02,Upgraded the IDE editor to CodeMirror 6 with lazy language parsers active line bracket matching Ludvig-variable theming and preserved Prettier save flows

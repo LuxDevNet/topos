@@ -1,0 +1,38 @@
+{
+  "id": "change.design.presets.ludvig.1",
+  "title": "Move the design font and background presets into the Ludvig theme blobs",
+  "source": "ludvig-contract",
+  "status": "approved",
+  "owner": "ludvig-designer",
+  "files": [
+    "design/theme.ludvig.json",
+    "design/theme.deep.ludvig.json",
+    "design/theme.roses.ludvig.json",
+    "design/theme.forest.ludvig.json",
+    "design/theme.ink.ludvig.json",
+    "design/theme.plum.ludvig.json",
+    "design/theme.sand.ludvig.json",
+    "design/theme.sky.ludvig.json",
+    "design/theme.ember.ludvig.json",
+    "src/lib/designCustom.ts",
+    "src/lib/designCustom.test.ts"
+  ],
+  "skills": ["ludvig-generation", "ludvig-token-audit", "deterministic-tests"],
+  "contracts": ["ludvig-contract", "change-contract", "test-contract"],
+  "tests": ["test.design.presets.ludvig"],
+  "success": {
+    "assertions": [
+      "Every canonical theme blob carries an identical top-level presets block with typography and background groups",
+      "FONT_PRESETS and BG_PRESETS are read from the Ludvig blob data, not from hardcoded TypeScript tables",
+      "The exported preset names and shapes are unchanged so call sites and persisted settings keep working",
+      "walkTokens still emits only -- keys, so preset entries never become CSS custom properties",
+      "A deterministic test proves the Ludvig-sourced presets match the previously hardcoded tables"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "The presets block is a top-level sibling of theme and codexTheme, so it stays outside the -- token groups and the emitter tokenGroups union is unchanged.",
+    "The legacy hardcoded tables remain in src/lib/designCustom.ts only as a defensive fallback when no blob entry is present.",
+    "Runtime mirrors src/assets/design/theme.*.json are regenerated only through the emitter pipeline; they are not hand-edited in this change."
+  ]
+}

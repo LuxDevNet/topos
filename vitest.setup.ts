@@ -1,3 +1,20 @@
+// jsdom has no Range geometry, which @codemirror/view's measure view needs
+// (range.getClientRects). Provide stable, empty shims so editor tests pass in
+// any file order instead of depending on whichever file ran first.
+if (typeof Range !== "undefined") {
+  const rects = () => ({ length: 0, item: () => null, [Symbol.iterator]: function* () {} } as DOMRectList);
+  const rect = () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0, toJSON: () => ({}) });
+  const rangeProto = Range.prototype as unknown as Record<string, unknown>;
+  if (typeof rangeProto.getClientRects !== "function") rangeProto.getClientRects = rects;
+  if (typeof rangeProto.getBoundingClientRect !== "function") rangeProto.getBoundingClientRect = rect;
+}
+if (typeof Element !== "undefined") {
+  const elProto = Element.prototype as unknown as Record<string, unknown>;
+  if (typeof elProto.getBoundingClientRect !== "function") {
+    elProto.getBoundingClientRect = () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0, toJSON: () => ({}), width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0 });
+  }
+}
+
 // Deterministic DOM shims for React component tests.
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};

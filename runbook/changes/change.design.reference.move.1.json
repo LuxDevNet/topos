@@ -1,0 +1,34 @@
+{
+  "id": "change.design.reference.move.1",
+  "title": "Move non-Ludvig reference samples out of design/ into research/design-reference/",
+  "source": "docs-contract",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": [
+    "research/design-reference/grotesk-font-json.json",
+    "research/design-reference/codex-theme-one.json",
+    "research/design-reference/codex-theme-blue-pastel.json",
+    "research/design-reference/bg-t-pastel-blue-blue.json",
+    "research/design-reference/bg-t-greenized.json",
+    "research/design-reference/bg-t-dark-roses-pink.json",
+    "docs/DESIGN.md",
+    "runbook/skills/repo-survey.md",
+    "runbook/agents/ludvig-designer.md"
+  ],
+  "skills": ["repo-survey", "docs-sync"],
+  "contracts": ["change-contract", "docs-contract"],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "design/ holds only Ludvig-compliant sources of truth and no raw reference blobs",
+      "Every doc and runbook link that referenced design/reference now points at research/design-reference",
+      "No code, contract or test depends on the old design/reference path"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "The five files under research/design-reference/ are the moved design/reference/ blobs; the move preserves their bytes.",
+    "engine/oujiji scanner treatment is extended by the companion contract change.oujiji.reference.skip.1 so research/design-reference/ stays non-blob reference material.",
+    "research/ is the established home for authored, non-Ludvig research material (see change.research.browser.gaps.1)."
+  ]
+}

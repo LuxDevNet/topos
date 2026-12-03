@@ -1480,60 +1480,67 @@
       "line": 55
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:14",
-      "source": "test",
-      "statement": "ludvig design customization > returns a clean default and persists a round trip",
-      "file": "src/lib/designCustom.test.ts",
-      "line": 14
-    },
-    {
-      "id": "test:src/lib/designCustom.test.ts:21",
+      "id": "test:src/lib/designCustom.test.ts:103",
       "source": "test",
       "statement": "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "file": "src/lib/designCustom.test.ts",
-      "line": 21
+      "line": 103
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:35",
+      "id": "test:src/lib/designCustom.test.ts:117",
       "source": "test",
       "statement": "ludvig design customization > falls back on corrupt storage",
       "file": "src/lib/designCustom.test.ts",
-      "line": 35
+      "line": 117
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:40",
+      "id": "test:src/lib/designCustom.test.ts:122",
       "source": "test",
       "statement": "ludvig design customization > parses and normalizes colors",
       "file": "src/lib/designCustom.test.ts",
-      "line": 40
+      "line": 122
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:50",
+      "id": "test:src/lib/designCustom.test.ts:132",
+      "source": "test",
+      "statement": "ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 132
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:154",
       "source": "test",
       "statement": "ludvig design customization > exposes theme tokens with color flags and skips non-paint tokens",
       "file": "src/lib/designCustom.test.ts",
-      "line": 50
+      "line": 154
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:59",
+      "id": "test:src/lib/designCustom.test.ts:163",
       "source": "test",
       "statement": "ludvig design customization > applies design knobs idempotently from the baseline theme",
       "file": "src/lib/designCustom.test.ts",
-      "line": 59
+      "line": 163
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:76",
+      "id": "test:src/lib/designCustom.test.ts:180",
       "source": "test",
       "statement": "ludvig design customization > lets explicit token overrides win and sanitizes custom backgrounds",
       "file": "src/lib/designCustom.test.ts",
-      "line": 76
+      "line": 180
     },
     {
-      "id": "test:src/lib/designCustom.test.ts:83",
+      "id": "test:src/lib/designCustom.test.ts:187",
       "source": "test",
       "statement": "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "file": "src/lib/designCustom.test.ts",
-      "line": 83
+      "line": 187
+    },
+    {
+      "id": "test:src/lib/designCustom.test.ts:96",
+      "source": "test",
+      "statement": "ludvig design customization > returns a clean default and persists a round trip",
+      "file": "src/lib/designCustom.test.ts",
+      "line": 96
     },
     {
       "id": "test:src/lib/downloads.test.ts:18",
@@ -2362,6 +2369,27 @@
       "line": 97
     },
     {
+      "id": "test:src/modules/Code.test.tsx:102",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "file": "src/modules/Code.test.tsx",
+      "line": 102
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:62",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "file": "src/modules/Code.test.tsx",
+      "line": 62
+    },
+    {
+      "id": "test:src/modules/Code.test.tsx:83",
+      "source": "test",
+      "statement": "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "file": "src/modules/Code.test.tsx",
+      "line": 83
+    },
+    {
       "id": "test:src/shell.test.tsx:119",
       "source": "test",
       "statement": "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
@@ -2868,6 +2896,6 @@
   ],
   "counts": {
     "docs": 105,
-    "tests": 304
+    "tests": 308
   }
 }

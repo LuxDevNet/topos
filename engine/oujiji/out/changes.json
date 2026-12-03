@@ -23,6 +23,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#coordinate_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#coordinate_errors_name_the_argument is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#eval_script_blocking",
       "detail": "functions src-tauri/src/lib.rs#eval_script_blocking is new"
     },
@@ -37,6 +43,18 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#find_webview",
       "detail": "functions src-tauri/src/lib.rs#find_webview is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#finite_coord",
+      "detail": "functions src-tauri/src/lib.rs#finite_coord is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#label_errors_name_the_argument is new"
     },
     {
       "kind": "added",
@@ -95,6 +113,18 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src-tauri/src/lib.rs#path_errors_name_the_argument",
+      "detail": "functions src-tauri/src/lib.rs#path_errors_name_the_argument is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
+      "detail": "functions src-tauri/src/lib.rs#rejects_non_finite_coordinates is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src-tauri/src/lib.rs#rejects_non_http_webview_urls",
       "detail": "functions src-tauri/src/lib.rs#rejects_non_http_webview_urls is new"
     },
@@ -109,6 +139,30 @@
       "domain": "functions",
       "id": "src-tauri/src/lib.rs#sanitizes_note_titles",
       "detail": "functions src-tauri/src/lib.rs#sanitizes_note_titles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validate_path_arg",
+      "detail": "functions src-tauri/src/lib.rs#validate_path_arg is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validate_webview_label",
+      "detail": "functions src-tauri/src/lib.rs#validate_webview_label is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validates_path_arguments",
+      "detail": "functions src-tauri/src/lib.rs#validates_path_arguments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validates_webview_labels",
+      "detail": "functions src-tauri/src/lib.rs#validates_webview_labels is new"
     },
     {
       "kind": "added",
@@ -733,6 +787,12 @@
       "domain": "functions",
       "id": "src/lib/canvasLayout.ts#graphDepths",
       "detail": "functions src/lib/canvasLayout.ts#graphDepths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/designCustom.test.ts#walkPresetsKeys",
+      "detail": "functions src/lib/designCustom.test.ts#walkPresetsKeys is new"
     },
     {
       "kind": "added",
@@ -1895,8 +1955,38 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.test.tsx#cmView",
+      "detail": "functions src/modules/Code.test.tsx#cmView is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#flush",
+      "detail": "functions src/modules/Code.test.tsx#flush is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#openPath",
+      "detail": "functions src/modules/Code.test.tsx#openPath is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#render",
+      "detail": "functions src/modules/Code.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.tsx#closeTab",
       "detail": "functions src/modules/Code.tsx#closeTab is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#extensionOf",
+      "detail": "functions src/modules/Code.tsx#extensionOf is new"
     },
     {
       "kind": "added",
@@ -1909,6 +1999,12 @@
       "domain": "functions",
       "id": "src/modules/Code.tsx#languageFor",
       "detail": "functions src/modules/Code.tsx#languageFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.tsx#languageLoaderFor",
+      "detail": "functions src/modules/Code.tsx#languageLoaderFor is new"
     },
     {
       "kind": "added",
@@ -1951,18 +2047,6 @@
       "domain": "functions",
       "id": "src/modules/Code.tsx#segments",
       "detail": "functions src/modules/Code.tsx#segments is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
-      "id": "src/modules/Code.tsx#syncScroll",
-      "detail": "functions src/modules/Code.tsx#syncScroll is new"
-    },
-    {
-      "kind": "added",
-      "domain": "functions",
-      "id": "src/modules/Code.tsx#trackCursor",
-      "detail": "functions src/modules/Code.tsx#trackCursor is new"
     },
     {
       "kind": "added",
@@ -2443,6 +2527,12 @@
       "domain": "commands",
       "id": "url@src/lib/pluginActions.ts",
       "detail": "commands url@src/lib/pluginActions.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "commands",
+      "id": "validate_webview_label@src-tauri/src/lib.rs",
+      "detail": "commands validate_webview_label@src-tauri/src/lib.rs is new"
     },
     {
       "kind": "added",
@@ -5945,6 +6035,12 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/lib/designCustom.test.ts:ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables",
+      "detail": "tests src/lib/designCustom.test.ts:ludvig design customization > test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths",
       "detail": "tests src/lib/downloads.test.ts:download records > dedupes the same path and action, keeps the newest first and ignores empty paths is new"
     },
@@ -6355,6 +6451,24 @@
       "domain": "tests",
       "id": "src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks",
       "detail": "tests src/lib/workspace.test.ts:workspace persistence > round-trips tabs, groups and nav stacks is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file is new"
     },
     {
       "kind": "added",
