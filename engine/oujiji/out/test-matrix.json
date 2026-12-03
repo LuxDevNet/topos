@@ -314,7 +314,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -330,7 +331,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -1300,6 +1302,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -1349,6 +1352,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -1398,6 +1402,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -2523,6 +2528,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -2572,6 +2578,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -2640,7 +2647,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -2656,7 +2664,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -3115,6 +3124,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -3164,6 +3174,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -3452,7 +3463,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -3468,7 +3480,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -6101,7 +6114,8 @@
       "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
       "oujiji validation > fails when a change contract is not valid JSON",
       "profile menu > reports theme, opacity, provider, layout and design changes",
-      "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width"
+      "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged"
     ],
     "covered": true,
     "status": "covered"
@@ -9158,7 +9172,8 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "oujiji scanners > collects stable command ids from code and registry",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -9181,7 +9196,8 @@
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "Topos surfaces > edits ludvig tokens from the design surface",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
-      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+      "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor"
     ],
     "covered": true,
     "status": "covered"
@@ -9559,6 +9575,7 @@
       "search result presentation > drops empty, non-http, and duplicate urls",
       "search result presentation > keeps a short title, host, and snippet in source order",
       "search result presentation > strips markup, collapses space, and clips a long snippet on a word",
+      "test.polish.w5.typeRamp > searchTitleStays18",
       "test.w3 search page > test.w3.search.no-provider-select.results-page: no select on the results page",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
       "test.w3 search page > test.w3.search.one-status-line: the status region is a single span with the count",
@@ -9660,7 +9677,13 @@
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
-      "prettier formatting > formats TypeScript, JSON and Markdown by default"
+      "prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "test.polish.w5.typeRamp > bodyRole15",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "test.polish.w5.typeRamp > metaRole13",
+      "test.polish.w5.typeRamp > rampOnlySizes",
+      "test.polish.w5.typeRamp > searchTitleStays18"
     ],
     "covered": true,
     "status": "covered"
@@ -9811,7 +9834,13 @@
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
-      "prettier formatting > formats TypeScript, JSON and Markdown by default"
+      "prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "test.polish.w5.typeRamp > bodyRole15",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "test.polish.w5.typeRamp > metaRole13",
+      "test.polish.w5.typeRamp > rampOnlySizes",
+      "test.polish.w5.typeRamp > searchTitleStays18"
     ],
     "covered": true,
     "status": "covered"
@@ -9823,6 +9852,38 @@
     "tests": [
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/typeRamp.test.ts#declarations",
+    "kind": "function",
+    "source": "src/typeRamp.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/typeRamp.test.ts#fontPx",
+    "kind": "function",
+    "source": "src/typeRamp.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/typeRamp.test.ts#hasFontPx",
+    "kind": "function",
+    "source": "src/typeRamp.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/typeRamp.test.ts#stripMediaBlocks",
+    "kind": "function",
+    "source": "src/typeRamp.test.ts",
+    "tests": [],
     "covered": true,
     "status": "covered"
   },
@@ -9946,7 +10007,13 @@
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
-      "prettier formatting > formats TypeScript, JSON and Markdown by default"
+      "prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "test.polish.w5.typeRamp > bodyRole15",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "test.polish.w5.typeRamp > metaRole13",
+      "test.polish.w5.typeRamp > rampOnlySizes",
+      "test.polish.w5.typeRamp > searchTitleStays18"
     ],
     "covered": true,
     "status": "covered"
