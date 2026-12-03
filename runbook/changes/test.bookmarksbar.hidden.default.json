@@ -1,0 +1,18 @@
+{
+  "id": "test.bookmarksbar.hidden.default",
+  "title": "Bookmarks bar is hidden on first launch",
+  "source": "feature.shell.bookmarksbar.default",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: localStorage cleared before render"],
+  "tests": ["test.bookmarksbar.hidden.default: first launch renders no bookmarks bar"],
+  "success": {
+    "assertions": [
+      "No .bookmarks-bar element is rendered",
+      "topos.bookmarks.visible is not true"
+    ],
+    "evidence": ["npm test", "npm test", "npm run validate"]
+  }
+}

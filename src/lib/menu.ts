@@ -5,6 +5,12 @@ import { canUse, type Grant } from "./ethos";
 import { isColor, toHex } from "./designCustom";
 
 export type MenuKind = "command" | "surface" | "selection" | "design" | "plugin" | "macro" | "link" | "submenu";
+export type PluginActionType = "command" | "url" | "search" | "surface" | "copy" | "note" | "script";
+
+export interface PluginAction {
+  type: PluginActionType;
+  value: string;
+}
 
 export interface MenuItem {
   id: string;
@@ -20,6 +26,7 @@ export interface MenuItem {
   payload?: string;
   data?: string;
   value?: string;
+  action?: PluginAction;
   children?: MenuItem[];
 }
 
@@ -39,6 +46,10 @@ export interface MenuContext {
   pluginItems: MenuItem[];
   counts: Record<string, number>;
   surfaces: Array<{ id: string; label: string }>;
+  groups?: Array<{ id: string; name: string; color: string }>;
+  selectedTabIds?: string[];
+  activeTabId?: string;
+  tabGroupId?: string | null;
 }
 
 export interface Macro { id: string; label: string; steps: string[] }
@@ -134,6 +145,26 @@ export function addMacro(macros: Macro[], label: string, steps: string[]): Macro
   return next;
 }
 
+/** Validate a plugin-declared action. Missing types default to a command. */
+export function parsePluginAction(raw: unknown, fallback = ""): PluginAction {
+  const allowed: PluginActionType[] = ["command", "url", "search", "surface", "copy", "note", "script"];
+  if (typeof raw === "string") {
+    const value = raw.trim();
+    if (/^https?:/i.test(value)) return { type: "url", value };
+    if (/^(?:topos|tops):/i.test(value)) return { type: "surface", value };
+    return { type: "command", value };
+  }
+  if (!raw || typeof raw !== "object") return { type: "command", value: fallback };
+  const item = raw as Record<string, unknown>;
+  const declared = String(item.type || item.kind || "").trim().toLowerCase();
+  const type = (allowed as string[]).includes(declared) ? declared as PluginActionType : "command";
+  const value = String(
+    item.value ?? item.url ?? item.query ?? item.surface ?? item.command ?? item.text
+      ?? item.script ?? item.id ?? fallback,
+  ).trim();
+  return { type, value };
+}
+
 /** Validate a plugin menu manifest. Only declared, well-formed items survive. */
 export function parseManifest(raw: string): PluginManifest | null {
   try {
@@ -148,6 +179,7 @@ export function parseManifest(raw: string): PluginManifest | null {
       const label = String(m.label || "").trim();
       if (!label) return;
       const action = m.action && typeof m.action === "object" ? m.action : {};
+      const actionId = String(action.id || m.id || i);
       items.push({
         id: `plugin.${id}.${i}`,
         label,
@@ -159,7 +191,8 @@ export function parseManifest(raw: string): PluginManifest | null {
         // closed by default, not implicitly allowed.
         capability: typeof m.capability === "string" && m.capability ? m.capability : `plugin.${id}.invoke`,
         permission: String(m.permission || j.name || id),
-        payload: `${id}:${String(action.id || m.id || i)}`,
+        payload: `${id}:${actionId}`,
+        action: parsePluginAction(m.action, actionId),
       });
     });
     return { id, name: String(j.name || id), version: String(j.version || "0.0.0"), items, raw };
@@ -207,6 +240,19 @@ export function buildMenuItems(ctx: MenuContext): MenuItem[] {
     item("design.accent", "Set accent from this element", "design", "design", { icon: "palette", payload: "accent", capability: "design.write" }),
     item("design.revert", "Revert last design edit", "design", "design", { icon: "reload", payload: "revert", danger: true, capability: "design.write" }),
 
+    // window and workspace controls
+    item("window.snap.left", "Snap window left", "window", "command", { icon: "layout", payload: "window.snap.left" }),
+    item("window.snap.right", "Snap window right", "window", "command", { icon: "layout", payload: "window.snap.right" }),
+    item("window.maximize", "Maximize or restore window", "window", "command", { icon: "windowMax", payload: "window.maximize" }),
+    item("window.minimize", "Minimize window", "window", "command", { icon: "windowMin", payload: "window.minimize" }),
+    item("canvas.add.kinds", "Add selection to canvas as…", "canvas", "submenu", {
+      icon: "workflow",
+      disabled: !hasText,
+      children: (["note", "search", "llm", "input"] as const).map((kind) =>
+        item(`canvas.add.${kind}`, kind === "llm" ? "LLM node" : kind[0].toUpperCase() + kind.slice(1) + " node",
+          "canvas", "selection", { icon: "plus", payload: kind, data: kind })),
+    }),
+
     // macros
     item("macro.record", "Start macro recording", "macro", "macro", { icon: "command", payload: "record" }),
     item("macro.stop", "Stop & save macro", "macro", "macro", { icon: "close", payload: "stop", disabled: !ctx.recording }),
@@ -218,9 +264,37 @@ export function buildMenuItems(ctx: MenuContext): MenuItem[] {
 
   if (ctx.targetId?.startsWith("tab:")) {
     const id = ctx.targetId.slice(4);
+    const selected = ctx.selectedTabIds?.length ? ctx.selectedTabIds : [id];
     items.push(
       item("tab.close", "Close tab", "tab", "surface", { icon: "close", payload: id, danger: true, data: "close" }),
       item("tab.others", "Close other tabs", "tab", "surface", { icon: "close", payload: id, data: "others" }),
+      item("tab.group.new", selected.length > 1 ? `Group ${selected.length} selected tabs…` : "Add tab to a new group…",
+        "tab", "command", { icon: "grid", payload: selected.join(","), data: "group-new" }),
+      selected.length > 1
+        ? item("tab.select.none", "Clear tab selection", "tab", "command", { icon: "close", payload: "" })
+        : item("tab.select.range", "Select tabs for grouping", "tab", "command", { icon: "grid", payload: id }),
+    );
+    if (ctx.tabGroupId) {
+      items.push(item("tab.group.remove", "Remove tab from group", "tab", "command", { icon: "close", payload: id }));
+    }
+    if (ctx.groups?.length) {
+      items.push(item("tab.group.add", "Add tab to group", "tab", "submenu", {
+        icon: "grid",
+        children: ctx.groups.map((group) =>
+          item(`tab.group.add.${group.id}`, group.name, "tab", "command", {
+            icon: "grid", payload: selected.join(","), data: group.id,
+          })),
+      }));
+    }
+  }
+
+  if (ctx.targetId?.startsWith("group:")) {
+    const id = ctx.targetId.slice(6);
+    items.push(
+      item("group.rename", "Rename group…", "group", "command", { icon: "filetext", payload: id }),
+      item("group.collapse", "Collapse or expand group", "group", "command", { icon: "chevronDown", payload: id }),
+      item("group.ungroup", "Ungroup tabs", "group", "command", { icon: "close", payload: id }),
+      item("group.close", "Close group and tabs", "group", "command", { icon: "close", payload: id, danger: true }),
     );
   }
 

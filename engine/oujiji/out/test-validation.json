@@ -1,0 +1,1287 @@
+{
+  "schema": 1,
+  "generator": "test-validator",
+  "ok": true,
+  "counts": {
+    "tests": 286,
+    "enabled": 286,
+    "invalid": 0,
+    "probes": 8,
+    "passed": 8,
+    "failed": 0,
+    "unlinkedProbes": 0,
+    "unlinkedTests": 278
+  },
+  "probes": [
+    {
+      "id": "docs.emitter.append-once",
+      "desired": "Doc status rows and the changelog key are appended once and stabilize on re-emit.",
+      "tests": [
+        "appends the ISS-010 row and the todo checkbox exactly once"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "issueRows": 1,
+        "changelogKey": 1,
+        "stable": true
+      },
+      "actual": {
+        "issueRows": 1,
+        "changelogKey": 1,
+        "stable": true
+      }
+    },
+    {
+      "id": "emit.plan.detects-drift",
+      "desired": "An emitter returning different bytes is reported as an update, never unchanged.",
+      "tests": [
+        "computes create/update/unchanged, sorted by path, with emitters invoked by id"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "statuses": [
+          "update"
+        ],
+        "changed": 1
+      },
+      "actual": {
+        "statuses": [
+          "update"
+        ],
+        "changed": 1
+      }
+    },
+    {
+      "id": "emit.plan.rejects-escape",
+      "desired": "An emitter writing outside its declared outputs is rejected with its id and path.",
+      "tests": [
+        "throws with emitter id and path when an emitter escapes its declared outputs"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "emit.region.idempotent",
+      "desired": "Marked-region replacement is idempotent and preserves unmarked bytes.",
+      "tests": [
+        "replaces only the named marked region and is idempotent"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "same": true,
+        "preserved": true,
+        "replaced": true
+      },
+      "actual": {
+        "same": true,
+        "preserved": true,
+        "replaced": true
+      }
+    },
+    {
+      "id": "ludvig.emitter.token-parity",
+      "desired": "Ludvig token groups are the sorted union across theme blobs, with no invented group.",
+      "tests": [
+        "derives tokenGroups as the sorted union of groups across blobs without inventing groups"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": [
+        "base",
+        "styling",
+        "typography"
+      ],
+      "actual": [
+        "base",
+        "styling",
+        "typography"
+      ]
+    },
+    {
+      "id": "scan.matrix.classifies-status",
+      "desired": "Coverage status distinguishes covered implementation from declared-but-planned features.",
+      "tests": [
+        "builds a deterministic inventory and coverage matrix"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "function": "covered",
+        "feature": "planned"
+      },
+      "actual": {
+        "function": "covered",
+        "feature": "planned"
+      }
+    },
+    {
+      "id": "spine.emitter.sorted-ids",
+      "desired": "Spine ids are sorted, unique and derived only from the registry authority.",
+      "tests": [
+        "derives exactly the sorted ids and sorted JSON keys from a small registry"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "surfaces": [
+          "a.first",
+          "z.last"
+        ],
+        "commands": [
+          "c.one"
+        ],
+        "generated": true
+      },
+      "actual": {
+        "surfaces": [
+          "a.first",
+          "z.last"
+        ],
+        "commands": [
+          "c.one"
+        ],
+        "generated": true
+      }
+    },
+    {
+      "id": "validate.missing-doc-fails",
+      "desired": "An incomplete tree fails validation and names the missing document.",
+      "tests": [
+        "fails on missing docs, missing blobs, broken JSON and too few tests"
+      ],
+      "linked": true,
+      "passed": true,
+      "expected": {
+        "ok": false,
+        "failed": true,
+        "named": true
+      },
+      "actual": {
+        "ok": false,
+        "failed": true,
+        "named": true
+      }
+    }
+  ],
+  "invalid": [],
+  "unlinkedProbes": [],
+  "unlinkedTests": [
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "declares exactly the three outputs and all authoring/metadata inputs"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "keeps the changelog header and rows and appends its key once"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "never copies narrative rows into an empty marked region"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "never emits a wall-clock timestamp"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "preserves every unmarked byte in issues.md and todo.md"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "replaces a stale ISS-010 row with the closed canonical row"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "test.docs.root.links: docs emitter and validator use docs/ paths"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "throws an error naming the file when a marker is missing"
+    },
+    {
+      "file": "engine/oujiji/src/emit-docs.test.ts",
+      "title": "uses the full canonical row when the changelog already has three columns"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "discovers emitter ids from emit-* sources"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "discovers scanner domains from scan.ts exports"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "emits parseable, sorted, timestamp-free JSON"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "falls back to the full fixed spec for an empty FileMap"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "is byte-identical across repeated generate calls"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "merges config keys into domains"
+    },
+    {
+      "file": "engine/oujiji/src/emit-engine.test.ts",
+      "title": "targets exactly engine/oujiji/spec.json"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "adds generatedBy and notice to all three outputs"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "derives layout slots from registry.shell with sorted object keys and preserved array order"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "falls back to the authority when a theme has neither a variant nor a specific blob"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "produces byte-identical output for two generate calls"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "resolves theme.json default from registry.theme with a deterministic fallback"
+    },
+    {
+      "file": "engine/oujiji/src/emit-ludvig.test.ts",
+      "title": "throws an Error naming the missing registry, authority or mapped theme blob path"
+    },
+    {
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "title": "declares exactly the spine outputs and the required metadata"
+    },
+    {
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "title": "emits a marked YAML file containing each derived id exactly once"
+    },
+    {
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "title": "invents no ids that are absent from the authority"
+    },
+    {
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "title": "produces byte-identical output on repeated generation"
+    },
+    {
+      "file": "engine/oujiji/src/emit-spine.test.ts",
+      "title": "throws with the input path when the registry is missing or unparseable"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "detects the generated marker without false positives"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "emits a deterministic marker header for every supported format"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "renders a byte-identical, path-sorted summary that reports missing files"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "throws when either marker is absent and matches the name verbatim"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "throws with both emitter ids when two emitters return the same path"
+    },
+    {
+      "file": "engine/oujiji/src/emit.test.ts",
+      "title": "treats an empty existing file as an update, not a create"
+    },
+    {
+      "file": "engine/oujiji/src/files.test.ts",
+      "title": "keeps the separate Kumo repository out of the Topos inventory"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "builds success criteria from docs and tests without duplicates"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "collects stable command ids from code and registry"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "discovers surfaces, tokens, docs, blobs and tests"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "does not enumerate array-valued id lists as features or commands"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "does not throw on malformed blobs and records the parse error"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "finds exported TS functions, arrows and Rust commands"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "recognizes Rust in-file #[cfg(test)] coverage"
+    },
+    {
+      "file": "engine/oujiji/src/scan.test.ts",
+      "title": "treats design/reference samples as reference material, not blobs"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "classifies enabled, skipped, assertion-free and non-deterministic tests by AST"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "declares unique probe ids with a non-vague desired outcome and a linked title"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "fails on an invalid test even when every probe passes"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "fails with the probe id when its expected outcome is flipped"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "ignores test-like and forbidden text inside fixture strings"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "passes a probe whose expected value matches its real run result"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "produces a byte-stable report regardless of probe order"
+    },
+    {
+      "file": "engine/oujiji/src/test-validate.test.ts",
+      "title": "reports a probe whose linked test title does not exist"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "fails when a change contract is not valid JSON"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "merges config with defaults deterministically"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "passes a complete, accurate tree"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "resolves parent-relative links and ignores config/CLI files for coverage"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "returns identical reports for identical input"
+    },
+    {
+      "file": "engine/oujiji/src/validate.test.ts",
+      "title": "warns on unresolved relative doc links and unreferenced tokens"
+    },
+    {
+      "file": "src/ContextGraph.test.tsx",
+      "title": "renders nodes and links and reports selection"
+    },
+    {
+      "file": "src/ContextGraph.test.tsx",
+      "title": "test.brain.graph: offers orbit, full-screen, zoom and graph settings controls"
+    },
+    {
+      "file": "src/PageTools.test.tsx",
+      "title": "falls back inline when the shell host is absent"
+    },
+    {
+      "file": "src/PageTools.test.tsx",
+      "title": "moves the toolbar into the shell sub-menu when the host exists"
+    },
+    {
+      "file": "src/ProfileMenu.test.tsx",
+      "title": "reports theme, opacity, provider, layout and design changes"
+    },
+    {
+      "file": "src/ProfileMenu.test.tsx",
+      "title": "stays closed until opened"
+    },
+    {
+      "file": "src/lib/agent.test.ts",
+      "title": "clamps step limits and tolerates malformed tool arguments"
+    },
+    {
+      "file": "src/lib/agent.test.ts",
+      "title": "returns an empty follow-up list when the suggestion call fails"
+    },
+    {
+      "file": "src/lib/agent.test.ts",
+      "title": "runs tool calls, extracts sources and synthesizes an answer"
+    },
+    {
+      "file": "src/lib/agent.test.ts",
+      "title": "sends an OpenAI-compatible request through the Rust proxy"
+    },
+    {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "adds, removes and toggles a starred page without duplicates"
+    },
+    {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "describes the current surface or external URL for starring"
+    },
+    {
+      "file": "src/lib/bookmarks.test.ts",
+      "title": "seeds the fixed registry list once and persists it"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "adds, pins, removes and persists memory facts"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "builds a bounded context digest from enabled sources"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "builds a deterministic 3D graph with memory and keyword links"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "drops disabled context groups"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists a brain profile and counts memory kinds"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists clamped graph appearance settings"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "persists context toggles with defaults"
+    },
+    {
+      "file": "src/lib/brain.test.ts",
+      "title": "projects nodes in 3D and responds to rotation and zoom"
+    },
+    {
+      "file": "src/lib/canvasLayout.test.ts",
+      "title": "keeps source order for independent nodes and terminates on cycles"
+    },
+    {
+      "file": "src/lib/canvasLayout.test.ts",
+      "title": "places nodes in dependency columns"
+    },
+    {
+      "file": "src/lib/canvasLayout.test.ts",
+      "title": "returns an empty graph unchanged"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "applies every theme token and clears background images"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "applies optional per-surface token overrides"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "exposes the nine ludvig themes in launch order"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "maps registry ids to stable urls and labels"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "test.spine.ids.resolve: resolves every spine id in the design registry"
+    },
+    {
+      "file": "src/lib/design.test.ts",
+      "title": "walks nested -- tokens and ignores empty or non-string values"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "applies design knobs idempotently from the baseline theme"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "applies saturation and whole-app opacity deterministically"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "exposes theme tokens with color flags and skips non-paint tokens"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "falls back on corrupt storage"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "lets explicit token overrides win and sanitizes custom backgrounds"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "migrates v1 saturation and clamps every persisted knob"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "parses and normalizes colors"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "returns a clean default and persists a round trip"
+    },
+    {
+      "file": "src/lib/downloads.test.ts",
+      "title": "dedupes the same path and action, keeps the newest first and ignores empty paths"
+    },
+    {
+      "file": "src/lib/downloads.test.ts",
+      "title": "formats a stable timestamp"
+    },
+    {
+      "file": "src/lib/downloads.test.ts",
+      "title": "records files opened through the desktop bridge"
+    },
+    {
+      "file": "src/lib/downloads.test.ts",
+      "title": "records webview downloads with their url and success state"
+    },
+    {
+      "file": "src/lib/downloads.test.ts",
+      "title": "removes, clears and tolerates malformed storage"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "captures node errors without throwing"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "continues downstream after a node error"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "emits events per node and supports log()"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "joins multiple incoming edges in stable edge order"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "renders optional LLM prompt, system, soul, variables and model"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "resolves note nodes through the injected note source"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "runs a chained workflow and returns the final output"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "runs cyclic nodes once and still emits events for them"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "skips disabled nodes and passes their input through"
+    },
+    {
+      "file": "src/lib/engine.test.ts",
+      "title": "uses injected search and llm deps"
+    },
+    {
+      "file": "src/lib/ethos.test.ts",
+      "title": "denies missing grants and off/scheduled modes"
+    },
+    {
+      "file": "src/lib/ethos.test.ts",
+      "title": "maps grant modes to runtime permissions"
+    },
+    {
+      "file": "src/lib/ethos.test.ts",
+      "title": "persists grants and ignores malformed storage"
+    },
+    {
+      "file": "src/lib/ethos.test.ts",
+      "title": "prefers the most specific subject match"
+    },
+    {
+      "file": "src/lib/ethos.test.ts",
+      "title": "ships a deterministic built-in grant set"
+    },
+    {
+      "file": "src/lib/findInPage.test.ts",
+      "title": "counts case-insensitive matches and keeps the original text"
+    },
+    {
+      "file": "src/lib/findInPage.test.ts",
+      "title": "replaces previous highlights and handles empty or missing roots"
+    },
+    {
+      "file": "src/lib/findInPage.test.ts",
+      "title": "scrolls the first match into view while the count stays available"
+    },
+    {
+      "file": "src/lib/format.test.ts",
+      "title": "formats TypeScript, JSON and Markdown by default"
+    },
+    {
+      "file": "src/lib/format.test.ts",
+      "title": "leaves unsupported and empty documents untouched"
+    },
+    {
+      "file": "src/lib/format.test.ts",
+      "title": "maps extensions to parsers"
+    },
+    {
+      "file": "src/lib/graph.test.ts",
+      "title": "appends new nodes to the persisted graph before a surface renders"
+    },
+    {
+      "file": "src/lib/graph.test.ts",
+      "title": "exposes a usable default workflow"
+    },
+    {
+      "file": "src/lib/graph.test.ts",
+      "title": "falls back to defaults for missing or malformed graphs"
+    },
+    {
+      "file": "src/lib/graph.test.ts",
+      "title": "round-trips a saved graph"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "appends newest first, persists, and clears"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "builds projects from notes and a canvas"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "clusters query words locally inside a time window"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "extracts hosts and ignores malformed URLs"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "filters across query, url, host, provider and project"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "formats date keys and clock times"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "groups by date, site, project and renamed topic"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "persists projects, active project and topic names"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords"
+    },
+    {
+      "file": "src/lib/history.test.ts",
+      "title": "tokenizes queries without stopwords or numbers"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "adds tab actions only for tab targets and promotes frequent items"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "builds a css selector and matches theme tokens"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "caps macro steps, supplies a label and ignores malformed storage"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "closes missing plugin capabilities by default"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "disables selection items without a selection and exposes submenus"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "exposes tab-group controls on tabs and on group headers"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "fuzzy matches subsequences and rejects misses"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "gates plugin items behind grants and ranks by context"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "matches colors only and builds selectors with nth-of-type"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "persists macros"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "persists plugin manifests and ignores malformed ones"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "promotes picked design actions and respects approval grants"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "reads selection text and nearest link"
+    },
+    {
+      "file": "src/lib/menu.test.ts",
+      "title": "validates plugin manifests and strips invalid items"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "clamps, rounds and falls back to the default"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "computes drag widths from the pointer delta"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "loads the default when storage is empty and clamps corrupt values"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "persists each side independently"
+    },
+    {
+      "file": "src/lib/panels.test.ts",
+      "title": "steps with arrow keys in the direction the separator moves"
+    },
+    {
+      "file": "src/lib/pluginActions.test.ts",
+      "title": "executes each declared action type"
+    },
+    {
+      "file": "src/lib/pluginActions.test.ts",
+      "title": "parses declared actions and infers obvious types"
+    },
+    {
+      "file": "src/lib/pluginActions.test.ts",
+      "title": "reports invalid actions instead of silently doing nothing"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "keys by provider, instance and normalized query"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "round-trips results and clears"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "test.search.cache.invalidation: invalidates one provider or instance without touching the rest"
+    },
+    {
+      "file": "src/lib/searchCache.test.ts",
+      "title": "test.search.cache.ttl: expires entries after the TTL and drops them"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "defaults to cards and keeps classic as an explicit backup"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "rejects unknown stored values"
+    },
+    {
+      "file": "src/lib/searchLayout.test.ts",
+      "title": "round-trips a chosen layout"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "escapes HTML before inserting highlight markup"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "honors an explicit updated timestamp and sorts newest first"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "returns title-only matches with a snippet and ignores empty queries"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "saves, reads, updates and deletes notes"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "searches notes with scoring and highlights matches"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "stores generic key/values and falls back on corrupt data"
+    },
+    {
+      "file": "src/lib/storage.test.ts",
+      "title": "survives corrupt note storage"
+    },
+    {
+      "file": "src/lib/summary.test.ts",
+      "title": "extracts query-relevant sentences deterministically"
+    },
+    {
+      "file": "src/lib/summary.test.ts",
+      "title": "only summarizes queries longer than one word"
+    },
+    {
+      "file": "src/lib/summary.test.ts",
+      "title": "returns null without results and falls back to a short snippet"
+    },
+    {
+      "file": "src/lib/summary.test.ts",
+      "title": "splits sentences, drops stop words and builds a grounded prompt"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "keeps surface tabs on registry labels and urls"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "parses full in-app addresses, aliases and search state"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "round-trips external URLs through the ext: id"
+    },
+    {
+      "file": "src/lib/tabs.test.ts",
+      "title": "survives malformed external ids"
+    },
+    {
+      "file": "src/lib/template.test.ts",
+      "title": "falls back to the incoming value when the prompt is empty"
+    },
+    {
+      "file": "src/lib/template.test.ts",
+      "title": "parses variables and round-trips them"
+    },
+    {
+      "file": "src/lib/template.test.ts",
+      "title": "renders input, variables and node references"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "canvas_run delegates to the injected runner"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "defaults to Google and remembers a valid provider"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "does not expose disabled tools and reports disabled invocations"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "exposes the expected tool set, all enabled"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "node map search finds canvas nodes and truncates values"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "notes highlight search finds saved notes"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "passes query, provider, instance and limit to the Rust command"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "persists schedules"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "reads LLM settings from the Agent surface with legacy key fallbacks"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "reads and writes files through the native bridge"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "returns synchronous tool throw messages rather than rejecting"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "scheduled search records a schedule with a default cron"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "unknown tools return an error string"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
+      "title": "wraps Rust failures with a stable message"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "adds a web tab with a stable id and derived label/url"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "closes a tab and picks a valid neighbour"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "creates the default registry-backed workspace"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "does not duplicate consecutive locations and keeps distinct tab stacks"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "falls back to defaults for malformed storage and keeps the active tab valid"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "finds an existing surface tab"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "groups tabs, collapses them and ungroups on removal"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "keeps the forward branch when a page-load event echoes the current location"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "pushes and truncates a single tab's stack without touching another tab"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "round-trips per-tab scroll positions"
+    },
+    {
+      "file": "src/lib/workspace.test.ts",
+      "title": "round-trips tabs, groups and nav stacks"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bookmarksbar.hidden.default: first launch renders no bookmarks bar"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bookmarksbar.toggle.persists: the command palette toggles the bar"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bookmarksbar.toggle.persists: visibility changes and survives a remount"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.explicit-open: the peek row opens and closes the bar on click"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.history-bookmarks: history opens a page and bookmarks open the saved panel"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.hover-no-reflow: hover never changes the bar height"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.bottombar.layout-pills: the bottom toolbar switches and persists the search layout"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.chrome.no-fake-counts: the bottom bar reports real counts, not fixed samples"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.downloads.webview: finished native downloads are recorded"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.find.in.page: the count stays and the first match is highlighted"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.layout.fullbleed: the central pane reaches the window edges"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.nav.per-tab: back and forward follow the active tab's own stack"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.omnibox.full-url: the address bar shows the full app URL of the active page"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.omnibox.suggestions: typing suggests prior queries and known hosts"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.page-tools.submenu: page-specific tools render under the address bar"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.keyboard: arrow keys step the width and Home restores the default"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.panels.resize.persist: the right separator resizes the side panel"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.plugin.execute: a registered manifest performs its declared action after a grant"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.profile.menu.controls: the profile menu sets theme, opacity, provider and layout"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.ribbon.bottom-toggle: the left toolbar toggles the bottom bar from the bottom edge"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.ribbon.home-removed: the left toolbar omits home, history and bookmarks"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.search.summary.pane: multi-word searches show a summary card and right-edge pane"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.context-menu: right-clicking a tab exposes close and group controls"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.newtab.plus: Ctrl+T opens the new-tab surface too"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.controls.invoke: corner buttons call the matching window API"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.controls.invoke: maximize and close dispatch without dragging"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.controls.invoke: rejected window actions are announced"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.controls.invoke: resize listener is unsubscribed on unmount"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.interactive: buttons and tabs never start dragging"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.maximize: double-click on the titlebar toggles maximize"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.start: mousedown on non-interactive titlebar children drags too"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.drag.start: mousedown on the titlebar calls startDragging once"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.edges.pointerevents: the edge container never captures clicks"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.edges.resize: edge strips call startResizeDragging with the matching direction"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.scale.adapts: the settings A+ control raises --ui-scale"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.window.snap: commands snap the frameless window to the monitor halves"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.workspace.restore: open tabs and the active page survive a relaunch"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "adds canvas nodes and runs the default workflow"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "creates notes, previews markdown and searches them"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "edits ludvig tokens from the design surface"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "element picker previews a hovered element and picks or cancels"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "groups, filters and re-runs saved history"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "navigates context menu submenus and closes on Escape"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "navigates from new tab and changes ethos mode in settings"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "normalizes browser urls and falls back to the system browser for pop-outs"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "renders icons for known and unknown names"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "renders results without a second search chrome"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "shows a search empty state without its own chrome"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.agent.brain: renders the research workspace and manages brain memory"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.brain.page: shows real or empty chrome instead of fixed samples"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.inspector: collapses the inspector and shows graph JSON"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.json-modes: a selected node does not replace graph JSON"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.llm.run: an LLM node calls the configured model and shows its output"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.template.controls: style controls change opacity, accent and collapse"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.template.edges: an edge can be selected, labelled and dashed"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.template.marquee: shift-drag selects every intersecting node"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.template.rename: double-click and pencil rename a node inline"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.canvas.unique-ids: rapid creation never reuses a node id"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.code.ide: opens, edits and saves code files through the native bridge"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.extensions.views: filters, groups and switches table/card views"
+    },
+    {
+      "file": "src/ui.test.tsx",
+      "title": "test.ide.new-page: the IDE creates a page and exposes Prettier formatting"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feature.android.host",
+  "title": "Android host for the Topos shell",
+  "source": "docs/PLAN.md",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "surfaces": ["module.browser"],
+  "nodes": [],
+  "grants": ["No new Ethos grant. Android reuses the existing opener and dialog capabilities."],
+  "tests": ["test.android.childwebview"],
+  "success": {
+    "assertions": [
+      "Android and iOS user agents do not host child webviews",
+      "Desktop Tauri user agents still host child webviews"
+    ],
+    "evidence": ["bun run test", "bun run validate"]
+  }
+}

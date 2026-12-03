@@ -1,0 +1,150 @@
+{
+  "theme": {
+    "base": {
+      "--background-mode": "flat",
+      "--background-one": "#e6e0e3",
+      "--background-two": "#efe9eb",
+      "--gradient": {
+        "--gradient-one": "rgba(130, 89, 106, 0.03)",
+        "--gradient-two": "rgba(110, 90, 109, 0.02)"
+      },
+      "--pattern": {
+        "--pattern-style": "",
+        "--pattern-one": "",
+        "--pattern-two": ""
+      },
+      "--surface": "#f7f2f4",
+      "--menu": "#ebe3e7",
+      "--frame-bg": "#e6e0e3",
+      "--frame-bg-subtle": "#dcd3d8",
+      "--card-bg": "#f7f2f4",
+      "--card-bg-elevated": "#fbf7f8",
+      "--card-bg-hover": "#fffafb",
+      "--active-tab-bg": "#f1e9ed",
+      "--sidebar-active-bg": "#e9dfe4",
+      "--sidebar-hover-bg": "#eee5e9"
+    },
+    "styling": {
+      "--headers": "#33252c",
+      "--body": "#4a3840",
+      "--text-normal": "#4a3840",
+      "--muted": "#6f5b64",
+      "--text-muted": "#6f5b64",
+      "--text-faint": "#8a7880",
+      "--function": "#7c5465",
+      "--accent-sage": "#7c5465",
+      "--highlights": "#82596a",
+      "--accent-highlight": "#82596a",
+      "--accent-soft": "#efe5ea",
+      "--on-highlight": "#ffffff",
+      "--danger": "#8f4f4f",
+      "--border-color": "rgba(124, 84, 101, 0.20)",
+      "--border-subtle": "rgba(124, 84, 101, 0.10)",
+      "--menu": "#ebe3e7",
+      "--density": "compact",
+      "--contrast": "high",
+      "--intensity": "quiet",
+      "--edges": "hairline",
+      "--opacity": {
+        "--opacity-global": "",
+        "--opacity-background": "",
+        "--opacity-surface": "",
+        "--opacity-menus": "",
+        "--opacity-main": "",
+        "--opacity-headers": "",
+        "--opacity-body": "",
+        "--opacity-function": "",
+        "--opacity-highlights": ""
+      }
+    },
+    "typography": {
+      "--header-font": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+      "--body-font": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+      "--code-font": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace",
+      "--log-font": "\"Blue Ocean\", \"Cascadia Code\", monospace",
+      "--brand-font": "\"Blue Ocean\", \"Schibsted Grotesk\", sans-serif",
+      "--alternative-font": "\"Instrument Sans\", sans-serif"
+    }
+  },
+  "codexTheme": {
+    "codeThemeId": "washed-dusty-rose",
+    "contrast": 100,
+    "fonts": {
+      "code": "\"Cascadia Code\"",
+      "ui": "\"Instrument Sans\"",
+      "display": "\"Schibsted Grotesk\"",
+      "log": "\"Blue Ocean\""
+    },
+    "ink": "#4a3840",
+    "accent": "#7c5465",
+    "opaqueWindows": true,
+    "semanticColors": {
+      "diffAdded": "#6c876f",
+      "diffRemoved": "#8f4f4f",
+      "skill": "#7c5465"
+    },
+    "surface": "#f7f2f4",
+    "variant": "light"
+  },
+  "presets": {
+    "typography": {
+      "borders": {
+        "label": "Borders (Schibsted + Instrument)",
+        "header": "\"Schibsted Grotesk\", \"Instrument Sans\", sans-serif",
+        "body": "\"Instrument Sans\", \"Schibsted Grotesk\", sans-serif",
+        "code": "\"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace"
+      },
+      "bricolage": {
+        "label": "Bricolage + Instrument",
+        "header": "\"Bricolage Grotesk\", \"Instrument Sans\", sans-serif",
+        "body": "\"Instrument Sans\", \"Bricolage Grotesk\", sans-serif",
+        "code": "\"JetBrains Mono\", \"Cascadia Code\", monospace"
+      },
+      "inter": {
+        "label": "Inter",
+        "header": "\"Inter\", \"Instrument Sans\", sans-serif",
+        "body": "\"Inter\", system-ui, sans-serif",
+        "code": "\"JetBrains Mono\", Consolas, monospace"
+      },
+      "system": {
+        "label": "System UI",
+        "header": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "code": "ui-monospace, Consolas, monospace"
+      },
+      "serif": {
+        "label": "Editorial serif",
+        "header": "Georgia, \"Times New Roman\", serif",
+        "body": "Georgia, \"Times New Roman\", serif",
+        "code": "\"Cascadia Code\", Consolas, monospace"
+      }
+    },
+    "background": {
+      "none": {
+        "label": "Solid",
+        "image": "none",
+        "size": "auto"
+      },
+      "grid": {
+        "label": "Grid",
+        "image": "linear-gradient(rgba(132,196,186,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(132,196,186,.10) 1px, transparent 1px)",
+        "size": "26px 26px"
+      },
+      "dots": {
+        "label": "Dots",
+        "image": "radial-gradient(rgba(132,196,186,.22) 1px, transparent 1px)",
+        "size": "18px 18px"
+      },
+      "aurora": {
+        "label": "Aurora",
+        "image": "radial-gradient(900px 520px at 8% -12%, rgba(132,196,186,.20), transparent 62%),radial-gradient(760px 420px at 100% 0%, rgba(198,178,196,.16), transparent 58%)",
+        "size": "cover"
+      },
+      "weave": {
+        "label": "Weave",
+        "image": "repeating-linear-gradient(45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px),repeating-linear-gradient(-45deg, rgba(132,196,186,.05) 0 2px, transparent 2px 8px)",
+        "size": "auto"
+      }
+    }
+  }
+}

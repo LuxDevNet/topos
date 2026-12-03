@@ -22,12 +22,28 @@ export interface CanvasNode {
   x: number;
   y: number;
   value: string; // code, query, prompt, note id, etc.
+  /** LLM user prompt template. Falls back to `value` and then the input. */
+  prompt?: string;
+  /** LLM system prompt. */
+  system?: string;
+  /** LLM persona/soul appended to the system prompt. */
+  soul?: string;
+  /** Optional model override for this node. */
+  model?: string;
+  temperature?: number;
+  /** Optional variables rendered as {{name}} in prompt/system/soul. */
+  variables?: Record<string, string>;
+  disabled?: boolean;
 }
 
 export interface CanvasEdge {
   id: string;
   from: string;
   to: string;
+  /** Optional connector label shown on the canvas, as in the canvas template. */
+  label?: string;
+  /** Render the connector as a dashed line. */
+  dashed?: boolean;
 }
 
 export interface CanvasGraph {

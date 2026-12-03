@@ -1,0 +1,18 @@
+{
+  "id": "test.window.edges.pointerevents",
+  "title": "The full-window edge container is click-through while the strips stay grabbable",
+  "source": "change.shell.window.edges.pointerevents",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.css",
+  "fixtures": ["inline: src/App.css read from disk, no network"],
+  "tests": ["test.window.edges.pointerevents: the edge container never captures clicks"],
+  "success": {
+    "assertions": [
+      ".win-edges declares pointer-events:none",
+      ".win-edge declares pointer-events:auto"
+    ],
+    "evidence": ["npm test", "npm test", "npm run validate"]
+  }
+}

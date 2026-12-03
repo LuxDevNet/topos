@@ -1,0 +1,3 @@
+Q: What is the minimal viable plugin SDK v0 contract?
+
+A: Manifest with stable ID, label, capabilities, surfaces, permissions. Typed adapter registration into Organon/spine. Ethos-issued capability grants only. Install/enable/disable lifecycle. Design aligns with AI standards (MCP/OpenAPI schemas) and VSIX packaging model (how Hermes does it). Ship v0 minimal first; defer full VSIX compatibility until registry/spine contracts are stable.

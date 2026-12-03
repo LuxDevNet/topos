@@ -1,0 +1,24 @@
+{
+  "id": "change.shell.window.edges.pointerevents",
+  "title": "Keep the frameless window edge strips click-through so the shell stays usable",
+  "source": "feature.shell.window.management",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": ["src/App.css", "src/shell.test.tsx"],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation"],
+  "contracts": ["feature-contract", "test-contract", "definition-of-success-contract", "change-contract"],
+  "tests": ["test.window.edges.pointerevents"],
+  "success": {
+    "assertions": [
+      ".win-edges carries pointer-events:none so the full-window container cannot capture pointer events",
+      ".win-edge carries pointer-events:auto so the left, right and bottom strips still resize",
+      "Titlebar buttons, tabs and page controls receive clicks in the packaged desktop app"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run build", "npm run emit:check"]
+  },
+  "notes": [
+    "Regression shipped in v0.2.0: change.shell.window.management.2 added .win-edges{position:absolute;inset:0;z-index:3} without pointer-events:none. A transparent element still hit-tests across its border box, so the container swallowed every click in the shell.",
+    "jsdom dispatches events directly at a target and cannot reproduce CSS hit-testing, so the guard reads src/App.css and asserts the pointer-events contract instead of simulating a click.",
+    "Release vehicle: v0.2.1."
+  ]
+}

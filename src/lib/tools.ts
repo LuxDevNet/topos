@@ -33,14 +33,32 @@ export function setSearchProvider(p: SearchProvider): void {
   kvSet("search.provider", p);
 }
 
+export interface LlmConfig {
+  base: string;
+  key: string;
+  model: string;
+}
+
+/** Read the Agent surface's model settings; legacy per-key values still work. */
+export function llmConfig(): LlmConfig {
+  const saved = kvGet<{ base?: string; key?: string; model?: string }>("agent", {});
+  const legacy = (key: string) => (typeof localStorage === "undefined" ? "" : localStorage.getItem(`topos.agent.${key}`) || "");
+  return {
+    base: (saved.base || legacy("base") || "https://api.openai.com/v1").replace(/\/+$/, ""),
+    key: saved.key || legacy("key"),
+    model: saved.model || legacy("model") || "gpt-4o-mini",
+  };
+}
+
 export async function webSearch(query: string, limit = 10): Promise<SearchResult[]> {
   try {
-    return await invoke<SearchResult[]>("web_search", {
+    const results = await invoke<SearchResult[]>("web_search", {
       query,
       instance: searxInstance(),
       provider: searchProvider(),
       limit,
     });
+    return Array.isArray(results) ? results : [];
   } catch (e) {
     throw new Error(`search failed: ${e}`);
   }

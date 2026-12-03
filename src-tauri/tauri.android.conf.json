@@ -1,0 +1,14 @@
+{
+  "app": {
+    "windows": [
+      {
+        "title": "Topos",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "decorations": true,
+        "transparent": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "test.android.childwebview",
+  "title": "Child webviews are limited to the desktop host",
+  "source": "feature.android.host",
+  "status": "implemented",
+  "owner": "test-engineer",
+  "file": "src/lib/webview.test.ts",
+  "target": "src/lib/webview.ts",
+  "fixtures": ["inline: fixed user-agent strings"],
+  "tests": [
+    "test.android.childwebview.desktop",
+    "test.android.childwebview.mobile",
+    "test.android.childwebview.browser"
+  ],
+  "success": {
+    "assertions": [
+      "A desktop Tauri user agent may host child webviews",
+      "Android and iOS Tauri user agents do not host child webviews",
+      "A plain browser never hosts child webviews"
+    ],
+    "evidence": ["bun run test", "bun run validate"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "success.android.phone",
+  "title": "Phone frame acceptance criteria",
+  "source": "feature.android.phone",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "assertions": [
+    "Desktop window controls and keyboard hints stay on a wide window",
+    "Phone widths hide those controls and open the workspace menu as a drawer",
+    "The desktop CSS rules for the frame, ribbon, and bottom bar are unchanged"
+  ],
+  "tests": ["test.android.phone"],
+  "success": {
+    "assertions": ["All listed assertions observed"],
+    "evidence": ["bun run test", "bun run validate"]
+  }
+}

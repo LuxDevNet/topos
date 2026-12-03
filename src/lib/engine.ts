@@ -1,11 +1,19 @@
 import type { CanvasGraph, CanvasNode, RunEvent } from "./types";
 import { getNote } from "./storage";
-import { webSearch } from "./tools";
+import { webSearch, llmConfig } from "./tools";
+import { renderTemplate, promptFor } from "./template";
 import { invoke } from "@tauri-apps/api/core";
+
+export interface LlmCallOptions {
+  system?: string;
+  soul?: string;
+  model?: string;
+  temperature?: number;
+}
 
 export interface EngineDeps {
   search?: (q: string) => Promise<string>;
-  llm?: (prompt: string, input: string) => Promise<string>;
+  llm?: (prompt: string, input: string, options?: LlmCallOptions) => Promise<string>;
   note?: (id: string) => string | undefined;
 }
 
@@ -34,24 +42,84 @@ function order(graph: CanvasGraph): CanvasNode[] {
   return out;
 }
 
+function nodeTemplateContext(
+  node: CanvasNode,
+  graph: CanvasGraph,
+  outputs: Map<string, string>,
+  incoming: string,
+) {
+  return {
+    input: incoming,
+    variables: node.variables || {},
+    outputs: Object.fromEntries(outputs.entries()),
+    labels: Object.fromEntries(graph.nodes.map((item) => [item.id, item.label])),
+  };
+}
+
+function renderNodeTemplate(
+  template: string,
+  node: CanvasNode,
+  graph: CanvasGraph,
+  outputs: Map<string, string>,
+  incoming: string,
+): string {
+  return renderTemplate(template, nodeTemplateContext(node, graph, outputs, incoming));
+}
+
+async function runLlmNode(
+  node: CanvasNode,
+  incoming: string,
+  graph: CanvasGraph,
+  outputs: Map<string, string>,
+  llm: (prompt: string, input: string, options?: LlmCallOptions) => Promise<string>,
+): Promise<string> {
+  const configured = node.prompt !== undefined || node.system !== undefined || node.soul !== undefined
+    || node.variables !== undefined || node.model !== undefined || node.temperature !== undefined;
+  const ctx = nodeTemplateContext(node, graph, outputs, incoming);
+  const renderedPrompt = renderTemplate(promptFor(node.prompt, node.value, incoming), ctx);
+  if (!configured) return llm(node.value, incoming);
+  const system = [node.system, node.soul]
+    .filter((part): part is string => typeof part === "string" && !!part.trim())
+    .map((part) => renderTemplate(part, ctx))
+    .filter(Boolean)
+    .join("\n\n");
+  return llm(renderedPrompt || incoming, incoming, {
+    system: system || undefined,
+    soul: node.soul ? renderTemplate(node.soul, ctx) : undefined,
+    model: node.model?.trim() || undefined,
+    temperature: node.temperature,
+  });
+}
+
 export async function runGraph(
   graph: CanvasGraph,
   deps: EngineDeps = {},
   onEvent?: (e: RunEvent) => void
 ): Promise<string> {
   const search = deps.search || (async (q) => JSON.stringify(await webSearch(q, 8)));
-  const llm = deps.llm || (async (prompt, input) => {
+  const llm = deps.llm || (async (prompt, input, options) => {
+    const config = llmConfig();
+    const base = config.base;
+    const key = config.key;
+    if (!key) throw new Error("Add an API key in the Agent surface to run LLM nodes.");
+    const legacy = !options;
+    const system = legacy
+      ? (prompt || "You are a helpful assistant.")
+      : (options.system || "You are a helpful assistant.");
+    const user = legacy ? input : (prompt || input);
     const res = await invoke<string>("llm_chat", {
-      base: localStorage.getItem("topos.agent.base") || "https://api.openai.com/v1",
-      key: localStorage.getItem("topos.agent.key") || "",
+      base,
+      key,
       body: {
-        model: localStorage.getItem("topos.agent.model") || "gpt-4o-mini",
+        model: options?.model || config.model,
+        temperature: options?.temperature,
         messages: [
-          { role: "system", content: prompt || "You are a helpful assistant." },
-          { role: "user", content: input },
+          { role: "system", content: system },
+          { role: "user", content: user },
         ],
       },
     });
+    if (!res) throw new Error("LLM returned no response. Add an API key in the Agent surface.");
     const j = JSON.parse(res);
     return j?.choices?.[0]?.message?.content || "";
   });
@@ -69,19 +137,25 @@ export async function runGraph(
       .filter(Boolean)
       .join("\n");
     try {
+      if (node.disabled) {
+        outputs.set(node.id, incoming);
+        final = incoming;
+        onEvent?.({ nodeId: node.id, label: node.label, status: "ok", output: incoming, ms: Date.now() - started });
+        continue;
+      }
       let out = "";
       switch (node.kind) {
         case "input":
           out = node.value;
           break;
         case "search":
-          out = await search(incoming || node.value);
+          out = await search(renderNodeTemplate(incoming || node.value, node, graph, outputs, incoming));
           break;
         case "note":
           out = note(node.value) || `(note not found: ${node.value})`;
           break;
         case "llm":
-          out = await llm(node.value, incoming);
+          out = await runLlmNode(node, incoming, graph, outputs, llm);
           break;
         case "code": {
           const logs: string[] = [];

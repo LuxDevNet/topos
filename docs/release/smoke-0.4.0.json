@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-11-28T21:13:44.701Z",
+  "url": "http://127.0.0.1:4173/",
+  "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "title": "topos",
+  "ribbon": [
+    "Downloads",
+    "Notes",
+    "Canvas",
+    "Code",
+    "Agent",
+    "Brain",
+    "Settings",
+    "Design",
+    "Extensions",
+    "Toggle bottom toolbar"
+  ],
+  "barClosedHeight": 28,
+  "barHoverHeight": 28,
+  "barPinned": {
+    "pinned": true,
+    "height": 192
+  },
+  "surfaceChecks": {
+    "Downloads": {
+      "clicked": true,
+      "expected": "browser.viewport",
+      "active": "browser.viewport",
+      "panel": {
+        "open": true,
+        "label": "Downloads"
+      }
+    },
+    "Notes": {
+      "clicked": true,
+      "expected": "workspace.notes",
+      "active": "workspace.notes",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Canvas": {
+      "clicked": true,
+      "expected": "workspace.canvas",
+      "active": "workspace.canvas",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Code": {
+      "clicked": true,
+      "expected": "workspace.code",
+      "active": "workspace.code",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Agent": {
+      "clicked": true,
+      "expected": "service.agent_host",
+      "active": "service.agent_host",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Brain": {
+      "clicked": true,
+      "expected": "service.memory",
+      "active": "service.memory",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Settings": {
+      "clicked": true,
+      "expected": "service.policy",
+      "active": "service.policy",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Design": {
+      "clicked": true,
+      "expected": "service.design",
+      "active": "service.design",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Extensions": {
+      "clicked": true,
+      "expected": "registry.tools",
+      "active": "registry.tools",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    }
+  },
+  "canvas": {
+    "addedCount": 3,
+    "idCount": 7,
+    "uniqueIds": true,
+    "json": true,
+    "graph": {
+      "hasNodes": true,
+      "hasEdges": true,
+      "nodeCount": 7
+    },
+    "node": {
+      "hasKind": true,
+      "hasEdges": false,
+      "kind": "note"
+    },
+    "template": {
+      "toolbar": true,
+      "controls": true,
+      "minimap": true,
+      "title": true,
+      "desc": true,
+      "accent": true,
+      "edges": 3,
+      "styleSaved": true
+    }
+  },
+  "screenshots": {
+    "canvas": "Z:\\luxdev\\dev\\003 Tier Three Projects\\topos\\docs\\release\\smoke-0.4.0-canvas.png"
+  },
+  "bottomHistory": {
+    "active": "browser.history",
+    "visible": true
+  },
+  "homeInput": true,
+  "search": {
+    "active": "browser.search",
+    "results": [
+      "Smoke result"
+    ],
+    "error": ""
+  },
+  "rawErrors": [],
+  "errors": [],
+  "verdict": "pass",
+  "failures": []
+}

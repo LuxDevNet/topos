@@ -1,0 +1,22 @@
+{
+  "id": "success.shell.bookmarksbar.default",
+  "title": "Bookmarks bar default acceptance criteria",
+  "source": "change.shell.bookmarksbar.default.1",
+  "status": "approved",
+  "owner": "test-engineer",
+  "assertions": [
+    "Cleared localStorage renders no element with class bookmarks-bar",
+    "Dispatching shell.bookmarksbar.toggle renders the bar and writes JSON true to localStorage key topos.bookmarks.visible",
+    "Unmounting and remounting with the same storage keeps the bar visible",
+    "shell.bookmarksbar.toggle is declared in design/registry.ludvig.json and dispatched by runCommand",
+    "DESIGN.md and the registry visible flag both state hidden by default"
+  ],
+  "tests": ["test.bookmarksbar.hidden.default", "test.bookmarksbar.toggle.persists"],
+  "success": {
+    "assertions": [
+      "All listed assertions are observed by deterministic jsdom tests and deterministic JSON checks",
+      "The user-facing default is hidden without preventing an explicit show action"
+    ],
+    "evidence": ["npm test", "npm run test:validate", "npm run validate", "npm run emit:check"]
+  }
+}

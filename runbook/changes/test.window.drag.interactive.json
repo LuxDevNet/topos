@@ -1,0 +1,18 @@
+{
+  "id": "test.window.drag.interactive",
+  "title": "Interactive titlebar targets (buttons and tabs) do not start dragging",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
+  "tests": ["test.window.drag.interactive: mousedown on buttons and tabs leaves startDragging uncalled"],
+  "success": {
+    "assertions": [
+      "Mousedown on win-btn buttons and .ws-tab elements does not call winApi.startDragging",
+      "Mousedown on .titlebar-left-actions buttons does not call winApi.startDragging"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

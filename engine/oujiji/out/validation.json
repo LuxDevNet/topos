@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "generator": "oujiji",
+  "ok": true,
+  "checks": [
+    {
+      "id": "blobs.parse",
+      "status": "pass",
+      "message": "All spine/ludvig blobs parse",
+      "evidence": []
+    },
+    {
+      "id": "command.bookmark.toggle",
+      "status": "pass",
+      "message": "Command bookmark.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.design.open",
+      "status": "pass",
+      "message": "Command design.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.nav.reload",
+      "status": "pass",
+      "message": "Command nav.reload is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.palette.open",
+      "status": "pass",
+      "message": "Command palette.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.theme.toggle",
+      "status": "pass",
+      "message": "Command theme.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "doc.ok.README.md",
+      "status": "pass",
+      "message": "README.md: 50 lines, 4 headings",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/PLAN.md",
+      "status": "pass",
+      "message": "docs/PLAN.md: 150 lines, 12 headings",
+      "evidence": [
+        "docs/PLAN.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/changelog.csv",
+      "status": "pass",
+      "message": "docs/changelog.csv: 52 lines, 0 headings",
+      "evidence": [
+        "docs/changelog.csv"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/issues.md",
+      "status": "pass",
+      "message": "docs/issues.md: 34 lines, 2 headings",
+      "evidence": [
+        "docs/issues.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/objective.md",
+      "status": "pass",
+      "message": "docs/objective.md: 70 lines, 6 headings",
+      "evidence": [
+        "docs/objective.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/questions.md",
+      "status": "pass",
+      "message": "docs/questions.md: 29 lines, 2 headings",
+      "evidence": [
+        "docs/questions.md"
+      ]
+    },
+    {
+      "id": "doc.ok.docs/todo.md",
+      "status": "pass",
+      "message": "docs/todo.md: 109 lines, 12 headings",
+      "evidence": [
+        "docs/todo.md"
+      ]
+    },
+    {
+      "id": "docs.links",
+      "status": "pass",
+      "message": "All relative documentation links resolve",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.file.ludvig/layout.json",
+      "status": "pass",
+      "message": "ludvig/layout.json is present",
+      "evidence": [
+        "ludvig/layout.json"
+      ]
+    },
+    {
+      "id": "ludvig.file.ludvig/ludvig.json",
+      "status": "pass",
+      "message": "ludvig/ludvig.json is present",
+      "evidence": [
+        "ludvig/ludvig.json"
+      ]
+    },
+    {
+      "id": "ludvig.file.ludvig/themes/theme.json",
+      "status": "pass",
+      "message": "ludvig/themes/theme.json is present",
+      "evidence": [
+        "ludvig/themes/theme.json"
+      ]
+    },
+    {
+      "id": "ludvig.present",
+      "status": "pass",
+      "message": "23 ludvig blob(s) found",
+      "evidence": [
+        "design/theme.deep.ludvig.json",
+        "design/theme.ember.ludvig.json",
+        "design/theme.forest.ludvig.json",
+        "design/theme.ink.ludvig.json",
+        "design/theme.ludvig.json",
+        "design/theme.plum.ludvig.json",
+        "design/theme.roses.ludvig.json",
+        "design/theme.sand.ludvig.json",
+        "design/theme.sky.ludvig.json",
+        "ludvig/layout.json",
+        "ludvig/ludvig.json",
+        "ludvig/themes/theme.json",
+        "src/assets/design/theme.chrome.json",
+        "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.ember.json",
+        "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.hc.json",
+        "src/assets/design/theme.ink.json",
+        "src/assets/design/theme.plum.json",
+        "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.sand.json",
+        "src/assets/design/theme.sky.json",
+        "src/assets/design/theme.wash.json"
+      ]
+    },
+    {
+      "id": "ludvig.theme.deep",
+      "status": "pass",
+      "message": "Theme deep is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.ember",
+      "status": "pass",
+      "message": "Theme ember is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.forest",
+      "status": "pass",
+      "message": "Theme forest is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.ink",
+      "status": "pass",
+      "message": "Theme ink is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.plum",
+      "status": "pass",
+      "message": "Theme plum is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.roses",
+      "status": "pass",
+      "message": "Theme roses is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.sand",
+      "status": "pass",
+      "message": "Theme sand is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.sky",
+      "status": "pass",
+      "message": "Theme sky is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.theme.wash",
+      "status": "pass",
+      "message": "Theme wash is defined",
+      "evidence": []
+    },
+    {
+      "id": "ludvig.tokens",
+      "status": "warn",
+      "message": "38 of 839 tokens are not referenced in source",
+      "evidence": [
+        "src/assets/design/theme.chrome.json:--bg-aurora",
+        "src/assets/design/theme.chrome.json:--bg-aurora-size",
+        "src/assets/design/theme.chrome.json:--bg-dots",
+        "src/assets/design/theme.chrome.json:--bg-dots-size",
+        "src/assets/design/theme.chrome.json:--bg-grid",
+        "src/assets/design/theme.chrome.json:--bg-grid-size",
+        "src/assets/design/theme.chrome.json:--bg-none",
+        "src/assets/design/theme.chrome.json:--bg-none-size",
+        "src/assets/design/theme.chrome.json:--bg-weave",
+        "src/assets/design/theme.chrome.json:--bg-weave-size",
+        "src/assets/design/theme.chrome.json:--control-h",
+        "src/assets/design/theme.chrome.json:--icon-btn-pad",
+        "src/assets/design/theme.chrome.json:--icon-btn-size",
+        "src/assets/design/theme.chrome.json:--icon-l",
+        "src/assets/design/theme.chrome.json:--pal-radius",
+        "src/assets/design/theme.chrome.json:--picker-fill",
+        "src/assets/design/theme.chrome.json:--picker-radius",
+        "src/assets/design/theme.chrome.json:--picker-ring",
+        "src/assets/design/theme.chrome.json:--picker-veil",
+        "src/assets/design/theme.chrome.json:--pill-radius",
+        "src/assets/design/theme.chrome.json:--scrim",
+        "src/assets/design/theme.chrome.json:--shadow-a11y",
+        "src/assets/design/theme.chrome.json:--shadow-approve",
+        "src/assets/design/theme.chrome.json:--shadow-banner",
+        "src/assets/design/theme.chrome.json:--shadow-menu",
+        "src/assets/design/theme.chrome.json:--shadow-pal",
+        "src/assets/design/theme.chrome.json:--shadow-restore",
+        "src/assets/design/theme.chrome.json:--shadow-search",
+        "src/assets/design/theme.chrome.json:--shadow-search-focus",
+        "src/assets/design/theme.chrome.json:--shadow-tip",
+        "src/assets/design/theme.chrome.json:--shadow-widget",
+        "src/assets/design/theme.chrome.json:--shadow-widget-focus",
+        "src/assets/design/theme.chrome.json:--space-1",
+        "src/assets/design/theme.chrome.json:--space-2",
+        "src/assets/design/theme.chrome.json:--space-3",
+        "src/assets/design/theme.chrome.json:--space-4",
+        "src/assets/design/theme.chrome.json:--space-5",
+        "src/assets/design/theme.chrome.json:--space-6"
+      ]
+    },
+    {
+      "id": "runbook.changes.parse",
+      "status": "pass",
+      "message": "47 change contract(s) parse",
+      "evidence": []
+    },
+    {
+      "id": "spine.file.design/registry.ludvig.json",
+      "status": "pass",
+      "message": "design/registry.ludvig.json is present",
+      "evidence": [
+        "design/registry.ludvig.json"
+      ]
+    },
+    {
+      "id": "spine.file.spine/spine.json",
+      "status": "pass",
+      "message": "spine/spine.json is present",
+      "evidence": [
+        "spine/spine.json"
+      ]
+    },
+    {
+      "id": "spine.file.spine/spine.yaml",
+      "status": "pass",
+      "message": "spine/spine.yaml is present",
+      "evidence": [
+        "spine/spine.yaml"
+      ]
+    },
+    {
+      "id": "spine.present",
+      "status": "pass",
+      "message": "26 spine blob(s) found",
+      "evidence": [
+        "design/preview.html",
+        "design/registry.ludvig.json",
+        "design/theme.deep.ludvig.json",
+        "design/theme.ember.ludvig.json",
+        "design/theme.forest.ludvig.json",
+        "design/theme.ink.ludvig.json",
+        "design/theme.ludvig.json",
+        "design/theme.plum.ludvig.json",
+        "design/theme.roses.ludvig.json",
+        "design/theme.sand.ludvig.json",
+        "design/theme.sky.ludvig.json",
+        "spine/spine.json",
+        "spine/spine.yaml",
+        "src/assets/design/registry.json",
+        "src/assets/design/theme.chrome.json",
+        "src/assets/design/theme.deep.json",
+        "src/assets/design/theme.ember.json",
+        "src/assets/design/theme.forest.json",
+        "src/assets/design/theme.hc.json",
+        "src/assets/design/theme.ink.json",
+        "src/assets/design/theme.plum.json",
+        "src/assets/design/theme.roses.json",
+        "src/assets/design/theme.sand.json",
+        "src/assets/design/theme.sky.json",
+        "src/assets/design/theme.wash.json",
+        "src/assets/design/type.ludvig.json"
+      ]
+    },
+    {
+      "id": "spine.surface.browser.viewport",
+      "status": "pass",
+      "message": "Surface browser.viewport is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.service.agent_host",
+      "status": "pass",
+      "message": "Surface service.agent_host is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.service.design",
+      "status": "pass",
+      "message": "Surface service.design is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.workspace.canvas",
+      "status": "pass",
+      "message": "Surface workspace.canvas is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.workspace.notes",
+      "status": "pass",
+      "message": "Surface workspace.notes is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "tests.count",
+      "status": "pass",
+      "message": "315 deterministic tests discovered",
+      "evidence": []
+    },
+    {
+      "id": "tests.coverage",
+      "status": "warn",
+      "message": "1 source file(s) have no direct test companion",
+      "evidence": [
+        "src/WidgetBoard.tsx"
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 38,
+    "warn": 2,
+    "fail": 0
+  }
+}

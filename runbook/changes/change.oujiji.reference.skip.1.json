@@ -1,0 +1,26 @@
+{
+  "id": "change.oujiji.reference.skip.1",
+  "title": "Extend the Oujiji blob scanner skip so research/design-reference/ stays non-blob reference material",
+  "source": "ludvig-contract",
+  "status": "approved",
+  "owner": "oujiji-engineer",
+  "files": [
+    "engine/oujiji/src/scan.ts",
+    "engine/oujiji/src/scan.test.ts"
+  ],
+  "skills": ["oujiji-scan", "deterministic-tests"],
+  "contracts": ["change-contract", "ludvig-contract"],
+  "tests": ["oujiji scanners > treats design/reference samples as reference material, not blobs"],
+  "success": {
+    "assertions": [
+      "Files under research/design-reference/ are skipped by collectBlobs exactly like the former design/reference/ path",
+      "The skip stays name-generic so future reference folders under research/ behave the same",
+      "bun run validate reports no blob.parse failures after the design/reference move"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "Companion to change.design.reference.move.1: the old skip regex matched `design/reference/` because a path segment ended exactly before `reference/`; the new location `research/design-reference/` has `reference` only after a hyphen, so the segment-boundary regex must accept a `design-` prefix.",
+    "Machine note: vitest cannot load the unsigned rollup native binary under this host's Application Control policy; node_modules/rollup/dist/native.js is shimmed to the pure-WASM @rollup/wasm-node bindings locally (untracked)."
+  ]
+}

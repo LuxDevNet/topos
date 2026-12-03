@@ -1,0 +1,3 @@
+Q: What is the sandbox boundary for generated UI in Topos?
+
+A: Generated UI runs in an isolated iframe with a typed allowlist API. No access to native privileges, Chromium APIs, or host services. Authority granted only through Ethos policy; registry entries never confer privilege. Every self-edit shows a diff/preview; revert is always available. Users can edit UI surfaces; a plugin adapts UI over time via Ethos-granted capability grants with scheduled/approval modes.

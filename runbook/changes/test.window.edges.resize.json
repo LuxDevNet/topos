@@ -1,0 +1,19 @@
+{
+  "id": "test.window.edges.resize",
+  "title": "Window edge strips call startResizeDragging with the matching direction",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
+  "tests": ["test.window.edges.resize: edge mousedowns resize the window"],
+  "success": {
+    "assertions": [
+      "Mousedown on .win-edge-left calls winApi.startResizeDragging(\"West\")",
+      "Mousedown on .win-edge-right calls winApi.startResizeDragging(\"East\")",
+      "Mousedown on .win-edge-bottom calls winApi.startResizeDragging(\"South\")"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

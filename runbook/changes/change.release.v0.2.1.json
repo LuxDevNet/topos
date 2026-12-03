@@ -1,0 +1,56 @@
+{
+  "id": "change.release.v0.2.1",
+  "title": "Ship v0.2.1 to restore clicks in the packaged desktop shell",
+  "source": "change.shell.window.edges.pointerevents",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "package.json",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/Cargo.toml",
+    "src-tauri/Cargo.lock",
+    "README.md",
+    "changelog.csv",
+    ".github/workflows/release.yml",
+    "src/App.css",
+    "src/shell.test.tsx",
+    "runbook/changes/change.shell.window.edges.pointerevents.json",
+    "runbook/changes/test.window.edges.pointerevents.json",
+    "runbook/changes/change.release.v0.2.1.json",
+    "runbook/changes/docs.release.v0.2.1.json",
+    "runbook/changes/success.release.v0.2.1.json",
+    "releases/topos_0.2.1_arm64-setup.exe"
+  ],  "skills": [
+    "repo-survey",
+    "deterministic-tests",
+    "docs-sync",
+    "emitter-driven-derivation"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract",
+    "docs-contract",
+    "derived-artifacts-contract"
+  ],
+  "tests": ["test.window.edges.pointerevents"],
+  "success": {
+    "assertions": [
+      "package.json, src-tauri/tauri.conf.json and src-tauri/Cargo.toml all report 0.2.1",
+      ".win-edges is pointer-events:none and .win-edge is pointer-events:auto",
+      "bun run check passes and emit:check reports 9 unchanged derived files",
+      "cargo test --lib passes",
+      "The v0.2.1 GitHub release carries Windows x64, Windows ARM64 and Linux x64 installers",
+      "The repository still has one branch, main"
+    ],
+    "evidence": [
+      "npm test",
+      "npm run validate",
+      "npm run build",
+      "npm run test:validate",
+      "npm run emit:check",
+      "cd src-tauri && cargo test --lib",
+      "gh release view v0.2.1"
+    ]
+  }
+}

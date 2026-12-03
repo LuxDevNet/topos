@@ -2,51 +2,48 @@
 
 Standalone plugin-ready agentic browser workbench. Rust (Tauri 2) host + React/TypeScript UI.
 
-## Surfaces
+## Start here
 
-- **Browser** — URL navigation with iframe webview and external-open fallback.
-- **Search** — multi-provider search through the Rust backend: configured SearXNG (JSON API → HTML scrape), then DuckDuckGo HTML, then Bing HTML as a captcha-resistant backstop. Each result is tagged with the provider that answered. Public SearXNG instances often captcha-block or rate-limit, so the fallbacks keep default search working; point the instance selector at your own SearXNG for full SearXNG behavior.
-- **Canvas** — node-based workflow editor. Drag nodes, connect ports, edit code/query/prompt, run with per-node event log. Node kinds: input, search, code (JavaScript), note, llm, output.
-- **Notes** — browser `localStorage` storage with markdown preview, tags, search with highlights, import/export to files.
-- **Code** — open/edit/save text and code files via native dialogs.
-- **Agent** — Perplexity-style research loop: tool calling, source citations, step timeline, related questions. Custom base URL / key / model / system prompt / max steps.
+- [docs/README.md](docs/README.md) - product, workspace, data and testing docs
+- [docs/release/RELEASE-0.4.0.md](docs/release/RELEASE-0.4.0.md) - 0.4.0 release record
+- [docs/HANDOFF.md](docs/HANDOFF.md) - 0.3.0 release handoff
+- [AGENTS.md](AGENTS.md) - agent entry rules
+- [runbook/README.md](runbook/README.md) - operating manual and contracts
+- [docs/PLAN.md](docs/PLAN.md), [docs/DESIGN.md](docs/DESIGN.md) - product decisions and visual canon
 
-## Default tools
-
-`web_search`, `cron_search`, `scheduled_search`, `node_map_search`, `notes_highlight_search`, `notes_list`, `canvas_run`, `file_read`, `file_write`.
-
-All are enabled by default; the agent exposes them as OpenAI-compatible function tools.
-
-## Commands
+## Build
 
 ```bash
 bun install
-bun run dev          # Vite only
-bun tauri dev        # full app with hot reload
-bun run test         # vitest unit tests
-bun run build        # typecheck + frontend build
+bun run dev          # Vite frontend dev server
+bun tauri dev        # full desktop app with hot reload
+bun run check        # build + tests + validation + emitted-artifact drift
 bun tauri build      # production installers
 ```
 
-Installers land in `src-tauri/target/release/bundle/`:
-- NSIS single-file: `nsis/topos_0.1.0_arm64-setup.exe`
-- MSI: `msi/topos_0.1.0_arm64_en-US.msi`
+Android (Tauri 2, sideload APK). Requires JDK 17, the Android SDK, and NDK 29.
+`minSdk` is 24 and `targetSdk` is 37. Menus, the tray, and child webviews stay
+on the desktop host; on Android the shell launches and web tabs use an iframe
+plus the system browser. The generated Gradle `buildSrc` is Groovy so the
+project resolves the Android and Kotlin plugins from Google Maven and Maven
+Central. A debug build is signed with the local Android debug keystore, which
+is not committed.
 
-Release copies are kept in `releases/`.
+```bash
+bun tauri android init
+bun tauri android build --debug --apk --target aarch64 --target x86_64
+```
 
-## Data
+Bun is the package manager and script runner. Vite is the frontend dev server and
+bundler that Tauri calls; `bun run dev` and `bun run build` execute Vite. There is
+no npm install path and no second package manager in this repo.
 
-- Notes and settings: browser `localStorage` (web-store sync is a later option).
-- Canvas graph: `localStorage` key `topos.graph`.
-- SearXNG instance: `localStorage` key `topos.searx.instance` (default `https://searx.be`). If it is blocked, search automatically falls back to DuckDuckGo and Bing.
-- Agent settings: `localStorage` key `topos.agent`.
+## Layout
 
-Secrets (API keys) stay in the webview config; the Rust backend proxies LLM calls to avoid CORS. Never put keys in prompts.
-
-## Tests
-
-- `bun run test` — 12 TypeScript tests (canvas execution, browser-storage notes, tool registry).
-- `cd src-tauri && cargo test --lib` — 4 Rust tests for the search-result parsers and URL decoders.
-- Live search check (needs network): `cd src-tauri && cargo test --lib live_search -- --ignored --nocapture`
-
-When the network is rate-limited, SearXNG and DuckDuckGo return captcha/anomaly pages and the chain lands on Bing — this is expected; the test still passes because real results are returned.
+- `src/` - React/TypeScript application
+- `src-tauri/` - Rust host, commands and packaging
+- `engine/oujiji/` - deterministic discovery and emission engine
+- `docs/` - plans, decisions, questions, issues, changelog, notes, handoff and release evidence
+- `runbook/` - agents, skills, workflows, contracts and the machine index
+- `design/`, `spine/`, `ludvig/` - sources of truth for the product and visual system
+- `releases/` - archived installers and checksums

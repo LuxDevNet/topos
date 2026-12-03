@@ -1,0 +1,1012 @@
+{
+  "schema": "topos.registry/1",
+  "id": "registry.topos",
+  "label": "Topos spine",
+  "apiVersion": "1",
+  "theme": "theme.deep.ludvig.json",
+  "themeVariants": {
+    "wash": "theme.ludvig.json",
+    "deep": "theme.deep.ludvig.json",
+    "roses": "theme.roses.ludvig.json",
+    "forest": "theme.forest.ludvig.json",
+    "ink": "theme.ink.ludvig.json",
+    "plum": "theme.plum.ludvig.json",
+    "sand": "theme.sand.ludvig.json",
+    "sky": "theme.sky.ludvig.json",
+    "ember": "theme.ember.ludvig.json"
+  },
+  "driver": {
+    "reference": "obsidian-html.html",
+    "visualSystem": "Obsidian Border workspace frame (titlebar, ribbon, collapsible sidebar card, main card, bottom bar) containing a real browser chrome: tab strip, navigation toolbar, omnibox, bookmarks bar, page viewport",
+    "palette": "deeper washed teal, low saturation, no neon"
+  },
+  "naming": {
+    "ui": "plain language tool names",
+    "internalIds": "stable english ids",
+    "filesystemAliases": "greek names are filesystem and internal aliases only, never visible chrome"
+  },
+  "chrome": {
+    "homepage": "topos://newtab",
+    "newTabTitle": "New Tab",
+    "omniboxPlaceholder": "Search the web, notes, tabs, or type an address",
+    "searchPlaceholder": "Search or enter address",
+    "faviconGlyph": "●",
+    "bookmarks": [
+      {
+        "label": "Topos docs",
+        "url": "topos://docs",
+        "icon": "filetext"
+      },
+      {
+        "label": "SearXNG",
+        "url": "https://searx.be",
+        "icon": "search"
+      },
+      {
+        "label": "Agent brain",
+        "url": "file:///Z:/Vaults/agent-brain",
+        "icon": "brain"
+      },
+      {
+        "label": "Model catalog",
+        "url": "https://codice.luxnet.cc/",
+        "icon": "box"
+      }
+    ],
+    "frequent": [
+      {
+        "label": "Notes",
+        "surface": "workspace.notes"
+      },
+      {
+        "label": "Canvas",
+        "surface": "workspace.canvas"
+      },
+      {
+        "label": "Agent",
+        "surface": "service.agent_host"
+      }
+    ]
+  },
+  "shell": {
+    "id": "shell.workspace",
+    "layout": "titlebar(tabs) | ribbon + sidebar? + browser(navigation, bookmarks, page viewport) + sidepanel? | bottombar(status peek)",
+    "slots": {
+      "titlebar": {
+        "parts": [
+          "leftActions",
+          "workspaceTabs",
+          "windowControls"
+        ],
+        "leftActions": [
+          "toggleSidebarCard",
+          "commandPalette"
+        ]
+      },
+      "navigation": {
+        "parts": [
+          "back",
+          "forward",
+          "reload",
+          "home",
+          "omnibox",
+          "bookmark",
+          "menu"
+        ],
+        "source": "chrome",
+        "omniboxIsPrimarySearch": true
+      },
+      "bookmarksbar": {
+        "source": "chrome.bookmarks",
+        "visible": false,
+        "placement": "under-navigation"
+      },
+      "ribbon": {
+        "source": "surfaces.grouped",
+        "alwaysVisible": true,
+        "widthPx": 38
+      },
+      "sidebar": {
+        "source": "surfaces.grouped",
+        "autoHide": true,
+        "defaultOpen": false,
+        "widthPx": 248,
+        "toggle": "shell.sidebar.toggle"
+      },
+      "main": {
+        "source": "activeTab",
+        "chrome": [
+          "navigation",
+          "bookmarksbar"
+        ],
+        "body": "page-viewport",
+        "header": [
+          "page-title",
+          "in-page-find"
+        ]
+      },
+      "sidepanel": {
+        "source": "sidePanelSurface",
+        "optional": true
+      },
+      "bottombar": {
+        "source": "surfaces.grouped + context.status",
+        "placement": "bottom",
+        "autoHide": true,
+        "peekHeightPx": 28,
+        "expandedHeightPx": 154,
+        "filter": true,
+        "toggle": "shell.bottombar.toggle"
+      }
+    }
+  },
+  "surfaces": {
+    "browser.viewport": {
+      "label": "New Tab",
+      "glyph": "NT",
+      "group": "Browse",
+      "placement": "tab",
+      "key": "Ctrl+1",
+      "entry": "modules/browser",
+      "capabilities": [
+        "browser.read",
+        "browser.capture"
+      ],
+      "permissions": [
+        "web.read",
+        "user.approval.for_write"
+      ],
+      "panels": [
+        "omnibox",
+        "frequent",
+        "bookmarks",
+        "search"
+      ],
+      "icon": "globe"
+    },
+    "browser.search": {
+      "label": "Search",
+      "glyph": "SE",
+      "group": "Browse",
+      "placement": "sidepanel",
+      "key": "Ctrl+2",
+      "entry": "modules/search",
+      "capabilities": [
+        "web.search",
+        "note.search"
+      ],
+      "permissions": [
+        "web.read",
+        "localstorage.read"
+      ],
+      "panels": [
+        "query",
+        "results",
+        "filters"
+      ],
+      "icon": "search"
+    },
+    "browser.history": {
+      "label": "History",
+      "glyph": "HI",
+      "group": "Browse",
+      "placement": "tab",
+      "key": "Ctrl+3",
+      "entry": "modules/history",
+      "capabilities": [
+        "history.read"
+      ],
+      "permissions": [
+        "localstorage.read"
+      ],
+      "panels": [
+        "timeline",
+        "filter"
+      ],
+      "icon": "clock"
+    },
+    "browser.bookmarks": {
+      "label": "Bookmarks",
+      "glyph": "BM",
+      "group": "Browse",
+      "placement": "sidepanel",
+      "entry": "modules/bookmarks",
+      "capabilities": [
+        "bookmark.read",
+        "bookmark.write"
+      ],
+      "permissions": [
+        "localstorage.write"
+      ],
+      "panels": [
+        "tree",
+        "search"
+      ],
+      "icon": "bookmark"
+    },
+    "browser.downloads": {
+      "label": "Downloads",
+      "glyph": "DL",
+      "group": "Browse",
+      "placement": "sidepanel",
+      "entry": "modules/downloads",
+      "capabilities": [
+        "download.read"
+      ],
+      "permissions": [
+        "localstorage.read"
+      ],
+      "panels": [
+        "list"
+      ],
+      "icon": "download"
+    },
+    "workspace.notes": {
+      "label": "Notes",
+      "glyph": "NT",
+      "group": "Workspace",
+      "placement": "tab",
+      "key": "Ctrl+4",
+      "entry": "modules/notepad",
+      "capabilities": [
+        "note.read",
+        "note.write",
+        "note.search"
+      ],
+      "permissions": [
+        "localstorage.write"
+      ],
+      "panels": [
+        "folders",
+        "list",
+        "editor",
+        "preview"
+      ],
+      "icon": "file-text"
+    },
+    "workspace.canvas": {
+      "label": "Canvas",
+      "glyph": "CV",
+      "group": "Workspace",
+      "placement": "tab",
+      "key": "Ctrl+5",
+      "entry": "modules/canvas",
+      "capabilities": [
+        "graph.edit",
+        "graph.run"
+      ],
+      "permissions": [
+        "graph.write",
+        "user.approval.for_run"
+      ],
+      "panels": [
+        "palette",
+        "graph",
+        "minimap",
+        "runlog"
+      ],
+      "icon": "workflow"
+    },
+    "workspace.code": {
+      "label": "Code",
+      "glyph": "CD",
+      "group": "Workspace",
+      "placement": "tab",
+      "key": "Ctrl+6",
+      "entry": "modules/ide",
+      "capabilities": [
+        "file.read",
+        "file.write",
+        "code.run"
+      ],
+      "permissions": [
+        "fs.read",
+        "fs.write",
+        "user.approval.for_run"
+      ],
+      "panels": [
+        "explorer",
+        "tabs",
+        "editor",
+        "terminal",
+        "problems"
+      ],
+      "icon": "code"
+    },
+    "service.agent_host": {
+      "label": "Agent",
+      "glyph": "AG",
+      "group": "Workspace",
+      "placement": "tab",
+      "key": "Ctrl+7",
+      "entry": "modules/agent",
+      "capabilities": [
+        "agent.loop",
+        "tool.call",
+        "model.route"
+      ],
+      "permissions": [
+        "tool.call",
+        "user.approval.for_call"
+      ],
+      "panels": [
+        "thread",
+        "composer",
+        "tools",
+        "sources",
+        "memory",
+        "models"
+      ],
+      "icon": "bot"
+    },
+    "service.memory": {
+      "label": "Brain",
+      "glyph": "ME",
+      "group": "System",
+      "placement": "tab",
+      "entry": "modules/memory",
+      "capabilities": [
+        "memory.read",
+        "memory.compact"
+      ],
+      "permissions": [
+        "memory.write"
+      ],
+      "panels": [
+        "ladder",
+        "facts",
+        "runs",
+        "compaction"
+      ],
+      "icon": "brain"
+    },
+    "service.policy": {
+      "label": "Settings",
+      "glyph": "ST",
+      "group": "System",
+      "placement": "tab",
+      "key": "Ctrl+8",
+      "entry": "modules/policy",
+      "capabilities": [
+        "policy.read",
+        "policy.grant",
+        "audit.read"
+      ],
+      "permissions": [
+        "policy.write"
+      ],
+      "panels": [
+        "general",
+        "grants",
+        "modes",
+        "audit",
+        "diff",
+        "accessibility"
+      ],
+      "icon": "settings"
+    },
+    "service.design": {
+      "label": "Design",
+      "glyph": "DS",
+      "group": "System",
+      "placement": "tab",
+      "key": "Ctrl+Shift+D",
+      "entry": "modules/design",
+      "capabilities": [
+        "design.read",
+        "design.write"
+      ],
+      "permissions": [
+        "design.write",
+        "localstorage.write"
+      ],
+      "panels": [
+        "theme",
+        "mood",
+        "typography",
+        "background",
+        "tokens"
+      ],
+      "icon": "palette"
+    },
+    "registry.tools": {
+      "label": "Extensions",
+      "glyph": "EX",
+      "group": "System",
+      "placement": "tab",
+      "key": "Ctrl+9",
+      "entry": "modules/registry",
+      "capabilities": [
+        "registry.read",
+        "manifest.validate"
+      ],
+      "permissions": [
+        "registry.read"
+      ],
+      "panels": [
+        "modules",
+        "nodes",
+        "tools",
+        "models",
+        "adapters"
+      ],
+      "icon": "box"
+    }
+  },
+  "nodes": {
+    "input.prompt": {
+      "label": "Input",
+      "family": "prompt",
+      "ports": {
+        "in": [],
+        "out": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "graph.edit"
+      ],
+      "permissions": []
+    },
+    "search.searxng": {
+      "label": "Search",
+      "family": "search",
+      "ports": {
+        "in": [
+          "query"
+        ],
+        "out": [
+          "results"
+        ]
+      },
+      "capabilities": [
+        "web.search"
+      ],
+      "permissions": [
+        "web.read"
+      ]
+    },
+    "browser.page": {
+      "label": "Page",
+      "family": "browser",
+      "ports": {
+        "in": [
+          "url"
+        ],
+        "out": [
+          "dom",
+          "screenshot"
+        ]
+      },
+      "capabilities": [
+        "browser.read",
+        "browser.capture"
+      ],
+      "permissions": [
+        "web.read"
+      ]
+    },
+    "computer.action": {
+      "label": "Computer",
+      "family": "computer",
+      "ports": {
+        "in": [
+          "intent"
+        ],
+        "out": [
+          "observation"
+        ]
+      },
+      "capabilities": [
+        "computer.act"
+      ],
+      "permissions": [
+        "user.approval.for_act"
+      ]
+    },
+    "api.http": {
+      "label": "HTTP",
+      "family": "api",
+      "ports": {
+        "in": [
+          "request"
+        ],
+        "out": [
+          "response"
+        ]
+      },
+      "capabilities": [
+        "api.call"
+      ],
+      "permissions": [
+        "net.write",
+        "user.approval.for_call"
+      ]
+    },
+    "model.call": {
+      "label": "Model",
+      "family": "model",
+      "ports": {
+        "in": [
+          "prompt"
+        ],
+        "out": [
+          "text",
+          "usage"
+        ]
+      },
+      "capabilities": [
+        "model.route"
+      ],
+      "permissions": [
+        "secret.auth_env_var"
+      ]
+    },
+    "model.council": {
+      "label": "Council",
+      "family": "model",
+      "ports": {
+        "in": [
+          "prompt",
+          "models"
+        ],
+        "out": [
+          "comparison",
+          "answer"
+        ]
+      },
+      "capabilities": [
+        "model.broadcast",
+        "model.judge"
+      ],
+      "permissions": [
+        "secret.auth_env_var",
+        "user.approval.for_broadcast"
+      ]
+    },
+    "code.run": {
+      "label": "Code",
+      "family": "code",
+      "ports": {
+        "in": [
+          "input"
+        ],
+        "out": [
+          "output",
+          "log"
+        ]
+      },
+      "capabilities": [
+        "code.run"
+      ],
+      "permissions": [
+        "sandbox.exec"
+      ]
+    },
+    "memory.read": {
+      "label": "Memory",
+      "family": "memory",
+      "ports": {
+        "in": [
+          "query"
+        ],
+        "out": [
+          "facts"
+        ]
+      },
+      "capabilities": [
+        "memory.read"
+      ],
+      "permissions": [
+        "memory.read"
+      ]
+    },
+    "flow.branch": {
+      "label": "Branch",
+      "family": "flow",
+      "ports": {
+        "in": [
+          "value"
+        ],
+        "out": [
+          "true",
+          "false"
+        ]
+      },
+      "capabilities": [
+        "flow.control"
+      ],
+      "permissions": []
+    },
+    "flow.transform": {
+      "label": "Transform",
+      "family": "flow",
+      "ports": {
+        "in": [
+          "value"
+        ],
+        "out": [
+          "value"
+        ]
+      },
+      "capabilities": [
+        "flow.transform"
+      ],
+      "permissions": []
+    },
+    "policy.approval": {
+      "label": "Approval",
+      "family": "policy",
+      "ports": {
+        "in": [
+          "action"
+        ],
+        "out": [
+          "approved",
+          "rejected"
+        ]
+      },
+      "capabilities": [
+        "policy.check"
+      ],
+      "permissions": [
+        "policy.read"
+      ]
+    },
+    "output.result": {
+      "label": "Output",
+      "family": "output",
+      "ports": {
+        "in": [
+          "value"
+        ],
+        "out": []
+      },
+      "capabilities": [],
+      "permissions": []
+    }
+  },
+  "tools": {
+    "web_search": {
+      "label": "Web search",
+      "capabilities": [
+        "web.search"
+      ],
+      "permissions": [
+        "web.read"
+      ],
+      "default": true
+    },
+    "cron_search": {
+      "label": "Cron search",
+      "capabilities": [
+        "web.search",
+        "time.range"
+      ],
+      "permissions": [
+        "web.read"
+      ],
+      "default": true
+    },
+    "scheduled_search": {
+      "label": "Scheduled search",
+      "capabilities": [
+        "schedule.write"
+      ],
+      "permissions": [
+        "localstorage.write"
+      ],
+      "default": true
+    },
+    "node_map_search": {
+      "label": "Node map search",
+      "capabilities": [
+        "graph.read"
+      ],
+      "permissions": [],
+      "default": true
+    },
+    "notes_highlight_search": {
+      "label": "Notes highlight search",
+      "capabilities": [
+        "note.search"
+      ],
+      "permissions": [
+        "localstorage.read"
+      ],
+      "default": true
+    },
+    "notes_list": {
+      "label": "Notes list",
+      "capabilities": [
+        "note.read"
+      ],
+      "permissions": [
+        "localstorage.read"
+      ],
+      "default": true
+    },
+    "canvas_run": {
+      "label": "Canvas run",
+      "capabilities": [
+        "graph.run"
+      ],
+      "permissions": [
+        "user.approval.for_run"
+      ],
+      "default": true
+    },
+    "file_read": {
+      "label": "File read",
+      "capabilities": [
+        "file.read"
+      ],
+      "permissions": [
+        "fs.read"
+      ],
+      "default": true
+    },
+    "file_write": {
+      "label": "File write",
+      "capabilities": [
+        "file.write"
+      ],
+      "permissions": [
+        "fs.write",
+        "user.approval.for_write"
+      ],
+      "default": true
+    },
+    "computer.screenshot": {
+      "label": "Screenshot",
+      "capabilities": [
+        "computer.capture"
+      ],
+      "permissions": [
+        "user.approval.for_act"
+      ],
+      "default": false
+    },
+    "http.request": {
+      "label": "HTTP request",
+      "capabilities": [
+        "api.call"
+      ],
+      "permissions": [
+        "net.write",
+        "user.approval.for_call"
+      ],
+      "default": false
+    },
+    "model.council.broadcast": {
+      "label": "Council broadcast",
+      "capabilities": [
+        "model.broadcast"
+      ],
+      "permissions": [
+        "secret.auth_env_var",
+        "user.approval.for_broadcast"
+      ],
+      "default": false
+    }
+  },
+  "commands": {
+    "palette.open": {
+      "label": "Open command palette",
+      "key": "Ctrl+K",
+      "surface": "shell.workspace"
+    },
+    "omnibox.focus": {
+      "label": "Focus address bar and search",
+      "key": "Ctrl+L",
+      "surface": "shell.workspace"
+    },
+    "search.focus": {
+      "label": "Search or enter address",
+      "key": "Ctrl+/",
+      "surface": "shell.workspace"
+    },
+    "find.in.page": {
+      "label": "Find in page",
+      "key": "Ctrl+F",
+      "surface": "shell.workspace"
+    },
+    "nav.back": {
+      "label": "Back",
+      "key": "Alt+Left",
+      "surface": "shell.workspace"
+    },
+    "nav.forward": {
+      "label": "Forward",
+      "key": "Alt+Right",
+      "surface": "shell.workspace"
+    },
+    "nav.reload": {
+      "label": "Reload",
+      "key": "Ctrl+R",
+      "surface": "shell.workspace"
+    },
+    "nav.home": {
+      "label": "Home",
+      "key": "Alt+Home",
+      "surface": "shell.workspace"
+    },
+    "bookmark.toggle": {
+      "label": "Bookmark this page",
+      "key": "Ctrl+D",
+      "surface": "shell.workspace"
+    },
+    "shell.bookmarksbar.toggle": {
+      "label": "Show or hide the bookmarks bar",
+      "key": "Ctrl+Alt+M",
+      "surface": "shell.workspace"
+    },
+    "shell.bottombar.toggle": {
+      "label": "Pin or release bottom bar",
+      "key": "Ctrl+B",
+      "surface": "shell.workspace"
+    },
+    "shell.sidebar.toggle": {
+      "label": "Toggle sidebar card",
+      "key": "Ctrl+Shift+B",
+      "surface": "shell.workspace"
+    },
+    "surface.previous": {
+      "label": "Previous tab",
+      "key": "Ctrl+Shift+Tab",
+      "surface": "shell.workspace"
+    },
+    "surface.next": {
+      "label": "Next tab",
+      "key": "Ctrl+Tab",
+      "surface": "shell.workspace"
+    },
+    "note.new": {
+      "label": "New note",
+      "key": "Ctrl+N",
+      "surface": "workspace.notes"
+    },
+    "canvas.run": {
+      "label": "Run canvas",
+      "key": "Ctrl+Enter",
+      "surface": "workspace.canvas"
+    },
+    "theme.toggle": {
+      "label": "Cycle theme",
+      "key": "Ctrl+Shift+E",
+      "surface": "shell.workspace"
+    },
+    "contrast.toggle": {
+      "label": "Toggle high contrast",
+      "key": "Ctrl+Shift+H",
+      "surface": "shell.workspace"
+    },
+    "motion.toggle": {
+      "label": "Toggle reduced motion",
+      "key": "Ctrl+Shift+M",
+      "surface": "shell.workspace"
+    },
+    "settings.open": {
+      "label": "Open settings",
+      "key": "Ctrl+Shift+A",
+      "surface": "service.policy"
+    },
+    "overlay.close": {
+      "label": "Close overlay",
+      "key": "Esc",
+      "surface": "shell.workspace"
+    }
+  },
+  "policy": {
+    "ethos": {
+      "modes": [
+        "auto",
+        "approval",
+        "off",
+        "scheduled"
+      ],
+      "default": "approval",
+      "audit": true,
+      "selfEdit": {
+        "modes": [
+          "auto",
+          "approval",
+          "off",
+          "scheduled"
+        ],
+        "default": "approval",
+        "diffPreview": true,
+        "revert": true
+      }
+    },
+    "limits": {
+      "nodesPerRun": 200,
+      "maxDepth": 10,
+      "concurrentCallsPerNode": 8,
+      "wallClockMinutes": 30,
+      "memoryMb": 2048,
+      "tokensPerRun": 500000,
+      "checkpoint": "every.node.completion"
+    },
+    "accessibility": {
+      "target": "WCAG 2.2 AA",
+      "enhancedTarget": "WCAG 2.2 AAA",
+      "bodyContrastMinimum": 4.5,
+      "enhancedContrastMinimum": 7,
+      "focusRingPx": 2,
+      "minimumTargetPx": 28,
+      "textScales": [
+        1,
+        1.125,
+        1.25,
+        1.5
+      ],
+      "defaultTextScale": 1,
+      "reduceMotion": "system",
+      "highContrast": false,
+      "statusAnnouncements": true,
+      "keyboardOnly": true,
+      "noColorOnlySignals": true
+    },
+    "motion": {
+      "signature": "spring padding",
+      "springPadding": {
+        "token": "--spring-pad",
+        "restPx": 8,
+        "expandedPx": 13,
+        "durationMs": 460,
+        "easing": "spring",
+        "appliesTo": [
+          "omnibox",
+          "bottombar",
+          "sidebar tree items",
+          "bookmark chips",
+          "frequent shortcuts",
+          "tabs",
+          "page transitions"
+        ]
+      },
+      "nonEssential": true,
+      "respectsReducedMotion": true
+    }
+  },
+  "delight": {
+    "patterns": [
+      "Playful",
+      "Attractive",
+      "Natural",
+      "Personal",
+      "Empowering"
+    ],
+    "signature": "spring padding",
+    "sources": [
+      "Microsoft Research: five patterns of delightful UX",
+      "NN/g: three pillars of user delight (visceral, behavioral, reflective)",
+      "Apple HIG: familiarity, agency, feedback, delight",
+      "Whitney Hess: 20 guiding principles for experience design",
+      "Microinteraction practice: function first, longevity, less is more"
+    ],
+    "principles": [
+      "Familiar browser metaphors",
+      "Obvious search everywhere",
+      "Immediate feedback on every action",
+      "Spring padding as signature motion",
+      "Playful but purposeful micro-interactions",
+      "Personality without noise",
+      "Warm, human microcopy",
+      "Delightful loading and progress",
+      "Reversible by default",
+      "Reduce perceived latency",
+      "Visible status and next step",
+      "Surprise used sparingly",
+      "Personalisation the user controls",
+      "Empowerment over decoration",
+      "Group related controls together",
+      "Clear visual hierarchy",
+      "Helpful constraints and affordances",
+      "Consistent tokens and rhythm",
+      "Respect attention and energy",
+      "Credibility through transparency"
+    ]
+  }
+}

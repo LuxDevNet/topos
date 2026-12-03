@@ -1,33 +1,34 @@
 import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { THEME_ORDER, type ThemeName } from "./lib/design";
+import { THEME_LABELS, THEME_ORDER } from "./lib/design";
+import { SEARCH_LAYOUTS, type SearchLayout } from "./lib/searchLayout";
 import {
   FONT_PRESETS, BG_PRESETS, themeTokens, isColor, toHex,
   DEFAULT_DESIGN, type DesignSettings,
 } from "./lib/designCustom";
 
-const THEME_LABELS: Record<string, string> = {
-  deep: "Deep teal",
-  wash: "Washed teal",
-  roses: "Dusty rose",
+const THEME_SWATCHES: Record<string, string[]> = {
+  deep: ["#0f2324", "#162c2d", "#84c4ba"],
+  wash: ["#cbdedb", "#f4f8f7", "#2b585e"],
+  roses: ["#e6e0e3", "#f7f2f4", "#7c5465"],
+  forest: ["#101d16", "#17281e", "#8ec9a1"],
+  ink: ["#0b1118", "#121a24", "#8fb8d8"],
+  plum: ["#1a111d", "#241726", "#c9a0d6"],
+  sand: ["#e8e0d2", "#faf6ee", "#8a6a3a"],
+  sky: ["#d9e6ef", "#f4f9fc", "#2f6079"],
+  ember: ["#1d1410", "#271b15", "#d9a06b"],
 };
 
-function tokenValue(name: ThemeName, key: string): string {
-  return themeTokens(name).find((t) => t.key === key)?.value || "";
-}
-
-function themeSwatches(name: ThemeName): string[] {
-  return ["--frame-bg", "--card-bg", "--function"].map((key) => tokenValue(name, key));
-}
-
-export default function DesignView({ settings, onChange, onReset, focusToken }: {
+export default function DesignView({ settings, onChange, onReset, focusToken, searchLayout, onSearchLayout }: {
   settings: DesignSettings;
   onChange: (s: DesignSettings) => void;
   onReset: () => void;
   focusToken?: string;
+  searchLayout: SearchLayout;
+  onSearchLayout: (layout: SearchLayout) => void;
 }) {
   const [query, setQuery] = useState("");
-  const [showTokens, setShowTokens] = useState(true);
+  const [showTokens, setShowTokens] = useState(false);
 
   // The element picker can jump straight to the matching registry token.
   useEffect(() => {
@@ -51,7 +52,6 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
 
   const themeNames = THEME_ORDER;
   const changed = JSON.stringify(settings) !== JSON.stringify(DEFAULT_DESIGN);
-  const functionColor = tokenValue(settings.theme, "--function");
 
   return (
     <div className="design">
@@ -70,7 +70,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
             {themeNames.map((name) => (
               <button key={name} className={"theme-card" + (settings.theme === name ? " on" : "")} onClick={() => set({ theme: name })}>
                 <span className="swatches">
-                  {themeSwatches(name).map((c, i) => <i key={i} style={{ background: c }} />)}
+                  {(THEME_SWATCHES[name] || []).map((c, i) => <i key={i} style={{ background: c }} />)}
                 </span>
                 <span>{THEME_LABELS[name] || name}</span>
               </button>
@@ -86,7 +86,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
               onChange={(e) => set({ saturation: Number(e.target.value) })} />
           </label>
           <label className="slider-row">
-            <span>Surface opacity <b>{Math.round(settings.opacity * 100)}%</b></span>
+            <span>App opacity <b>{Math.round(settings.opacity * 100)}%</b></span>
             <input type="range" min="0.35" max="1" step="0.05" value={settings.opacity}
               onChange={(e) => set({ opacity: Number(e.target.value) })} />
           </label>
@@ -103,7 +103,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
           <label className="field-row">
             <span>Accent override</span>
             <span className="color-field">
-              <input type="color" aria-label="Accent color" value={toHex(settings.accent || functionColor, functionColor)}
+              <input type="color" aria-label="Accent color" value={toHex(settings.accent || "#84c4ba")}
                 onChange={(e) => set({ accent: e.target.value })} />
               <input type="text" aria-label="Accent color value" placeholder="theme default"
                 value={settings.accent} onChange={(e) => set({ accent: e.target.value })} />
@@ -143,9 +143,22 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
         </section>
       </div>
 
+      <section className="design-section">
+        <div className="design-title"><span className="cap">05 · Search results</span><span className="mut">also switchable on the search page</span></div>
+        <div className="layout-cards">
+          {SEARCH_LAYOUTS.map((option) => (
+            <button type="button" key={option.id} className="layout-card" aria-pressed={searchLayout === option.id}
+              onClick={() => onSearchLayout(option.id)}>
+              <b>{option.label}</b>
+              <span>{option.hint}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="design-section tokens-section">
         <button className="design-title token-toggle" onClick={() => setShowTokens((v) => !v)} aria-expanded={showTokens}>
-          <span className="cap">05 · Registry tokens</span>
+          <span className="cap">06 · Registry tokens</span>
           <span className="mut">{Object.keys(settings.tokens).length} overridden · {showTokens ? "hide" : "edit all"}</span>
           <Icon name={showTokens ? "chevronUp" : "chevronDown"} />
         </button>
@@ -165,7 +178,7 @@ export default function DesignView({ settings, onChange, onReset, focusToken }: 
                     <code>{t.key}</code>
                     {t.color ? (
                       <span className="color-field">
-                        <input type="color" aria-label={t.key + " color"} value={toHex(value, t.value)} onChange={(e) => setToken(t.key, e.target.value)} />
+                        <input type="color" aria-label={t.key + " color"} value={toHex(value)} onChange={(e) => setToken(t.key, e.target.value)} />
                         <input type="text" aria-label={t.key + " value"} value={value} onChange={(e) => setToken(t.key, e.target.value)} />
                       </span>
                     ) : (

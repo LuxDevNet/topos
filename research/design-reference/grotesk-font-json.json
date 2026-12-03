@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "category": "grotesk",
+    "description": "Grotesk / neo-grotesk sans families grouped by weight, type, spacing",
+    "last_updated": "2026-07-25"
+  },
+  "families": [
+    {
+      "name": "Space Grotesk",
+      "foundry": "Colophon Foundry",
+      "type": "geometric",
+      "classification": "neo-grotesk",
+      "variable": true,
+      "axes": ["weight"],
+      "weights": [
+        {
+          "label": "Light",
+          "value": 300,
+          "styles": ["normal"],
+          "letter_spacing": {
+            "body": "0em",
+            "display": "-0.02em to -0.03em"
+          },
+          "usage": "Light body, subtle UI text"
+        },
+        {
+          "label": "Regular",
+          "value": 400,
+          "styles": ["normal"],
+          "letter_spacing": {
+            "body": "0em",
+            "display": "-0.02em"
+          },
+          "usage": "Body text around 16–18px"
+        },
+        {
+          "label": "Medium",
+          "value": 500,
+          "styles": ["normal"],
+          "letter_spacing": {
+            "body": "0em",
+            "display": "-0.02em"
+          },
+          "usage": "Card titles, emphasized UI labels"
+        },
+        {
+          "label": "SemiBold",
+          "value": 600,
+          "styles": ["normal"],
+          "letter_spacing": {
+            "display": "-0.02em to -0.03em"
+          },
+          "usage": "Subheadings, section titles"
+        },
+        {
+          "label": "Bold",
+          "value": 700,
+          "styles": ["normal"],
+          "letter_spacing": {
+            "display": "-0.02em to -0.03em"
+          },
+          "usage": "Hero headings, large H1s"
+        }
+      ],
+      "default_spacing": {
+        "tracking": {
+          "body": "0em",
+          "display": "-0.02em to -0.03em"
+        },
+        "line_height": {
+          "body": 1.6,
+          "ui": 1.4
+        }
+      }
+    },
+    {
+      "name": "Schibsted Grotesk",
+      "foundry": "Schibsted",
+      "type": "ui",
+      "classification": "neo-grotesk",
+      "variable": true,
+      "axes": ["weight", "italic"],
+      "weights": [
+        { "label": "Regular", "value": 400, "styles": ["normal", "italic"] },
+        { "label": "Medium", "value": 500, "styles": ["normal", "italic"] },
+        { "label": "SemiBold", "value": 600, "styles": ["normal", "italic"] },
+        { "label": "Bold", "value": 700, "styles": ["normal", "italic"] },
+        { "label": "Black", "value": 900, "styles": ["normal", "italic"] }
+      ],
+      "default_spacing": {
+        "tracking": {
+          "body": "0em"
+        },
+        "line_height": {
+          "body": 1.5
+        }
+      }
+    },
+    {
+      "name": "Martian Grotesk",
+      "foundry": "Evil Martians",
+      "type": "ui",
+      "classification": "grotesk",
+      "variable": true,
+      "axes": ["weight", "width"],
+      "weights": [
+        { "label": "Thin", "code": "Th", "value": 100 },
+        { "label": "Extra Light", "code": "xLt", "value": 200 },
+        { "label": "Light", "code": "Lt", "value": 300 },
+        { "label": "Regular", "code": "Rg", "value": 400 },
+        { "label": "Medium", "code": "Md", "value": 500 },
+        { "label": "Bold", "code": "Bd", "value": 700 },
+        { "label": "Extra Bold", "code": "xBd", "value": 800 },
+        { "label": "Black", "code": "Bl", "value": 900 },
+        { "label": "Ultra Black", "code": "Ult", "value": 950 }
+      ],
+      "widths": [
+        { "label": "Condensed", "code": "Cn" },
+        { "label": "Narrow", "code": "Nr" },
+        { "label": "Standard", "code": "Std" },
+        { "label": "Semi Wide", "code": "sWd" },
+        { "label": "Wide", "code": "Wd" },
+        { "label": "Extra Wide", "code": "xWd" },
+        { "label": "Ultra Wide", "code": "uWd" }
+      ],
+      "default_spacing": {
+        "tracking": {
+          "body": "0em"
+        }
+      }
+    },
+    {
+      "name": "Host Grotesk",
+      "foundry": "Element Type",
+      "type": "ui",
+      "classification": "grotesk",
+      "variable": true,
+      "axes": ["weight", "width", "italic"],
+      "weights": [
+        { "label": "Light", "value": 300 },
+        { "label": "Regular", "value": 400 },
+        { "label": "Medium", "value": 500 },
+        { "label": "SemiBold", "value": 600 },
+        { "label": "Bold", "value": 700 }
+      ],
+      "default_spacing": {
+        "note": "Uniwidth; uniform letter widths and spacing across weights"
+      }
+    },
+    {
+      "name": "Akzidenz-Grotesk",
+      "foundry": "H. Berthold AG",
+      "type": "text",
+      "classification": "grotesk",
+      "variable": false,
+      "weights": [
+        { "label": "Light", "value": 300 },
+        { "label": "Regular", "value": 400 },
+        { "label": "Medium", "value": 500 },
+        { "label": "Bold", "value": 700 }
+      ],
+      "default_spacing": {
+        "note": "Metal-era design with looser spacing at smaller sizes"
+      }
+    },
+    {
+      "name": "Die Grotesk",
+      "foundry": "Klim Type Foundry",
+      "type": "display",
+      "classification": "grotesk",
+      "variable": false,
+      "weights": [
+        { "label": "Light", "value": 300 },
+        { "label": "Regular", "value": 400 },
+        { "label": "Medium", "value": 500 },
+        { "label": "Bold", "value": 700 }
+      ]
+    }
+  ]
+}

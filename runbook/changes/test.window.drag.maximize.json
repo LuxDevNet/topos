@@ -1,0 +1,17 @@
+{
+  "id": "test.window.drag.maximize",
+  "title": "Double-click on the titlebar toggles maximize",
+  "source": "feature.shell.window.management",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/shell.test.tsx",
+  "target": "src/App.tsx",
+  "fixtures": ["inline: jsdom App render with a mocked @tauri-apps/api/window"],
+  "tests": ["test.window.drag.maximize: double-click on the titlebar toggles the window"],
+  "success": {
+    "assertions": [
+      "Double-click on header.titlebar calls winApi.toggleMaximize once"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

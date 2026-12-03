@@ -1,0 +1,3 @@
+Q: How does model council routing align with Hermes + Perplexity standards?
+
+A: Align with Hermes agent model council + Perplexity's model council pattern: broadcast one prompt to N configured models or harnesses, display a comparison rail, then optionally invoke a judge/synthesizer. Provider selection, concurrency, latency, and cost are visible. Model selection from codice_provider_model_catalog with Hermes provider priority ordering. Secrets route through auth_env_var only. Broadcast opt-in or ambiguity-triggered only, not default.

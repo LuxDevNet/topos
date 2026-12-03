@@ -1,0 +1,42 @@
+{
+  "id": "change.android.phone.1",
+  "title": "Fit the Topos shell to a phone without changing the desktop layout",
+  "source": "feature.android.phone",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "files": [
+    "src/lib/phoneLayout.ts",
+    "src/lib/phoneLayout.test.ts",
+    "src/App.tsx",
+    "src/App.css",
+    "src/PageViews.tsx",
+    "src/shell.test.tsx",
+    "index.html",
+    "runbook/changes/change.android.phone.1.json",
+    "runbook/changes/feature.android.phone.json",
+    "runbook/changes/test.android.phone.json",
+    "runbook/changes/success.android.phone.json",
+    "engine/oujiji/out/changes.json",
+    "engine/oujiji/out/definitions-of-success.json",
+    "engine/oujiji/out/inventory.json",
+    "engine/oujiji/out/manifest.md",
+    "engine/oujiji/out/test-matrix.json",
+    "engine/oujiji/out/validation.json"
+  ],
+  "skills": ["repo-survey", "deterministic-tests"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": ["test.android.phone"],
+  "success": {
+    "assertions": [
+      "Desktop layout rules are unchanged",
+      "Phone and Android hosts hide window controls and keyboard hints",
+      "The workspace rail opens as a drawer on a phone",
+      "The arm64 debug APK still installs"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "Phone chrome is selected by a handset user agent or a viewport of 480 CSS pixels or narrower. Wide desktop windows keep the existing frame.",
+    "Safe-area insets pad the phone frame. A 28px top floor covers the status bar when the WebView reports no inset."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "docs.release.v0.2.0",
+  "title": "Document the v0.2.0 release, platform installers and separated Kumo repository",
+  "source": "change.release.v0.2.0",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": ["README.md", "changelog.csv", "issues.md"],
+  "claims": [
+    "README names the 0.2.0 installer paths for Windows x64, Windows ARM64 and Linux x64 and states that the release workflow builds Windows x64 and Linux x64 from a v* tag",
+    "changelog.csv records the 0.2.0 release and the Kumo separation under its existing dated convention",
+    "issues.md records ISS-010 as closed with the emit:check evidence command"
+  ],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "Every cited path and command exists in the repository",
+      "All relative links in the changed docs resolve",
+      "No planned capability is described as shipped"
+    ],
+    "evidence": ["npm run validate", "npm test"]
+  }
+}

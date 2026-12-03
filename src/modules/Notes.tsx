@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
+import PageTools from "../PageTools";
 import type { Note } from "../lib/types";
 import { deleteNote, listNotes, saveNote, searchNotes, highlight } from "../lib/storage";
+import { linkNoteToActiveProject } from "../lib/history";
 
 export default function Notes() {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -39,6 +41,7 @@ export default function Notes() {
       body,
       tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
     });
+    linkNoteToActiveProject(n.id);
     setSelected(n.id); refresh();
   }
   function remove() {
@@ -86,13 +89,15 @@ export default function Notes() {
       <div className="notes-editor">
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="title" />
         <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="tags, comma separated" />
-        <div className="bar">
-          <button onClick={persist}>Save</button>
-          <button onClick={exportFile}>Export</button>
-          {selected && <button onClick={remove}>Delete</button>}
-          <button onClick={() => setPreview((p) => !p)}>{preview ? "Edit" : "Preview"}</button>
-          <span className="hint">stored in browser localStorage</span>
-        </div>
+        <PageTools>
+          <div className="bar">
+            <button onClick={persist}>Save</button>
+            <button onClick={exportFile}>Export</button>
+            {selected && <button onClick={remove}>Delete</button>}
+            <button onClick={() => setPreview((p) => !p)}>{preview ? "Edit" : "Preview"}</button>
+            <span className="hint">stored in browser localStorage</span>
+          </div>
+        </PageTools>
         {preview ? (
           <div className="markdown" dangerouslySetInnerHTML={{ __html: renderMarkdown(body) }} />
         ) : (

@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Separate nested repositories
+extensions/kumo/
 src-tauri/target/
 *.msi
 *.exe

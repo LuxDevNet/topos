@@ -1,0 +1,27 @@
+{
+  "id": "success.release.v0.2.1",
+  "title": "v0.2.1 release acceptance criteria",
+  "source": "change.release.v0.2.1",
+  "status": "approved",
+  "owner": "test-engineer",
+  "assertions": [
+    "All three version files report 0.2.1",
+    "No element spanning the shell window captures pointer events outside the resize strips",
+    "The deterministic suite, Rust unit tests and derived-file check pass",
+    "The GitHub release has Windows x64, Windows ARM64 and Linux x64 assets"
+  ],
+  "tests": ["test.window.edges.pointerevents"],
+  "success": {
+    "assertions": [
+      "All listed assertions are observed by deterministic tests or by the recorded release evidence",
+      "No live browser session, network, clock or random value is required by the test suite"
+    ],
+    "evidence": [
+      "npm test",
+      "npm run test:validate",
+      "npm run validate",
+      "npm run build",
+      "gh release view v0.2.1"
+    ]
+  }
+}

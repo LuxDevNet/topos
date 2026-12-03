@@ -1,0 +1,18 @@
+{
+  "id": "feature.research.browser.gaps",
+  "title": "Cross-browser capability review for Topos",
+  "source": "PLAN.md#product-thesis",
+  "status": "approved",
+  "owner": "feature-architect",
+  "surfaces": ["module.browser", "service.agent_host"],
+  "nodes": [],
+  "grants": [],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "Official-source research covers mainstream, alternative and niche browsers",
+      "Shortfalls are mapped to concrete Topos capabilities with evidence files"
+    ],
+    "evidence": ["npm test", "npm run validate"]
+  }
+}

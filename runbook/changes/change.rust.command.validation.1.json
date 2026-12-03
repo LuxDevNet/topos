@@ -1,0 +1,41 @@
+{
+  "id": "change.rust.command.validation.1",
+  "title": "Add pure argument-validation for Tauri IPC commands (close ISS-007)",
+  "source": "docs/issues.md#ISS-007",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "src-tauri/src/lib.rs",
+    "src-tauri/src/main.rs",
+    "runbook/changes/change.rust.command.validation.1.json",
+    "docs/issues.md"
+  ],
+  "skills": ["deterministic-tests", "contract-first-feature"],
+  "contracts": ["change-contract", "test-contract", "definition-of-success-contract"],
+  "tests": [
+    "test.rust.validate.webview.label",
+    "test.rust.finite.coord",
+    "test.rust.validate.path.arg"
+  ],
+  "success": {
+    "assertions": [
+      "validate_webview_label rejects empty, whitespace-only, and whitespace/control-character labels and its error names 'label'",
+      "finite_coord rejects NaN, +Inf and -Inf for any named coordinate and its error names the argument",
+      "validate_path_arg rejects empty, whitespace-only-after-trim, and NUL-byte paths and its error names 'path'",
+      "read_file and write_file validate the path argument before touching the filesystem",
+      "webview_create and webview_set_bounds validate label and x/y/width/height via finite_coord",
+      "webview_set_zoom validates label and scale as a finite coordinate",
+      "Every label-taking command (webview_navigate, webview_set_bounds, webview_show, webview_hide, webview_close, webview_back, webview_forward, webview_reload, webview_set_zoom, webview_find, webview_get_scroll, webview_set_scroll, webview_url) validates the label",
+      "All new tests are deterministic: no network, clock, randomness, or order dependence",
+      "cargo test --lib passes (or an explicit Application Control blockage is reported, never faked)"
+    ],
+    "evidence": ["cd src-tauri && cargo test --lib", "bun run validate"]
+  },
+  "notes": [
+    "Validators live near the top of src-tauri/src/lib.rs as pure functions so they are unit-testable without a Tauri AppHandle.",
+    "webview_set_scroll also validates its numeric y argument as a finite coordinate (same validator family as the requested x/y/width/height/scale checks).",
+    "Command registration in run() does not change signatures, so main.rs is expected to be untouched; it is listed only in case registration needs it.",
+    "docs/issues.md is touched only to flip ISS-007 status after evidence exists.",
+    "No git commit or push is performed by this change."
+  ]
+}

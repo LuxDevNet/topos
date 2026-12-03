@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "tool": "@luxdevnet/kumo",
+  "version": "0.1.0",
+  "target": "http://127.0.0.1:4173/",
+  "doctor": {
+    "browser": "pass",
+    "contract": "pass",
+    "fixture": "pass",
+    "package": "pass",
+    "storage": "pass",
+    "craw": "warn: no sibling craw checkout"
+  },
+  "scrape": {
+    "verdict": "pass",
+    "title": "topos",
+    "url": "http://127.0.0.1:4173/",
+    "extractedBy": "excerpt",
+    "text": "",
+    "boundary": "The preview is a client-rendered SPA shell. Kumo scrape fetches HTML without executing the UI."
+  },
+  "crawl": {
+    "verdict": "pass",
+    "visited": ["http://127.0.0.1:4173/"],
+    "depth": 1,
+    "delayMs": 0,
+    "outputs": {
+      "jsonl": "storage/datasets/default/stream.jsonl",
+      "context": "storage/key_value_stores/default/CONTEXT.json",
+      "card": "storage/key_value_stores/default/CARD.json",
+      "input": "storage/key_value_stores/default/INPUT.json"
+    }
+  },
+  "interact": {
+    "ghost": {
+      "profile": "ghost",
+      "seed": "release-0.4.0",
+      "hash": "359e65ccd27a059e14aa14e190acae52cb7fdcdea8f0f04e138be37366bd618b"
+    },
+    "humanize": {
+      "profile": "humanize",
+      "seed": "release-0.4.0",
+      "hash": "bca724e6ea3aa342f9765889b1348d184938e29d70f83c4176d8487cefd10b45"
+    },
+    "boundary": "The interact command emits deterministic movement and typing traces. It does not drive the live DOM in this Kumo version."
+  },
+  "record": {
+    "mode": "frames",
+    "frameCount": 12,
+    "hash": "d00f901672559e8954441799deaa758000f480ffadd4d3de739b9348bd412984",
+    "manifest": "storage/record/frame-manifest.json",
+    "replay": "pass",
+    "replayFrameCount": 12
+  },
+  "integrationBoundary": "Kumo doctor, scrape, crawl, interaction traces, frame recording and replay were exercised. The rendered Canvas DOM, release surfaces and console evidence remain covered by scripts/release-smoke.mjs."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "change.release.v0.2.0",
+  "title": "Ship v0.2.0 with Windows x64 and Linux x64 installers",
+  "source": "feature.shell.window.management",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "package.json",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/Cargo.toml",
+    "README.md",
+    "changelog.csv",
+    "issues.md",
+    ".gitignore",
+    ".github/workflows/release.yml",
+    "engine/oujiji/src/files.ts",
+    "engine/oujiji/src/files.test.ts",
+    "engine/oujiji/src/validate.ts",
+    "engine/oujiji/src/validate.test.ts",
+    "engine/oujiji/src/emit-docs.ts",
+    "engine/oujiji/src/emit-docs.test.ts",
+    "runbook/changes/test.window.drag.region.json",
+    "runbook/changes/change.release.v0.2.0.json",
+    "runbook/changes/docs.release.v0.2.0.json",
+    "runbook/changes/success.release.v0.2.0.json",
+    "runbook/changes/test.release.v0.2.0.json"
+  ],
+  "skills": [
+    "repo-survey",
+    "deterministic-tests",
+    "docs-sync",
+    "emitter-driven-derivation",
+    "performance-budget"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract",
+    "docs-contract",
+    "derived-artifacts-contract"
+  ],
+  "tests": ["test.release.v0.2.0"],
+  "success": {
+    "assertions": [
+      "package.json, src-tauri/tauri.conf.json and src-tauri/Cargo.toml all report 0.2.0",
+      "Every runbook/changes/*.json file parses as JSON; a malformed contract fails validation",
+      "extensions/kumo is excluded from the Topos inventory and is not committed",
+      "ISS-010 is closed in the emitted status block and in the issues table",
+      "bun run check passes and emit:check reports 9 unchanged derived files",
+      "cargo test --lib passes 4 tests with 1 ignored",
+      "The v0.2.0 GitHub release carries Windows x64, Windows ARM64 and Linux x64 installers",
+      "The repository has one branch, main, and the archive/no5 tag preserves the unmerged review branch"
+    ],
+    "evidence": [
+      "npm test",
+      "npm run validate",
+      "npm run build",
+      "npm run test:validate",
+      "npm run emit:check",
+      "cd src-tauri && cargo test --lib",
+      "gh release view v0.2.0"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+date,change
+2026-11-22,Added AGENTS.md and runbook with 9 agents 15 skills 7 workflows and 10 contracts
+2026-11-22,Added objective.md questions.md issues.md todo.md and this changelog
+2026-11-22,Added thin spine and ludvig canonical indexes over existing registry and theme blobs
+2026-11-22,Added Oujiji aggregation engine with pure scanners validator and stable outputs
+2026-11-22,Added deterministic Vitest coverage for design tokens ethos graph agent tools storage menu and UI surfaces
+2026-11-22,Fixed Code surface Save as sentinel handling found by UI test
+2026-11-22,Added validate oujiji oujiji:accept and check scripts to package.json
+2026-11-17,Recorded product decisions D1 through D8 in PLAN.md
+2026-11-17,Added Q1 through Q8 scoping answers
+OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write CLI
+2026-11-22,Added test-ops agent outcome-probe validator and mutation-trap tests
+2026-11-22,Fixed frameless header drag region and window control buttons with deterministic tests
+2026-11-22,Hid the bookmarks bar by default with a persistent show/hide command
+2026-11-22,Added cross-browser feature research for 33 browsers and a Topos gap analysis
+2026-11-22,Synced runbook README index counts and links with the machine registry
+2026-11-23,Released v0.2.0 with x64 Windows and Linux installers
+2026-11-23,Separated the Kumo extension from the Topos spine and closed ISS-010
+2026-11-23,Fixed the v0.2.0 window-edge overlay that blocked every click and released v0.2.1
+2026-11-26,Full-bleed workspace with resizable panels a + tab control one omnibox search layouts nine themes and whole-app opacity
+2026-11-26,Flattened the frame added the profile menu saved history and bookmarks moved toolbars and opened results in background tabs
+2026-11-26,Made the canvas a true infinite world with background pan wheel zoom fit reset and viewport-centered nodes
+2026-11-27,Blended the frame chrome added page tools sub-menus rebuilt Code as an IDE and redesigned the research agent around a local Brain and 3D context graph
+2026-11-27,Released v0.3.0 with the flattened workspace review changes
+2026-11-27,Fixed the left ribbon bottom-toolbar toggle so it clears the bottom bar with a 4px gap
+2026-11-27,Fixed the home omnibox flex growth reserved bottom-bar clearance on IDE and agent pages scrolled active tabs into view and added a search empty state
+2026-11-27,Removed the Search ribbon icon and trimmed the research page; made the 3D graph zoomable with pan full screen fit and appearance controls
+2026-11-27,Upgraded Brain memory cards timeline profile and contact/object summaries and rebuilt Settings and Extensions
+2026-11-27,Collapsed the Canvas inspector with graph JSON and moved the bottom bar into frame layout so its toggle rises with it
+2026-11-27,Rebuilt v0.3.0 with the final UI review fixes
+2026-11-27,Cleared the omnibox preset on home and search surfaces selected all on focus added a search retry and removed the header/status accessibility chrome in favor of Settings
+2026-11-27,Gave the home page its own omnibox-styled input so clicking home search no longer jumps focus into the titlebar address bar
+2026-11-27,Added HANDOFF with 15 evidence-backed outcomes and packaged the portable improve skill pack
+2026-11-27,Fixed bottom bar hover reflow with an explicit open control and a CSS regression guard
+2026-11-27,Separated Canvas graph and node JSON and made node and edge ids collision-proof
+2026-11-27,Stabilized history topic renames with entry-anchored ids and added search cache TTL invalidation
+2026-11-27,Synced the Ludvig design registry with the runtime mirror and added spine id resolution tests
+2026-11-27,Moved the handoff to docs and relocated the improve skill pack to lux-pack
+2026-11-27,Added Windows ARM64 to the release workflow and validated the Rust note path guard
+2026-11-27,Moved root plans questions issues changelog and notes into docs and kept only entry files and build inputs at the root
+2026-11-28,Published v0.3.0 for Windows x64 Windows ARM64 and Linux x64 and verified all published checksums
+2026-11-28,Replaced frame-blocked web iframes with native child webviews and kept the full URL only in the address bar
+2026-11-28,Added stable tab identity with per-tab back and forward stacks workspace restore and multi-select tab groups
+2026-11-28,Opened search results in the current tab and added a deterministic AI summary card with a collapsible right pane
+2026-11-28,Expanded search with cross-provider merge fallbacks and made find-in-page scroll the first match
+2026-11-28,Rebuilt the Canvas interaction model and added LLM prompt system soul variables and persisted add-to-canvas
+2026-11-28,Added IDE new pages and Prettier formatting plus desktop-bridge download records and webview download capture
+2026-11-28,Consolidated Design into one page added frameless window snap and made registered plugin actions execute behind Ethos
+2026-11-28,Adapted the canvas-template node styling connectors toolbar controls marquee selection and minimap into the Topos canvas
+2026-11-28,Released v0.4.0 with native webviews workspace restore tab groups AI search summaries canvas template adaptation and IDE pages
+2026-12-02,Upgraded the IDE editor to CodeMirror 6 with lazy language parsers active line bracket matching Ludvig-variable theming and preserved Prettier save flows
