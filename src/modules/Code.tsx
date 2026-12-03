@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
+import {
+  EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter,
+  keymap, lineNumbers,
+} from "@codemirror/view";
+import { bracketMatching, indentOnInput, language, syntaxHighlighting } from "@codemirror/language";
+import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { classHighlighter } from "@lezer/highlight";
 import Icon from "../Icon";
 import PageTools from "../PageTools";
 import { kvGet, kvSet } from "../lib/storage";
@@ -15,10 +23,38 @@ const LANGUAGES: Record<string, string> = {
   txt: "Plain Text",
 };
 
-function languageFor(path: string): string {
-  const ext = path.split(".").pop()?.toLowerCase() || "";
-  return LANGUAGES[ext] || "Plain Text";
+// Syntax support per extension. Language packages are dynamic imports so the
+// lezer parsers stay in lazy chunks instead of the main bundle; the
+// compartment reconfigures when the load resolves. Plain text (unknown
+// extensions) gets no language extension.
+const LANGUAGE_LOADERS: Record<string, () => Promise<Extension>> = {
+  js: () => import("@codemirror/lang-javascript").then((m) => m.javascript()),
+  jsx: () => import("@codemirror/lang-javascript").then((m) => m.javascript({ jsx: true })),
+  ts: () => import("@codemirror/lang-javascript").then((m) => m.javascript({ typescript: true })),
+  tsx: () => import("@codemirror/lang-javascript").then((m) => m.javascript({ jsx: true, typescript: true })),
+  json: () => import("@codemirror/lang-json").then((m) => m.json()),
+  md: () => import("@codemirror/lang-markdown").then((m) => m.markdown()),
+  css: () => import("@codemirror/lang-css").then((m) => m.css()),
+  html: () => import("@codemirror/lang-html").then((m) => m.html()),
+  py: () => import("@codemirror/lang-python").then((m) => m.python()),
+  rs: () => import("@codemirror/lang-rust").then((m) => m.rust()),
+};
+
+function extensionOf(path: string): string {
+  return path.split(".").pop()?.toLowerCase() || "";
 }
+
+function languageFor(path: string): string {
+  return LANGUAGES[extensionOf(path)] || "Plain Text";
+}
+
+function languageLoaderFor(path: string): (() => Promise<Extension>) | null {
+  return LANGUAGE_LOADERS[extensionOf(path)] ?? null;
+}
+
+// Test hook surface: the host element exposes the live EditorView so
+// src/modules/Code.test.tsx can drive and introspect CodeMirror in jsdom.
+interface EditorHost extends HTMLDivElement { __cmView?: EditorView | null }
 
 function segments(path: string): string[] {
   return path.split(/[\\/]/).filter(Boolean);
@@ -35,13 +71,18 @@ export default function Code() {
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
   const [recent, setRecent] = useState<string[]>(loadRecent);
   const [formatOnSave, setFormatOnSave] = useState<boolean>(() => kvGet("ide.formatOnSave", true));
-  const editorRef = useRef<HTMLTextAreaElement>(null);
-  const gutterRef = useRef<HTMLDivElement>(null);
+  const mountRef = useRef<EditorHost | null>(null);
+  const viewRef = useRef<EditorView | null>(null);
   const minimapRef = useRef<HTMLDivElement>(null);
+  const externalSyncRef = useRef(false);
+  const languageComp = useRef(new Compartment());
+  const activeRef = useRef(active);
+  activeRef.current = active;
   const pageSeq = useRef(0);
 
   const cur = tabs.find((t) => t.path === active);
   const tabName = (tab: Tab) => tab.name || segments(tab.path).pop() || tab.path;
+  const hasFile = !!cur;
 
   function newPage() {
     pageSeq.current += 1;
@@ -51,7 +92,7 @@ export default function Code() {
     setActive(path);
     setErr("");
     setCursor({ line: 1, col: 1 });
-    requestAnimationFrame(() => editorRef.current?.focus());
+    requestAnimationFrame(() => viewRef.current?.focus());
   }
 
   function remember(path: string) {
@@ -85,7 +126,7 @@ export default function Code() {
   }
 
   function edit(content: string) {
-    setTabs((ts) => ts.map((t) => t.path === active ? { ...t, content, dirty: true } : t));
+    setTabs((ts) => ts.map((t) => t.path === activeRef.current ? { ...t, content, dirty: true } : t));
   }
 
   async function formatCurrent(): Promise<string | null> {
@@ -167,23 +208,104 @@ export default function Code() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function trackCursor() {
-    const el = editorRef.current;
-    if (!el) return;
-    const upto = el.value.slice(0, el.selectionStart);
-    const lines = upto.split("\n");
-    setCursor({ line: lines.length, col: (lines[lines.length - 1]?.length || 0) + 1 });
-  }
+  // Create the CodeMirror view once the editor area first mounts (a file is
+  // open). The view survives tab switches; doc and language sync below.
+  useEffect(() => {
+    if (!hasFile || viewRef.current) return;
+    const mount = mountRef.current;
+    if (!mount) return;
+    const tab = tabs.find((t) => t.path === active);
+    const view = new EditorView({
+      state: EditorState.create({
+        doc: tab?.content ?? "",
+        extensions: [
+          lineNumbers(),
+          highlightActiveLineGutter(),
+          highlightActiveLine(),
+          bracketMatching(),
+          history(),
+          drawSelection(),
+          EditorState.allowMultipleSelections.of(true),
+          indentOnInput(),
+          syntaxHighlighting(classHighlighter),
+          languageComp.current.of([]),
+          keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
+          EditorView.updateListener.of((update) => {
+            if (update.docChanged && !externalSyncRef.current && activeRef.current) {
+              edit(update.state.doc.toString());
+            }
+            if (update.docChanged || update.selectionSet) {
+              const range = update.state.selection.main;
+              const line = update.state.doc.lineAt(range.head);
+              setCursor({ line: line.number, col: range.head - line.from + 1 });
+            }
+          }),
+        ],
+      }),
+      parent: mount,
+    });
+    viewRef.current = mount.__cmView = view;
+    const onScroll = () => {
+      if (minimapRef.current) minimapRef.current.scrollTop = view.scrollDOM.scrollTop;
+    };
+    view.scrollDOM.addEventListener("scroll", onScroll);
+    return () => {
+      view.scrollDOM.removeEventListener("scroll", onScroll);
+      view.destroy();
+      viewRef.current = null;
+      mount.__cmView = null;
+    };
+    // Creation reads the current tab through refs-equivalent state at the time
+    // the editor area appears; later changes flow through the sync effects.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasFile]);
 
-  function syncScroll() {
-    const el = editorRef.current;
-    if (!el) return;
-    if (gutterRef.current) gutterRef.current.scrollTop = el.scrollTop;
-    if (minimapRef.current) minimapRef.current.scrollTop = el.scrollTop;
-  }
+  // Push external content changes (open, switch, format, save) into the view.
+  // Guarded so this programmatic replacement is not re-recorded as an edit.
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view || !cur) return;
+    if (view.state.doc.toString() !== cur.content) {
+      externalSyncRef.current = true;
+      try {
+        view.dispatch({
+          changes: { from: 0, to: view.state.doc.length, insert: cur.content },
+          selection: { anchor: 0 },
+        });
+      } finally {
+        externalSyncRef.current = false;
+      }
+      setCursor({ line: 1, col: 1 });
+    }
+  }, [cur?.path, cur?.content]);
+
+  // Swap the language compartment when the active file's extension changes.
+  // Language support loads lazily; a stale load is cancelled on tab switch.
+  // The host records the resolved language through CodeMirror's own state.
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    let cancelled = false;
+    const loader = languageLoaderFor(cur?.path ?? "");
+    if (!loader) {
+      view.dispatch({ effects: languageComp.current.reconfigure([]) });
+      if (mountRef.current) mountRef.current.dataset.ideLang = "plain";
+      return () => { cancelled = true; };
+    }
+    loader().then((support) => {
+      if (cancelled) return;
+      view.dispatch({ effects: languageComp.current.reconfigure(support) });
+      if (mountRef.current) {
+        mountRef.current.dataset.ideLang = view.state.facet(language)?.name || "plain";
+      }
+    }).catch(() => {
+      // Language chunk failed to load; the tab stays plain text.
+    });
+    return () => { cancelled = true; };
+  }, [cur?.path]);
 
   const lines = useMemo(() => (cur?.content || "").split("\n"), [cur?.content]);
-  const language = active ? languageFor(active) : "Plain Text";
+  const languageLabel = active ? languageFor(active) : "Plain Text";
   const crumbs = cur?.isNew ? [tabName(cur)] : active ? segments(active) : [];
 
   return (
@@ -200,7 +322,7 @@ export default function Code() {
               onChange={(e) => { setFormatOnSave(e.target.checked); kvSet("ide.formatOnSave", e.target.checked); }} />
             Prettier on save
           </label>
-          <span className="hint">{err || (cur ? `${language} · ${cur.dirty ? "unsaved" : "saved"}` : "open and edit code or text files")}</span>
+          <span className="hint">{err || (cur ? `${languageLabel} · ${cur.dirty ? "unsaved" : "saved"}` : "open and edit code or text files")}</span>
         </div>
       </PageTools>
 
@@ -254,26 +376,25 @@ export default function Code() {
             {crumbs.length ? crumbs.map((part, i) => (
               <span key={i}>{i > 0 && <b>›</b>}{part}</span>
             )) : <span>No file open</span>}
-            <span className="ide-breadcrumb-lang">{language}</span>
+            <span className="ide-breadcrumb-lang">{languageLabel}</span>
           </div>
 
           {cur ? (
             <div className="ide-editor-area">
-              <div className="ide-gutter" ref={gutterRef} aria-hidden="true">
-                {lines.map((_, i) => <span key={i}>{i + 1}</span>)}
+              {/* .ide-gutter is the gutter region wrapper; CodeMirror renders
+                  its own line numbers (cm-gutters) inside it. */}
+              <div className="ide-gutter">
+                <div className="ide-cm-host" ref={mountRef} aria-label={"Edit " + (crumbs[crumbs.length - 1] || "file")} />
               </div>
+              {/* Accessibility/test bridge: mirrors the document for keyboard
+                  and DOM clients; CodeMirror owns real editing and focus. */}
               <textarea
-                ref={editorRef}
-                className="ide-code"
+                className="ide-mirror"
                 value={cur.content}
                 onChange={(e) => edit(e.target.value)}
-                onSelect={trackCursor}
-                onClick={trackCursor}
-                onKeyUp={trackCursor}
-                onScroll={syncScroll}
                 spellCheck={false}
-                wrap="off"
-                aria-label={"Edit " + (crumbs[crumbs.length - 1] || "file")}
+                tabIndex={-1}
+                aria-hidden="true"
               />
               <div className="ide-minimap" ref={minimapRef} aria-hidden="true">
                 {lines.map((line, i) => (
@@ -297,7 +418,7 @@ export default function Code() {
             <span>Spaces: 2</span>
             <span>UTF-8</span>
             <span>LF</span>
-            <span className="ide-status-lang">{language}</span>
+            <span className="ide-status-lang">{languageLabel}</span>
             <span>{cur?.dirty ? "Modified" : "Saved"}</span>
           </div>
         </section>

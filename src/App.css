@@ -666,10 +666,32 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .ide-breadcrumb{display:flex;align-items:center;gap:4px;min-height:26px;padding:0 12px;border-bottom:1px solid var(--border-subtle);color:var(--text-faint);font-size:10.5px;overflow:hidden;white-space:nowrap}
 .ide-breadcrumb b{color:var(--border-color);font-weight:400;margin-right:4px}
 .ide-breadcrumb-lang{margin-left:auto;color:var(--function);font:10px var(--code-font)}
-.ide-editor-area{flex:1;min-height:0;display:flex;overflow:hidden;background:color-mix(in srgb,var(--card-bg) 55%,transparent)}
-.ide-gutter{width:48px;flex:0 0 48px;overflow:hidden;padding:10px 8px 10px 0;text-align:right;font:12px/1.65 var(--code-font);color:var(--text-faint);user-select:none;background:color-mix(in srgb,var(--card-bg) 35%,transparent)}
-.ide-gutter span{display:block;height:calc(12px * 1.65)}
-.ide-code{flex:1;min-width:0;resize:none;border:0;outline:0;padding:10px 12px;background:transparent;color:var(--text-normal);font:12px/1.65 var(--code-font);tab-size:2;white-space:pre;overflow:auto;caret-color:var(--function)}
+.ide-editor-area{flex:1;min-height:0;position:relative;display:flex;overflow:hidden;background:color-mix(in srgb,var(--card-bg) 55%,transparent)}
+/* CodeMirror owns the editing surface; .ide-gutter wraps its cm-gutters. */
+.ide-gutter{flex:1;min-width:0;min-height:0;display:flex;overflow:hidden}
+.ide-cm-host{flex:1;min-width:0;min-height:0;display:flex;overflow:hidden}
+.ide .cm-editor{flex:1;min-width:0;background:transparent;color:var(--text-normal);font:12px/1.65 var(--code-font)}
+.ide .cm-scroller{font:inherit;line-height:1.65}
+.ide .cm-content{padding:10px 12px;color:var(--text-normal);caret-color:var(--function)}
+.ide .cm-cursor,.ide .cm-dropCursor{border-left-color:var(--function)}
+.ide .cm-selectionBackground,.ide .cm-content ::selection{background:color-mix(in srgb,var(--function) 24%,transparent)}
+.ide .cm-activeLine{background:color-mix(in srgb,var(--function) 6%,transparent)}
+.ide .cm-activeLineGutter{background:color-mix(in srgb,var(--function) 8%,transparent);color:var(--text-muted)}
+.ide .cm-gutters{background:color-mix(in srgb,var(--card-bg) 35%,transparent);border-right:1px solid var(--border-subtle);color:var(--text-faint);font:12px/1.65 var(--code-font)}
+.ide .cm-matchingBracket,.ide .cm-nonmatchingBracket{background:color-mix(in srgb,var(--highlights) 16%,transparent);outline:1px solid color-mix(in srgb,var(--highlights) 35%,transparent);color:inherit}
+/* Syntax highlighting via classHighlighter tokens, colored with Ludvig variables only. */
+.ide .tok-keyword,.ide .tok-operator,.ide .tok-punctuation,.ide .tok-meta{color:var(--function)}
+.ide .tok-comment{color:var(--text-faint);font-style:italic}
+.ide .tok-string,.ide .tok-string2{color:var(--highlights)}
+.ide .tok-number,.ide .tok-bool,.ide .tok-atom,.ide .tok-literal,.ide .tok-invalid{color:var(--danger)}
+.ide .tok-typeName,.ide .tok-className,.ide .tok-namespace,.ide .tok-labelName,.ide .tok-heading,.ide .tok-macroName{color:var(--headers)}
+.ide .tok-variableName,.ide .tok-variableName2,.ide .tok-propertyName,.ide .tok-link,.ide .tok-url{color:var(--text-normal)}
+.ide .tok-emphasis{font-style:italic}
+.ide .tok-strong{font-weight:600}
+.ide .tok-deleted{text-decoration:line-through}
+.ide .tok-inserted{text-decoration:underline}
+/* Accessibility/test bridge textarea: visually hidden, never focused. */
+.ide-mirror{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ide-minimap{width:70px;flex:0 0 70px;overflow:hidden;padding:10px 6px;border-left:1px solid var(--border-subtle);background:color-mix(in srgb,var(--card-bg) 35%,transparent)}
 .ide-minimap i{display:block;height:2px;margin-bottom:2px;background:var(--border-color);border-radius:1px}
 .ide-minimap i.comment{background:var(--text-faint);opacity:.5}
