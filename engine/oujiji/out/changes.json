@@ -671,6 +671,30 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/PageViews.w2.test.tsx#mountExtensions",
+      "detail": "functions src/PageViews.w2.test.tsx#mountExtensions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageViews.w2.test.tsx#noop",
+      "detail": "functions src/PageViews.w2.test.tsx#noop is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageViews.w2.test.tsx#render",
+      "detail": "functions src/PageViews.w2.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/PageViews.w2.test.tsx#rule",
+      "detail": "functions src/PageViews.w2.test.tsx#rule is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/ProfileMenu.test.tsx#change",
       "detail": "functions src/ProfileMenu.test.tsx#change is new"
     },
@@ -1943,6 +1967,12 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Canvas.test.tsx#render",
+      "detail": "functions src/modules/Canvas.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Canvas.tsx#NodeFields",
       "detail": "functions src/modules/Canvas.tsx#NodeFields is new"
     },
@@ -2189,8 +2219,20 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/modules/Code.test.tsx#pageWebRules",
+      "detail": "functions src/modules/Code.test.tsx#pageWebRules is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/modules/Code.test.tsx#render",
       "detail": "functions src/modules/Code.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Code.test.tsx#rule",
+      "detail": "functions src/modules/Code.test.tsx#rule is new"
     },
     {
       "kind": "added",
@@ -6593,6 +6635,54 @@
     {
       "kind": "added",
       "domain": "docs",
+      "id": "runbook/contracts/change.polish.w2.one.work.surface.md",
+      "detail": "docs runbook/contracts/change.polish.w2.one.work.surface.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w3.one.search.md",
+      "detail": "docs runbook/contracts/change.polish.w3.one.search.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+      "detail": "docs runbook/contracts/change.polish.w4.chrome.gets.out.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w5.type.ramp.md",
+      "detail": "docs runbook/contracts/change.polish.w5.type.ramp.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w6.paint.md",
+      "detail": "docs runbook/contracts/change.polish.w6.paint.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w7.motion.once.md",
+      "detail": "docs runbook/contracts/change.polish.w7.motion.once.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md",
+      "detail": "docs runbook/contracts/change.polish.w8.focus.and.keys.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/feature.polish.window.finished.md",
+      "detail": "docs runbook/contracts/feature.polish.window.finished.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
       "id": "runbook/skills/browser-pool.md",
       "detail": "docs runbook/skills/browser-pool.md is new"
     },
@@ -6769,6 +6859,12 @@
       "domain": "tests",
       "id": "src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "detail": "tests src/PageViews.test.tsx:Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/PageViews.w2.test.tsx:test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge",
+      "detail": "tests src/PageViews.w2.test.tsx:test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge is new"
     },
     {
       "kind": "added",
@@ -7379,6 +7475,18 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout is new"
     },
@@ -7393,6 +7501,18 @@
       "domain": "tests",
       "id": "src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
       "detail": "tests src/modules/Code.test.tsx:Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
+      "detail": "tests src/modules/Code.test.tsx:test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Code.test.tsx:test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist",
+      "detail": "tests src/modules/Code.test.tsx:test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist is new"
     },
     {
       "kind": "added",
