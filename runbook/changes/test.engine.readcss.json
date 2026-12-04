@@ -1,0 +1,29 @@
+{
+  "id": "test.engine.readcss",
+  "title": "The Oujiji reader loads stylesheets, so a token used only in CSS is not an unreferenced-token gap",
+  "source": "change.engine.readcss.1",
+  "status": "implemented",
+  "owner": "oujiji-engineer",
+  "file": "engine/oujiji/src/files.test.ts",
+  "target": "engine/oujiji/src/files.ts",
+  "fixtures": [
+    "inline: temporary fixture directory under the OS temp folder, written and removed by each test"
+  ],
+  "tests": [
+    "repository reader > readRepo returns a .css file with its content",
+    "repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
+    "repository reader > a token referenced nowhere is still reported"
+  ],
+  "success": {
+    "assertions": [
+      "readRepo returns src/App.css as a key with its exact content and still skips non-text files",
+      "A ludvig token used only in a stylesheet is absent from the unreferenced-token gaps",
+      "A ludvig token used in no source file is still present in the unreferenced-token gaps"
+    ],
+    "evidence": [
+      "bun x vitest run engine/oujiji/src/files.test.ts",
+      "bun run test",
+      "bun run validate"
+    ]
+  }
+}
