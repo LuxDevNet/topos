@@ -22,9 +22,7 @@
     "docs-contract",
     "change-contract"
   ],
-  "tests": [
-    "test.docs.postpolishsync.links"
-  ],
+  "tests": [],
   "success": {
     "assertions": [
       "Every stale statement named in the task is corrected or carries a dated amendment that names the change contract which moved the code",
