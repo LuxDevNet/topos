@@ -43,6 +43,7 @@
     ],
     "evidence": [
       "bun run test (executed as bun x vitest run on this Windows host — WDAC blocks node_modules/.bin shims)",
+      "bun run test",
       "bun run validate",
       "bun x tsc --noEmit",
       "bun x tsc --noEmit -p tsconfig.engine.json",
