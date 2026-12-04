@@ -1,0 +1,43 @@
+{
+  "id": "change.docs.repaircloseout.1",
+  "title": "Close the docs after the post-polish repair batch: re-point seven contract links, correct the contract count and nine critic findings, log the merged repair modules and record what the batch verified",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": [
+    "README.md",
+    "docs/README.md",
+    "docs/DESIGN.md",
+    "docs/todo.md",
+    "docs/issues.md",
+    "docs/changelog.csv",
+    "docs/notes/20261204_post-polish-repair.md",
+    "runbook/changes/change.docs.repaircloseout.1.json",
+    "runbook/changes/change.docs.postpolishsync.1.json"
+  ],
+  "skills": [
+    "repo-survey",
+    "docs-sync",
+    "docs-generation"
+  ],
+  "contracts": [
+    "docs-contract",
+    "change-contract"
+  ],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "Every link from docs/DESIGN.md and docs/README.md to a polish wave contract resolves to a JSON file under runbook/changes and docs.links passes",
+      "docs/README.md and docs/todo.md state the contract count held by runbook/registry.json",
+      "Each statement the critic of the first docs pass found is corrected or amended with its evidence",
+      "Each new changelog row matches its merge commit",
+      "docs/notes/20261204_post-polish-repair.md quotes bun run test:validate and bun run validate with their summary lines and lists every not-verified item",
+      "No line inside an oujiji marker region changes and no emitted file changes in content"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun run validate",
+      "bun run emit:check"
+    ]
+  }
+}
