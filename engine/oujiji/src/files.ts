@@ -4,7 +4,7 @@ import { join, relative, sep } from "node:path";
 import type { FileMap } from "./types";
 
 const SKIP_DIRS = new Set([".git", "node_modules", "dist", "target", "releases", ".vscode", "out"]);
-const TEXT_EXT = new Set([".ts", ".tsx", ".rs", ".json", ".yaml", ".yml", ".md", ".csv", ".html", ".js"]);
+const TEXT_EXT = new Set([".ts", ".tsx", ".rs", ".json", ".yaml", ".yml", ".md", ".csv", ".html", ".js", ".css"]);
 
 /** Sibling repositories nested in this tree are inventoried by their own engine, not Topos. */
 const SEPARATE_REPOS = ["extensions/kumo"];
