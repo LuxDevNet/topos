@@ -1,0 +1,31 @@
+{
+  "id": "change.smoke.currentdom.1",
+  "title": "Release smoke that drives the merged UI and captures fresh evidence",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "test-engineer",
+  "files": [
+    "scripts/release-smoke.mjs",
+    "docs/release/smoke-2026-12-04.json",
+    "docs/release/smoke-2026-12-04-canvas.png"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "definition-of-success"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": ["test.release-smoke.currentdom"],
+  "success": {
+    "assertions": [
+      "docs/release/smoke-2026-12-04.json and docs/release/smoke-2026-12-04-canvas.png are newly created by this change, from a real run against the vite preview",
+      "Every selector in scripts/release-smoke.mjs matches a class or label present in the current src",
+      "Every assertion of the previous script is still present or is listed under removedAssertions with the wave contract that removed its target",
+      "node scripts/release-smoke.mjs --url http://127.0.0.1:4173/ exits 0 and writes verdict pass",
+      "--check against the committed report prints check-pass",
+      "docs/release/smoke-0.4.0.json and docs/release/smoke-0.4.0-canvas.png are unchanged"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun run validate",
+      "node scripts/release-smoke.mjs --url http://127.0.0.1:4173/",
+      "node scripts/release-smoke.mjs --url http://127.0.0.1:4173/ --check"
+    ]
+  }
+}
