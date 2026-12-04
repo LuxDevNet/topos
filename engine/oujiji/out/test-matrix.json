@@ -402,6 +402,7 @@
     "tests": [
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "context menu helpers > builds a css selector and matches theme tokens",
+      "repository reader > readRepo returns a .css file with its content",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
     "covered": true,
@@ -2820,6 +2821,7 @@
     "source": "design/registry.ludvig.json",
     "tests": [
       "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2831,6 +2833,7 @@
     "source": "src/assets/design/registry.json",
     "tests": [
       "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -3839,6 +3842,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -4025,6 +4030,30 @@
     "status": "covered"
   },
   {
+    "id": "engine/oujiji/src/files.test.ts#unreferencedTokens",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/files.test.ts#withFixture",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/files.test.ts#writeThemeAndStylesheet",
+    "kind": "function",
+    "source": "engine/oujiji/src/files.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "engine/oujiji/src/files.ts#isSeparateRepo",
     "kind": "function",
     "source": "engine/oujiji/src/files.ts",
@@ -4044,9 +4073,11 @@
     "id": "engine/oujiji/src/files.ts#readRepo",
     "kind": "function",
     "source": "engine/oujiji/src/files.ts",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "repository reader > readRepo returns a .css file with its content"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "engine/oujiji/src/files.ts#toPosix",
@@ -4299,6 +4330,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
       "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -4669,6 +4701,7 @@
       "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
+      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
@@ -4937,6 +4970,7 @@
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
       "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "oujiji engine emitter > discovers scanner domains from scan.ts exports",
       "oujiji engine emitter > merges config keys into domains",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
@@ -5085,6 +5119,7 @@
       "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "Topos surfaces > navigates context menu submenus and closes on Escape",
       "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
+      "WidgetBoard > close removes the widget",
       "context menu helpers > closes missing plugin capabilities by default",
       "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
       "profile menu > stays closed until opened",
@@ -5901,6 +5936,8 @@
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "WidgetBoard > close removes the widget",
+      "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
@@ -5964,8 +6001,8 @@
     "kind": "function",
     "source": "src/ElementPicker.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/ElementPicker.tsx#readElement",
@@ -6009,6 +6046,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6083,6 +6122,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6180,6 +6221,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6212,6 +6255,8 @@
       "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
+      "WidgetBoard > pointer events on the empty board change nothing",
+      "WidgetBoard > resize grip changes the size within the minimums",
       "canvas auto layout > returns an empty graph unchanged",
       "docs emitter > keeps the changelog header and rows and appends its key once",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
@@ -6247,6 +6292,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -6266,12 +6313,212 @@
     "status": "covered"
   },
   {
+    "id": "src/WidgetBoard.test.tsx#Harness",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "widget harness > persists a placed widget and its manifest",
+      "widget harness > reads a direct display request and ignores ordinary navigation",
+      "widget harness > reads the xAI market sentence as a widget topic"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#all",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "AI summary builder > extracts query-relevant sentences deterministically",
+      "AI summary builder > returns null without results and falls back to a short snippet",
+      "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
+      "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
+      "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
+      "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "docs emitter > never emits a wall-clock timestamp",
+      "history store and grouping > clusters query words locally inside a time window",
+      "ludvig design customization > applies saturation and whole-app opacity deterministically",
+      "ludvig design customization > falls back on corrupt storage",
+      "ludvig emitter > adds generatedBy and notice to all three outputs",
+      "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "ludvig emitter > falls back to the authority when a theme has neither a variant nor a specific blob",
+      "ludvig emitter > produces byte-identical output for two generate calls",
+      "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
+      "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
+      "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > merges config with defaults deterministically",
+      "page tools portal > falls back inline when the shell host is absent",
+      "research agent loop > returns an empty follow-up list when the suggestion call fails",
+      "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
+      "workspace panel widths > clamps, rounds and falls back to the default",
+      "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#box",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
+      "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
+      "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "test.tabs.newtab.plus: the titlebar + opens a new tab and focuses the omnibox",
+      "test.w3 omnibox > test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#click",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#drag",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
+      "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Shell window management > test.window.drag.start: mousedown on non-interactive titlebar children drags too",
+      "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
+      "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
+      "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
+      "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
+      "workspace panel widths > computes drag widths from the pointer delta"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#pointer",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "WidgetBoard > pointer events on the empty board change nothing",
+      "workspace panel widths > computes drag widths from the pointer delta"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#query",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "AI summary builder > extracts query-relevant sentences deterministically",
+      "default tools > rejects an unknown tool and a widget with no query",
+      "default tools > scheduled search stores the query and cron",
+      "history store and grouping > clusters query words locally inside a time window",
+      "history store and grouping > filters across query, url, host, provider and project",
+      "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search result cache > keys by provider, instance and normalized query",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#render",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "3D context graph > renders nodes and links and reports selection",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#titles",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "test.polish.w5.typeRamp > searchTitleStays18"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/WidgetBoard.test.tsx#widget",
+    "kind": "function",
+    "source": "src/WidgetBoard.test.tsx",
+    "tests": [
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "WidgetBoard > close removes the widget",
+      "WidgetBoard > focused widget carries the focus class",
+      "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "WidgetBoard > pointer events on the empty board change nothing",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
+      "WidgetBoard > resize grip changes the size within the minimums",
+      "default tools > rejects an unknown tool and a widget with no query",
+      "widget harness > persists a placed widget and its manifest",
+      "widget harness > reads a direct display request and ignores ordinary navigation",
+      "widget harness > reads the xAI market sentence as a widget topic"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/WidgetBoard.tsx#WidgetBoard",
     "kind": "function",
     "source": "src/WidgetBoard.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "WidgetBoard > close removes the widget",
+      "WidgetBoard > focused widget carries the focus class",
+      "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "WidgetBoard > pointer events on the empty board change nothing",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
+      "WidgetBoard > resize grip changes the size within the minimums"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/WidgetBoard.tsx#pointerDown",
@@ -6380,6 +6627,22 @@
     "tests": [
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ciWorkflows.test.ts#blockAfter",
+    "kind": "function",
+    "source": "src/ciWorkflows.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/ciWorkflows.test.ts#listItems",
+    "kind": "function",
+    "source": "src/ciWorkflows.test.ts",
+    "tests": [],
     "covered": true,
     "status": "covered"
   },
@@ -8017,7 +8280,10 @@
       "context menu helpers > reads selection text and nearest link",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "repository reader > a token referenced nowhere is still reported",
+      "repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
       "repository reader > keeps the separate Kumo repository out of the Topos inventory",
+      "repository reader > readRepo returns a .css file with its content",
       "search provider settings and IPC > reads and writes files through the native bridge",
       "test validator > env read",
       "widget harness > reads a direct display request and ignores ordinary navigation",
@@ -9069,6 +9335,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -9370,6 +9638,7 @@
       "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
+      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
@@ -9549,6 +9818,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -9853,6 +10124,7 @@
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
+      "WidgetBoard > close removes the widget",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
       "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
@@ -9941,6 +10213,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",
@@ -10440,6 +10714,8 @@
       "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
       "canvas engine > renders optional LLM prompt, system, soul, variables and model",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
       "canvas prompt templates > renders input, variables and node references",

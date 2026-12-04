@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 286,
-    "enabled": 286,
+    "tests": 373,
+    "enabled": 373,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 278
+    "unlinkedTests": 365
   },
   "probes": [
     {
@@ -309,7 +309,19 @@
     },
     {
       "file": "engine/oujiji/src/files.test.ts",
+      "title": "a token referenced nowhere is still reported"
+    },
+    {
+      "file": "engine/oujiji/src/files.test.ts",
+      "title": "a token referenced only from a stylesheet is not an unreferenced-token gap"
+    },
+    {
+      "file": "engine/oujiji/src/files.test.ts",
       "title": "keeps the separate Kumo repository out of the Topos inventory"
+    },
+    {
+      "file": "engine/oujiji/src/files.test.ts",
+      "title": "readRepo returns a .css file with its content"
     },
     {
       "file": "engine/oujiji/src/scan.test.ts",
@@ -416,12 +428,140 @@
       "title": "moves the toolbar into the shell sub-menu when the host exists"
     },
     {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows"
+    },
+    {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.extensions.noStableIdColumn: the default table is label/group, no id or validation column"
+    },
+    {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty"
+    },
+    {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.memory.realDataOnly: the memory page is the empty state with computed zero counts"
+    },
+    {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card"
+    },
+    {
+      "file": "src/PageViews.test.tsx",
+      "title": "test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows"
+    },
+    {
+      "file": "src/PageViews.w2.test.tsx",
+      "title": "test.polish.w2.extensionsFill.dom: the entries container is the fill pane that stops at the window edge"
+    },
+    {
       "file": "src/ProfileMenu.test.tsx",
       "title": "reports theme, opacity, provider, layout and design changes"
     },
     {
       "file": "src/ProfileMenu.test.tsx",
       "title": "stays closed until opened"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "close removes the widget"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "focused widget carries the focus class"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "pointer drag on the title bar moves the widget by the pointer delta"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "pointer events on the empty board change nothing"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "renders given widgets"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "renders the empty board"
+    },
+    {
+      "file": "src/WidgetBoard.test.tsx",
+      "title": "resize grip changes the size within the minimums"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.bookmarksbar.visible.chrome-surfaces: the bookmarks bar stays on the chrome surfaces"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.newtab.keeps-own-title: the New Tab page keeps its own nt-brand title"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more"
+    },
+    {
+      "file": "src/chrome-work.test.tsx",
+      "title": "test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head"
+    },
+    {
+      "file": "src/ciWorkflows.test.ts",
+      "title": "test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch"
+    },
+    {
+      "file": "src/ciWorkflows.test.ts",
+      "title": "test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}"
+    },
+    {
+      "file": "src/focus.test.tsx",
+      "title": "test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed"
+    },
+    {
+      "file": "src/focus.test.tsx",
+      "title": "test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.keys.ctrl-t.new-tab: Ctrl+T opens a new-tab surface tab and activates it"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch"
+    },
+    {
+      "file": "src/keys.test.tsx",
+      "title": "test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar"
     },
     {
       "file": "src/lib/agent.test.ts",
@@ -554,6 +694,10 @@
     {
       "file": "src/lib/designCustom.test.ts",
       "title": "returns a clean default and persists a round trip"
+    },
+    {
+      "file": "src/lib/designCustom.test.ts",
+      "title": "test.design.presets.ludvig: presets come from the Ludvig blobs and match the legacy tables"
     },
     {
       "file": "src/lib/downloads.test.ts",
@@ -772,6 +916,34 @@
       "title": "validates plugin manifests and strips invalid items"
     },
     {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
+    },
+    {
+      "file": "src/lib/motion.test.ts",
+      "title": "test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame"
+    },
+    {
       "file": "src/lib/panels.test.ts",
       "title": "clamps, rounds and falls back to the default"
     },
@@ -790,6 +962,18 @@
     {
       "file": "src/lib/panels.test.ts",
       "title": "steps with arrow keys in the direction the separator moves"
+    },
+    {
+      "file": "src/lib/phoneLayout.test.ts",
+      "title": "test.android.phone.detect.android: an Android handset uses the phone shell at any reported width"
+    },
+    {
+      "file": "src/lib/phoneLayout.test.ts",
+      "title": "test.android.phone.detect.desktop: a wide desktop window keeps the desktop shell"
+    },
+    {
+      "file": "src/lib/phoneLayout.test.ts",
+      "title": "test.android.phone.detect.narrow: a phone-width window uses the phone shell"
     },
     {
       "file": "src/lib/pluginActions.test.ts",
@@ -830,6 +1014,18 @@
     {
       "file": "src/lib/searchLayout.test.ts",
       "title": "round-trips a chosen layout"
+    },
+    {
+      "file": "src/lib/searchView.test.ts",
+      "title": "drops empty, non-http, and duplicate urls"
+    },
+    {
+      "file": "src/lib/searchView.test.ts",
+      "title": "keeps a short title, host, and snippet in source order"
+    },
+    {
+      "file": "src/lib/searchView.test.ts",
+      "title": "strips markup, collapses space, and clips a long snippet on a word"
     },
     {
       "file": "src/lib/storage.test.ts",
@@ -917,15 +1113,15 @@
     },
     {
       "file": "src/lib/tools.test.ts",
-      "title": "exposes the expected tool set, all enabled"
+      "title": "exposes the tool set and hides a disabled tool"
     },
     {
       "file": "src/lib/tools.test.ts",
-      "title": "node map search finds canvas nodes and truncates values"
+      "title": "node map search returns the matching node and nothing else"
     },
     {
       "file": "src/lib/tools.test.ts",
-      "title": "notes highlight search finds saved notes"
+      "title": "notes highlight search returns the snippet and skips misses"
     },
     {
       "file": "src/lib/tools.test.ts",
@@ -945,6 +1141,10 @@
     },
     {
       "file": "src/lib/tools.test.ts",
+      "title": "rejects an unknown tool and a widget with no query"
+    },
+    {
+      "file": "src/lib/tools.test.ts",
       "title": "returns synchronous tool throw messages rather than rejecting"
     },
     {
@@ -953,11 +1153,35 @@
     },
     {
       "file": "src/lib/tools.test.ts",
-      "title": "unknown tools return an error string"
+      "title": "scheduled search stores the query and cron"
     },
     {
       "file": "src/lib/tools.test.ts",
       "title": "wraps Rust failures with a stable message"
+    },
+    {
+      "file": "src/lib/webview.test.ts",
+      "title": "test.android.childwebview.browser: a plain browser never hosts child webviews"
+    },
+    {
+      "file": "src/lib/webview.test.ts",
+      "title": "test.android.childwebview.desktop: a desktop Tauri user agent may host child webviews"
+    },
+    {
+      "file": "src/lib/webview.test.ts",
+      "title": "test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews"
+    },
+    {
+      "file": "src/lib/widgets.test.ts",
+      "title": "persists a placed widget and its manifest"
+    },
+    {
+      "file": "src/lib/widgets.test.ts",
+      "title": "reads a direct display request and ignores ordinary navigation"
+    },
+    {
+      "file": "src/lib/widgets.test.ts",
+      "title": "reads the xAI market sentence as a widget topic"
     },
     {
       "file": "src/lib/workspace.test.ts",
@@ -1002,6 +1226,98 @@
     {
       "file": "src/lib/workspace.test.ts",
       "title": "round-trips tabs, groups and nav stacks"
+    },
+    {
+      "file": "src/modules/Canvas.test.tsx",
+      "title": "test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes"
+    },
+    {
+      "file": "src/modules/Canvas.test.tsx",
+      "title": "test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set"
+    },
+    {
+      "file": "src/modules/Code.test.tsx",
+      "title": "test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout"
+    },
+    {
+      "file": "src/modules/Code.test.tsx",
+      "title": "test.code.codemirror-language: the language extension follows the file extension"
+    },
+    {
+      "file": "src/modules/Code.test.tsx",
+      "title": "test.code.codemirror: mounts CodeMirror with line numbers for an opened file"
+    },
+    {
+      "file": "src/modules/Code.test.tsx",
+      "title": "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror"
+    },
+    {
+      "file": "src/modules/Code.test.tsx",
+      "title": "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
+    },
+    {
+      "file": "src/modules/Search.test.tsx",
+      "title": "test.w3.search.no-provider-select.results-page: no select on the results page"
+    },
+    {
+      "file": "src/modules/Search.test.tsx",
+      "title": "test.w3.search.no-query-form: the results page renders no form or input"
+    },
+    {
+      "file": "src/modules/Search.test.tsx",
+      "title": "test.w3.search.one-status-line: the status region is a single span with the count"
+    },
+    {
+      "file": "src/modules/Search.test.tsx",
+      "title": "test.w3.search.provider-still-wired: the stored provider drives the search"
+    },
+    {
+      "file": "src/modules/Search.test.tsx",
+      "title": "test.w3.search.rows-presentResults: every layout renders presentResults rows"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.chrome.single.blur: the three chrome bars share exactly one backdrop blur"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.font.preset.fetches.own.family: a chosen preset fetches only its own families"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.font.system.preset.first: first paint resolves the system preset"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.no.img.or.favicon.request: no <img> and no favicon request path"
+    },
+    {
+      "file": "src/polish.w6.paint.test.ts",
+      "title": "test.polish.w6.work.card.single.shadow: exactly one work card carries var(--shadow-search)"
+    },
+    {
+      "file": "src/searchOmnibox.test.tsx",
+      "title": "test.w3.omnibox.submit-opens-results: submitting the omnibox opens the one list"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.android.phone.desktop: a desktop window keeps window controls and keyboard hints"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.android.phone.drawer: an Android handset hides desktop chrome and opens the workspace drawer"
     },
     {
       "file": "src/shell.test.tsx",
@@ -1086,6 +1402,14 @@
     {
       "file": "src/shell.test.tsx",
       "title": "test.plugin.execute: a registered manifest performs its declared action after a grant"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only"
+    },
+    {
+      "file": "src/shell.test.tsx",
+      "title": "test.polish.w1.widget.hintGone: the widget page renders without the drag hint"
     },
     {
       "file": "src/shell.test.tsx",
@@ -1174,6 +1498,30 @@
     {
       "file": "src/shell.test.tsx",
       "title": "test.workspace.restore: open tabs and the active page survive a relaunch"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "bodyRole15"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "chromeBaseUnchanged"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "codeGuttersMatchEditor"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "metaRole13"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "rampOnlySizes"
+    },
+    {
+      "file": "src/typeRamp.test.ts",
+      "title": "searchTitleStays18"
     },
     {
       "file": "src/ui.test.tsx",

@@ -5,6 +5,24 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "engine/oujiji/src/files.test.ts#unreferencedTokens",
+      "detail": "functions engine/oujiji/src/files.test.ts#unreferencedTokens is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/files.test.ts#withFixture",
+      "detail": "functions engine/oujiji/src/files.test.ts#withFixture is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/files.test.ts#writeThemeAndStylesheet",
+      "detail": "functions engine/oujiji/src/files.test.ts#writeThemeAndStylesheet is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "engine/oujiji/src/files.ts#isSeparateRepo",
       "detail": "functions engine/oujiji/src/files.ts#isSeparateRepo is new"
     },
@@ -725,6 +743,66 @@
     {
       "kind": "added",
       "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#Harness",
+      "detail": "functions src/WidgetBoard.test.tsx#Harness is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#all",
+      "detail": "functions src/WidgetBoard.test.tsx#all is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#box",
+      "detail": "functions src/WidgetBoard.test.tsx#box is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#click",
+      "detail": "functions src/WidgetBoard.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#drag",
+      "detail": "functions src/WidgetBoard.test.tsx#drag is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#pointer",
+      "detail": "functions src/WidgetBoard.test.tsx#pointer is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#query",
+      "detail": "functions src/WidgetBoard.test.tsx#query is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#render",
+      "detail": "functions src/WidgetBoard.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#titles",
+      "detail": "functions src/WidgetBoard.test.tsx#titles is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/WidgetBoard.test.tsx#widget",
+      "detail": "functions src/WidgetBoard.test.tsx#widget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
       "id": "src/WidgetBoard.tsx#WidgetBoard",
       "detail": "functions src/WidgetBoard.tsx#WidgetBoard is new"
     },
@@ -799,6 +877,18 @@
       "domain": "functions",
       "id": "src/chrome-work.test.tsx#unmount",
       "detail": "functions src/chrome-work.test.tsx#unmount is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ciWorkflows.test.ts#blockAfter",
+      "detail": "functions src/ciWorkflows.test.ts#blockAfter is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ciWorkflows.test.ts#listItems",
+      "detail": "functions src/ciWorkflows.test.ts#listItems is new"
     },
     {
       "kind": "added",
@@ -7013,56 +7103,14 @@
     {
       "kind": "added",
       "domain": "docs",
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "detail": "docs runbook/contracts/change.polish.w1.quiet.the.lies.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w2.one.work.surface.md",
-      "detail": "docs runbook/contracts/change.polish.w2.one.work.surface.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w3.one.search.md",
-      "detail": "docs runbook/contracts/change.polish.w3.one.search.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
-      "detail": "docs runbook/contracts/change.polish.w4.chrome.gets.out.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w5.type.ramp.md",
-      "detail": "docs runbook/contracts/change.polish.w5.type.ramp.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w6.paint.md",
-      "detail": "docs runbook/contracts/change.polish.w6.paint.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w7.motion.once.md",
-      "detail": "docs runbook/contracts/change.polish.w7.motion.once.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "detail": "docs runbook/contracts/change.polish.w8.focus.and.keys.md is new"
-    },
-    {
-      "kind": "added",
-      "domain": "docs",
       "id": "runbook/contracts/feature.polish.window.finished.md",
       "detail": "docs runbook/contracts/feature.polish.window.finished.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "runbook/contracts/feature.postpolish.repair.md",
+      "detail": "docs runbook/contracts/feature.postpolish.repair.md is new"
     },
     {
       "kind": "added",
@@ -7175,8 +7223,26 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "engine/oujiji/src/files.test.ts:repository reader > a token referenced nowhere is still reported",
+      "detail": "tests engine/oujiji/src/files.test.ts:repository reader > a token referenced nowhere is still reported is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/files.test.ts:repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
+      "detail": "tests engine/oujiji/src/files.test.ts:repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "engine/oujiji/src/files.test.ts:repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "detail": "tests engine/oujiji/src/files.test.ts:repository reader > keeps the separate Kumo repository out of the Topos inventory is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/files.test.ts:repository reader > readRepo returns a .css file with its content",
+      "detail": "tests engine/oujiji/src/files.test.ts:repository reader > readRepo returns a .css file with its content is new"
     },
     {
       "kind": "added",
@@ -7265,6 +7331,48 @@
     {
       "kind": "added",
       "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > close removes the widget",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > close removes the widget is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > focused widget carries the focus class",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > focused widget carries the focus class is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > pointer events on the empty board change nothing",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > pointer events on the empty board change nothing is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > renders given widgets",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > renders given widgets is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > renders the empty board",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > renders the empty board is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/WidgetBoard.test.tsx:WidgetBoard > resize grip changes the size within the minimums",
+      "detail": "tests src/WidgetBoard.test.tsx:WidgetBoard > resize grip changes the size within the minimums is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
       "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
       "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on is new"
     },
@@ -7309,6 +7417,18 @@
       "domain": "tests",
       "id": "src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
       "detail": "tests src/chrome-work.test.tsx:Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "detail": "tests src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "detail": "tests src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }} is new"
     },
     {
       "kind": "added",
