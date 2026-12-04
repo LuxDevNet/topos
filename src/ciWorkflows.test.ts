@@ -1,4 +1,5 @@
-// CI workflow trigger contract tests (change.ci.triggers.1, test.ci.workflows.triggers).
+// CI workflow trigger and runner contract tests (change.ci.triggers.1 and
+// change.ci.runnerrestore.1, test.ci.workflows.triggers).
 // Deterministic only: the two workflow files are read as static text, with no YAML
 // dependency, no network, no clock and no random value.
 import { readFileSync } from "node:fs";
@@ -54,14 +55,32 @@ describe("ci workflow triggers", () => {
     expect(triggerBlock).toMatch(/^\s*workflow_dispatch:\s*$/m);
   });
 
-  it("test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}", () => {
+  it("test.ci.workflows.triggers: release build job runs on boat", () => {
     // The build job is the block from `  build:` up to the next top-level key (`  release:`).
     const buildJob = RELEASE.split(/\r?\n  release:/)[0].split(/\r?\n  build:/)[1];
     expect(buildJob).toBeDefined();
-    expect(buildJob).toContain("runs-on: ${{ matrix.platform }}");
-    expect(buildJob).not.toContain("runs-on: boat");
-    expect(RELEASE).not.toContain("# was:");
-    // The matrix still defines the platform value the runner label comes from.
-    expect(buildJob).toMatch(/platform:\s*(windows-latest|ubuntu-22\.04)/);
+    // The repository owner set the build job's runner to `boat` on purpose (commit cd95f28).
+    // change.ci.triggers.1 replaced it with the matrix runners; change.ci.runnerrestore.1
+    // restored it. The label is read up to the end of the line or to a trailing comment.
+    const runnerLines = buildJob.split(/\r?\n/).filter((line) => /^\s*runs-on:/.test(line));
+    expect(runnerLines, "the build job names exactly one runner").toHaveLength(1);
+    expect(runnerLines[0]).toMatch(/^\s*runs-on:\s*boat\s*(#.*)?$/);
+    // The matrix runners are no longer the build job's runner.
+    expect(runnerLines[0]).not.toMatch(/^\s*runs-on:\s*\$\{\{/);
+    // The publish job keeps its own runner.
+    const publishJob = RELEASE.split(/\r?\n  release:/)[1];
+    expect(publishJob).toContain("runs-on: ubuntu-latest");
+  });
+
+  it("test.ci.workflows.triggers: matrix.platform is still defined in the include list", () => {
+    // The build job is the block from `  build:` up to the next top-level key (`  release:`).
+    const buildJob = RELEASE.split(/\r?\n  release:/)[0].split(/\r?\n  build:/)[1];
+    expect(buildJob).toBeDefined();
+    // The runner no longer comes from the matrix, but the step that installs Linux
+    // dependencies still keys on `matrix.platform`, so the include list must keep it.
+    const includeList = blockAfter(buildJob, "include:");
+    expect(includeList).toMatch(/platform:\s*ubuntu-22\.04/);
+    expect(includeList).toMatch(/platform:\s*windows-latest/);
+    expect(buildJob).toMatch(/if:\s*matrix\.platform\s*==\s*'ubuntu-22\.04'/);
   });
 });

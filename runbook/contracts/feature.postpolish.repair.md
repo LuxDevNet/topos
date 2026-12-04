@@ -28,7 +28,7 @@ description: Umbrella feature contract for the post-polish repair batch. Release
       "The Oujiji reader loads stylesheets, so the unreferenced-token report is truthful",
       "The polish contracts are machine-registered and runbook/registry.json agrees with runbook/README.md",
       "README.md, docs/README.md, docs/DESIGN.md, docs/todo.md and docs/issues.md describe the merged behaviour, with every changed claim pointing at evidence",
-      "android-apk builds on pushes to main and release.yml builds on the runner matrix that produced the published releases",
+      "android-apk builds on pushes to main and release.yml keeps the boat runner label its owner set; change.ci.triggers.1 replaced it with the runner matrix and change.ci.runnerrestore.1 restored it",
       "Kumo record writes a real H.264 MP4 from captured page frames, verified by ffprobe, with zero runtime dependencies"
     ],
     "evidence": [
@@ -59,6 +59,7 @@ Repair only. No new surfaces, tools, stores or packaging. Every module works und
 | `change.contracts.polishregister.1` | orchestrator |
 | `change.docs.postpolishsync.1` | docs-scribe |
 | `change.ci.triggers.1` | tauri-bridge |
+| `change.ci.runnerrestore.1` | tauri-bridge |
 | `change.kumo.video.1` | browser-ops |
 | `change.engine.readcss.1` | oujiji-engineer |
 
