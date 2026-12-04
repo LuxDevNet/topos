@@ -1,0 +1,41 @@
+{
+  "id": "change.docs.postpolishsync.1",
+  "title": "Docs that match the merged window: amend the stale DESIGN.md and docs/README.md statements, refresh the issue and todo figures, and log the merged work in the changelog",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "docs-scribe",
+  "files": [
+    "README.md",
+    "docs/README.md",
+    "docs/DESIGN.md",
+    "docs/todo.md",
+    "docs/issues.md",
+    "docs/changelog.csv",
+    "runbook/changes/change.docs.postpolishsync.1.json"
+  ],
+  "skills": [
+    "repo-survey",
+    "docs-sync",
+    "docs-generation"
+  ],
+  "contracts": [
+    "docs-contract",
+    "change-contract"
+  ],
+  "tests": [
+    "test.docs.postpolishsync.links"
+  ],
+  "success": {
+    "assertions": [
+      "Every stale statement named in the task is corrected or carries a dated amendment that names the change contract which moved the code",
+      "No line inside an oujiji marker region of docs/todo.md or docs/issues.md changed",
+      "Every count, hash and date in the diff is reproduced by a command recorded in .lash/done.json",
+      "docs.links passes and emit:check passes"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun run validate",
+      "bun run emit:check"
+    ]
+  }
+}
