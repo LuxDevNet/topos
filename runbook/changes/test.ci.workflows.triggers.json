@@ -2,7 +2,7 @@
   "id": "test.ci.workflows.triggers",
   "title": "CI workflow triggers point at targets that still exist",
   "source": "change.ci.triggers.1",
-  "status": "implemented",
+  "status": "passing",
   "owner": "tauri-bridge",
   "file": "src/ciWorkflows.test.ts",
   "target": ".github/workflows/android-apk.yml, .github/workflows/release.yml",
