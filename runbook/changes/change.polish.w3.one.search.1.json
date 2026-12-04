@@ -1,0 +1,56 @@
+{
+  "id": "change.polish.w3.one.search.1",
+  "title": "One search: no query form, no provider select on the results page, one presentResults list with one status line",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.tsx",
+    "src/modules/Search.test.tsx",
+    "src/modules/Search.tsx",
+    "src/searchOmnibox.test.tsx",
+    "src/ui.test.tsx"
+  ],
+  "skills": [
+    "deterministic-tests",
+    "test-generation"
+  ],
+  "contracts": [
+    "change-contract",
+    "feature-contract",
+    "test-contract",
+    "test-validation-contract",
+    "definition-of-success-contract"
+  ],
+  "tests": [
+    "test.w3.search.no-query-form",
+    "test.w3.search.no-provider-select.results-page",
+    "test.w3.search.provider-still-wired",
+    "test.w3.search.rows-presentResults",
+    "test.w3.search.one-status-line",
+    "test.w3.omnibox.submit-opens-results"
+  ],
+  "success": {
+    "assertions": [
+      "Item 6: the search results page (browser.search / .search-module) renders no query form — no <form>, no text/search input inside the module — and this stays true after the change (regression guard)",
+      "Item 6: submitting the omnibox still opens the list — runSearch (App.tsx:469-482) and submitOmni (App.tsx:692+) are unchanged; an omnibox submit navigates to browser.search and .search-module renders .results rows",
+      "Item 7: the provider select is gone from the results page — the omnibox form no longer renders select.omni-provider (App.tsx:1925-1932 removed); no <select> is rendered by .search-module or the omnibox",
+      "Item 7: the stored provider still drives the search — provider state (App.tsx:117), setSearchProvider, changeProvider (App.tsx:629-634), and the provider prop passed to <Search> (App.tsx:1637) stay; webSearch in src/lib/tools.ts keeps using the stored provider; the ProfileMenu select (src/ProfileMenu.tsx ~49-51) and the SettingsView provider control (service.policy, App.tsx:1685-1686) remain — those are not on the results page",
+      "Item 27: every rendered row is built from presentResults (src/lib/searchView.ts) and shows host, title (link), snippet in that order; data equals presentResults(results) exactly — no rank numbers, no per-row engine chips, no full-URL line in any layout",
+      "Item 27: the status region is one line — a single status span containing the result count (query echo and provider label allowed inside it); the three-span status row and the .search-note hint span are gone from .search-status",
+      "Existing tests updated only where the old row/status anatomy was asserted (src/ui.test.tsx lines 109-151): the .engine-chip assertion is replaced by row-anatomy assertions; the six data-layout container assertions remain passing",
+      "All tests pass twice in a row with no network, clock, random, or order dependence"
+    ],
+    "evidence": [
+      "bun run test (executed as bun x vitest run on this Windows host — WDAC blocks node_modules/.bin shims)",
+      "bun run test",
+      "bun run validate",
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vitest run",
+      "bun x vite build",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}

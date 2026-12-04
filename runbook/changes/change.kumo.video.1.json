@@ -1,0 +1,42 @@
+{
+  "id": "change.kumo.video.1",
+  "title": "Kumo records a real H.264 MP4 from live CDP page frames and verifies it with ffprobe",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "browser-ops",
+  "files": [
+    "runbook/changes/change.kumo.video.1.json",
+    "docs/release/kumo-video-after-polish.json",
+    "docs/release/kumo-session-after-polish.mp4"
+  ],
+  "created": [
+    "runbook/changes/change.kumo.video.1.json",
+    "docs/release/kumo-video-after-polish.json",
+    "docs/release/kumo-session-after-polish.mp4"
+  ],
+  "skills": ["contract-first-feature", "deterministic-tests", "definition-of-success"],
+  "contracts": ["change-contract", "definition-of-success-contract", "browser-pool-extension-contract"],
+  "tests": [
+    "test.video.args",
+    "test.video.manifest",
+    "test.video.visible-change",
+    "test.video.doctor",
+    "test.video.ffmpeg-args",
+    "test.video.ffprobe",
+    "test.video.encode",
+    "test.video.refusals",
+    "test.video.agent-path",
+    "test.video.stale-output"
+  ],
+  "success": {
+    "assertions": [
+      "Argument parsing, manifest building, ffmpeg argument construction and ffprobe checking are pure functions with deterministic unit tests that use no real ffmpeg, clock or network",
+      "Every refusal has a deterministic test that was watched failing with its guard switched off",
+      "A live run of kumo record --live --video against the built Topos preview writes an H.264 MP4 built from real Page.captureScreenshot frames",
+      "ffprobe reports h264, the captured width, height and frame rate, and at least 30 frames; the command fails loudly when they disagree",
+      "The video manifest and command output state deterministic:false and that the file is a capture of one run",
+      "docs/release/kumo-video-after-polish.json holds the ffprobe output as the program wrote it, a command that reproduces it, and the SHA-256 of the MP4"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run test:validate"]
+  }
+}

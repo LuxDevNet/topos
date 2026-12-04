@@ -1,0 +1,58 @@
+{
+  "id": "change.polish.w7.motion.once.1",
+  "title": "Motion, once: spring padding is the only view-open motion; registry appliesTo matches reality; pageIn opacity-0 and the New Tab breathe loop removed; one shared 200ms row transform",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "design/registry.ludvig.json",
+    "src/App.css",
+    "src/assets/design/registry.json",
+    "src/lib/motion.test.ts",
+    "src/polish.w6.paint.test.ts"
+  ],
+  "skills": [
+    "contract-first-feature",
+    "deterministic-tests",
+    "ludvig-token-audit",
+    "ludvig-generation",
+    "spine-validation"
+  ],
+  "contracts": [
+    "change-contract",
+    "ludvig-contract",
+    "definition-of-success-contract",
+    "test-contract"
+  ],
+  "tests": [
+    "test.motion.w7.spring-padding.once",
+    "test.motion.w7.appliesTo.matches.transitions",
+    "test.motion.w7.pageIn.no-opacity-from-zero",
+    "test.motion.w7.breathe.newtab.not-infinite",
+    "test.motion.w7.row.transform.shared",
+    "test.motion.w7.row.stagger.four",
+    "test.motion.w7.reduced-motion.cut.kept"
+  ],
+  "success": {
+    "assertions": [
+      "Opening a view runs exactly one padding transition, between --spring-pad-rest (8px) and --spring-pad-open (13px), on --spring-duration (460ms) and --spring-ease; page content is visible on the first frame (no opacity 0 start)",
+      "policy.motion.springPadding.appliesTo in the design registry is the exact set of CSS selectors that transition --spring-pad-rest to --spring-pad-open, verified bidirectionally against src/App.css",
+      "@keyframes pageIn no longer animates opacity from 0; the view-open motion is the spring padding transition from item 1",
+      "The New Tab dot (.nt-brand i) no longer runs an infinite breathe animation",
+      "Search hit rows, note rows, and palette rows share exactly one transform effect on --spring-ease, at most 200ms, with no opacity from 0 and a static stagger covering at most the first four rows",
+      "The prefers-reduced-motion cut is unchanged: transitions ~0ms and animations disabled, including the new row transform and stagger",
+      "No new motion duration, easing, color, font, or shadow token is introduced"
+    ],
+    "evidence": [
+      "bun x vitest run src/lib/motion.test.ts",
+      "bun x vitest run",
+      "bun run test",
+      "bun run validate",
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vite build",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}

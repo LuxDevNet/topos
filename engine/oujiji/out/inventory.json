@@ -373,6 +373,33 @@
       "signature": "export function replaceMarkedRegion(content: string, name: string, block: string)"
     },
     {
+      "id": "engine/oujiji/src/files.test.ts#unreferencedTokens",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 31,
+      "name": "unreferencedTokens",
+      "language": "ts",
+      "exported": false,
+      "signature": "function unreferencedTokens(files: FileMap)"
+    },
+    {
+      "id": "engine/oujiji/src/files.test.ts#withFixture",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 10,
+      "name": "withFixture",
+      "language": "ts",
+      "exported": false,
+      "signature": "function withFixture(write: (dir: string)"
+    },
+    {
+      "id": "engine/oujiji/src/files.test.ts#writeThemeAndStylesheet",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 35,
+      "name": "writeThemeAndStylesheet",
+      "language": "ts",
+      "exported": false,
+      "signature": "function writeThemeAndStylesheet(dir: string)"
+    },
+    {
       "id": "engine/oujiji/src/files.ts#isSeparateRepo",
       "file": "engine/oujiji/src/files.ts",
       "line": 17,
@@ -2596,6 +2623,96 @@
       "signature": "onClose: ()"
     },
     {
+      "id": "src/WidgetBoard.test.tsx#Harness",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 23,
+      "name": "Harness",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function Harness({ initial, active }: { initial: Widget[]; active: string | null })"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#all",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 48,
+      "name": "all",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function all(selector: string)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#box",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 53,
+      "name": "box",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function box(pane: HTMLElement)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#click",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 63,
+      "name": "click",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function click(el: Element)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#drag",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 67,
+      "name": "drag",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function drag(el: Element, dx: number, dy: number)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#pointer",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 57,
+      "name": "pointer",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function pointer(el: Element, type: \"pointerdown\" | \"pointermove\" | \"pointerup\", clientX: number, clientY: number)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#query",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 42,
+      "name": "query",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function query(selector: string)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#render",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 38,
+      "name": "render",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function render(node: ReactNode)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#titles",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 73,
+      "name": "titles",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function titles(selector: string)"
+    },
+    {
+      "id": "src/WidgetBoard.test.tsx#widget",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 18,
+      "name": "widget",
+      "language": "tsx",
+      "exported": false,
+      "signature": "function widget(overrides: Partial<Widget> = {})"
+    },
+    {
       "id": "src/WidgetBoard.tsx#WidgetBoard",
       "file": "src/WidgetBoard.tsx",
       "line": 5,
@@ -2711,6 +2828,24 @@
       "language": "tsx",
       "exported": false,
       "signature": "function unmount()"
+    },
+    {
+      "id": "src/ciWorkflows.test.ts#blockAfter",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 22,
+      "name": "blockAfter",
+      "language": "ts",
+      "exported": false,
+      "signature": "function blockAfter(text: string, key: string)"
+    },
+    {
+      "id": "src/ciWorkflows.test.ts#listItems",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 35,
+      "name": "listItems",
+      "language": "ts",
+      "exported": false,
+      "signature": "function listItems(block: string)"
     },
     {
       "id": "src/focus.test.tsx#byLabel",
@@ -6774,6 +6909,7 @@
       "permissions": [],
       "tests": [
         "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+        "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
         "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
       ]
     },
@@ -6788,6 +6924,7 @@
       "permissions": [],
       "tests": [
         "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+        "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
         "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
       ]
     },
@@ -16563,7 +16700,7 @@
     {
       "path": "docs/DESIGN.md",
       "title": "Topos Design v5 — Borders browser workspace",
-      "lines": 198,
+      "lines": 224,
       "headings": [
         "Topos Design v5 — Borders browser workspace",
         "0. Source of truth",
@@ -16581,7 +16718,12 @@
         "9. Out of scope / decisions"
       ],
       "todo": 0,
-      "links": []
+      "links": [
+        "../runbook/changes/change.polish.w3.one.search.1.json",
+        "../runbook/changes/change.polish.w4.chrome.gets.out.1.json",
+        "../runbook/changes/change.polish.w6.paint.1.json",
+        "../runbook/changes/change.polish.w7.motion.once.1.json"
+      ]
     },
     {
       "path": "docs/HANDOFF-20261128.md",
@@ -16717,7 +16859,7 @@
     {
       "path": "docs/README.md",
       "title": "Topos",
-      "lines": 136,
+      "lines": 148,
       "headings": [
         "Topos",
         "Surfaces",
@@ -16738,24 +16880,30 @@
         "../AGENTS.md",
         "../engine/oujiji/README.md",
         "../runbook/README.md",
+        "../runbook/changes/change.polish.w3.one.search.1.json",
+        "../runbook/changes/change.polish.w4.chrome.gets.out.1.json",
+        "../runbook/changes/change.polish.w6.paint.1.json",
         "DESIGN.md",
         "HANDOFF.md",
         "PLAN.md",
         "changelog.csv",
         "issues.md",
         "notes/20261128_canvas-template-review.md",
+        "notes/20261204_post-polish-repair.md",
         "notes/branch-summary-no5.md",
         "objective.md",
         "questions.md",
         "release/RELEASE-0.4.0.md",
         "release/RELEASE-MAP-0.4.0.md",
+        "release/kumo-video-after-polish.json",
+        "release/smoke-after-polish.json",
         "todo.md"
       ]
     },
     {
       "path": "docs/changelog.csv",
       "title": "changelog.csv",
-      "lines": 52,
+      "lines": 79,
       "headings": [],
       "todo": 0,
       "links": []
@@ -16813,6 +16961,25 @@
       ],
       "todo": 0,
       "links": []
+    },
+    {
+      "path": "docs/notes/20261204_post-polish-repair.md",
+      "title": "Executive Summary",
+      "lines": 68,
+      "headings": [
+        "Executive Summary",
+        "Source map",
+        "What each module changed",
+        "State of the test suite",
+        "What was not verified",
+        "Time against the 300 second block",
+        "Audit Trail"
+      ],
+      "todo": 0,
+      "links": [
+        "../release/kumo-video-after-polish.json",
+        "../release/smoke-after-polish.json"
+      ]
     },
     {
       "path": "docs/notes/branch-summary-no5.md",
@@ -17199,7 +17366,7 @@
     {
       "path": "runbook/README.md",
       "title": "Topos Runbook",
-      "lines": 107,
+      "lines": 109,
       "headings": [
         "Topos Runbook",
         "Scope and authority",
@@ -17212,7 +17379,7 @@
         "Agents (11)",
         "Skills (18)",
         "Workflows (10)",
-        "Contracts (13)"
+        "Contracts (15)"
       ],
       "todo": 0,
       "links": [
@@ -17236,6 +17403,8 @@
         "contracts/derived-artifacts-contract.md",
         "contracts/docs-contract.md",
         "contracts/feature-contract.md",
+        "contracts/feature.polish.window.finished.md",
+        "contracts/feature.postpolish.repair.md",
         "contracts/ludvig-contract.md",
         "contracts/spine-contract.md",
         "contracts/test-contract.md",
@@ -17487,158 +17656,6 @@
       "links": []
     },
     {
-      "path": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "title": "Change Contract: Wave 1 — Quiet the lies",
-      "lines": 152,
-      "headings": [
-        "Change Contract: Wave 1 — Quiet the lies",
-        "Shape",
-        "Body",
-        "File scope (exact)",
-        "Tests (Vitest ids → assertion → file)",
-        "Item-by-item scope against current main (`@ d4b4988`)",
-        "Ownership analysis (single work item — no split)",
-        "Drift audit (parent plan expectations vs current main `@ d4b4988`)",
-        "Evidence notes",
-        "Invariants",
-        "Validation rules"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w2.one.work.surface.md",
-      "title": "Contract: Change — Polish Wave 2, One Work Surface",
-      "lines": 194,
-      "headings": [
-        "Contract: Change — Polish Wave 2, One Work Surface",
-        "Shape",
-        "Fields",
-        "Current architecture on main @ d4b4988 (assumptions stated explicitly)",
-        "How `height: 100%` flex children are achieved without breaking the browser iframe page",
-        "Item-by-item scope",
-        "Ownership split statement",
-        "Invariants",
-        "Tests (all deterministic)",
-        "Validation rules"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w3.one.search.md",
-      "title": "Contract: change.polish.w3.one.search.1",
-      "lines": 126,
-      "headings": [
-        "Contract: change.polish.w3.one.search.1",
-        "Shape",
-        "Source items",
-        "Current state on main (d4b4988) — verified facts",
-        "Change spec",
-        "Item 6 — no query form; omnibox still opens the list (src/modules/Search.tsx; src/App.tsx only if needed)",
-        "Item 7 — provider select leaves the results page (src/App.tsx, src/modules/Search.tsx)",
-        "Item 27 — the list is host/title/snippet with one status line (src/modules/Search.tsx)",
-        "Test plan (deterministic, Vitest + jsdom, two new files + one targeted update)",
-        "Assumptions and dependencies (stated against main d4b4988)",
-        "Out of scope",
-        "Definition of done"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
-      "title": "Contract: change.polish.w4.chrome.gets.out.1",
-      "lines": 121,
-      "headings": [
-        "Contract: change.polish.w4.chrome.gets.out.1",
-        "Shape",
-        "Source items",
-        "Current state on main (d4b4988) — verified facts",
-        "Change spec",
-        "Item 5 — PageHead removal (src/PageViews.tsx, src/App.css)",
-        "Item 31 — Bookmark bar hidden on work surfaces (src/App.tsx renderPage region, src/App.css if needed)",
-        "Item 31 — reachability verification (mandatory; no gaps found on d4b4988)",
-        "Test plan (deterministic, Vitest + jsdom, new file `src/chrome-work.test.tsx`)",
-        "Assumptions and dependencies (stated against main d4b4988)",
-        "Out of scope",
-        "Definition of done"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w5.type.ramp.md",
-      "title": "Contract: change.polish.w5.type.ramp.1",
-      "lines": 151,
-      "headings": [
-        "Contract: change.polish.w5.type.ramp.1",
-        "Ownership note: CSS font-size vs type Ludvig blobs",
-        "Role mapping (binding — the builder may not drift from this table)",
-        "Body role → 15px",
-        "Meta role → 13px",
-        "Unchanged (pinned — regression guards)",
-        "Scope rules",
-        "Deterministic test — `src/typeRamp.test.ts` (new)",
-        "Definition of success"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w6.paint.md",
-      "title": "Contract: change.polish.w6.paint.1",
-      "lines": 99,
-      "headings": [
-        "Contract: change.polish.w6.paint.1",
-        "Shape",
-        "Item mapping (issue = item + 1)",
-        "Step order (binding)",
-        "Test plan (Vitest, deterministic — file/static analysis + CSS parsing, no network, no browser, no clock)",
-        "Assumptions (stated against main @ d4b4988)",
-        "Out of scope (hard)",
-        "Validation"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w7.motion.once.md",
-      "title": "Contract: Change — Wave 7 Motion, once",
-      "lines": 144,
-      "headings": [
-        "Contract: Change — Wave 7 Motion, once",
-        "Shape",
-        "Scope",
-        "Current state (against main @ d4b4988)",
-        "Invariants",
-        "Ownership split (required by change-contract invariant)",
-        "Test contract (`src/lib/motion.test.ts`, newly created)",
-        "Definition of success",
-        "Decisions recorded",
-        "Handoff"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
-      "path": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "title": "Change Contract: change.polish.w8.focus.and.keys.1",
-      "lines": 112,
-      "headings": [
-        "Change Contract: change.polish.w8.focus.and.keys.1",
-        "Body",
-        "1. Why",
-        "2. Scope, per file and owner",
-        "3. Tests (all deterministic — jsdom, no network, no clock, no randomness)",
-        "4. Assumptions against current main (d4b4988)",
-        "5. Gates and rollback",
-        "6. Definition of done"
-      ],
-      "todo": 0,
-      "links": []
-    },
-    {
       "path": "runbook/contracts/definition-of-success-contract.md",
       "title": "Contract: Definition of Success",
       "lines": 51,
@@ -17703,6 +17720,21 @@
         "Shape",
         "Scope statement (from the parent plan)",
         "Execution"
+      ],
+      "todo": 0,
+      "links": []
+    },
+    {
+      "path": "runbook/contracts/feature.postpolish.repair.md",
+      "title": "Contract: feature.postpolish.repair",
+      "lines": 76,
+      "headings": [
+        "Contract: feature.postpolish.repair",
+        "Shape",
+        "Scope",
+        "Change contracts in this batch",
+        "Out of scope",
+        "Verification"
       ],
       "todo": 0,
       "links": []
@@ -19550,6 +19582,55 @@
       "line": 261
     },
     {
+      "id": "WidgetBoard > close removes the widget",
+      "suite": "WidgetBoard",
+      "name": "close removes the widget",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 160
+    },
+    {
+      "id": "WidgetBoard > focused widget carries the focus class",
+      "suite": "WidgetBoard",
+      "name": "focused widget carries the focus class",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 175
+    },
+    {
+      "id": "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "suite": "WidgetBoard",
+      "name": "pointer drag on the title bar moves the widget by the pointer delta",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 115
+    },
+    {
+      "id": "WidgetBoard > pointer events on the empty board change nothing",
+      "suite": "WidgetBoard",
+      "name": "pointer events on the empty board change nothing",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 187
+    },
+    {
+      "id": "WidgetBoard > renders given widgets",
+      "suite": "WidgetBoard",
+      "name": "renders given widgets",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 96
+    },
+    {
+      "id": "WidgetBoard > renders the empty board",
+      "suite": "WidgetBoard",
+      "name": "renders the empty board",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 107
+    },
+    {
+      "id": "WidgetBoard > resize grip changes the size within the minimums",
+      "suite": "WidgetBoard",
+      "name": "resize grip changes the size within the minimums",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 139
+    },
+    {
       "id": "brain memory and context > adds, pins, removes and persists memory facts",
       "suite": "brain memory and context",
       "name": "adds, pins, removes and persists memory facts",
@@ -19814,6 +19895,27 @@
       "name": "test.android.childwebview.mobile: Android and iOS Tauri user agents do not host child webviews",
       "file": "src/lib/webview.test.ts",
       "line": 10
+    },
+    {
+      "id": "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "suite": "ci workflow triggers",
+      "name": "test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 44
+    },
+    {
+      "id": "ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list",
+      "suite": "ci workflow triggers",
+      "name": "test.ci.workflows.triggers: matrix.platform is still defined in the include list",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 75
+    },
+    {
+      "id": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
+      "suite": "ci workflow triggers",
+      "name": "test.ci.workflows.triggers: release build job runs on boat",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 58
     },
     {
       "id": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
@@ -20859,11 +20961,32 @@
       "line": 33
     },
     {
+      "id": "repository reader > a token referenced nowhere is still reported",
+      "suite": "repository reader",
+      "name": "a token referenced nowhere is still reported",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 73
+    },
+    {
+      "id": "repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
+      "suite": "repository reader",
+      "name": "a token referenced only from a stylesheet is not an unreferenced-token gap",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 65
+    },
+    {
       "id": "repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "suite": "repository reader",
       "name": "keeps the separate Kumo repository out of the Topos inventory",
       "file": "engine/oujiji/src/files.test.ts",
-      "line": 5
+      "line": 43
+    },
+    {
+      "id": "repository reader > readRepo returns a .css file with its content",
+      "suite": "repository reader",
+      "name": "readRepo returns a .css file with its content",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 50
     },
     {
       "id": "research agent loop > clamps step limits and tolerates malformed tool arguments",
@@ -21554,11 +21677,25 @@
       "line": 73
     },
     {
-      "id": "docs/DESIGN.md:67",
+      "id": "docs/DESIGN.md:135",
+      "source": "doc",
+      "statement": "do not move.",
+      "file": "docs/DESIGN.md",
+      "line": 135
+    },
+    {
+      "id": "docs/DESIGN.md:46",
+      "source": "doc",
+      "statement": "never gains a backdrop filter\", which dropped those four (`change.docs.repaircloseout.1`). Same contract, `change.polish.w6.paint.1`.",
+      "file": "docs/DESIGN.md",
+      "line": 46
+    },
+    {
+      "id": "docs/DESIGN.md:79",
       "source": "doc",
       "statement": "never clip.",
       "file": "docs/DESIGN.md",
-      "line": 67
+      "line": 79
     },
     {
       "id": "docs/HANDOFF-20261128.md:6",
@@ -21624,6 +21761,20 @@
       "line": 3
     },
     {
+      "id": "docs/README.md:100",
+      "source": "doc",
+      "statement": "definition of success with assertions and",
+      "file": "docs/README.md",
+      "line": 100
+    },
+    {
+      "id": "docs/README.md:101",
+      "source": "doc",
+      "statement": "never edit it to make a test pass.",
+      "file": "docs/README.md",
+      "line": 101
+    },
+    {
       "id": "docs/README.md:25",
       "source": "doc",
       "statement": "never call a model.",
@@ -21631,25 +21782,18 @@
       "line": 25
     },
     {
-      "id": "docs/README.md:77",
+      "id": "docs/README.md:83",
       "source": "doc",
       "statement": "Never put keys in prompts.",
       "file": "docs/README.md",
-      "line": 77
+      "line": 83
     },
     {
-      "id": "docs/README.md:94",
+      "id": "docs/changelog.csv:64",
       "source": "doc",
-      "statement": "definition of success with assertions and",
-      "file": "docs/README.md",
-      "line": 94
-    },
-    {
-      "id": "docs/README.md:95",
-      "source": "doc",
-      "statement": "never edit it to make a test pass.",
-      "file": "docs/README.md",
-      "line": 95
+      "statement": "never-rendered PageHead component and its orphaned CSS and took the bookmarks bar off work surfaces",
+      "file": "docs/changelog.csv",
+      "line": 64
     },
     {
       "id": "docs/issues.md:31",
@@ -21771,6 +21915,13 @@
       "line": 4
     },
     {
+      "id": "docs/todo.md:46",
+      "source": "doc",
+      "statement": "do not drive the live DOM, and one record mode (`frames`, 12 frames, replay pass). Missing: the second record mode and proof of zero runtime dependencies.",
+      "file": "docs/todo.md",
+      "line": 46
+    },
+    {
       "id": "engine/oujiji/README.md:45",
       "source": "doc",
       "statement": "acceptance criteria, decisions |",
@@ -21813,32 +21964,32 @@
       "line": 3
     },
     {
-      "id": "runbook/README.md:45",
+      "id": "runbook/README.md:46",
       "source": "doc",
       "statement": "Never skip a phase. Never edit a source of truth to make a test pass. Run `bun run test`, `bun run validate`, `bun run oujiji`, and `bun run emit:check` before declaring work done; add `bun run build` and `cd src-tauri && cargo test --lib` ",
       "file": "runbook/README.md",
-      "line": 45
+      "line": 46
     },
     {
-      "id": "runbook/README.md:50",
+      "id": "runbook/README.md:51",
       "source": "doc",
       "statement": "do not own files; they describe how work is performed and verified.",
       "file": "runbook/README.md",
-      "line": 50
+      "line": 51
     },
     {
-      "id": "runbook/README.md:52",
+      "id": "runbook/README.md:53",
       "source": "doc",
       "statement": "success criteria. They assign agents and skills to the four phases.",
       "file": "runbook/README.md",
-      "line": 52
+      "line": 53
     },
     {
-      "id": "runbook/README.md:59",
+      "id": "runbook/README.md:60",
       "source": "doc",
       "statement": "never use a timestamp.",
       "file": "runbook/README.md",
-      "line": 59
+      "line": 60
     },
     {
       "id": "runbook/agents/browser-ops.md:41",
@@ -22009,251 +22160,6 @@
       "line": 46
     },
     {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:104",
-      "source": "doc",
-      "statement": "do not replace it with a new metric | `.bb-status` numbers are measured (`graph.nodes.length`, `historyEntries.length`, `allNotes.length`); settings facts are live counts; Brain counts are computed from storage; no fake figures found in `sr",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 104
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:115",
-      "source": "doc",
-      "statement": "never authors this work.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 115
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:121",
-      "source": "doc",
-      "statement": "do not exist.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 121
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:122",
-      "source": "doc",
-      "statement": "do not exist (the surface is `src/modules/History.tsx`, outside Wave 1's expected file list).",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 122
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:132",
-      "source": "doc",
-      "statement": "never hand-edits.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 132
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:139",
-      "source": "doc",
-      "statement": "never edited, by this change.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 139
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:140",
-      "source": "doc",
-      "statement": "never hand-edited.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 140
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:146",
-      "source": "doc",
-      "statement": "do not approve while the rule and id disagree.",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 146
-    },
-    {
-      "id": "runbook/contracts/change.polish.w1.quiet.the.lies.md:88",
-      "source": "doc",
-      "statement": "never renders a \"Why it feels good\" string. | `src/PageViews.test.tsx` (new) |",
-      "file": "runbook/contracts/change.polish.w1.quiet.the.lies.md",
-      "line": 88
-    },
-    {
-      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:141",
-      "source": "doc",
-      "statement": "do not edit `src/PageViews.tsx` under this id.",
-      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
-      "line": 141
-    },
-    {
-      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:162",
-      "source": "doc",
-      "statement": "never hand-edited; if derived artifacts drift,",
-      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
-      "line": 162
-    },
-    {
-      "id": "runbook/contracts/change.polish.w2.one.work.surface.md:167",
-      "source": "doc",
-      "statement": "never by the author alone.",
-      "file": "runbook/contracts/change.polish.w2.one.work.surface.md",
-      "line": 167
-    },
-    {
-      "id": "runbook/contracts/change.polish.w3.one.search.md:108",
-      "source": "doc",
-      "statement": "do not touch `Search.tsx` or the omnibox form; Wave 4 (`change.polish.w4.chrome-gets-out.1`) touches `App.tsx` elsewhere (PageHead, bookmarks bar) and its contract explicitly states \"omnibox submit opens the list — Wave 3 keeps this\". This ",
-      "file": "runbook/contracts/change.polish.w3.one.search.md",
-      "line": 108
-    },
-    {
-      "id": "runbook/contracts/change.polish.w3.one.search.md:110",
-      "source": "doc",
-      "statement": "never by discarding one side silently.",
-      "file": "runbook/contracts/change.polish.w3.one.search.md",
-      "line": 110
-    },
-    {
-      "id": "runbook/contracts/change.polish.w3.one.search.md:87",
-      "source": "doc",
-      "statement": "do not edit `src/App.css`** for this — if a style hook feels genuinely required, escalate instead of widening scope (Wave 5 and 6 own `App.css`).",
-      "file": "runbook/contracts/change.polish.w3.one.search.md",
-      "line": 87
-    },
-    {
-      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:106",
-      "source": "doc",
-      "statement": "do not widen file scope silently.",
-      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
-      "line": 106
-    },
-    {
-      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:61",
-      "source": "doc",
-      "statement": "never rendered anywhere in `src/`** — no call sites exist. It is currently dead code.",
-      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
-      "line": 61
-    },
-    {
-      "id": "runbook/contracts/change.polish.w4.chrome.gets.out.md:72",
-      "source": "doc",
-      "statement": "Do not touch `.brain-page-head`.",
-      "file": "runbook/contracts/change.polish.w4.chrome.gets.out.md",
-      "line": 72
-    },
-    {
-      "id": "runbook/contracts/change.polish.w5.type.ramp.md:127",
-      "source": "doc",
-      "statement": "Do not touch `design/theme.*.ludvig.json`, `design/registry.ludvig.json`, `src/assets/design/`, or any `--` custom property. Do not hand-edit emitted files (`engine/oujiji/out/*`, `spine/`, `ludvig/`, `docs/issues.md`, `docs/todo.md`, `docs",
-      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
-      "line": 127
-    },
-    {
-      "id": "runbook/contracts/change.polish.w5.type.ramp.md:128",
-      "source": "doc",
-      "statement": "never a timestamp. A missing selector fails the test unless the table was updated.",
-      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
-      "line": 128
-    },
-    {
-      "id": "runbook/contracts/change.polish.w5.type.ramp.md:148",
-      "source": "doc",
-      "statement": "never by the author alone.",
-      "file": "runbook/contracts/change.polish.w5.type.ramp.md",
-      "line": 148
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:39",
-      "source": "doc",
-      "statement": "never requested\",",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 39
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:44",
-      "source": "doc",
-      "statement": "never bar text contrast would fall below the registry's declared level (registry.json a11y.bodyContrastMinimum: 4.5, WCAG 2.2 AA target)\"",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 44
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:71",
-      "source": "doc",
-      "statement": "never the computed bar text contrast would drop below the registry's declared `bodyContrastMinimum: 4.5`, the blur is removed and the bars render opaque (`--menu` solid, theme.hc.json `--menu: #000` satisfies this naturally). Deterministic,",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 71
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:84",
-      "source": "doc",
-      "statement": "never redefines it.",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 84
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:93",
-      "source": "doc",
-      "statement": "never ships if it forces the work surface to blur; if the single chrome blur cannot hold AA contrast on a theme, that theme's bars ship opaque (blur removed) — that is the done-when, not a fallback.",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 93
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:97",
-      "source": "doc",
-      "statement": "never silent drift).",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 97
-    },
-    {
-      "id": "runbook/contracts/change.polish.w6.paint.md:98",
-      "source": "doc",
-      "statement": "never the author; `verified` requires verbatim command output including the `bun x` evidence set above.",
-      "file": "runbook/contracts/change.polish.w6.paint.md",
-      "line": 98
-    },
-    {
-      "id": "runbook/contracts/change.polish.w7.motion.once.md:106",
-      "source": "doc",
-      "statement": "never the author alone.",
-      "file": "runbook/contracts/change.polish.w7.motion.once.md",
-      "line": 106
-    },
-    {
-      "id": "runbook/contracts/change.polish.w7.motion.once.md:91",
-      "source": "doc",
-      "statement": "never hand-edited**: edit the canonical blob, then regenerate (`bun run oujiji` + `bun run oujiji:emit -- --write --change change.derived.artifacts.1`, `bun run emit:check`), so `test.design.registry-sync` stays green. This portion of the c",
-      "file": "runbook/contracts/change.polish.w7.motion.once.md",
-      "line": 91
-    },
-    {
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:111",
-      "source": "doc",
-      "statement": "never verifies its own work). Status advances `draft → approved → active → verified` per the change-contract lifecycle.",
-      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "line": 111
-    },
-    {
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:36",
-      "source": "doc",
-      "statement": "never the #pageViewport wrapper.\",",
-      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "line": 36
-    },
-    {
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:64",
-      "source": "doc",
-      "statement": "never moves keyboard focus into the opened tool. `#pageViewport` has `tabIndex={-1}` (App.tsx ~L2015) and the user lands nowhere (or on the body).",
-      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "line": 64
-    },
-    {
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:72",
-      "source": "doc",
-      "statement": "never focus `#pageViewport` as a target. `src/` is read freely; implementation goes through the owning agent under this contract. |",
-      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "line": 72
-    },
-    {
-      "id": "runbook/contracts/change.polish.w8.focus.and.keys.md:93",
-      "source": "doc",
-      "statement": "never the retired `activate()`), advance one `requestAnimationFrame`, assert `document.activeElement` is the surface's primary control and is not the `#pageViewport` element. Also assert the `Ctrl+F` find-input focus effect (App.tsx ~L317–3",
-      "file": "runbook/contracts/change.polish.w8.focus.and.keys.md",
-      "line": 93
-    },
-    {
       "id": "runbook/contracts/definition-of-success-contract.md:12",
       "source": "doc",
       "statement": "acceptance criteria\",",
@@ -22308,6 +22214,13 @@
       "statement": "never the author.",
       "file": "runbook/contracts/feature.polish.window.finished.md",
       "line": 34
+    },
+    {
+      "id": "runbook/contracts/feature.postpolish.repair.md:75",
+      "source": "doc",
+      "statement": "never by the author.",
+      "file": "runbook/contracts/feature.postpolish.repair.md",
+      "line": 75
     },
     {
       "id": "runbook/contracts/test-validation-contract.md:49",
@@ -22786,11 +22699,32 @@
       "line": 91
     },
     {
-      "id": "test:engine/oujiji/src/files.test.ts:5",
+      "id": "test:engine/oujiji/src/files.test.ts:43",
       "source": "test",
       "statement": "repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "file": "engine/oujiji/src/files.test.ts",
-      "line": 5
+      "line": 43
+    },
+    {
+      "id": "test:engine/oujiji/src/files.test.ts:50",
+      "source": "test",
+      "statement": "repository reader > readRepo returns a .css file with its content",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 50
+    },
+    {
+      "id": "test:engine/oujiji/src/files.test.ts:65",
+      "source": "test",
+      "statement": "repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 65
+    },
+    {
+      "id": "test:engine/oujiji/src/files.test.ts:73",
+      "source": "test",
+      "statement": "repository reader > a token referenced nowhere is still reported",
+      "file": "engine/oujiji/src/files.test.ts",
+      "line": 73
     },
     {
       "id": "test:engine/oujiji/src/scan.test.ts:100",
@@ -23122,6 +23056,55 @@
       "line": 41
     },
     {
+      "id": "test:src/WidgetBoard.test.tsx:107",
+      "source": "test",
+      "statement": "WidgetBoard > renders the empty board",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 107
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:115",
+      "source": "test",
+      "statement": "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 115
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:139",
+      "source": "test",
+      "statement": "WidgetBoard > resize grip changes the size within the minimums",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 139
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:160",
+      "source": "test",
+      "statement": "WidgetBoard > close removes the widget",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 160
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:175",
+      "source": "test",
+      "statement": "WidgetBoard > focused widget carries the focus class",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 175
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:187",
+      "source": "test",
+      "statement": "WidgetBoard > pointer events on the empty board change nothing",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 187
+    },
+    {
+      "id": "test:src/WidgetBoard.test.tsx:96",
+      "source": "test",
+      "statement": "WidgetBoard > renders given widgets",
+      "file": "src/WidgetBoard.test.tsx",
+      "line": 96
+    },
+    {
       "id": "test:src/chrome-work.test.tsx:131",
       "source": "test",
       "statement": "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
@@ -23176,6 +23159,27 @@
       "statement": "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
       "file": "src/chrome-work.test.tsx",
       "line": 253
+    },
+    {
+      "id": "test:src/ciWorkflows.test.ts:44",
+      "source": "test",
+      "statement": "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 44
+    },
+    {
+      "id": "test:src/ciWorkflows.test.ts:58",
+      "source": "test",
+      "statement": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 58
+    },
+    {
+      "id": "test:src/ciWorkflows.test.ts:75",
+      "source": "test",
+      "statement": "ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 75
     },
     {
       "id": "test:src/focus.test.tsx:127",
@@ -25156,26 +25160,6 @@
     },
     {
       "kind": "unreferenced-token",
-      "id": "--control-h",
-      "detail": "--control-h is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--icon-btn-pad",
-      "detail": "--icon-btn-pad is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--icon-btn-size",
-      "detail": "--icon-btn-size is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--icon-l",
-      "detail": "--icon-l is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
       "id": "--pal-radius",
       "detail": "--pal-radius is not referenced by source"
     },
@@ -25196,53 +25180,8 @@
     },
     {
       "kind": "unreferenced-token",
-      "id": "--picker-veil",
-      "detail": "--picker-veil is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--pill-radius",
-      "detail": "--pill-radius is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--scrim",
-      "detail": "--scrim is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-a11y",
-      "detail": "--shadow-a11y is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-approve",
-      "detail": "--shadow-approve is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-banner",
-      "detail": "--shadow-banner is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-menu",
-      "detail": "--shadow-menu is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
       "id": "--shadow-pal",
       "detail": "--shadow-pal is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-restore",
-      "detail": "--shadow-restore is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-search",
-      "detail": "--shadow-search is not referenced by source"
     },
     {
       "kind": "unreferenced-token",
@@ -25253,60 +25192,20 @@
       "kind": "unreferenced-token",
       "id": "--shadow-tip",
       "detail": "--shadow-tip is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-widget",
-      "detail": "--shadow-widget is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--shadow-widget-focus",
-      "detail": "--shadow-widget-focus is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-1",
-      "detail": "--space-1 is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-2",
-      "detail": "--space-2 is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-3",
-      "detail": "--space-3 is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-4",
-      "detail": "--space-4 is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-5",
-      "detail": "--space-5 is not referenced by source"
-    },
-    {
-      "kind": "unreferenced-token",
-      "id": "--space-6",
-      "detail": "--space-6 is not referenced by source"
     }
   ],
   "counts": {
-    "functions": 730,
+    "functions": 745,
     "features": 76,
     "commands": 249,
     "tokens": 839,
-    "docs": 97,
+    "docs": 91,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 371,
-    "successCriteria": 523,
-    "coverageGaps": 333,
+    "tests": 384,
+    "successCriteria": 506,
+    "coverageGaps": 329,
     "planned": 10,
-    "gaps": 38
+    "gaps": 17
   }
 }

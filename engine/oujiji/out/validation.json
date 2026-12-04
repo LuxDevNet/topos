@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 52 lines, 0 headings",
+      "message": "docs/changelog.csv: 79 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -212,7 +212,7 @@
     {
       "id": "ludvig.tokens",
       "status": "warn",
-      "message": "38 of 839 tokens are not referenced in source",
+      "message": "17 of 839 tokens are not referenced in source",
       "evidence": [
         "src/assets/design/theme.chrome.json:--bg-aurora",
         "src/assets/design/theme.chrome.json:--bg-aurora-size",
@@ -224,40 +224,19 @@
         "src/assets/design/theme.chrome.json:--bg-none-size",
         "src/assets/design/theme.chrome.json:--bg-weave",
         "src/assets/design/theme.chrome.json:--bg-weave-size",
-        "src/assets/design/theme.chrome.json:--control-h",
-        "src/assets/design/theme.chrome.json:--icon-btn-pad",
-        "src/assets/design/theme.chrome.json:--icon-btn-size",
-        "src/assets/design/theme.chrome.json:--icon-l",
         "src/assets/design/theme.chrome.json:--pal-radius",
         "src/assets/design/theme.chrome.json:--picker-fill",
         "src/assets/design/theme.chrome.json:--picker-radius",
         "src/assets/design/theme.chrome.json:--picker-ring",
-        "src/assets/design/theme.chrome.json:--picker-veil",
-        "src/assets/design/theme.chrome.json:--pill-radius",
-        "src/assets/design/theme.chrome.json:--scrim",
-        "src/assets/design/theme.chrome.json:--shadow-a11y",
-        "src/assets/design/theme.chrome.json:--shadow-approve",
-        "src/assets/design/theme.chrome.json:--shadow-banner",
-        "src/assets/design/theme.chrome.json:--shadow-menu",
         "src/assets/design/theme.chrome.json:--shadow-pal",
-        "src/assets/design/theme.chrome.json:--shadow-restore",
-        "src/assets/design/theme.chrome.json:--shadow-search",
         "src/assets/design/theme.chrome.json:--shadow-search-focus",
-        "src/assets/design/theme.chrome.json:--shadow-tip",
-        "src/assets/design/theme.chrome.json:--shadow-widget",
-        "src/assets/design/theme.chrome.json:--shadow-widget-focus",
-        "src/assets/design/theme.chrome.json:--space-1",
-        "src/assets/design/theme.chrome.json:--space-2",
-        "src/assets/design/theme.chrome.json:--space-3",
-        "src/assets/design/theme.chrome.json:--space-4",
-        "src/assets/design/theme.chrome.json:--space-5",
-        "src/assets/design/theme.chrome.json:--space-6"
+        "src/assets/design/theme.chrome.json:--shadow-tip"
       ]
     },
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "47 change contract(s) parse",
+      "message": "67 change contract(s) parse",
       "evidence": []
     },
     {
@@ -350,21 +329,19 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "371 deterministic tests discovered",
+      "message": "384 deterministic tests discovered",
       "evidence": []
     },
     {
       "id": "tests.coverage",
-      "status": "warn",
-      "message": "1 source file(s) have no direct test companion",
-      "evidence": [
-        "src/WidgetBoard.tsx"
-      ]
+      "status": "pass",
+      "message": "Every source file has a direct test companion",
+      "evidence": []
     }
   ],
   "counts": {
-    "pass": 38,
-    "warn": 2,
+    "pass": 39,
+    "warn": 1,
     "fail": 0
   }
 }

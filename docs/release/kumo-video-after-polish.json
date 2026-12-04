@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "change": "change.kumo.video.1",
+  "module": "M7: Kumo records a video you can watch",
+  "recordedOn": "2026-12-04",
+  "deterministic": false,
+  "boundary": "This is a capture of one run of a real page. It is not deterministic: another run records different frames and produces a different file.",
+  "target": {
+    "url": "http://127.0.0.1:4174/",
+    "page": "Topos production build (title 'topos'), served by `bun x vite preview --host 127.0.0.1 --port 4174 --strictPort` after `bun x vite build` in the Topos worktree",
+    "browser": "Microsoft Edge Edg/158.0.4370.45, headless, started with --remote-debugging-port=9357 and its own profile directory",
+    "previewHostNote": "`--host 127.0.0.1` was added because the preview command without it listened on ::1 only, so http://127.0.0.1:4174/ was refused"
+  },
+  "command": "bun bin/kumo.ts record http://127.0.0.1:4174/ --live --video --cdp http://127.0.0.1:9357",
+  "commandExitCode": 0,
+  "capture": {
+    "source": "Page.captureScreenshot over the Chrome DevTools Protocol",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "fps": 10,
+    "requestedDurationMs": 4000,
+    "measuredCaptureMs": 4026,
+    "frameCount": 41,
+    "framePatternOnDisk": "./storage/record/frame-%04d.png",
+    "frameFilesRemainingOnDisk": 41,
+    "firstLastFrameDiffer": true,
+    "visibleChange": "The first visible text control on the page (the address bar) was clicked with Input.dispatchMouseEvent and given the text 'kumo' with Input.insertText. The first frame shows 'topos://newtab'; the last frame shows the address bar focused with 'kumo' typed in it."
+  },
+  "encoding": {
+    "program": "C:\\Users\\gabri\\AppData\\Local\\Microsoft\\WinGet\\Links/ffmpeg.exe",
+    "arguments": [
+      "-framerate",
+      "10",
+      "-i",
+      "./storage/record/frame-%04d.png",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "./storage/record/session.mp4"
+    ]
+  },
+  "ffprobe": {
+    "command": "ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json docs/release/kumo-session-after-polish.mp4",
+    "exitCode": 0,
+    "outputVerbatim": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"width\": 1280,\n            \"height\": 720,\n            \"r_frame_rate\": \"10/1\",\n            \"nb_frames\": \"41\"\n        }\n    ],\n    \"format\": {\n        \"duration\": \"4.100000\",\n        \"size\": \"21602\"\n    }\n}\n",
+    "independentFrameCount": {
+      "command": "ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 storage/record/session.mp4",
+      "exitCode": 0,
+      "output": "41",
+      "runFrom": "the Kumo staging directory, where storage/record/session.mp4 is"
+    },
+    "outputLineEndings": "Converted from CRLF (the Windows console output of ffprobe) to LF.",
+    "commandRunFrom": "the Topos worktree root"
+  },
+  "comparison": {
+    "codec": {
+      "captured": "libx264 requested",
+      "probed": "h264",
+      "agree": true
+    },
+    "width": {
+      "captured": 1280,
+      "probed": 1280,
+      "agree": true
+    },
+    "height": {
+      "captured": 720,
+      "probed": 720,
+      "agree": true
+    },
+    "frameRate": {
+      "captured": 10,
+      "probed": "10/1",
+      "agree": true
+    },
+    "frames": {
+      "captured": 41,
+      "probed": 41,
+      "agree": true
+    },
+    "durationSeconds": {
+      "captured": 4.1,
+      "probed": 4.1,
+      "agree": true
+    },
+    "atLeast30Frames": true,
+    "atLeast3Seconds": true
+  },
+  "video": {
+    "path": "docs/release/kumo-session-after-polish.mp4",
+    "sourcePathInKumo": "storage/record/session.mp4",
+    "bytes": 21602,
+    "sha256": "28a4b5f50a336652ee03025d8a13dc4e38ee28fdf5410424a2e2c54294c9b94f",
+    "sha256CrossCheck": "The same digest was produced by PowerShell Get-FileHash on both the Kumo file and this copy."
+  },
+  "limits": [
+    "The page was the Vite production build in a headless Edge tab, not the Tauri desktop shell. Native window controls and Rust commands were not exercised.",
+    "Frames are individual screenshots requested on a timer and encoded at a nominal 10 fps. This is not a browser-native screencast, and the instant each frame was really taken is approximate.",
+    "The new tab had no notes, so most of the frame is empty and the file is 21 KB.",
+    "Only a 1280x720 viewport at device scale factor 1 was captured.",
+    "Earlier attempts in this session recorded a connection-refused page and then an unchanged page. Both were discarded. They led to two guards in the code: a failed navigation is refused, and a capture whose first and last frames are identical is refused.",
+    "The deterministic path (`kumo record` without --live) still writes its SVG frame manifest and is not a video."
+  ]
+}

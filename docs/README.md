@@ -29,6 +29,12 @@ Standalone plugin-ready agentic browser workbench. Rust (Tauri 2) host + React/T
 - **Whole-app opacity** — one `--app-opacity` multiplier on `#root`; the Tauri window is transparent, so reducing it reveals the desktop instead of dimming selected panels only.
 - **Real chrome** – Downloads records files opened or saved through the desktop bridge and finished native webview downloads; Memory and the bottom bar read real notes, canvas, history, project and bookmark counts.
 
+**Amendments (2026-12-04, `change.docs.postpolishsync.1`).**
+
+- **Search provider.** The address bar no longer holds a provider select. `change.polish.w3.one.search.1` ([contract](../runbook/changes/change.polish.w3.one.search.1.json), commit `7de9296`) removed it. Choose the provider in the profile menu (`Search provider`) or in Settings under Search. The stored provider still drives search and the cache key, and `src/searchOmnibox.test.tsx` asserts that the omnibox has no provider select while the profile menu has one. The results page renders one list and no query or provider controls of its own.
+- **Fonts.** The default font preset is `system`, so first paint makes no webfont request. The Borders, Bricolage, Inter and Editorial serif presets are selectable in Design and are fetched only when chosen (`change.polish.w6.paint.1`, [contract](../runbook/changes/change.polish.w6.paint.1.json)).
+- **Bookmarks bar.** The bar does not render on work surfaces such as code, canvas, notes, search and agent (`change.polish.w4.chrome.gets.out.1`, [contract](../runbook/changes/change.polish.w4.chrome.gets.out.1.json)).
+
 ## Default tools
 
 `web_search`, `cron_search`, `scheduled_search`, `node_map_search`, `notes_highlight_search`, `notes_list`, `canvas_run`, `file_read`, `file_write`.
@@ -91,7 +97,7 @@ When the network is rate-limited, providers may return captcha/anomaly pages; th
 
 Start at [AGENTS.md](../AGENTS.md) and [runbook/README.md](../runbook/README.md). The runbook is
 tool-agnostic and machine-indexed by `runbook/registry.json`: 11 agents, 18 skills, 10 workflows and
-13 contracts. Every contract carries an explicit definition of success with assertions and
+15 contracts. Every contract carries an explicit definition of success with assertions and
 evidence commands. Read a source of truth before changing it; never edit it to make a test pass.
 
 ## Handoff and improvement skill
@@ -113,6 +119,8 @@ A design-system + feature pass on top of `no_8`:
 
 Full details, feature/functional diffs and keep/discard recommendations: [branch-summary-no5.md](notes/branch-summary-no5.md).
 
+**Amendment (2026-12-04, `change.docs.postpolishsync.1`).** `origin/no5` is no longer an open branch under review. It merged as pull request #35 on 2026-12-03 (merge commit `861b9fa`), and this clone holds no `origin/no5` remote-tracking ref. The paragraphs above stay as the review record taken at `43b6e17`.
+
 ## Aggregation and emission engine
 
 [Oujiji](../engine/oujiji/README.md) is the build-time discovery engine. It inventories features,
@@ -132,4 +140,8 @@ and [changelog.csv](changelog.csv) is the dated change log. Product decisions re
 [PLAN.md](PLAN.md) and visual canon in [DESIGN.md](DESIGN.md). The 0.4.0 release record is
 [release/RELEASE-0.4.0.md](release/RELEASE-0.4.0.md) and the launch evidence map at
 [release/RELEASE-MAP-0.4.0.md](release/RELEASE-MAP-0.4.0.md); the canvas-template review is
-[notes/20261128_canvas-template-review.md](notes/20261128_canvas-template-review.md).
+[notes/20261128_canvas-template-review.md](notes/20261128_canvas-template-review.md). The post-polish repair
+record is [notes/20261204_post-polish-repair.md](notes/20261204_post-polish-repair.md); its evidence is
+[release/smoke-after-polish.json](release/smoke-after-polish.json),
+[release/kumo-video-after-polish.json](release/kumo-video-after-polish.json) and the recording
+`release/kumo-session-after-polish.mp4`, which is named rather than linked because the link check reads text files only.

@@ -1,0 +1,29 @@
+{
+  "id": "change.tests.widgetboard.1",
+  "title": "Add a deterministic behaviour test for the widget board's pointer handlers",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "test-engineer",
+  "files": ["src/WidgetBoard.test.tsx", "src/WidgetBoard.tsx", "runbook/changes/test.widgetboard.pointer.json"],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation"],
+  "contracts": ["feature-contract", "test-contract", "definition-of-success-contract", "change-contract"],
+  "tests": ["test.widgetboard.pointer"],
+  "success": {
+    "assertions": [
+      "The given widgets render, and an empty widget list renders no board",
+      "Pointer down, move and up on a widget's title bar moves the widget by the pointer distance and reports the snapped position through onMove",
+      "The resize grip changes the size through onResize and never goes under the 260 by 160 minimum",
+      "The close control calls onClose with that widget's id",
+      "Only the widget whose id matches activeId carries the focused class",
+      "Pointer events on the board background call neither onMove nor onResize",
+      "bun run validate no longer lists src/WidgetBoard.tsx under tests.coverage",
+      "bun run test:validate does not list test.widgetboard.pointer under invalid"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run test:validate"]
+  },
+  "notes": [
+    "src/WidgetBoard.test.tsx is newly created by this change.",
+    "src/WidgetBoard.tsx is in scope only so a failing test can prove a defect in it; it is edited only for that reason and the edit is recorded in the module's done.json.",
+    "The behaviour under test already exists; no user-visible behaviour is added."
+  ]
+}

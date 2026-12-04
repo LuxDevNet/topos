@@ -365,6 +365,16 @@
       "description": "Required shape for any new surface, node, tool, or behavior."
     },
     {
+      "id": "feature.polish.window.finished",
+      "file": "runbook/contracts/feature.polish.window.finished.md",
+      "description": "Umbrella feature contract for the 8-wave Topos polish plan (GitHub issue #1): make the existing window feel finished with no new surfaces."
+    },
+    {
+      "id": "feature.postpolish.repair",
+      "file": "runbook/contracts/feature.postpolish.repair.md",
+      "description": "Umbrella feature contract for the post-polish repair batch. Release evidence, tests, contracts, docs and CI triggers must match the merged window, and Kumo must record a real video."
+    },
+    {
       "id": "ludvig-contract",
       "file": "runbook/contracts/ludvig-contract.md",
       "description": "Required shape for Ludvig theme and layout artifacts."

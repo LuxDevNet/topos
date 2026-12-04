@@ -49,3 +49,30 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-11-28,Adapted the canvas-template node styling connectors toolbar controls marquee selection and minimap into the Topos canvas
 2026-11-28,Released v0.4.0 with native webviews workspace restore tab groups AI search summaries canvas template adaptation and IDE pages
 2026-12-02,Upgraded the IDE editor to CodeMirror 6 with lazy language parsers active line bracket matching Ludvig-variable theming and preserved Prettier save flows
+2026-12-02,Added a Tauri 2 Android host that fits the shell to a phone viewport and builds a sideloadable debug APK in CI
+2026-12-02,Consolidated canvas chrome cleared the omnibox on a fresh tab and applied one radius app-wide
+2026-12-02,Guarded Tauri command arguments with label coordinate and path validators plus unit tests
+2026-12-02,Moved design presets into the Ludvig blobs and evicted reference blobs from design
+2026-12-02,Bumped vitest and cookie for published security advisories (authored 2026-12-02 and committed 2026-12-03)
+2026-12-03,Merged the Android APK build (pull request 34) and no5 (pull request 35) whose merge diff adds the widget board the chrome and high-contrast theme files and type.ludvig.json with named font presets
+2026-12-03,Pinned node types explicitly for TypeScript 6.0 and vitest 4
+2026-12-03,Approved eight polish wave change contracts under feature.polish.window.finished.1
+2026-12-03,Fixed widget placement so a freshly placed widget tab activates
+2026-12-03,Polish wave 1 removed leftover copy poster rows and the fake Extensions id column
+2026-12-03,Polish wave 2 made work surfaces fill the page and anchored the fill pane on the code editor and canvas
+2026-12-03,Polish wave 3 removed the omnibox provider select and reduced the search results page to one list with no controls of its own
+2026-12-03,Polish wave 4 deleted the never-rendered PageHead component and its orphaned CSS and took the bookmarks bar off work surfaces
+2026-12-03,Polish wave 5 applied the 13 15 18 type ramp to work surfaces
+2026-12-03,Polish wave 6 made first paint font-free gave the work card one shadow and shared one chrome blur with an opaque high-contrast fallback
+2026-12-03,Polish wave 7 moved page open to a starting-style spring padding removed the opacity start from pageIn and aligned the registry spring padding selectors with the CSS
+2026-12-03,Restored the Rule interface dropped during the wave 7 merge reconciliation
+2026-12-03,Polish wave 8 moved focus into the opened tool and aligned tab keys with the registry
+2026-12-04,Approved the umbrella contract feature.postpolish.repair for the post-polish repair batch
+2026-12-04,Added a seven-case behaviour test for the widget board
+2026-12-04,Made the Oujiji reader load css files so the unreferenced-token report reads stylesheets
+2026-12-04,Registered two umbrella contracts in the runbook registry (13 to 15 contracts) and converted the eight polish wave contracts from Markdown to JSON under runbook/changes
+2026-12-04,Brought the hand-written docs up with the merged window with dated amendments and 18 changelog rows
+2026-12-04,Pointed the android-apk workflow at pushes to main and replaced the boat runner label in the release build job with the matrix runners; change.ci.runnerrestore.1 then restored boat and no release has run on it
+2026-12-04,Reworked the release smoke script to drive the merged UI and recaptured its evidence from a preview proven to serve the build
+2026-12-04,Recorded evidence that kumo record --live --video writes an H.264 MP4 from captured page frames
+2026-12-04,Regenerated the Oujiji inventory after the repair merges

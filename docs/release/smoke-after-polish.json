@@ -1,0 +1,369 @@
+{
+  "schema": 2,
+  "capturedAt": "2026-12-04T09:10:54.042Z",
+  "url": "http://127.0.0.1:4175/",
+  "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "servedBuild": {
+    "method": "SHA-256 of the GET response body for the smoke URL, compared with SHA-256 of dist/index.html in the working directory",
+    "build": "dist/index.html",
+    "present": true,
+    "servedSha256": "20fe250e42b0a9851621061e811df640a4cf39d7ef43da0e5703be3d8d84bc9a",
+    "buildSha256": "20fe250e42b0a9851621061e811df640a4cf39d7ef43da0e5703be3d8d84bc9a",
+    "identical": true
+  },
+  "title": "topos",
+  "ribbon": [
+    "Downloads",
+    "Notes",
+    "Canvas",
+    "Code",
+    "Agent",
+    "Brain",
+    "Settings",
+    "Design",
+    "Extensions",
+    "Toggle bottom toolbar"
+  ],
+  "barClosedHeight": 28,
+  "barHoverHeight": 28,
+  "barPinned": {
+    "pinned": true,
+    "height": 192
+  },
+  "surfaceChecks": {
+    "Downloads": {
+      "clicked": true,
+      "expected": "browser.viewport",
+      "active": "browser.viewport",
+      "panel": {
+        "open": true,
+        "label": "Downloads"
+      }
+    },
+    "Notes": {
+      "clicked": true,
+      "expected": "workspace.notes",
+      "active": "workspace.notes",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Canvas": {
+      "clicked": true,
+      "expected": "workspace.canvas",
+      "active": "workspace.canvas",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Code": {
+      "clicked": true,
+      "expected": "workspace.code",
+      "active": "workspace.code",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Agent": {
+      "clicked": true,
+      "expected": "service.agent_host",
+      "active": "service.agent_host",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Brain": {
+      "clicked": true,
+      "expected": "service.memory",
+      "active": "service.memory",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Settings": {
+      "clicked": true,
+      "expected": "service.policy",
+      "active": "service.policy",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Design": {
+      "clicked": true,
+      "expected": "service.design",
+      "active": "service.design",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    },
+    "Extensions": {
+      "clicked": true,
+      "expected": "registry.tools",
+      "active": "registry.tools",
+      "panel": {
+        "open": false,
+        "label": ""
+      }
+    }
+  },
+  "canvas": {
+    "paletteOpenedThroughToggle": true,
+    "paletteOpen": true,
+    "addedCount": 3,
+    "idCount": 7,
+    "uniqueIds": true,
+    "controlsTabClicked": false,
+    "controlsExpanded": false,
+    "json": true,
+    "graph": {
+      "hasNodes": true,
+      "hasEdges": true,
+      "nodeCount": 7
+    },
+    "node": {
+      "tabEnabled": true,
+      "hasKind": true,
+      "hasEdges": false,
+      "kind": "note"
+    },
+    "template": {
+      "controlsState": "expanded",
+      "controls": true,
+      "minimap": true,
+      "title": true,
+      "desc": true,
+      "accent": true,
+      "edges": 3,
+      "styleSaved": true
+    }
+  },
+  "mergedChrome": {
+    "onSurface": "workspace.canvas",
+    "pageTools": true,
+    "bookmarksBarOnWorkSurface": false
+  },
+  "screenshots": {
+    "canvas": "docs/release/smoke-after-polish-canvas.png"
+  },
+  "bottomHistory": {
+    "active": "browser.history",
+    "visible": true
+  },
+  "homeInput": true,
+  "search": {
+    "active": "browser.search",
+    "layout": "cards",
+    "results": [
+      "Smoke result"
+    ],
+    "error": ""
+  },
+  "rawErrors": [],
+  "ignoredErrors": [],
+  "errors": [],
+  "assertions": [
+    {
+      "id": "served-build",
+      "text": "the page at the URL is byte-identical to dist/index.html of this worktree",
+      "pass": true
+    },
+    {
+      "id": "title",
+      "text": "document.title is topos",
+      "pass": true
+    },
+    {
+      "id": "bar-closed",
+      "text": "the closed bottom bar is 28px tall",
+      "pass": true
+    },
+    {
+      "id": "bar-hover",
+      "text": "hovering the bottom bar keeps it at 28px",
+      "pass": true
+    },
+    {
+      "id": "bar-pinned",
+      "text": "the explicit open pins the bottom bar above 28px",
+      "pass": true
+    },
+    {
+      "id": "surface-Downloads",
+      "text": "the ribbon button Downloads opens browser.viewport",
+      "pass": true
+    },
+    {
+      "id": "downloads-panel",
+      "text": "Downloads opens the side panel labelled Downloads",
+      "pass": true
+    },
+    {
+      "id": "surface-Notes",
+      "text": "the ribbon button Notes opens workspace.notes",
+      "pass": true
+    },
+    {
+      "id": "surface-Canvas",
+      "text": "the ribbon button Canvas opens workspace.canvas",
+      "pass": true
+    },
+    {
+      "id": "surface-Code",
+      "text": "the ribbon button Code opens workspace.code",
+      "pass": true
+    },
+    {
+      "id": "surface-Agent",
+      "text": "the ribbon button Agent opens service.agent_host",
+      "pass": true
+    },
+    {
+      "id": "surface-Brain",
+      "text": "the ribbon button Brain opens service.memory",
+      "pass": true
+    },
+    {
+      "id": "surface-Settings",
+      "text": "the ribbon button Settings opens service.policy",
+      "pass": true
+    },
+    {
+      "id": "surface-Design",
+      "text": "the ribbon button Design opens service.design",
+      "pass": true
+    },
+    {
+      "id": "surface-Extensions",
+      "text": "the ribbon button Extensions opens registry.tools",
+      "pass": true
+    },
+    {
+      "id": "canvas-palette",
+      "text": "the node palette opens through its toggle",
+      "pass": true
+    },
+    {
+      "id": "canvas-add",
+      "text": "clicking the note palette node three times adds three nodes",
+      "pass": true
+    },
+    {
+      "id": "canvas-ids",
+      "text": "canvas node ids are unique",
+      "pass": true
+    },
+    {
+      "id": "canvas-graph",
+      "text": "Graph JSON carries nodes and edges",
+      "pass": true
+    },
+    {
+      "id": "canvas-node",
+      "text": "Node JSON carries a kind and no edges",
+      "pass": true
+    },
+    {
+      "id": "canvas-controls",
+      "text": ".canvas-controls renders on the canvas",
+      "pass": true
+    },
+    {
+      "id": "canvas-minimap",
+      "text": ".minimap renders on the canvas",
+      "pass": true
+    },
+    {
+      "id": "canvas-node-chrome",
+      "text": "the node title, description and accent render",
+      "pass": true
+    },
+    {
+      "id": "canvas-edges",
+      "text": "at least one edge path renders",
+      "pass": true
+    },
+    {
+      "id": "history",
+      "text": "History opens browser.history and the history view is visible",
+      "pass": true
+    },
+    {
+      "id": "home-input",
+      "text": "the home search input is present",
+      "pass": true
+    },
+    {
+      "id": "search",
+      "text": "the home search renders the mocked result on browser.search",
+      "pass": true
+    },
+    {
+      "id": "console",
+      "text": "the page raises no unexpected console error",
+      "pass": true
+    }
+  ],
+  "removedAssertions": [
+    {
+      "assertion": "toolbar: !!document.querySelector('.canvas-toolbar'), one term of 'canvas template chrome missing' in the 0.4.0 script",
+      "selector": ".canvas-toolbar",
+      "reason": "Canvas.tsx no longer renders a .canvas-toolbar element. Commit 4de5894 (Consolidate canvas chrome) replaced the floating toolbar with the .canvas-controls strip, which carries the Run, Add node and JSON buttons. That commit is outside the eight polish waves and no change.polish.w* contract names this removal, so no wave contract is cited.",
+      "removedBy": "4de5894",
+      "waveContract": null,
+      "successor": "canvas-controls",
+      "evidence": "git log --oneline -S\"canvas-toolbar\" -- src/modules/Canvas.tsx"
+    }
+  ],
+  "selectors": {
+    "ribbonButton": ".workspace-ribbon button",
+    "activeTab": ".ws-tab.active",
+    "bottomBar": ".bottombar",
+    "expandBottomBar": "[aria-label=\"Expand bottom bar\"]",
+    "sidePanel": ".sidepanel",
+    "sidePanelLabel": ".sp-head span",
+    "paletteToggle": ".canvas-left-tab[aria-label=\"Toggle node palette\"]",
+    "nodePalette": ".canvas-palette.open",
+    "notePaletteNode": ".palette-node.kind-note",
+    "canvasControlsTab": ".canvas-controls-tab[aria-label=\"Show canvas controls\"]",
+    "expandCanvasControls": ".canvas-controls button[aria-label=\"Expand canvas controls\"]",
+    "canvasControls": ".canvas-controls[data-state]",
+    "canvasJsonButton": ".canvas-controls .rf-toolbar-btn",
+    "canvasNode": ".node[data-node-id]",
+    "canvasJson": ".canvas-json",
+    "canvasJsonTabs": ".canvas-json-tabs button",
+    "canvasMinimap": ".minimap",
+    "nodeTitle": ".node-title",
+    "nodeDesc": ".node-desc",
+    "nodeAccent": ".node-accent",
+    "canvasEdge": ".edge-path",
+    "historyButton": ".bb-peek button[aria-label=\"History\"]",
+    "historyView": ".history",
+    "homeBrand": ".title-brand",
+    "homeSearch": ".nt-omni input[aria-label=\"Home search\"]",
+    "resultLayout": ".results [data-layout]",
+    "searchResult": ".result a",
+    "searchError": ".search-error",
+    "pageTools": ".page-tools[role=\"toolbar\"]",
+    "bookmarksBar": ".bookmarks-bar"
+  },
+  "storageKeys": [
+    "topos.canvas.style.v1"
+  ],
+  "boundaries": [
+    "The preview has no Tauri backend: window controls, the native webview, file dialogs and every other Rust command are not exercised.",
+    "Search results come from a mocked window.__TAURI_INTERNALS__.invoke that answers web_search with one fixed row. No live provider and no network is contacted.",
+    "Every run starts from a fresh temporary Edge profile, so nothing is restored from a real user workspace.",
+    "Edge runs headless with extensions disabled. Favicon and ERR_ network noise is ignored and listed under ignoredErrors.",
+    "servedBuild is an observation unless --build is passed, which makes it an assertion. Without dist/index.html in the working directory nothing is compared.",
+    "--check runs the same steps and compares the JSON report with capturedAt and the screenshot path removed. The screenshot is neither rewritten nor compared."
+  ],
+  "verdict": "pass",
+  "failures": []
+}

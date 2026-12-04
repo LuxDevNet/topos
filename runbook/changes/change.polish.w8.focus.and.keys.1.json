@@ -1,0 +1,57 @@
+{
+  "id": "change.polish.w8.focus.and.keys.1",
+  "title": "Wave 8: focus moves into the opened tool, tab/keys behave (Ctrl+T, Ctrl+W, Ctrl+Enter) and match the registry, find scrolls the first match, the star drives the visible bookmark bar, and one focus ring remains",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "design/registry.ludvig.json",
+    "spine/spine.json",
+    "spine/spine.yaml",
+    "src/App.css",
+    "src/App.tsx",
+    "src/assets/design/registry.json",
+    "src/focus.test.tsx",
+    "src/keys.test.tsx",
+    "src/modules/Canvas.tsx"
+  ],
+  "skills": [],
+  "contracts": [
+    "feature-contract",
+    "test-contract",
+    "definition-of-success-contract",
+    "ludvig-contract"
+  ],
+  "tests": [
+    "test.w8.keys.ctrl-t.new-tab",
+    "test.w8.keys.ctrl-w.close-active-tab",
+    "test.w8.keys.ctrl-enter.canvas-runs-graph",
+    "test.w8.keys.registry.matches-handler",
+    "test.w8.find.scroll-first-match-count-stays",
+    "test.w8.star.chip-on-visible-bookmark-bar",
+    "test.w8.focus.tool-control-focused-viewport-not-focused",
+    "test.w8.focus.one-ring-no-extra-halos"
+  ],
+  "success": {
+    "assertions": [
+      "Item 4: after applyWorkspace/activateTabId activates a tab or surface (current workspace model; the retired activate() function is not referenced), focus is inside the opened tool's primary control (notes textarea, code textarea, canvas pane control, search input), and document.activeElement is never the #pageViewport wrapper.",
+      "Item 11: Ctrl+T opens the new tab surface; Ctrl+W closes the active tab through the existing closeTab/closeTabState path; with the active tab's surface is workspace.canvas, Ctrl+Enter runs the existing canvas graph (not merely opens the surface); every registry commands key resolves to a handler branch.",
+      "Item 12: Ctrl+F keeps the existing count behavior and the page scrolls the first match into view; no find index, no navigation UI, no iframe/webview find added beyond the existing webview_find invoke path.",
+      "Item 13: toggleStar adds and removes a chip on the bookmark bar already rendered on screen, persisted only through the existing bookmarks state (localStorage via saveBookmarks); no bookmark database, no new storage layer.",
+      "Item 29: exactly one focus ring remains (:focus-visible 2px solid var(--function)); the extra box-shadow 0 0 0 1px rings on canvas nodes (.node.selected), theme cards (.theme-card.on) and layout cards (.layout-card[aria-pressed=\"true\"]) are removed; selected-state border-color survives the halo removal.",
+      "No timestamps, no new tokens, no new colors/shadows; registry edits are limited to the commands block and go through ludvig-designer ownership.",
+      "All gates green: bun x tsc --noEmit, bun x vitest run, bun x vite build, bun run validate, bun run oujiji, bun run emit:check; oujiji:emit --write only if derived artifacts drifted."
+    ],
+    "evidence": [
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vitest run",
+      "bun x vite build",
+      "bun run test",
+      "bun run validate",
+      "bun run oujiji",
+      "bun run emit:check",
+      "bun run oujiji:emit -- --write --change change.derived.artifacts.1 (only if spine/ludvig/docs drifted from the registry.json commands edit)"
+    ]
+  }
+}
