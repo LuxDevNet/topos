@@ -1,8 +1,16 @@
 {
   "schema": 2,
-  "capturedAt": "2026-12-04T08:56:59.616Z",
-  "url": "http://127.0.0.1:4173/",
+  "capturedAt": "2026-12-04T09:10:54.042Z",
+  "url": "http://127.0.0.1:4175/",
   "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "servedBuild": {
+    "method": "SHA-256 of the GET response body for the smoke URL, compared with SHA-256 of dist/index.html in the working directory",
+    "build": "dist/index.html",
+    "present": true,
+    "servedSha256": "20fe250e42b0a9851621061e811df640a4cf39d7ef43da0e5703be3d8d84bc9a",
+    "buildSha256": "20fe250e42b0a9851621061e811df640a4cf39d7ef43da0e5703be3d8d84bc9a",
+    "identical": true
+  },
   "title": "topos",
   "ribbon": [
     "Downloads",
@@ -139,11 +147,10 @@
   "mergedChrome": {
     "onSurface": "workspace.canvas",
     "pageTools": true,
-    "bookmarksBarOnWorkSurface": false,
-    "providerSelectInAddressBar": false
+    "bookmarksBarOnWorkSurface": false
   },
   "screenshots": {
-    "canvas": "docs/release/smoke-2026-12-04-canvas.png"
+    "canvas": "docs/release/smoke-after-polish-canvas.png"
   },
   "bottomHistory": {
     "active": "browser.history",
@@ -162,6 +169,11 @@
   "ignoredErrors": [],
   "errors": [],
   "assertions": [
+    {
+      "id": "served-build",
+      "text": "the page at the URL is byte-identical to dist/index.html of this worktree",
+      "pass": true
+    },
     {
       "id": "title",
       "text": "document.title is topos",
@@ -311,7 +323,7 @@
   ],
   "selectors": {
     "ribbonButton": ".workspace-ribbon button",
-    "activeTab": ".ws-tab.active[data-tab]",
+    "activeTab": ".ws-tab.active",
     "bottomBar": ".bottombar",
     "expandBottomBar": "[aria-label=\"Expand bottom bar\"]",
     "sidePanel": ".sidepanel",
@@ -320,6 +332,7 @@
     "nodePalette": ".canvas-palette.open",
     "notePaletteNode": ".palette-node.kind-note",
     "canvasControlsTab": ".canvas-controls-tab[aria-label=\"Show canvas controls\"]",
+    "expandCanvasControls": ".canvas-controls button[aria-label=\"Expand canvas controls\"]",
     "canvasControls": ".canvas-controls[data-state]",
     "canvasJsonButton": ".canvas-controls .rf-toolbar-btn",
     "canvasNode": ".node[data-node-id]",
@@ -330,20 +343,26 @@
     "nodeDesc": ".node-desc",
     "nodeAccent": ".node-accent",
     "canvasEdge": ".edge-path",
-    "canvasStyle": "localStorage topos.canvas.style.v1",
     "historyButton": ".bb-peek button[aria-label=\"History\"]",
     "historyView": ".history",
     "homeBrand": ".title-brand",
     "homeSearch": ".nt-omni input[aria-label=\"Home search\"]",
+    "resultLayout": ".results [data-layout]",
     "searchResult": ".result a",
-    "searchError": ".search-error"
+    "searchError": ".search-error",
+    "pageTools": ".page-tools[role=\"toolbar\"]",
+    "bookmarksBar": ".bookmarks-bar"
   },
+  "storageKeys": [
+    "topos.canvas.style.v1"
+  ],
   "boundaries": [
     "The preview has no Tauri backend: window controls, the native webview, file dialogs and every other Rust command are not exercised.",
     "Search results come from a mocked window.__TAURI_INTERNALS__.invoke that answers web_search with one fixed row. No live provider and no network is contacted.",
     "Every run starts from a fresh temporary Edge profile, so nothing is restored from a real user workspace.",
     "Edge runs headless with extensions disabled. Favicon and ERR_ network noise is ignored and listed under ignoredErrors.",
-    "--check runs the same steps and compares the JSON report with capturedAt removed. The screenshot is neither rewritten nor compared."
+    "servedBuild is an observation unless --build is passed, which makes it an assertion. Without dist/index.html in the working directory nothing is compared.",
+    "--check runs the same steps and compares the JSON report with capturedAt and the screenshot path removed. The screenshot is neither rewritten nor compared."
   ],
   "verdict": "pass",
   "failures": []
