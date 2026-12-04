@@ -1,0 +1,54 @@
+{
+  "id": "change.contracts.polishregister.1",
+  "title": "Register the polish contracts: index both umbrella feature contracts and convert the eight polish wave contracts from Markdown into JSON change contracts",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "runbook/registry.json",
+    "runbook/README.md",
+    "runbook/changes/change.contracts.polishregister.1.json",
+    "runbook/changes/change.polish.w1.quiet.the.lies.1.json",
+    "runbook/changes/change.polish.w2.one.work.surface.1.json",
+    "runbook/changes/change.polish.w3.one.search.1.json",
+    "runbook/changes/change.polish.w4.chrome.gets.out.1.json",
+    "runbook/changes/change.polish.w5.type.ramp.1.json",
+    "runbook/changes/change.polish.w6.paint.1.json",
+    "runbook/changes/change.polish.w7.motion.once.1.json",
+    "runbook/changes/change.polish.w8.focus.and.keys.1.json",
+    "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+    "runbook/contracts/change.polish.w2.one.work.surface.md",
+    "runbook/contracts/change.polish.w3.one.search.md",
+    "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+    "runbook/contracts/change.polish.w5.type.ramp.md",
+    "runbook/contracts/change.polish.w6.paint.md",
+    "runbook/contracts/change.polish.w7.motion.once.md",
+    "runbook/contracts/change.polish.w8.focus.and.keys.md"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests"],
+  "contracts": ["change-contract", "feature-contract", "docs-contract"],
+  "tests": [],
+  "success": {
+    "assertions": [
+      "runbook/registry.json lists feature.polish.window.finished and feature.postpolish.repair with an existing file path each, raising the contract count from 13 to 15",
+      "runbook/README.md states the same contract count as runbook/registry.json and links both umbrella contracts",
+      "Eight JSON change contracts exist in runbook/changes/, one per polish wave, each with the id from its Markdown Shape block and status active",
+      "Every id in the eight JSON files matches ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "Every skills and contracts id in the eight JSON files and in the two umbrella documents resolves in runbook/registry.json",
+      "The files array of each JSON change contract equals the files that wave's merge changed, without engine/oujiji/out/**",
+      "The eight Markdown wave contracts are removed and every test that mentioned them still passes",
+      "No application source, test assertion or source of truth is changed"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun run validate",
+      "bun run emit:check"
+    ]
+  },
+  "notes": [
+    "NEWLY CREATED: the eight runbook/changes/change.polish.w*.json files listed in files.",
+    "REMOVED: the eight runbook/contracts/change.polish.w*.md files listed in files; git keeps their history.",
+    "tests is empty because this change edits runbook data only. No test reads the removed Markdown files by path (git grep -n \"change.polish.w\" -- src engine), so no test is added or adjusted.",
+    "runbook/contracts/feature.polish.window.finished.md and runbook/contracts/feature.postpolish.repair.md are read-only for this change and are not edited."
+  ]
+}
