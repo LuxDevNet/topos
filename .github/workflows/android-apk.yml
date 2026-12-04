@@ -3,7 +3,7 @@ name: android-apk
 on:
   push:
     branches:
-      - "cursor/android-apk-06d9"
+      - "main"
   pull_request:
     paths:
       - "src/**"

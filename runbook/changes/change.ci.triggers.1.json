@@ -1,0 +1,41 @@
+{
+  "id": "change.ci.triggers.1",
+  "title": "Point the CI workflows at targets that still exist: android-apk builds on pushes to main and the release build job runs on the runner matrix",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "files": [
+    ".github/workflows/android-apk.yml",
+    ".github/workflows/release.yml",
+    "src/ciWorkflows.test.ts",
+    "runbook/changes/change.ci.triggers.1.json",
+    "runbook/changes/test.ci.workflows.triggers.json"
+  ],
+  "skills": [
+    "repo-survey",
+    "contract-first-feature",
+    "deterministic-tests"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract"
+  ],
+  "tests": ["test.ci.workflows.triggers"],
+  "success": {
+    "assertions": [
+      "src/ciWorkflows.test.ts is newly created by this change; it reads both workflow files as text and uses no YAML dependency",
+      "The test is red before the workflow edits and green after them",
+      "android-apk.yml lists main under push branches, no longer names the deleted cursor/android-apk-06d9 branch, and keeps its pull_request and workflow_dispatch triggers",
+      "The build job in release.yml runs on ${{ matrix.platform }} and carries no 'was:' comment",
+      "Both workflow files still parse as YAML",
+      "GitHub has not run either change; that happens on the next push to main and on the next tag"
+    ],
+    "evidence": [
+      "bun x vitest run src/ciWorkflows.test.ts",
+      "bun run test",
+      "bun run validate",
+      "bun -e \"Bun.YAML.parse(await Bun.file('.github/workflows/android-apk.yml').text()); Bun.YAML.parse(await Bun.file('.github/workflows/release.yml').text())\""
+    ]
+  }
+}
