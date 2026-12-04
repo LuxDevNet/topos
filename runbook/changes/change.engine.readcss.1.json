@@ -1,0 +1,34 @@
+{
+  "id": "change.engine.readcss.1",
+  "title": "The Oujiji reader loads stylesheets, so tokens used only in src/App.css are no longer reported as unreferenced",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "oujiji-engineer",
+  "files": [
+    "engine/oujiji/src/files.ts",
+    "engine/oujiji/src/files.test.ts"
+  ],
+  "skills": ["oujiji-scan", "deterministic-tests"],
+  "contracts": ["change-contract", "test-contract", "definition-of-success-contract"],
+  "tests": ["test.engine.readcss"],
+  "success": {
+    "assertions": [
+      "readRepo returns a .css file as a key with its content",
+      "A token that is referenced only from a stylesheet is not reported as an unreferenced-token gap",
+      "A token that is referenced nowhere is still reported as an unreferenced-token gap",
+      "bun run validate has no new fail",
+      "bun run emit:check reports no drift"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun run validate",
+      "bun run test:validate",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  },
+  "notes": [
+    "scan.ts and scan.test.ts are not edited: the token reference search in buildInventory already includes css files. Only the reader's TEXT_EXT kept stylesheets out of the file map.",
+    "Both new tests and the regression guard live in engine/oujiji/src/files.test.ts, the file named by test.engine.readcss."
+  ]
+}
