@@ -46,15 +46,17 @@
     ]
   },
   "ffprobe": {
-    "command": "ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json docs/release/kumo-2026-12-04-session.mp4 docs/release/kumo-2026-12-04-session.mp4",
+    "command": "ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of json docs/release/kumo-session-after-polish.mp4",
     "exitCode": 0,
     "outputVerbatim": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"width\": 1280,\n            \"height\": 720,\n            \"r_frame_rate\": \"10/1\",\n            \"nb_frames\": \"41\"\n        }\n    ],\n    \"format\": {\n        \"duration\": \"4.100000\",\n        \"size\": \"21602\"\n    }\n}\n",
     "independentFrameCount": {
       "command": "ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 storage/record/session.mp4",
       "exitCode": 0,
-      "output": "41"
+      "output": "41",
+      "runFrom": "the Kumo staging directory, where storage/record/session.mp4 is"
     },
-    "outputLineEndings": "Converted from CRLF (the Windows console output of ffprobe) to LF."
+    "outputLineEndings": "Converted from CRLF (the Windows console output of ffprobe) to LF.",
+    "commandRunFrom": "the Topos worktree root"
   },
   "comparison": {
     "codec": {
@@ -91,7 +93,7 @@
     "atLeast3Seconds": true
   },
   "video": {
-    "path": "docs/release/kumo-2026-12-04-session.mp4",
+    "path": "docs/release/kumo-session-after-polish.mp4",
     "sourcePathInKumo": "storage/record/session.mp4",
     "bytes": 21602,
     "sha256": "28a4b5f50a336652ee03025d8a13dc4e38ee28fdf5410424a2e2c54294c9b94f",
