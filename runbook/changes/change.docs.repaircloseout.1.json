@@ -1,6 +1,6 @@
 {
   "id": "change.docs.repaircloseout.1",
-  "title": "Close the docs after the post-polish repair batch: re-point seven contract links, correct the contract count and nine critic findings, log the merged repair modules and record what the batch verified",
+  "title": "Close the docs after the post-polish repair batch: re-point seven contract links, correct the contract count and seven critic findings, log the merged repair modules and record what the batch verified",
   "source": "feature.postpolish.repair",
   "status": "approved",
   "owner": "docs-scribe",
