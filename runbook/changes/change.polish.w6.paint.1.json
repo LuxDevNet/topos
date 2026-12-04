@@ -1,0 +1,54 @@
+{
+  "id": "change.polish.w6.paint.1",
+  "title": "Wave 6 Paint: no font request before paint, one work-card shadow, no internal image/favicon requests, one chrome blur with a high-contrast opaque fallback",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "index.html",
+    "src/App.css",
+    "src/lib/designCustom.ts",
+    "src/polish.w6.paint.test.ts"
+  ],
+  "skills": [
+    "contract-first-feature",
+    "deterministic-tests"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract",
+    "token-contract"
+  ],
+  "tests": [
+    "test.polish.w6.font.no.request.before.paint",
+    "test.polish.w6.font.system.preset.first",
+    "test.polish.w6.font.preset.fetches.own.family",
+    "test.polish.w6.work.card.single.shadow",
+    "test.polish.w6.flat.borders.panel.page.notes.code",
+    "test.polish.w6.no.img.or.favicon.request",
+    "test.polish.w6.chrome.single.blur",
+    "test.polish.w6.high.contrast.removes.blur.bars.opaque"
+  ],
+  "success": {
+    "assertions": [
+      "21: index.html contains no stylesheet, preconnect, or preload to fonts.googleapis.com / fonts.gstatic.com before paint; the six families (Schibsted Grotesk, Bricolage Grotesque, Instrument Sans, Inter, Cascadia Code, JetBrains Mono) resolve to zero requests on a cold first paint",
+      "21: first paint uses the `system` preset from type.ludvig.json (system-ui / -apple-system / Segoe UI / ui-monospace / Consolas) — no webfont fetch occurs until the user picks a preset",
+      "21: choosing a preset fetches only that preset's own families; the other five families are never requested",
+      "22: .panel, .page, .notes surfaces, and .code-editor render flat 1px borders (no box-shadow); exactly one work card carries box-shadow: var(--shadow-search); no new shadow or color token is introduced",
+      "28: src/ contains no `<img>` element and no favicon request path for internal marks; internal marks remain inline icons and faviconGlyph (registry.json a11y.faviconGlyph); external pages keep their own images",
+      "28: index.html no longer requests /topos.svg as rel=icon; the window/tray icon stays the bundled icon in src-tauri/tauri.conf.json",
+      "23 (LAST): title bar, bookmark bar, and bottom bar share ONE backdrop blur over the existing --menu fill; the work surface (.page content, editor, canvas pane) stays sharp; no second blur is added to the work surface",
+      "23: the high-contrast path removes the blur and renders the bars opaque whenever bar text contrast would fall below the registry's declared level (registry.json a11y.bodyContrastMinimum: 4.5, WCAG 2.2 AA target)"
+    ],
+    "evidence": [
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vitest run (bun run test equivalent under Windows WDAC)",
+      "bun x vite build",
+      "bun run validate",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}

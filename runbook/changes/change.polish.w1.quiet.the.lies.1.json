@@ -1,0 +1,59 @@
+{
+  "id": "change.polish.w1.quiet.the.lies.1",
+  "title": "Wave 1 'Quiet the lies': delete leftover copy and unmeasured figures from page views, status bar, widget page, and memory page",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.tsx",
+    "src/PageViews.test.tsx",
+    "src/PageViews.tsx",
+    "src/modules/Brain.tsx",
+    "src/shell.test.tsx"
+  ],
+  "skills": [
+    "repo-survey",
+    "contract-first-feature",
+    "deterministic-tests",
+    "coverage-matrix"
+  ],
+  "contracts": [
+    "change-contract",
+    "feature-contract",
+    "definition-of-success-contract",
+    "test-contract"
+  ],
+  "tests": [
+    "test.polish.w1.newtab.cardGone",
+    "test.polish.w1.statusbar.measuredOnly",
+    "test.polish.w1.widget.hintGone",
+    "test.polish.w1.settings.realControlsOnly",
+    "test.polish.w1.extensions.noStableIdColumn",
+    "test.polish.w1.memory.realDataOnly",
+    "test.polish.w1.downloads.emptyState",
+    "test.polish.w1.history.noFakeStatus"
+  ],
+  "success": {
+    "assertions": [
+      "Leftover explanations are deleted: the widget 'Drag the widget…' line, the settings lead, and the memory lead are gone",
+      "Anywhere a number is not measured, the number is removed and not replaced with a new metric",
+      "New Tab 'Why it feels good' card is gone; the shortcut row and search field remain",
+      "Status bar 'TOKENS' and 'WALL' spans are gone; Ready, contrast, and the real node count may stay",
+      "Memory page shows real counts only; the canned count row and canned sentences are gone; the empty state is the page when storage is empty",
+      "Downloads panel shows no hardcoded installer rows; when the list is empty the panel says the download list is empty",
+      "History lists real session entries without a fake 'visited' status, or is empty when the stack is empty",
+      "Settings shows only existing controls (ethos mode, theme, contrast, motion); poster rows are gone",
+      "Extensions shows label and group at body size; the Validation column and the stable id are not on the default table"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vitest run",
+      "bun x vite build",
+      "bun run validate",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}
