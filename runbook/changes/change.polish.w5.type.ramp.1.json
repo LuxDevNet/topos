@@ -43,6 +43,7 @@
       "bun x tsc --noEmit",
       "bun x tsc --noEmit -p tsconfig.engine.json",
       "bun x vite build",
+      "bun run test",
       "bun run validate",
       "bun run oujiji",
       "bun run emit:check"

@@ -13,7 +13,7 @@ description: Umbrella feature contract for the 8-wave Topos polish plan (GitHub 
   "source": "docs/issues.md (GitHub LuxDevNet/topos#1, authored from the parent polish plan)",
   "status": "approved",
   "owner": "orchestrator",
-  "files": ["runbook/contracts/change.polish.w1.quiet.the.lies.md", "runbook/contracts/change.polish.w2.one.work.surface.md", "runbook/contracts/change.polish.w3.one.search.md", "runbook/contracts/change.polish.w4.chrome.gets.out.md", "runbook/contracts/change.polish.w5.type.ramp.md", "runbook/contracts/change.polish.w6.paint.md", "runbook/contracts/change.polish.w7.motion.once.md", "runbook/contracts/change.polish.w8.focus.and.keys.md"],
+  "files": ["runbook/changes/change.polish.w1.quiet.the.lies.1.json", "runbook/changes/change.polish.w2.one.work.surface.1.json", "runbook/changes/change.polish.w3.one.search.1.json", "runbook/changes/change.polish.w4.chrome.gets.out.1.json", "runbook/changes/change.polish.w5.type.ramp.1.json", "runbook/changes/change.polish.w6.paint.1.json", "runbook/changes/change.polish.w7.motion.once.1.json", "runbook/changes/change.polish.w8.focus.and.keys.1.json"],
   "skills": ["deterministic-tests"],
   "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
   "tests": [],

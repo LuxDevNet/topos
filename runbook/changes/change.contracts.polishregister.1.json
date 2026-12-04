@@ -7,6 +7,7 @@
   "files": [
     "runbook/registry.json",
     "runbook/README.md",
+    "runbook/contracts/feature.polish.window.finished.md",
     "runbook/changes/change.contracts.polishregister.1.json",
     "runbook/changes/change.polish.w1.quiet.the.lies.1.json",
     "runbook/changes/change.polish.w2.one.work.surface.1.json",
@@ -49,6 +50,8 @@
     "NEWLY CREATED: the eight runbook/changes/change.polish.w*.json files listed in files.",
     "REMOVED: the eight runbook/contracts/change.polish.w*.md files listed in files; git keeps their history.",
     "tests is empty because this change edits runbook data only. No test reads the removed Markdown files by path (git grep -n \"change.polish.w\" -- src engine), so no test is added or adjusted.",
-    "runbook/contracts/feature.polish.window.finished.md and runbook/contracts/feature.postpolish.repair.md are read-only for this change and are not edited."
+    "runbook/contracts/feature.postpolish.repair.md is read-only for this change and is not edited.",
+    "runbook/contracts/feature.polish.window.finished.md was added to files by an approved scope change after review of f115a39. Only the files array of its Shape block is edited: it now names the eight JSON change contracts that replaced the removed Markdown files. Its Shape id is left as it is.",
+    "The evidence arrays of change.polish.w4.chrome.gets.out.1.json, change.polish.w5.type.ramp.1.json and change.polish.w8.focus.and.keys.1.json gain \"bun run test\", which change-contract.md requires. On this Windows host the suite was run as bun x vitest run, the same suite under the spelling this machine allows."
   ]
 }
