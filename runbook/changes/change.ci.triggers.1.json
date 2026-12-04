@@ -41,6 +41,6 @@
   "notes": [
     "This change contract replaced the boat label in the release build job with the matrix runners, on a mistaken instruction. The repository owner had set runs-on: boat on purpose in commit cd95f28.",
     "change.ci.runnerrestore.1 restored runs-on: boat in the build job and corrected the assertions and the test record written here. The publish job keeps ubuntu-latest.",
-    "No release has run on the boat runner label. Whether a runner labelled boat is registered or online was not confirmed either way."
+    "No release has run on the boat runner label."
   ]
 }
