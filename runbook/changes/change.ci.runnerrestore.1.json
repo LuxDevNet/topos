@@ -1,0 +1,49 @@
+{
+  "id": "change.ci.runnerrestore.1",
+  "title": "Restore the boat runner label in the release workflow, which change.ci.triggers.1 replaced with the matrix runners, and correct the records that describe it",
+  "source": "feature.postpolish.repair",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "files": [
+    ".github/workflows/release.yml",
+    "src/ciWorkflows.test.ts",
+    "runbook/changes/change.ci.runnerrestore.1.json",
+    "runbook/changes/change.ci.triggers.1.json",
+    "runbook/changes/test.ci.workflows.triggers.json",
+    "runbook/contracts/feature.postpolish.repair.md",
+    "docs/changelog.csv",
+    "docs/notes/20261204_post-polish-repair.md"
+  ],
+  "skills": [
+    "repo-survey",
+    "contract-first-feature",
+    "deterministic-tests"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract"
+  ],
+  "tests": ["test.ci.workflows.triggers"],
+  "success": {
+    "assertions": [
+      "The build job in release.yml reads runs-on: boat, the line the repository owner set in commit cd95f28, and the rest of the file is unchanged",
+      "The publish job in release.yml keeps ubuntu-latest",
+      "src/ciWorkflows.test.ts requires runs-on: boat in the build job and no longer rejects it",
+      "src/ciWorkflows.test.ts still asserts that matrix.platform is defined in the include list, because the step that installs Linux dependencies keys on it",
+      "The test is red while release.yml names the matrix platform and green after the line is restored",
+      "change.ci.triggers.1, test.ci.workflows.triggers, feature.postpolish.repair, the CI row of docs/changelog.csv and the runner entries of docs/notes/20261204_post-polish-repair.md each state that the batch replaced the boat label and that this change restored it",
+      "No record claims whether a runner labelled boat is registered or online, because that was not confirmed; the records say only that no release has run on it"
+    ],
+    "evidence": [
+      "bun x vitest run src/ciWorkflows.test.ts",
+      "git diff cd95f28 -- .github/workflows/release.yml",
+      "bun run test",
+      "bun run validate"
+    ]
+  },
+  "notes": [
+    "change.ci.triggers.1 replaced the boat label in the release build job with the matrix runners on a mistaken instruction. The repository owner had set boat on purpose, so this change restores that line and corrects the records written about it.",
+    "The assertions in src/ciWorkflows.test.ts that rejected runs-on: boat and the 'was:' comment are removed by this change. They asserted the behaviour that this change reverses; no other assertion is skipped, deleted or loosened."
+  ]
+}
