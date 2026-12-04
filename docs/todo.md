@@ -11,7 +11,7 @@ gate failing.
 ## G0 — Authority
 
 - [x] Enter through `AGENTS.md`; read `runbook/README.md` before touching code.
-- [x] Publish 11 agents, 18 skills, 10 workflows and 13 contracts in `runbook/registry.json`.
+- [x] Publish 11 agents, 18 skills, 10 workflows and 15 contracts in `runbook/registry.json`.
 - [x] Give every contract an explicit `success` block with assertions and evidence commands.
 
 ## G1 — Sources of truth
