@@ -42,10 +42,10 @@ gate failing.
 ## Kumo — browser/UI testing pool
 
 - [x] Publish `browser-pool-extension-contract`, `browser-ops`, `browser-pool` and `browser-session`.
-- [ ] Complete read-only reference extraction and license matrix under `extensions/kumo/research/`.
-- [ ] Implement zero-dependency core with crawl, scrape, `--ghost`/`--humanize` and both record modes.
-- [ ] Expose CLI, agent tools, MCP server and Craw plugin adapter with shared stable ids.
-- [ ] Prove byte-identical fixture runs and a clean `npm pack --dry-run` with zero dependencies.
+- [ ] Complete read-only reference extraction and license matrix under `extensions/kumo/research/`. Evidence check (2026-12-04, `change.docs.postpolishsync.1`): `docs/release/kumo-0.4.0.json` (Kumo 0.1.0) does not mention reference extraction or a license matrix. `extensions/kumo/research/browser-control.md` carries a per-reference license table, but no run proves the extraction is complete. Missing: a completeness check and a license matrix that covers every reference.
+- [ ] Implement zero-dependency core with crawl, scrape, `--ghost`/`--humanize` and both record modes. Evidence check (2026-12-04, `change.docs.postpolishsync.1`): `docs/release/kumo-0.4.0.json` records a passing crawl and scrape, `ghost` and `humanize` traces that do not drive the live DOM, and one record mode (`frames`, 12 frames, replay pass). Missing: the second record mode and proof of zero runtime dependencies.
+- [ ] Expose CLI, agent tools, MCP server and Craw plugin adapter with shared stable ids. Evidence check (2026-12-04, `change.docs.postpolishsync.1`): `docs/release/kumo-0.4.0.json` reports doctor `craw` as `warn: no sibling craw checkout`, so the Craw adapter was not exercised, and it does not mention agent tools or an MCP server. Missing: evidence for the agent tools, the MCP server, the Craw adapter and the shared ids.
+- [ ] Prove byte-identical fixture runs and a clean `npm pack --dry-run` with zero dependencies. Evidence check (2026-12-04, `change.docs.postpolishsync.1`): `docs/release/kumo-0.4.0.json` reports doctor `fixture` and `package` as `pass` but does not state that two fixture runs were byte-identical or how many dependencies the package has. Missing: both statements.
 
 ## Research — browser capability review
 

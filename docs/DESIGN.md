@@ -39,6 +39,12 @@ Status: design only. No application source changed by this document.
   - Logs/terminal: **Blue Ocean**.
 - **Palette:** deeper washed teal, low saturation, no neon. Default `--function:#2b585e`, frame `#cbdedb`, soft accent `#d5e9e4`. Nine presets ship: deep teal, forest canopy, ink navy, plum dusk, ember hearth, washed teal, sand paper, sky daylight, dusty rose.
 
+**Amendments (2026-12-04, `change.docs.postpolishsync.1`).**
+
+- **Fonts.** The Borders pairing is a selectable preset, not what the app paints first. `DEFAULT_DESIGN.font` is `"system"` in `src/lib/designCustom.ts`, so first paint uses the system preset (`system-ui, -apple-system, "Segoe UI", sans-serif`) and makes no webfont request; `index.html` no longer links the Google families. The five presets (`borders`, `bricolage`, `inter`, `system`, `serif`) are declared under `presets.typography` in `design/theme.ludvig.json`, are chosen in Design, and a chosen preset fetches only its own families. The Blue Ocean wordmark stays a local `@font-face` in `src/App.css`. Moved by `change.polish.w6.paint.1` ([contract](../runbook/contracts/change.polish.w6.paint.md), commit `e3ac9af`).
+- **Work card shadow.** `.browser-card`, the `<main>` work container, still has no border or radius, and since `e3ac9af` it carries one shadow (`box-shadow: var(--shadow-search)` in `src/App.css`). `.panel`, `.page`, the notes surfaces and the code editor stay flat 1px borders. Same contract, `change.polish.w6.paint.1`.
+- **Chrome blur.** The title bar, bookmark bar and bottom bar share one `backdrop-filter: blur(10px)` over the `--menu` fill. Under high contrast (`body.hc`) the blur is removed and the bars are opaque. The work surface never gains a backdrop filter. Same contract, `change.polish.w6.paint.1`.
+
 ## 2. Browser-first chrome (the whole point)
 
 This is a browser with a workspace inside it, not a tool-selection dashboard.
@@ -53,6 +59,11 @@ This is a browser with a workspace inside it, not a tool-selection dashboard.
 - **Page viewport** — a real scrollable page area with `topos://` pages (New Tab, Search, History, Notes, Canvas, Code, Agent, Memory, Settings, Extensions) and side-panel pages (Bookmarks, Downloads). Search results default to the Cards layout; Compact, Magazine, Split view, Reader and the original Classic list are selectable from the bottom toolbar, profile menu or Design and persist.
 - **Find in page** — `Ctrl+F`, live match count.
 - **Left panel** — the original sidebar behaves as an auto-hiding status/tool bar: **bottom bar** peeks at 28px with live status (run state, real node/history/note counts) and springs open on hover/focus or when pinned (`Ctrl+B`), with grouped surfaces + tools and a filter. The collapsible sidebar card is secondary (`Ctrl+Shift+B`), and its bottom edge carries the bottom-toolbar toggle.
+
+**Amendments (2026-12-04, `change.docs.postpolishsync.1`).**
+
+- **Provider select.** The omnibox no longer contains a provider select. `change.polish.w3.one.search.1` ([contract](../runbook/contracts/change.polish.w3.one.search.md), commit `7de9296`, merged in `70323a7`) removed it, and `src/searchOmnibox.test.tsx` asserts that `.omni-provider` is absent. The provider is chosen in the profile menu (`Search provider` select in `src/ProfileMenu.tsx`) and in Settings under Search → Search provider (buttons in `src/PageViews.tsx`). The stored provider still drives the omnibox search and the cache key, and the results page shows it as a label in its status line. The results page itself renders one list with no form or input.
+- **Bookmarks bar.** The bar does not render on work surfaces. `src/App.tsx` gates it on `bookmarksVisible && !isWorkSurface(activeSurface)`. Moved by `change.polish.w4.chrome.gets.out.1` ([contract](../runbook/contracts/change.polish.w4.chrome.gets.out.md), commit `cf9acdb`).
 
 ## 2.1 Saved history, projects and topics
 
@@ -114,6 +125,12 @@ Registry: `policy.motion.springPadding`.
 | `--spring-ease` | `linear(...)` multi-stop spring (overshoot then settle) |
 
 Applied to: omnibox, bottom bar peek/expand, sidebar tree items, bookmark chips, frequent shortcuts, tabs, and page transitions. Focus/hover/interaction expands padding with spring easing and settles. Respects reduced motion (`body.reduce` and `prefers-reduced-motion`) by disabling transitions/animation.
+
+**Amendments (2026-12-04, `change.docs.postpolishsync.1`).** The "Applied to" sentence above no longer matches the stylesheet or the registry. `change.polish.w7.motion.once.1` ([contract](../runbook/contracts/change.polish.w7.motion.once.md), commits `3f0c6e4` and `28323c1`) made these changes:
+
+- `policy.motion.springPadding.appliesTo` in `design/registry.ludvig.json` now lists exactly the five selectors whose rules transition `--spring-pad-rest` to `--spring-pad-open` on `--spring-duration` and `--spring-ease`: `.bb-peek` (bottom bar peek), `.nt-omni` (New Tab search), `.omnibox` (address bar), `.page` and `.tree-item`. Bookmark chips, frequent shortcuts and tabs are not in that list.
+- The page transition is a CSS `@starting-style` rule in `src/App.css`: `.page` opens at `--spring-pad-rest` (`8px`) and transitions to `--spring-pad-open` (`13px`). No opacity or transform takes part, so a page is visible on its first frame. The full-bleed variants (`.page-web`, `.page-home`) keep their own padding and do not move.
+- `@keyframes pageIn` no longer starts at opacity 0. The palette, context menu, approval card and profile menu slide in without fading. Search results, result cards, note rows and palette rows share one `rowIn` transform (200ms, no opacity).
 
 ## 6. Applied fun/delight principles (top 20)
 
@@ -187,6 +204,12 @@ Functional checklist (implementation target, after approval):
 - [ ] Perplexity-style agent: sources, steps, related questions, custom base URL/key/model/system prompt.
 - [ ] Default tools list active; Ethos grants authority (registry declares only).
 - [ ] Installed plugin adapts UI via Ethos grants; default self-edit `approval required`, diff/preview/revert.
+
+**Amendments (2026-12-04, `change.docs.postpolishsync.1`).** Three checked lines above no longer describe the build:
+
+- "Schibsted Grotesk + Instrument Sans" is the optional `borders` font preset. The default preset is `system`, so first paint makes no font request (section 1, `change.polish.w6.paint.1`).
+- "Borders frame tokens, card borders" leaves out the one shadow now carried by `.browser-card`, and the blur now shared by the title bar, bookmark bar and bottom bar (section 1, `change.polish.w6.paint.1`).
+- "Spring padding … on omnibox, bottom bar, tree items, chips, shortcuts, tabs, pages" is now the five selectors `.bb-peek`, `.nt-omni`, `.omnibox`, `.page` and `.tree-item` (section 5, `change.polish.w7.motion.once.1`).
 
 ## 9. Out of scope / decisions
 
