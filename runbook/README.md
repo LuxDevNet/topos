@@ -25,7 +25,8 @@ Registry entries and plugin manifests declare intent only. Runtime authority com
     /agents                 11 agent definitions (role, procedure, handoff)
     /skills                 18 reusable deterministic procedures
     /workflows              10 multi-agent stage/gate definitions
-    /contracts              13 required shapes and validation rules
+    /contracts              15 contracts: 13 required shapes and 2 umbrella feature contracts
+    /changes                change contract instances as JSON files; bun run validate parses them (runbook.changes.parse)
   /docs                     plans, decisions, questions, issues, changelog, notes and handoff
   /design                   spine and Ludvig sources of truth
   /src/lib, /src/modules     TypeScript implementation and tests
@@ -46,7 +47,7 @@ Never skip a phase. Never edit a source of truth to make a test pass. Run `bun r
 
 ## How the pieces fit
 
-- **Contracts** are the nouns: stable, validated shapes (`feature`, `test`, `success`, `docs`, `spine`, `ludvig`, `token`, `agent`, `workflow`, `change`). Every task opens a `change-contract` and links the other contracts it must satisfy.
+- **Contracts** are the nouns: stable, validated shapes (`feature`, `test`, `success`, `docs`, `spine`, `ludvig`, `token`, `agent`, `workflow`, `change`). Every task opens a `change-contract` and links the other contracts it must satisfy. Change contract instances are JSON files in `runbook/changes/`; `bun run validate` parses them under `runbook.changes.parse`.
 - **Skills** are the verbs: small, repeatable procedures with Goal / Steps / Checks. They do not own files; they describe how work is performed and verified.
 - **Agents** are the owners: each has one path set, a numbered Procedure, a Definition of done, and a Handoff. Agents invoke skills and must satisfy contracts.
 - **Workflows** are the sequence: ordered stages, gates, rollback, and success criteria. They assign agents and skills to the four phases.
@@ -100,7 +101,8 @@ Example chain: `feature-to-launch` → `orchestrator` opens a `change-contract` 
 - [`release-verification`](workflows/release-verification.md) — independent pre-release check.
 - [`engine-extraction`](workflows/engine-extraction.md) — deterministic generation via engine/oujiji.
 
-### Contracts (13)
-- [`feature-contract`](contracts/feature-contract.md) · [`test-contract`](contracts/test-contract.md) · [`definition-of-success-contract`](contracts/definition-of-success-contract.md) · [`docs-contract`](contracts/docs-contract.md) · [`spine-contract`](contracts/spine-contract.md)
+### Contracts (15)
+- Umbrella feature contracts: [`feature.polish.window.finished`](contracts/feature.polish.window.finished.md) — the 8-wave polish plan. · [`feature.postpolish.repair`](contracts/feature.postpolish.repair.md) — the post-polish repair batch.
+- Required shapes: [`feature-contract`](contracts/feature-contract.md) · [`test-contract`](contracts/test-contract.md) · [`definition-of-success-contract`](contracts/definition-of-success-contract.md) · [`docs-contract`](contracts/docs-contract.md) · [`spine-contract`](contracts/spine-contract.md)
 - [`ludvig-contract`](contracts/ludvig-contract.md) · [`token-contract`](contracts/token-contract.md) · [`agent-interface-contract`](contracts/agent-interface-contract.md) · [`workflow-contract`](contracts/workflow-contract.md) · [`change-contract`](contracts/change-contract.md)
 - [`derived-artifacts-contract`](contracts/derived-artifacts-contract.md) · [`test-validation-contract`](contracts/test-validation-contract.md) · [`browser-pool-extension-contract`](contracts/browser-pool-extension-contract.md)

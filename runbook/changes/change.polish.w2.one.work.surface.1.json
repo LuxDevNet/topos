@@ -1,0 +1,54 @@
+{
+  "id": "change.polish.w2.one.work.surface.1",
+  "title": "Make the work fill the page: .page min-height sizing, code/canvas/notes/agent flex fill, Extensions card ends with the window",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.css",
+    "src/App.tsx",
+    "src/PageViews.w2.test.tsx",
+    "src/modules/Canvas.test.tsx",
+    "src/modules/Canvas.tsx",
+    "src/modules/Code.test.tsx",
+    "src/modules/Code.tsx"
+  ],
+  "skills": [
+    "deterministic-tests",
+    "definition-of-success",
+    "coverage-matrix"
+  ],
+  "contracts": [
+    "change-contract",
+    "definition-of-success-contract",
+    "test-contract"
+  ],
+  "tests": [
+    "test.polish.w2.pageSizing.css",
+    "test.polish.w2.codeFill.dom",
+    "test.polish.w2.canvasFill.dom",
+    "test.polish.w2.extensionsFill.dom",
+    "test.polish.w2.noNewFeatures.dom"
+  ],
+  "success": {
+    "assertions": [
+      "Item 3: .page is min-height: 100% inside the #pageViewport scroller",
+      "Item 3: code, canvas, notes, agent render as height: 100% flex children of their .page",
+      "Item 3: the editor textarea area and the canvas pane take the leftover space",
+      "Item 9: the Extensions card stops at the window edge; the window below it is empty",
+      "Item 9: the Extensions entries list scrolls using the page height delivered by item 3",
+      "Item 19: the editor and the canvas pane are the page — no new editor features shipped",
+      "The .page-web (browser iframe) page layout is unchanged from main @ d4b4988"
+    ],
+    "evidence": [
+      "bun run test",
+      "bun x vitest run",
+      "bun run validate",
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vite build",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}

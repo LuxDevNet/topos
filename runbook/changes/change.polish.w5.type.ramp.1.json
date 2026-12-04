@@ -1,0 +1,52 @@
+{
+  "id": "change.polish.w5.type.ramp.1",
+  "title": "Apply the 13/15/18 type ramp to work surfaces: body, tables, notes, code, agent, palette rows, tree labels read at 15px (body role) or 13px (meta role); search title stays 18px; no new size",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.css",
+    "src/typeRamp.test.ts"
+  ],
+  "skills": [
+    "repo-survey",
+    "deterministic-tests",
+    "definition-of-success"
+  ],
+  "contracts": [
+    "change-contract",
+    "test-contract",
+    "definition-of-success-contract"
+  ],
+  "tests": [
+    "test.polish.w5.typeRamp.bodyRole15",
+    "test.polish.w5.typeRamp.metaRole13",
+    "test.polish.w5.typeRamp.searchTitleStays18",
+    "test.polish.w5.typeRamp.chromeBaseUnchanged",
+    "test.polish.w5.typeRamp.rampOnlySizes",
+    "test.polish.w5.typeRamp.codeGuttersMatchEditor"
+  ],
+  "success": {
+    "assertions": [
+      "Every body-role rule listed below declares 15px in src/App.css (work body, tables, notes, code, palette rows, agent prose)",
+      "Every meta-role rule listed below declares 13px (status, hints, notes list meta, tree labels, palette row meta, agent trail/source)",
+      ".search-title still declares 600 18px — unchanged",
+      "Chrome base body stays 13px; .search-meta, .search-host, .work-board .hint stay 13px; .search-snippet, .result-feature a stay 15px",
+      ".ide .cm-gutters font size equals .ide .cm-editor font size (line-number alignment)",
+      "No audited rule declares a font size outside {13px, 15px, 18px} — no new size introduced",
+      "No Ludvig blob or -- token is added, renamed, or retyped; design/theme.*.ludvig.json and src/assets/design/ are byte-identical",
+      "bun x vitest run is green; full gate set below is green; no emitted file hand-edited"
+    ],
+    "evidence": [
+      "bun x vitest run src/typeRamp.test.ts",
+      "bun x vitest run",
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vite build",
+      "bun run test",
+      "bun run validate",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}

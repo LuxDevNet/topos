@@ -1,0 +1,54 @@
+{
+  "id": "change.polish.w4.chrome.gets.out.1",
+  "title": "Chrome gets out of the work: no PageHead on work views, no bookmark bar on work surfaces",
+  "source": "feature.polish.window.finished",
+  "status": "active",
+  "owner": "orchestrator",
+  "files": [
+    "src/App.css",
+    "src/App.tsx",
+    "src/PageViews.tsx",
+    "src/chrome-work.test.tsx"
+  ],
+  "skills": [
+    "deterministic-tests",
+    "test-generation"
+  ],
+  "contracts": [
+    "change-contract",
+    "feature-contract",
+    "test-contract",
+    "test-validation-contract",
+    "definition-of-success-contract"
+  ],
+  "tests": [
+    "test.w4.pagehead.gone.work-views",
+    "test.w4.pagehead.component.removed",
+    "test.w4.newtab.keeps-own-title",
+    "test.w4.bookmarksbar.hidden.work-surfaces",
+    "test.w4.bookmarksbar.visible.chrome-surfaces",
+    "test.w4.chrome.remains.work-surfaces",
+    "test.w4.hidden-surfaces.reachable-via-existing-keys"
+  ],
+  "success": {
+    "assertions": [
+      "Item 5: code, canvas, notes, search, and agent render the tool only — no .page-head element (tab label, URL, permission string) appears in any work view",
+      "Item 5: New Tab keeps its own title (nt-brand), untouched",
+      "Item 31: the bookmarks bar (.bookmarks-bar) is absent on workspace.code, workspace.canvas, workspace.notes, browser.search, and service.agent_host, even when bookmarks visibility is on",
+      "Item 31: the bookmarks bar still shows on browser.viewport (home), browser.history, service.policy, service.design, registry.tools, and page-web (external URL) views",
+      "Item 31: rail (workspace-ribbon), tab strip, and omnibox remain rendered on all work surfaces",
+      "Item 31: every surface where the bookmark bar is hidden has an existing key/command in src/assets/design/registry.json (see reachability table) — no new keys, no new commands",
+      "All tests pass twice in a row with no network, clock, random, or order dependence"
+    ],
+    "evidence": [
+      "bun x tsc --noEmit",
+      "bun x tsc --noEmit -p tsconfig.engine.json",
+      "bun x vitest run",
+      "bun x vite build",
+      "bun run test",
+      "bun run validate",
+      "bun run oujiji",
+      "bun run emit:check"
+    ]
+  }
+}
