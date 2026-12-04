@@ -2832,7 +2832,7 @@
     {
       "id": "src/ciWorkflows.test.ts#blockAfter",
       "file": "src/ciWorkflows.test.ts",
-      "line": 21,
+      "line": 22,
       "name": "blockAfter",
       "language": "ts",
       "exported": false,
@@ -2841,7 +2841,7 @@
     {
       "id": "src/ciWorkflows.test.ts#listItems",
       "file": "src/ciWorkflows.test.ts",
-      "line": 34,
+      "line": 35,
       "name": "listItems",
       "language": "ts",
       "exported": false,
@@ -17727,7 +17727,7 @@
     {
       "path": "runbook/contracts/feature.postpolish.repair.md",
       "title": "Contract: feature.postpolish.repair",
-      "lines": 75,
+      "lines": 76,
       "headings": [
         "Contract: feature.postpolish.repair",
         "Shape",
@@ -19901,14 +19901,21 @@
       "suite": "ci workflow triggers",
       "name": "test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "file": "src/ciWorkflows.test.ts",
-      "line": 43
+      "line": 44
     },
     {
-      "id": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "id": "ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list",
       "suite": "ci workflow triggers",
-      "name": "test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "name": "test.ci.workflows.triggers: matrix.platform is still defined in the include list",
       "file": "src/ciWorkflows.test.ts",
-      "line": 57
+      "line": 75
+    },
+    {
+      "id": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
+      "suite": "ci workflow triggers",
+      "name": "test.ci.workflows.triggers: release build job runs on boat",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 58
     },
     {
       "id": "context menu helpers > adds tab actions only for tab targets and promotes frequent items",
@@ -22209,11 +22216,11 @@
       "line": 34
     },
     {
-      "id": "runbook/contracts/feature.postpolish.repair.md:74",
+      "id": "runbook/contracts/feature.postpolish.repair.md:75",
       "source": "doc",
       "statement": "never by the author.",
       "file": "runbook/contracts/feature.postpolish.repair.md",
-      "line": 74
+      "line": 75
     },
     {
       "id": "runbook/contracts/test-validation-contract.md:49",
@@ -23154,18 +23161,25 @@
       "line": 253
     },
     {
-      "id": "test:src/ciWorkflows.test.ts:43",
+      "id": "test:src/ciWorkflows.test.ts:44",
       "source": "test",
       "statement": "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
       "file": "src/ciWorkflows.test.ts",
-      "line": 43
+      "line": 44
     },
     {
-      "id": "test:src/ciWorkflows.test.ts:57",
+      "id": "test:src/ciWorkflows.test.ts:58",
       "source": "test",
-      "statement": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "statement": "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
       "file": "src/ciWorkflows.test.ts",
-      "line": 57
+      "line": 58
+    },
+    {
+      "id": "test:src/ciWorkflows.test.ts:75",
+      "source": "test",
+      "statement": "ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list",
+      "file": "src/ciWorkflows.test.ts",
+      "line": 75
     },
     {
       "id": "test:src/focus.test.tsx:127",
@@ -25188,9 +25202,9 @@
     "docs": 91,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
-    "tests": 383,
-    "successCriteria": 505,
-    "coverageGaps": 330,
+    "tests": 384,
+    "successCriteria": 506,
+    "coverageGaps": 329,
     "planned": 10,
     "gaps": 17
   }

@@ -3,14 +3,14 @@
   "generator": "test-validator",
   "ok": true,
   "counts": {
-    "tests": 373,
-    "enabled": 373,
+    "tests": 374,
+    "enabled": 374,
     "invalid": 0,
     "probes": 8,
     "passed": 8,
     "failed": 0,
     "unlinkedProbes": 0,
-    "unlinkedTests": 365
+    "unlinkedTests": 366
   },
   "probes": [
     {
@@ -529,7 +529,11 @@
     },
     {
       "file": "src/ciWorkflows.test.ts",
-      "title": "test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}"
+      "title": "test.ci.workflows.triggers: matrix.platform is still defined in the include list"
+    },
+    {
+      "file": "src/ciWorkflows.test.ts",
+      "title": "test.ci.workflows.triggers: release build job runs on boat"
     },
     {
       "file": "src/focus.test.tsx",

@@ -4701,7 +4701,7 @@
       "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
-      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
@@ -9438,8 +9438,8 @@
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#commitRename",
@@ -9638,7 +9638,7 @@
       "Wave 8 keys > test.w8.keys.ctrl-enter.canvas-runs-graph: Ctrl+Enter on the canvas runs the seeded graph",
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
-      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
+      "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
