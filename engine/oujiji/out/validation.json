@@ -58,7 +58,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 70 lines, 0 headings",
+      "message": "docs/changelog.csv: 79 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -97,17 +97,9 @@
     },
     {
       "id": "docs.links",
-      "status": "warn",
-      "message": "7 relative doc link(s) unresolved",
-      "evidence": [
-        "docs/DESIGN.md -> ../runbook/contracts/change.polish.w3.one.search.md",
-        "docs/DESIGN.md -> ../runbook/contracts/change.polish.w4.chrome.gets.out.md",
-        "docs/DESIGN.md -> ../runbook/contracts/change.polish.w6.paint.md",
-        "docs/DESIGN.md -> ../runbook/contracts/change.polish.w7.motion.once.md",
-        "docs/README.md -> ../runbook/contracts/change.polish.w3.one.search.md",
-        "docs/README.md -> ../runbook/contracts/change.polish.w4.chrome.gets.out.md",
-        "docs/README.md -> ../runbook/contracts/change.polish.w6.paint.md"
-      ]
+      "status": "pass",
+      "message": "All relative documentation links resolve",
+      "evidence": []
     },
     {
       "id": "ludvig.file.ludvig/layout.json",
@@ -244,7 +236,7 @@
     {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "65 change contract(s) parse",
+      "message": "66 change contract(s) parse",
       "evidence": []
     },
     {
@@ -348,8 +340,8 @@
     }
   ],
   "counts": {
-    "pass": 38,
-    "warn": 2,
+    "pass": 39,
+    "warn": 1,
     "fail": 0
   }
 }

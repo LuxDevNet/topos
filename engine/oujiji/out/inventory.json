@@ -16700,7 +16700,7 @@
     {
       "path": "docs/DESIGN.md",
       "title": "Topos Design v5 — Borders browser workspace",
-      "lines": 221,
+      "lines": 224,
       "headings": [
         "Topos Design v5 — Borders browser workspace",
         "0. Source of truth",
@@ -16719,10 +16719,10 @@
       ],
       "todo": 0,
       "links": [
-        "../runbook/contracts/change.polish.w3.one.search.md",
-        "../runbook/contracts/change.polish.w4.chrome.gets.out.md",
-        "../runbook/contracts/change.polish.w6.paint.md",
-        "../runbook/contracts/change.polish.w7.motion.once.md"
+        "../runbook/changes/change.polish.w3.one.search.1.json",
+        "../runbook/changes/change.polish.w4.chrome.gets.out.1.json",
+        "../runbook/changes/change.polish.w6.paint.1.json",
+        "../runbook/changes/change.polish.w7.motion.once.1.json"
       ]
     },
     {
@@ -16859,7 +16859,7 @@
     {
       "path": "docs/README.md",
       "title": "Topos",
-      "lines": 144,
+      "lines": 148,
       "headings": [
         "Topos",
         "Surfaces",
@@ -16880,27 +16880,30 @@
         "../AGENTS.md",
         "../engine/oujiji/README.md",
         "../runbook/README.md",
-        "../runbook/contracts/change.polish.w3.one.search.md",
-        "../runbook/contracts/change.polish.w4.chrome.gets.out.md",
-        "../runbook/contracts/change.polish.w6.paint.md",
+        "../runbook/changes/change.polish.w3.one.search.1.json",
+        "../runbook/changes/change.polish.w4.chrome.gets.out.1.json",
+        "../runbook/changes/change.polish.w6.paint.1.json",
         "DESIGN.md",
         "HANDOFF.md",
         "PLAN.md",
         "changelog.csv",
         "issues.md",
         "notes/20261128_canvas-template-review.md",
+        "notes/20261204_post-polish-repair.md",
         "notes/branch-summary-no5.md",
         "objective.md",
         "questions.md",
         "release/RELEASE-0.4.0.md",
         "release/RELEASE-MAP-0.4.0.md",
+        "release/kumo-video-after-polish.json",
+        "release/smoke-after-polish.json",
         "todo.md"
       ]
     },
     {
       "path": "docs/changelog.csv",
       "title": "changelog.csv",
-      "lines": 70,
+      "lines": 79,
       "headings": [],
       "todo": 0,
       "links": []
@@ -16958,6 +16961,25 @@
       ],
       "todo": 0,
       "links": []
+    },
+    {
+      "path": "docs/notes/20261204_post-polish-repair.md",
+      "title": "Executive Summary",
+      "lines": 68,
+      "headings": [
+        "Executive Summary",
+        "Source map",
+        "What each module changed",
+        "State of the test suite",
+        "What was not verified",
+        "Time against the 300 second block",
+        "Audit Trail"
+      ],
+      "todo": 0,
+      "links": [
+        "../release/kumo-video-after-polish.json",
+        "../release/smoke-after-polish.json"
+      ]
     },
     {
       "path": "docs/notes/branch-summary-no5.md",
@@ -21648,25 +21670,25 @@
       "line": 73
     },
     {
-      "id": "docs/DESIGN.md:132",
+      "id": "docs/DESIGN.md:135",
       "source": "doc",
       "statement": "do not move.",
       "file": "docs/DESIGN.md",
-      "line": 132
+      "line": 135
     },
     {
       "id": "docs/DESIGN.md:46",
       "source": "doc",
-      "statement": "never gains a backdrop filter. Same contract, `change.polish.w6.paint.1`.",
+      "statement": "never gains a backdrop filter\", which dropped those four (`change.docs.repaircloseout.1`). Same contract, `change.polish.w6.paint.1`.",
       "file": "docs/DESIGN.md",
       "line": 46
     },
     {
-      "id": "docs/DESIGN.md:78",
+      "id": "docs/DESIGN.md:79",
       "source": "doc",
       "statement": "never clip.",
       "file": "docs/DESIGN.md",
-      "line": 78
+      "line": 79
     },
     {
       "id": "docs/HANDOFF-20261128.md:6",
@@ -21758,6 +21780,13 @@
       "statement": "Never put keys in prompts.",
       "file": "docs/README.md",
       "line": 83
+    },
+    {
+      "id": "docs/changelog.csv:64",
+      "source": "doc",
+      "statement": "never-rendered PageHead component and its orphaned CSS and took the bookmarks bar off work surfaces",
+      "file": "docs/changelog.csv",
+      "line": 64
     },
     {
       "id": "docs/issues.md:31",
@@ -25156,11 +25185,11 @@
     "features": 76,
     "commands": 249,
     "tokens": 839,
-    "docs": 90,
+    "docs": 91,
     "spineBlobs": 26,
     "ludvigBlobs": 23,
     "tests": 383,
-    "successCriteria": 504,
+    "successCriteria": 505,
     "coverageGaps": 330,
     "planned": 10,
     "gaps": 17

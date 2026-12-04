@@ -115,25 +115,25 @@
       "line": 73
     },
     {
-      "id": "docs/DESIGN.md:132",
+      "id": "docs/DESIGN.md:135",
       "source": "doc",
       "statement": "do not move.",
       "file": "docs/DESIGN.md",
-      "line": 132
+      "line": 135
     },
     {
       "id": "docs/DESIGN.md:46",
       "source": "doc",
-      "statement": "never gains a backdrop filter. Same contract, `change.polish.w6.paint.1`.",
+      "statement": "never gains a backdrop filter\", which dropped those four (`change.docs.repaircloseout.1`). Same contract, `change.polish.w6.paint.1`.",
       "file": "docs/DESIGN.md",
       "line": 46
     },
     {
-      "id": "docs/DESIGN.md:78",
+      "id": "docs/DESIGN.md:79",
       "source": "doc",
       "statement": "never clip.",
       "file": "docs/DESIGN.md",
-      "line": 78
+      "line": 79
     },
     {
       "id": "docs/HANDOFF-20261128.md:6",
@@ -225,6 +225,13 @@
       "statement": "Never put keys in prompts.",
       "file": "docs/README.md",
       "line": 83
+    },
+    {
+      "id": "docs/changelog.csv:64",
+      "source": "doc",
+      "statement": "never-rendered PageHead component and its orphaned CSS and took the bookmarks bar off work surfaces",
+      "file": "docs/changelog.csv",
+      "line": 64
     },
     {
       "id": "docs/issues.md:31",
@@ -3532,7 +3539,7 @@
     }
   ],
   "counts": {
-    "docs": 121,
+    "docs": 122,
     "tests": 383
   }
 }
