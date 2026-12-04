@@ -1,7 +1,7 @@
 {
   "id": "test.ci.workflows.triggers",
   "title": "CI workflow triggers point at targets that still exist",
-  "source": "change.ci.triggers.1",
+  "source": "change.ci.triggers.1, change.ci.runnerrestore.1",
   "status": "passing",
   "owner": "tauri-bridge",
   "file": "src/ciWorkflows.test.ts",
@@ -11,13 +11,15 @@
   ],
   "tests": [
     "test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
-    "test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}"
+    "test.ci.workflows.triggers: release build job runs on boat",
+    "test.ci.workflows.triggers: matrix.platform is still defined in the include list"
   ],
   "success": {
     "assertions": [
       "android-apk.yml lists main under push branches and no longer names the deleted cursor/android-apk-06d9 branch",
-      "The build job in release.yml runs on ${{ matrix.platform }} and no longer names boat or carries a 'was:' comment",
-      "The test fails when either workflow is restored to its previous trigger"
+      "The build job in release.yml runs on boat, the runner label its owner set. change.ci.triggers.1 had moved it to ${{ matrix.platform }} and rejected boat; change.ci.runnerrestore.1 restored boat and this test now requires it",
+      "matrix.platform stays defined in the include list of release.yml, because the step that installs Linux dependencies keys on it",
+      "The test fails when android-apk.yml names the deleted branch again, or when the release build job runs on anything other than boat"
     ],
     "evidence": [
       "bun x vitest run src/ciWorkflows.test.ts",

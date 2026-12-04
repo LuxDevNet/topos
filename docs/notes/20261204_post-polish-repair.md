@@ -19,7 +19,7 @@ Seven repair modules and their umbrella contract are merged into `lash/post-poli
 | M8 Oujiji reader | `8c1137c` | Added `.css` to the text extensions the reader loads (`engine/oujiji/src/files.ts`), with tests. |
 | M4 contract registration | `8313c83` | Registered `feature.polish.window.finished` and `feature.postpolish.repair` in `runbook/registry.json`, which now holds 15 contracts. Replaced the eight Markdown wave contracts under `runbook/contracts/` with JSON files under `runbook/changes/`, and updated `runbook/README.md`. |
 | M5 docs sync | `061d344` | Dated amendments in `docs/DESIGN.md` and `docs/README.md`, corrected figures in one row of `docs/issues.md` (ISS-008), evidence notes on the four unchecked Kumo tasks in `docs/todo.md` with no box ticked, and 18 rows in `docs/changelog.csv`. |
-| M6 CI triggers | `9fbdfa5` | `android-apk.yml` builds on pushes to `main` instead of `cursor/android-apk-06d9`. The `release.yml` build job runs on the matrix runners again instead of `boat`. `src/ciWorkflows.test.ts` guards both. |
+| M6 CI triggers | `9fbdfa5` | `android-apk.yml` builds on pushes to `main` instead of `cursor/android-apk-06d9`. The batch also replaced the `boat` runner label in the `release.yml` build job with the matrix runners; `change.ci.runnerrestore.1` restored it. `src/ciWorkflows.test.ts` guards both. |
 | M1 release smoke | `aa6706f` | Changed `scripts/release-smoke.mjs` so the smoke drives the merged UI, and recaptured `docs/release/smoke-after-polish.json` and its screenshot from a preview proven to serve the build. One removed assertion is recorded in that evidence. |
 | M7 Kumo video | `1c12af7` | Added `docs/release/kumo-video-after-polish.json` and `docs/release/kumo-session-after-polish.mp4`. The recorded ffprobe output reports codec `h264`, 1280 by 720, 10 fps and 41 frames. |
 | Regenerated inventory | `17ec1f3` | Regenerated the files under `engine/oujiji/out/` after the merges. |
@@ -47,7 +47,7 @@ validate: 39 pass / 1 warn / 0 fail
 - Kumo: of 135 tests, 3 fail in `tests/validate.test.ts`, both before and after the change. In the staged copy used for the change, `test:validate` and `typecheck` exit 1 for the same reason, a missing `../topos` path. A golden hash for `record-screencast` does not match its pinned value, and that predates the change.
 - Tokens: 17 Ludvig tokens remain unreferenced. All 17 are in `src/assets/design/theme.chrome.json`: `--bg-aurora`, `--bg-aurora-size`, `--bg-dots`, `--bg-dots-size`, `--bg-grid`, `--bg-grid-size`, `--bg-none`, `--bg-none-size`, `--bg-weave`, `--bg-weave-size`, `--pal-radius`, `--picker-fill`, `--picker-radius`, `--picker-ring`, `--shadow-pal`, `--shadow-search-focus`, `--shadow-tip`.
 - Not on this branch: Ludvig token wiring in `src/App.css`, `src/DesignView.tsx`, `src/lib/designCustom.ts` and `src/lib/workspace.ts` was done outside this batch.
-- Runner: `release.yml` ran its build job on `boat`, a change from 2026-12-02 that no release used. It now runs on the matrix runners that built v0.4.0 and v0.4.1.
+- Runner: the repository owner set the `release.yml` build job to `runs-on: boat` on purpose on 2026-12-02 (commit `cd95f28`). The batch replaced it with the matrix runners that built v0.4.0 and v0.4.1, and `change.ci.runnerrestore.1` restored it, so `release.yml` again reads `runs-on: boat`. No release has run on it.
 
 ### Time against the 300 second block
 
