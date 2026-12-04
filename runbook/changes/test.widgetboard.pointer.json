@@ -1,0 +1,23 @@
+{
+  "id": "test.widgetboard.pointer",
+  "title": "The widget board places, drags, resizes, closes and focuses widgets",
+  "source": "feature.postpolish.repair",
+  "status": "passing",
+  "owner": "test-engineer",
+  "file": "src/WidgetBoard.test.tsx",
+  "target": "src/WidgetBoard.tsx",
+  "fixtures": ["inline: jsdom WidgetBoard render behind a stateful parent, with a stand-in Element.prototype.setPointerCapture"],
+  "tests": ["test.widgetboard.pointer: title bar drag, grip resize, close, focus class and empty board"],
+  "success": {
+    "assertions": [
+      "Given widgets render with their title, body, place and size",
+      "An empty widget list renders no widget layer",
+      "Pointer down, move and up on a title bar moves the widget by the pointer distance and reports the snapped place through onMove",
+      "The resize grip reports the new size through onResize and never goes under 260 by 160",
+      "The close control calls onClose and the widget leaves the board",
+      "Only the widget matching activeId carries the focused class",
+      "Pointer events on the board background and a widget body call neither onMove nor onResize"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run test:validate"]
+  }
+}
