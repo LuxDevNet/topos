@@ -1,4 +1,4 @@
-import type { CanvasGraph, CanvasNode, NodeKind } from "./types";
+import type { CanvasEdge, CanvasGraph, CanvasNode, NodeKind } from "./types";
 import { kvGet, kvSet } from "./storage";
 
 export interface NodeDef {
@@ -53,10 +53,126 @@ export function newEdgeId(): string {
   return `e-${random}`;
 }
 
+const NODE_KIND_SET = new Set<string>(NODE_KINDS);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0;
+}
+
+/** Deep copy of DEFAULT_GRAPH so callers can never mutate the constant. */
+function cloneDefaultGraph(): CanvasGraph {
+  return {
+    nodes: DEFAULT_GRAPH.nodes.map((node) => ({
+      ...node,
+      ...(node.variables ? { variables: { ...node.variables } } : {}),
+    })),
+    edges: DEFAULT_GRAPH.edges.map((edge) => ({ ...edge })),
+  };
+}
+
+/**
+ * Coordinate rule (documented choice): a node with a valid id+kind but a
+ * missing, non-numeric, or non-finite x/y is KEPT with that coordinate
+ * defaulted to 0 (per coordinate) rather than dropped. Numeric strings are
+ * NOT coerced — only finite numbers survive.
+ */
+function finiteOrZero(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+function sanitizeNode(value: unknown): CanvasNode | null {
+  if (!isRecord(value)) return null;
+  if (!isNonEmptyString(value.id)) return null;
+  if (typeof value.kind !== "string" || !NODE_KIND_SET.has(value.kind)) return null;
+  const node: CanvasNode = {
+    id: value.id,
+    kind: value.kind as NodeKind,
+    label: typeof value.label === "string" ? value.label : "",
+    x: finiteOrZero(value.x),
+    y: finiteOrZero(value.y),
+    value: typeof value.value === "string" ? value.value : "",
+  };
+  // Optional fields are dropped individually when mistyped; they never
+  // cause the node itself to be rejected. Unknown fields are stripped.
+  if (typeof value.prompt === "string") node.prompt = value.prompt;
+  if (typeof value.system === "string") node.system = value.system;
+  if (typeof value.soul === "string") node.soul = value.soul;
+  if (typeof value.model === "string") node.model = value.model;
+  if (typeof value.temperature === "number" && Number.isFinite(value.temperature)) {
+    node.temperature = value.temperature;
+  }
+  if (isRecord(value.variables)) {
+    const variables: Record<string, string> = {};
+    for (const [key, entry] of Object.entries(value.variables)) {
+      if (typeof entry === "string") variables[key] = entry;
+    }
+    node.variables = variables;
+  }
+  if (typeof value.disabled === "boolean") node.disabled = value.disabled;
+  return node;
+}
+
+function sanitizeEdge(value: unknown, nodeIds: Set<string>): CanvasEdge | null {
+  if (!isRecord(value)) return null;
+  if (!isNonEmptyString(value.id) || !isNonEmptyString(value.from) || !isNonEmptyString(value.to)) return null;
+  if (!nodeIds.has(value.from) || !nodeIds.has(value.to)) return null;
+  const edge: CanvasEdge = { id: value.id, from: value.from, to: value.to };
+  if (typeof value.label === "string") edge.label = value.label;
+  if (typeof value.dashed === "boolean") edge.dashed = value.dashed;
+  return edge;
+}
+
+/**
+ * Pure sanitizer for graphs loaded from storage (G4 P1-3): valid JSON with
+ * an invalid shape must never white-screen Canvas (unknown kind misses
+ * NODE_TYPES_FOR_RF, null entries crash `.find`). Rules:
+ * - Root must be a non-array object with `nodes` and `edges` arrays, else a
+ *   deep clone of DEFAULT_GRAPH is returned.
+ * - Nodes are kept only with a non-empty string id and a kind in
+ *   NODE_KINDS; see finiteOrZero for the forgiving coordinate rule.
+ *   label/value default to "" when missing/non-string; optional fields are
+ *   dropped when mistyped (variables filtered to string values).
+ * - Edges are kept only with non-empty string id/from/to where from/to
+ *   reference kept nodes (dangling edges dropped); mistyped label/dashed
+ *   are omitted.
+ * - First kept occurrence wins for duplicate node ids and edge ids.
+ * - Unknown fields are stripped. Never throws.
+ */
+export function sanitizeGraph(input: unknown): CanvasGraph {
+  try {
+    if (!isRecord(input)) return cloneDefaultGraph();
+    if (!Array.isArray(input.nodes) || !Array.isArray(input.edges)) return cloneDefaultGraph();
+    const nodes: CanvasNode[] = [];
+    const nodeIds = new Set<string>();
+    for (const entry of input.nodes) {
+      const node = sanitizeNode(entry);
+      if (!node || nodeIds.has(node.id)) continue;
+      nodeIds.add(node.id);
+      nodes.push(node);
+    }
+    const edges: CanvasEdge[] = [];
+    const edgeIds = new Set<string>();
+    for (const entry of input.edges) {
+      const edge = sanitizeEdge(entry, nodeIds);
+      if (!edge || edgeIds.has(edge.id)) continue;
+      edgeIds.add(edge.id);
+      edges.push(edge);
+    }
+    return { nodes, edges };
+  } catch {
+    return cloneDefaultGraph();
+  }
+}
+
 export function loadGraph(): CanvasGraph {
-  const g = kvGet<CanvasGraph>("graph", DEFAULT_GRAPH);
-  if (!g || !Array.isArray(g.nodes) || !Array.isArray(g.edges)) return DEFAULT_GRAPH;
-  return g;
+  // kvGet already falls back to DEFAULT_GRAPH on JSON syntax errors; the
+  // sanitizer clones (never returns the constant) and fixes valid-JSON /
+  // invalid-shape payloads. saveGraph is unchanged.
+  return sanitizeGraph(kvGet<CanvasGraph>("graph", DEFAULT_GRAPH));
 }
 
 export function saveGraph(g: CanvasGraph): void {

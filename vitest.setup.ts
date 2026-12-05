@@ -15,6 +15,23 @@ if (typeof Element !== "undefined") {
   }
 }
 
+// React Flow (@xyflow/react, used by the canvas module) constructs a
+// ResizeObserver via useResizeHandler whenever Canvas mounts; jsdom has no
+// ResizeObserver, so every suite rendering Canvas threw a ReferenceError
+// (change.swarm.canvas.reactflow.1 addendum, worker B1 — broke keys/focus
+// suites). A no-op observer is sufficient for suites that do not assert on
+// measured rendering; src/modules/Canvas.test.tsx installs its own
+// entry-firing deterministic observer because its assertions need measured
+// nodes/handles.
+if (typeof globalThis.ResizeObserver === "undefined") {
+  class ResizeObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  (globalThis as unknown as Record<string, unknown>).ResizeObserver = ResizeObserverStub;
+}
+
 // Deterministic DOM shims for React component tests.
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};

@@ -1,4 +1,39 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+// Topos canvas work surface on @xyflow/react 13.0.3
+// (change.swarm.canvas.reactflow.1, steps C1/C2 + Background/MiniMap + B8 panel).
+//
+// Architecture: the persisted CanvasGraph (src/lib/graph.ts) stays the single
+// source of truth. Flow nodes/edges are derived from it through the pure
+// canvasAdapter on every render; React Flow change events are translated back
+// into graph state. Persistence is explicit — saveGraph runs only from
+// persist(), called by commit() mutations (add/delete/edit/connect/undo/redo/
+// reset/layout), by inspector updateNode/updateEdge edits, on drag stop, and
+// (debounced) for keyboard arrow-key moves, which React Flow reports as
+// non-dragging position changes with no drag-stop callback.
+// Node-position changes during a drag update state only (C2: no save per
+// pointermove). The old save-on-every-change effect is gone, so mounting the
+// canvas no longer writes the graph.
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import {
+  Background,
+  BackgroundVariant,
+  Handle,
+  MarkerType,
+  MiniMap,
+  Position,
+  ReactFlow,
+  ReactFlowProvider,
+  useReactFlow,
+  type Connection,
+  type Node,
+  type NodeChangeset,
+  type NodeProps,
+  type OnEdgesChange,
+  type NodeTypes,
+  type OnNodeDrag,
+  type OnSelectionChangeParams,
+  type SelectionDragHandler,
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
 import Icon from "../Icon";
 import type { CanvasEdge, CanvasGraph, CanvasNode, NodeKind, RunEvent } from "../lib/types";
 import {
@@ -9,20 +44,24 @@ import { linkCanvasToActiveProject } from "../lib/history";
 import { runGraph } from "../lib/engine";
 import { parseVariables, variablesToText } from "../lib/template";
 import { kvGet, kvSet } from "../lib/storage";
+import { graphToFlow, type CanvasFlowEdge, type CanvasFlowNodeData } from "../lib/canvasAdapter";
 import ContextMenu from "../ContextMenu";
 import type { MenuItem } from "../lib/menu";
+import CanvasRunPanel from "./CanvasRunPanel";
 
 const NODE_H = 98;
 const MIN_ZOOM = 0.15;
 const MAX_ZOOM = 2.5;
 const GRID = 22;
+/** Arrow-key repeats emit a position changeset per key event; coalesce the persist. */
+const KEYBOARD_PERSIST_DEBOUNCE_MS = 250;
 const STYLE_KEY = "canvas.style.v1";
 
-interface View {
-  x: number;
-  y: number;
-  zoom: number;
-}
+/** Initial viewport, matching the pre-React-Flow default view. */
+const DEFAULT_VIEWPORT = { x: 80, y: 60, zoom: 1 };
+
+/** Fit padding/max-zoom mirroring the old hand-rolled fitView bounds. */
+const FIT_VIEW_OPTIONS = { padding: 0.12, maxZoom: 1.2 };
 
 interface LocalMenu {
   x: number;
@@ -81,37 +120,200 @@ function cloneGraph(graph: CanvasGraph): CanvasGraph {
   return JSON.parse(JSON.stringify(graph)) as CanvasGraph;
 }
 
-/** Pick the nearest side of a node for a connector, as in the canvas template. */
-function anchor(node: CanvasNode, targetX: number, targetY: number) {
-  const cx = node.x + NODE_WIDTH / 2;
-  const cy = node.y + NODE_H / 2;
-  const dx = targetX - cx;
-  const dy = targetY - cy;
-  if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? { x: node.x + NODE_WIDTH, y: cy } : { x: node.x, y: cy };
-  return dy > 0 ? { x: cx, y: node.y + NODE_H } : { x: cx, y: node.y };
+/**
+ * Apply final drag positions to a graph, rounding to whole flow units.
+ * Used both for intermediate (unpersisted) drag positions and for the
+ * persisted graph on drag stop. Nodes absent from `positions` keep their
+ * exact stored fields, so no other node data can be lost by a drag.
+ */
+export function dragStopGraph(
+  graph: CanvasGraph,
+  positions: ReadonlyMap<string, { x: number; y: number }>,
+): CanvasGraph {
+  return {
+    ...graph,
+    nodes: graph.nodes.map((node) => {
+      const position = positions.get(node.id);
+      return position ? { ...node, x: Math.round(position.x), y: Math.round(position.y) } : node;
+    }),
+  };
 }
 
-function smoothPath(p1: { x: number; y: number }, p2: { x: number; y: number }) {
-  const horizontal = Math.abs(p2.x - p1.x) >= Math.abs(p2.y - p1.y);
-  if (horizontal) {
-    const dx = Math.max(12, Math.min(48, Math.abs(p2.x - p1.x) * 0.5));
-    const direction = p2.x >= p1.x ? 1 : -1;
-    return `M${p1.x},${p1.y} C${p1.x + dx * direction},${p1.y} ${p2.x - dx * direction},${p2.y} ${p2.x},${p2.y}`;
+/**
+ * Decide whether position changes are a keyboard (a11y) move that must be
+ * persisted. React Flow's arrow-key move emits `dragging: false` changesets
+ * and never fires a drag-stop callback, while mouse-drag intermediates carry
+ * `dragging: true` and the final mouse changeset (`dragging: false` again)
+ * is owned by the drag-stop handler — hence the `mouseDragging` guard (a
+ * real dragstart..dragstop pair, tracked separately from the legacy
+ * `draggingRef` latch that position changes also set). At least one explicit
+ * `dragging: false` and no `dragging: true` must be present, so changesets
+ * that carry no dragging flag at all never persist from here.
+ */
+export function shouldPersistKeyboardMove(
+  changes: readonly { dragging?: boolean }[],
+  mouseDragging: boolean,
+): boolean {
+  if (mouseDragging) return false;
+  return changes.some((change) => change.dragging === false)
+    && !changes.some((change) => change.dragging === true);
+}
+
+/**
+ * Apply React Flow `select` changesets (in controlled mode RF forwards
+ * marquee/click selection through onNodesChange/onEdgesChange rather than
+ * updating its internal lookup) to a selected-id list. Order is preserved:
+ * existing ids keep their place, newly selected ids append in changeset
+ * order, and selecting an already-selected id never duplicates it.
+ */
+export function applySelectionChanges(
+  currentIds: readonly string[],
+  changes: readonly { id: string; selected: boolean }[],
+): string[] {
+  const next = [...currentIds];
+  for (const change of changes) {
+    const index = next.indexOf(change.id);
+    if (change.selected && index === -1) next.push(change.id);
+    if (!change.selected && index !== -1) next.splice(index, 1);
   }
-  const dy = Math.max(12, Math.min(48, Math.abs(p2.y - p1.y) * 0.5));
-  const direction = p2.y >= p1.y ? 1 : -1;
-  return `M${p1.x},${p1.y} C${p1.x},${p1.y + dy * direction} ${p2.x},${p2.y - dy * direction} ${p2.x},${p2.y}`;
+  return next;
+}
+
+/** Adapter payload plus the ephemeral card-only data the node component needs. */
+type ToposFlowNodeData = CanvasFlowNodeData & {
+  _status?: RunEvent["status"];
+  _accent?: string;
+  _opacity?: number;
+  _radius?: number;
+  _editing?: boolean;
+  _draftLabel?: string;
+  _onRenameStart?: (id: string) => void;
+  _onDraftLabelChange?: (value: string) => void;
+  _onRenameCommit?: () => void;
+  _onRenameCancel?: () => void;
+  _onConnectFrom?: (id: string) => void;
+};
+
+type ToposFlowNode = Node<ToposFlowNodeData, NodeKind>;
+
+/**
+ * Single custom node component for every kind (the flow node `type` is the
+ * Topos kind, so nodeTypes maps each kind here). It reuses the pre-existing
+ * card markup/classes (.node.rf-node, .node-accent, .node-body, .node-title,
+ * .node-desc, .node-badge, .port-in/.port-out). Module-level so React Flow
+ * never remounts a card when ephemeral data (draft label, status) changes.
+ * The text input and edit button carry RF's `nodrag` class so node dragging
+ * does not start from them.
+ */
+function ToposFlowNodeCard(props: NodeProps<ToposFlowNode>) {
+  const { data } = props;
+  const kind: NodeKind = (NODE_KINDS as readonly string[]).includes(data.kind) ? data.kind : "note";
+  const def = NODE_DEFS[kind] || NODE_DEFS.note;
+  const status = data._status;
+  const accent = data._accent || KIND_ACCENT[kind];
+  const opacity = typeof data._opacity === "number" ? data._opacity : 1;
+  const previewNode: CanvasNode = {
+    id: props.id,
+    kind,
+    label: data.label ?? "",
+    x: 0,
+    y: 0,
+    value: data.value ?? "",
+    ...(data.prompt !== undefined ? { prompt: data.prompt } : {}),
+  };
+  return (
+    <div
+      data-node-id={props.id}
+      className={`node rf-node kind-${kind}${props.selected ? " selected" : ""}${status ? " " + status : ""}${data.disabled ? " disabled" : ""}`}
+      style={{
+        width: NODE_WIDTH,
+        height: NODE_H,
+        borderRadius: typeof data._radius === "number" ? data._radius : undefined,
+        background: `color-mix(in srgb, var(--card-bg-elevated) ${Math.round(opacity * 100)}%, transparent)`,
+      }}
+    >
+      <span className="node-accent" style={{ background: accent }} />
+      <div className="node-body">
+        {data._editing ? (
+          <input
+            className="node-input nodrag"
+            aria-label={"Rename " + data.label}
+            autoFocus
+            value={data._draftLabel ?? data.label}
+            onChange={(e) => data._onDraftLabelChange?.(e.target.value)}
+            onPointerDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") { e.preventDefault(); data._onRenameCommit?.(); }
+              if (e.key === "Escape") { e.preventDefault(); data._onRenameCancel?.(); }
+            }}
+            onBlur={() => data._onRenameCommit?.()}
+          />
+        ) : (
+          <div className="node-title-row">
+            <span className="node-title" onDoubleClick={(e) => { e.stopPropagation(); data._onRenameStart?.(props.id); }}>{data.label}</span>
+            <button type="button" className="node-edit-btn nodrag" aria-label={"Rename " + data.label}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => { e.stopPropagation(); data._onRenameStart?.(props.id); }}><Icon name="pencil" /></button>
+          </div>
+        )}
+        <div className="node-desc">{nodePreview(previewNode)}</div>
+        <span className="node-badge">
+          {def.label}
+          {status ? <i className={"node-status " + status}>{status === "ok" ? "done" : status === "error" ? "error" : "running"}</i> : null}
+        </span>
+      </div>
+      <Handle
+        id="in"
+        type="target"
+        position={Position.Left}
+        className="port port-in"
+        title="input"
+        aria-label={"Connect into " + data.label}
+      />
+      <Handle
+        id="out"
+        type="source"
+        position={Position.Right}
+        className="port port-out"
+        title="connect from"
+        aria-label={"Connect from " + data.label}
+        onPointerDown={() => data._onConnectFrom?.(props.id)}
+      />
+    </div>
+  );
+}
+
+const NODE_TYPES = Object.fromEntries(NODE_KINDS.map((kind) => [kind, ToposFlowNodeCard])) as Record<
+  NodeKind,
+  typeof ToposFlowNodeCard
+>;
+const NODE_TYPES_FOR_RF: NodeTypes = NODE_TYPES;
+
+/** Structural subset shared by React and DOM mouse events (RF handlers pass DOM events). */
+interface MenuMouseEvent {
+  clientX: number;
+  clientY: number;
+  preventDefault(): void;
+  stopPropagation(): void;
 }
 
 export default function Canvas() {
+  return (
+    <ReactFlowProvider>
+      <CanvasInner />
+    </ReactFlowProvider>
+  );
+}
+
+function CanvasInner() {
+  const rf = useReactFlow();
   const [graph, setGraph] = useState<CanvasGraph>(() => loadGraph());
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [selectedEdges, setSelectedEdges] = useState<string[]>([]);
   const [events, setEvents] = useState<RunEvent[]>([]);
   const [nodeState, setNodeState] = useState<Record<string, RunEvent["status"]>>({});
   const [running, setRunning] = useState(false);
-  const [view, setView] = useState<View>({ x: 80, y: 60, zoom: 1 });
-  const [panning, setPanning] = useState(false);
+  const [viewport, setViewportState] = useState(DEFAULT_VIEWPORT);
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [showJson, setShowJson] = useState(false);
@@ -123,116 +325,220 @@ export default function Canvas() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftLabel, setDraftLabel] = useState("");
-  const [marquee, setMarquee] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
   const [menu, setMenu] = useState<LocalMenu | null>(null);
-  const drag = useRef<{ ids: string[]; start: { x: number; y: number }; origins: Record<string, { x: number; y: number }> } | null>(null);
-  const pan = useRef<{ startX: number; startY: number; originX: number; originY: number } | null>(null);
-  const marqueeRef = useRef<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const undoStack = useRef<CanvasGraph[]>([]);
   const redoStack = useRef<CanvasGraph[]>([]);
+  const draggingRef = useRef(false);
+  // Real mouse drag only (onNodeDragStart..onNodeDragStop). Kept separate
+  // from draggingRef, which position changes also latch, so a keyboard move
+  // is not mistaken for an in-flight mouse drag (and vice versa).
+  const mouseDraggingRef = useRef(false);
+  const keyboardPersistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastPersistedGraphRef = useRef<CanvasGraph | null>(null);
+  // Latest-value refs keep the stable callbacks below honest between renders
+  // (the same pattern as runRef for the topos:canvas-run bridge).
+  const graphRef = useRef(graph);
+  graphRef.current = graph;
+  const selectedIdsRef = useRef(selectedIds);
+  selectedIdsRef.current = selectedIds;
+  const selectedEdgesRef = useRef(selectedEdges);
+  selectedEdgesRef.current = selectedEdges;
+  const editingIdRef = useRef(editingId);
+  editingIdRef.current = editingId;
+  const draftLabelRef = useRef(draftLabel);
+  draftLabelRef.current = draftLabel;
+  const viewportRef = useRef(viewport);
 
-  useEffect(() => { saveGraph(graph); linkCanvasToActiveProject("workspace.canvas"); }, [graph]);
   useEffect(() => { kvSet(STYLE_KEY, canvasStyle); }, [canvasStyle]);
-  useEffect(() => { fitView(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selectedId = selectedIds[0] || null;
   const sel = graph.nodes.find((n) => n.id === selectedId);
   const selectedEdge = graph.edges.find((edge) => edge.id === selectedEdges[0]);
 
-  function commit(next: CanvasGraph) {
-    undoStack.current = [...undoStack.current.slice(-49), graph];
-    redoStack.current = [];
-    setGraph(next);
-  }
+  /** The only persistence path. Called by commit/edit mutations and drag stop — never per pointermove. */
+  const persist = useCallback((next: CanvasGraph) => {
+    lastPersistedGraphRef.current = next;
+    saveGraph(next);
+    linkCanvasToActiveProject("workspace.canvas");
+  }, []);
 
-  function undo() {
+  const cancelScheduledPersist = useCallback(() => {
+    if (keyboardPersistTimerRef.current !== null) {
+      clearTimeout(keyboardPersistTimerRef.current);
+      keyboardPersistTimerRef.current = null;
+    }
+  }, []);
+
+  /**
+   * Debounced persist for non-drag position moves (keyboard arrows) and as
+   * the aborted-drag fallback: RF emits a final `dragging: false` changeset
+   * on abort with no drag-stop callback, so without this the position (and
+   * the dragging latch) would be lost/stuck. A real drag stop cancels the
+   * timer and writes immediately, preserving exactly-once drag semantics;
+   * the timer re-checks identity so an intervening immediate persist of the
+   * same graph object never double-writes.
+   */
+  const scheduleDebouncedPersist = useCallback(() => {
+    cancelScheduledPersist();
+    keyboardPersistTimerRef.current = setTimeout(() => {
+      keyboardPersistTimerRef.current = null;
+      draggingRef.current = false;
+      mouseDraggingRef.current = false;
+      const next = graphRef.current;
+      if (next !== lastPersistedGraphRef.current) persist(next);
+    }, KEYBOARD_PERSIST_DEBOUNCE_MS);
+  }, [cancelScheduledPersist, persist]);
+
+  useEffect(() => () => cancelScheduledPersist(), [cancelScheduledPersist]);
+
+  const commit = useCallback((next: CanvasGraph) => {
+    undoStack.current = [...undoStack.current.slice(-49), graphRef.current];
+    redoStack.current = [];
+    graphRef.current = next;
+    setGraph(next);
+    persist(next);
+  }, [persist]);
+
+  const undo = useCallback(() => {
     const previous = undoStack.current.pop();
     if (!previous) return;
-    redoStack.current = [...redoStack.current, graph];
+    redoStack.current = [...redoStack.current, graphRef.current];
+    graphRef.current = previous;
     setGraph(previous);
+    persist(previous);
     setSelectedIds([]);
     setSelectedEdges([]);
-  }
+  }, [persist]);
 
-  function redo() {
+  const redo = useCallback(() => {
     const next = redoStack.current.pop();
     if (!next) return;
-    undoStack.current = [...undoStack.current, graph];
+    undoStack.current = [...undoStack.current, graphRef.current];
+    graphRef.current = next;
     setGraph(next);
+    persist(next);
     setSelectedIds([]);
     setSelectedEdges([]);
-  }
+  }, [persist]);
 
-  function canvasPoint(clientX: number, clientY: number) {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return { x: 0, y: 0 };
-    return { x: clientX - rect.left, y: clientY - rect.top };
-  }
+  // Inspector edits are non-drag mutations: apply and persist immediately.
+  const updateNode = useCallback((id: string, patch: Partial<CanvasNode>) => {
+    const next = { ...graphRef.current, nodes: graphRef.current.nodes.map((n) => n.id === id ? { ...n, ...patch } : n) };
+    graphRef.current = next;
+    setGraph(next);
+    persist(next);
+  }, [persist]);
 
-  function screenToWorld(clientX: number, clientY: number) {
-    const point = canvasPoint(clientX, clientY);
-    return { x: (point.x - view.x) / view.zoom, y: (point.y - view.y) / view.zoom };
-  }
+  const updateEdge = useCallback((id: string, patch: Partial<CanvasEdge>) => {
+    const next = { ...graphRef.current, edges: graphRef.current.edges.map((edge) => edge.id === id ? { ...edge, ...patch } : edge) };
+    graphRef.current = next;
+    setGraph(next);
+    persist(next);
+  }, [persist]);
 
-  function zoomBy(factor: number, clientX: number, clientY: number) {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
-    setView((current) => {
-      const zoom = clamp(current.zoom * factor, MIN_ZOOM, MAX_ZOOM);
-      const wx = (px - current.x) / current.zoom;
-      const wy = (py - current.y) / current.zoom;
-      return { zoom, x: px - wx * zoom, y: py - wy * zoom };
+  const connectTwo = useCallback((from: string, to: string): boolean => {
+    if (from === to) return false;
+    const current = graphRef.current;
+    if (!current.nodes.some((n) => n.id === from) || !current.nodes.some((n) => n.id === to)) return false;
+    if (current.edges.some((edge) => edge.from === from && edge.to === to)) return false;
+    const edge: CanvasEdge = { id: nextId("e"), from, to };
+    commit({ ...current, edges: [...current.edges, edge] });
+    return true;
+  }, [commit]);
+
+  const deleteSelected = useCallback(() => {
+    const nodeIds = new Set(selectedIdsRef.current);
+    const edgeIds = new Set(selectedEdgesRef.current);
+    if (!nodeIds.size && !edgeIds.size) return;
+    const current = graphRef.current;
+    commit({
+      nodes: current.nodes.filter((n) => !nodeIds.has(n.id)),
+      edges: current.edges.filter((edge) => !edgeIds.has(edge.id) && !nodeIds.has(edge.from) && !nodeIds.has(edge.to)),
     });
-  }
+    setSelectedIds([]);
+    setSelectedEdges([]);
+    setEditingId(null);
+  }, [commit]);
 
-  function zoomCenter(factor: number) {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    zoomBy(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
-  }
-
-  function setZoomPercent(percent: number) {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = rect.width / 2;
-    const py = rect.height / 2;
-    setView((current) => {
-      const zoom = clamp(percent / 100, MIN_ZOOM, MAX_ZOOM);
-      const wx = (px - current.x) / current.zoom;
-      const wy = (py - current.y) / current.zoom;
-      return { zoom, x: px - wx * zoom, y: py - wy * zoom };
+  const deleteNode = useCallback((id: string) => {
+    const current = graphRef.current;
+    commit({
+      nodes: current.nodes.filter((n) => n.id !== id),
+      edges: current.edges.filter((e) => e.from !== id && e.to !== id),
     });
-  }
+    setSelectedIds((currentIds) => currentIds.filter((selected) => selected !== id));
+    setSelectedEdges([]);
+  }, [commit]);
 
-  function fitView() {
+  const duplicateNode = useCallback((id: string) => {
+    const current = graphRef.current;
+    const node = current.nodes.find((n) => n.id === id);
+    if (!node) return;
+    const copy: CanvasNode = { ...node, id: nextId("n"), x: node.x + 40, y: node.y + 40, label: node.label + " copy" };
+    commit({ ...current, nodes: [...current.nodes, copy] });
+    setSelectedIds([copy.id]);
+    setSelectedEdges([]);
+  }, [commit]);
+
+  const startRename = useCallback((node: CanvasNode) => {
+    setSelectedIds([node.id]);
+    setSelectedEdges([]);
+    setEditingId(node.id);
+    setDraftLabel(node.label);
+  }, []);
+
+  const renameStartById = useCallback((id: string) => {
+    const node = graphRef.current.nodes.find((n) => n.id === id);
+    if (node) startRename(node);
+  }, [startRename]);
+
+  const commitRename = useCallback(() => {
+    const id = editingIdRef.current;
+    if (!id) return;
+    const label = draftLabelRef.current.trim() || "Untitled";
+    updateNode(id, { label });
+    setEditingId(null);
+  }, [updateNode]);
+
+  const cancelRename = useCallback(() => { setEditingId(null); }, []);
+  const connectFromById = useCallback((id: string) => { setConnectFrom(id); }, []);
+
+  const fitView = useCallback(() => {
+    try { void rf.fitView(FIT_VIEW_OPTIONS); } catch { /* React Flow not initialised yet (jsdom) */ }
+  }, [rf]);
+
+  const resetView = useCallback(() => {
+    try { void rf.setViewport({ ...DEFAULT_VIEWPORT }); } catch { /* React Flow not initialised yet */ }
+  }, [rf]);
+
+  const zoomCenter = useCallback((factor: number) => {
+    try { void rf.zoomTo(clamp(rf.getZoom() * factor, MIN_ZOOM, MAX_ZOOM)); } catch { /* not initialised */ }
+  }, [rf]);
+
+  const setZoomPercent = useCallback((percent: number) => {
+    try { void rf.zoomTo(clamp(percent / 100, MIN_ZOOM, MAX_ZOOM)); } catch { /* not initialised */ }
+  }, [rf]);
+
+  function flowPositionFromClient(clientX: number, clientY: number): { x: number; y: number } {
     const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect || rect.width < 10 || rect.height < 10) return;
-    if (!graph.nodes.length) { setView({ x: 80, y: 60, zoom: 1 }); return; }
-    const minX = Math.min(...graph.nodes.map((n) => n.x)) - 60;
-    const minY = Math.min(...graph.nodes.map((n) => n.y)) - 60;
-    const maxX = Math.max(...graph.nodes.map((n) => n.x)) + NODE_WIDTH + 60;
-    const maxY = Math.max(...graph.nodes.map((n) => n.y)) + NODE_H + 60;
-    const width = Math.max(1, maxX - minX);
-    const height = Math.max(1, maxY - minY);
-    const zoom = clamp(Math.min(rect.width / width, rect.height / height), MIN_ZOOM, 1.2);
-    setView({
-      zoom,
-      x: (rect.width - width * zoom) / 2 - minX * zoom,
-      y: (rect.height - height * zoom) / 2 - minY * zoom,
-    });
+    // Guard against events without coordinates instead of poisoning node
+    // positions with NaN: fall back to the pane centre.
+    const x = Number.isFinite(clientX) ? clientX : rect ? rect.left + rect.width / 2 : 0;
+    const y = Number.isFinite(clientY) ? clientY : rect ? rect.top + rect.height / 2 : 0;
+    try {
+      const position = rf.screenToFlowPosition({ x, y });
+      if (Number.isFinite(position.x) && Number.isFinite(position.y)) return position;
+    } catch { /* React Flow not initialised yet: fall through to the viewport math */ }
+    const vp = viewportRef.current;
+    if (!rect || !vp.zoom) return { x, y };
+    return { x: (x - rect.left - vp.x) / vp.zoom, y: (y - rect.top - vp.y) / vp.zoom };
   }
 
-  function resetView() {
-    setView({ x: 80, y: 60, zoom: 1 });
-  }
-
-  function spawnPoint(offsetIndex = graph.nodes.length) {
+  function spawnPoint(offsetIndex = graphRef.current.nodes.length) {
     const rect = canvasRef.current?.getBoundingClientRect();
     const center = rect
-      ? screenToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      ? flowPositionFromClient(rect.left + rect.width / 2, rect.top + rect.height / 2)
       : { x: 200, y: 150 };
     const offset = (offsetIndex % 6) * 26;
     return { x: Math.round(center.x - NODE_WIDTH / 2 + offset), y: Math.round(center.y - NODE_H / 2 + offset) };
@@ -244,9 +550,13 @@ export default function Canvas() {
     function onNode(e: Event) {
       const node = (e as CustomEvent<CanvasNode>).detail;
       if (!node || typeof node.id !== "string") return;
-      setGraph((current) => current.nodes.some((n) => n.id === node.id)
+      const current = graphRef.current;
+      const next: CanvasGraph = current.nodes.some((n) => n.id === node.id)
         ? { ...current, nodes: current.nodes.map((n) => n.id === node.id ? node : n) }
-        : { ...current, nodes: [...current.nodes, node] });
+        : { ...current, nodes: [...current.nodes, node] };
+      graphRef.current = next;
+      setGraph(next);
+      persist(next);
       setSelectedIds([node.id]);
       setSelectedEdges([]);
     }
@@ -254,7 +564,10 @@ export default function Canvas() {
       const text = String((e as CustomEvent<{ text?: string }>).detail?.text || "").trim();
       if (!text) return;
       const node = appendTextNode(text, "note");
-      setGraph(loadGraph());
+      const next = loadGraph();
+      graphRef.current = next;
+      setGraph(next);
+      persist(next);
       setSelectedIds([node.id]);
       setSelectedEdges([]);
     }
@@ -264,7 +577,7 @@ export default function Canvas() {
       window.removeEventListener("topos:canvas-node", onNode);
       window.removeEventListener("topos:canvas-add", onLegacyAdd);
     };
-  }, []);
+  }, [persist]);
 
   function addNode(kind: NodeKind, at?: { x: number; y: number }) {
     const id = nextId("n");
@@ -279,80 +592,24 @@ export default function Canvas() {
       value: "",
       ...(kind === "llm" ? { prompt: "{{input}}", variables: {} } : {}),
     };
-    commit({ ...graph, nodes: [...graph.nodes, node] });
+    const current = graphRef.current;
+    commit({ ...current, nodes: [...current.nodes, node] });
     setSelectedIds([id]);
     setSelectedEdges([]);
   }
 
-  function resetGraph() {
+  const resetGraph = useCallback(() => {
     commit(cloneGraph(DEFAULT_GRAPH));
     setSelectedIds([]);
     setSelectedEdges([]);
     setEditingId(null);
     setNodeState({});
-    requestAnimationFrame(fitView);
-  }
-
-  function deleteSelected() {
-    const nodeIds = new Set(selectedIds);
-    const edgeIds = new Set(selectedEdges);
-    if (!nodeIds.size && !edgeIds.size) return;
-    commit({
-      nodes: graph.nodes.filter((n) => !nodeIds.has(n.id)),
-      edges: graph.edges.filter((edge) => !edgeIds.has(edge.id) && !nodeIds.has(edge.from) && !nodeIds.has(edge.to)),
-    });
-    setSelectedIds([]);
-    setSelectedEdges([]);
-    setEditingId(null);
-  }
-
-  function updateNode(id: string, patch: Partial<CanvasNode>) {
-    setGraph((g) => ({ ...g, nodes: g.nodes.map((n) => n.id === id ? { ...n, ...patch } : n) }));
-  }
-
-  function updateEdge(id: string, patch: Partial<CanvasEdge>) {
-    setGraph((g) => ({ ...g, edges: g.edges.map((edge) => edge.id === id ? { ...edge, ...patch } : edge) }));
-  }
-
-  function deleteNode(id: string) {
-    commit({
-      nodes: graph.nodes.filter((n) => n.id !== id),
-      edges: graph.edges.filter((e) => e.from !== id && e.to !== id),
-    });
-    setSelectedIds((current) => current.filter((selected) => selected !== id));
-    setSelectedEdges([]);
-  }
-
-  function duplicateNode(id: string) {
-    const node = graph.nodes.find((n) => n.id === id);
-    if (!node) return;
-    const copy: CanvasNode = { ...node, id: nextId("n"), x: node.x + 40, y: node.y + 40, label: node.label + " copy" };
-    commit({ ...graph, nodes: [...graph.nodes, copy] });
-    setSelectedIds([copy.id]);
-    setSelectedEdges([]);
-  }
-
-  function startRename(node: CanvasNode) {
-    setSelectedIds([node.id]);
-    setSelectedEdges([]);
-    setEditingId(node.id);
-    setDraftLabel(node.label);
-  }
-
-  function commitRename() {
-    if (!editingId) return;
-    const label = draftLabel.trim() || "Untitled";
-    updateNode(editingId, { label });
-    setEditingId(null);
-  }
+    requestAnimationFrame(() => fitView());
+  }, [commit, fitView]);
 
   function connect(to: string) {
     if (!connectFrom || connectFrom === to) { setConnectFrom(null); return; }
-    const duplicate = graph.edges.some((edge) => edge.from === connectFrom && edge.to === to);
-    if (!duplicate) {
-      const edge: CanvasEdge = { id: nextId("e"), from: connectFrom, to };
-      commit({ ...graph, edges: [...graph.edges, edge] });
-    }
+    connectTwo(connectFrom, to);
     setConnectFrom(null);
   }
 
@@ -367,123 +624,6 @@ export default function Canvas() {
     setEditingId(null);
   }
 
-  function startNodeDrag(e: ReactPointerEvent, n: CanvasNode) {
-    if (e.button !== 0 || editingId === n.id) return;
-    e.stopPropagation();
-    setAddMenuOpen(false);
-    let ids = selectedIds;
-    if (e.shiftKey) {
-      ids = ids.includes(n.id) ? ids.filter((id) => id !== n.id) : [...ids, n.id];
-      setSelectedIds(ids);
-      if (!ids.includes(n.id)) return;
-    } else if (!ids.includes(n.id)) {
-      ids = [n.id];
-      setSelectedIds(ids);
-    }
-    setSelectedEdges([]);
-    const world = screenToWorld(e.clientX, e.clientY);
-    const origins: Record<string, { x: number; y: number }> = {};
-    for (const id of ids) {
-      const node = graph.nodes.find((item) => item.id === id);
-      if (node) origins[id] = { x: node.x, y: node.y };
-    }
-    drag.current = { ids, start: world, origins };
-    try { (e.target as HTMLElement).setPointerCapture(e.pointerId); } catch { /* jsdom */ }
-  }
-
-  function startPan(e: ReactPointerEvent<HTMLDivElement>) {
-    if (e.button !== 0 && e.button !== 1) return;
-    const target = e.target as HTMLElement;
-    if (target.closest(".node, .canvas-hud, .minimap, .canvas-toolbar, .canvas-controls, .canvas-controls-tab, .canvas-marquee")) return;
-    setAddMenuOpen(false);
-    setConnectFrom(null);
-    if (e.shiftKey && e.button === 0) {      const start = screenToWorld(e.clientX, e.clientY);
-      const next = { x1: start.x, y1: start.y, x2: start.x, y2: start.y };
-      marqueeRef.current = next;
-      setMarquee(next);
-      setSelectedIds([]);
-      setSelectedEdges([]);
-      pan.current = null;
-      setPanning(false);
-      try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* jsdom */ }
-      return;
-    }
-    setSelectedIds([]);
-    setSelectedEdges([]);
-    setMarquee(null);
-    marqueeRef.current = null;
-    const point = canvasPoint(e.clientX, e.clientY);
-    pan.current = { startX: point.x, startY: point.y, originX: view.x, originY: view.y };
-    setPanning(true);
-    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* jsdom */ }
-  }
-
-  function onPointerMove(e: ReactPointerEvent) {
-    if (marqueeRef.current) {
-      const world = screenToWorld(e.clientX, e.clientY);
-      const next = { ...marqueeRef.current, x2: world.x, y2: world.y };
-      marqueeRef.current = next;
-      setMarquee(next);
-      return;
-    }
-    if (pan.current) {
-      const point = canvasPoint(e.clientX, e.clientY);
-      const start = pan.current;
-      setView((current) => ({
-        ...current,
-        x: start.originX + (point.x - start.startX),
-        y: start.originY + (point.y - start.startY),
-      }));
-      return;
-    }
-    if (!drag.current) return;
-    const world = screenToWorld(e.clientX, e.clientY);
-    const dragState = drag.current;
-    const dx = world.x - dragState.start.x;
-    const dy = world.y - dragState.start.y;
-    setGraph((current) => ({
-      ...current,
-      nodes: current.nodes.map((node) => {
-        const origin = dragState.origins[node.id];
-        if (!origin) return node;
-        return { ...node, x: Math.round(origin.x + dx), y: Math.round(origin.y + dy) };
-      }),
-    }));
-  }
-
-  function endPointer(e: ReactPointerEvent) {
-    const current = marqueeRef.current;
-    if (current) {
-      const minX = Math.min(current.x1, current.x2);
-      const maxX = Math.max(current.x1, current.x2);
-      const minY = Math.min(current.y1, current.y2);
-      const maxY = Math.max(current.y1, current.y2);
-      if (Math.abs(maxX - minX) > 4 || Math.abs(maxY - minY) > 4) {
-        setSelectedIds(graph.nodes.filter((node) =>
-          node.x + NODE_WIDTH >= minX && node.x <= maxX && node.y + NODE_H >= minY && node.y <= maxY,
-        ).map((node) => node.id));
-      }
-      marqueeRef.current = null;
-      setMarquee(null);
-    }
-    drag.current = null;
-    pan.current = null;
-    setPanning(false);
-    try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch { /* jsdom */ }
-  }
-
-  useEffect(() => {
-    const el = canvasRef.current;
-    if (!el) return;
-    function onWheel(e: WheelEvent) {
-      e.preventDefault();
-      const factor = Math.exp(-e.deltaY * 0.0015);
-      zoomBy(factor, e.clientX, e.clientY);
-    }
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [view.zoom]); // eslint-disable-line react-hooks/exhaustive-deps
-
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement | null;
@@ -492,7 +632,7 @@ export default function Canvas() {
       const key = e.key.toLowerCase();
       if (command && key === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
       if (command && key === "y") { e.preventDefault(); redo(); return; }
-      if (command && key === "a") { e.preventDefault(); setSelectedIds(graph.nodes.map((n) => n.id)); setSelectedEdges([]); return; }
+      if (command && key === "a") { e.preventDefault(); setSelectedIds(graphRef.current.nodes.map((n) => n.id)); setSelectedEdges([]); return; }
       if (command && key === "d" && selectedId) { e.preventDefault(); duplicateNode(selectedId); return; }
       if ((e.key === "Delete" || e.key === "Backspace") && (selectedIds.length || selectedEdges.length)) {
         e.preventDefault();
@@ -503,16 +643,13 @@ export default function Canvas() {
         setConnectFrom(null);
         setSelectedIds([]);
         setSelectedEdges([]);
-        setMarquee(null);
-        marqueeRef.current = null;
         setEditingId(null);
         setMenu(null);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [graph, selectedIds, selectedEdges, selectedId, editingId]);
+  }, [undo, redo, deleteSelected, duplicateNode, selectedIds, selectedEdges, selectedId]);
 
   async function run() {
     setRunning(true); setEvents([]); setNodeState({});
@@ -537,7 +674,7 @@ export default function Canvas() {
     return () => window.removeEventListener("topos:canvas-run", onCanvasRun);
   }, []);
 
-  function openMenuAt(event: ReactMouseEvent, node: CanvasNode | null) {
+  function openMenuAt(event: MenuMouseEvent, node: CanvasNode | null) {
     event.preventDefault();
     event.stopPropagation();
     const items: MenuItem[] = node
@@ -566,61 +703,211 @@ export default function Canvas() {
       return;
     }
     if (item.id === "canvas.fit") { fitView(); return; }
-    if (item.id === "canvas.layout") { commit(autoLayout(graph)); requestAnimationFrame(fitView); return; }
+    if (item.id === "canvas.layout") { commit(autoLayout(graphRef.current)); requestAnimationFrame(() => fitView()); return; }
     if (item.id === "canvas.reset") { resetGraph(); return; }
     if (item.id === "node.rename" && item.payload) {
-      const node = graph.nodes.find((n) => n.id === item.payload);
+      const node = graphRef.current.nodes.find((n) => n.id === item.payload);
       if (node) startRename(node);
       return;
     }
     if (item.id === "node.delete") { if (item.payload) deleteNode(item.payload); return; }
     if (item.id === "node.duplicate") { if (item.payload) duplicateNode(item.payload); return; }
     if (item.id === "node.disconnect" && item.payload) {
-      commit({ ...graph, edges: graph.edges.filter((edge) => edge.from !== item.payload && edge.to !== item.payload) });
+      const current = graphRef.current;
+      commit({ ...current, edges: current.edges.filter((edge) => edge.from !== item.payload && edge.to !== item.payload) });
     }
   }
 
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-  const sx = (x: number) => x * view.zoom + view.x;
-  const sy = (y: number) => y * view.zoom + view.y;
-  const gridSize = Math.max(8, GRID * view.zoom);
-  const nodeBackground = `color-mix(in srgb, var(--card-bg-elevated) ${Math.round(style.opacity * 100)}%, transparent)`;
 
-  const bounds = useMemo(() => {
-    if (!graph.nodes.length) return { minX: 0, minY: 0, width: 1, height: 1 };
-    const minX = Math.min(...graph.nodes.map((n) => n.x)) - 40;
-    const minY = Math.min(...graph.nodes.map((n) => n.y)) - 40;
+  // --- React Flow derivation: CanvasGraph -> flow nodes/edges via the adapter.
+  const { nodes, edges } = useMemo(() => {
+    const flow = graphToFlow(graph);
     return {
-      minX, minY,
-      width: Math.max(1, Math.max(...graph.nodes.map((n) => n.x)) + NODE_WIDTH + 40 - minX),
-      height: Math.max(1, Math.max(...graph.nodes.map((n) => n.y)) + NODE_H + 40 - minY),
+      nodes: flow.nodes.map((node): ToposFlowNode => ({
+        ...node,
+        selected: selectedIds.includes(node.id),
+        width: NODE_WIDTH,
+        height: NODE_H,
+        data: {
+          ...node.data,
+          _status: nodeState[node.id],
+          _accent: style.accent || KIND_ACCENT[node.data.kind],
+          _opacity: style.opacity,
+          _radius: style.radius,
+          _editing: editingId === node.id,
+          _draftLabel: editingId === node.id ? draftLabel : undefined,
+          _onRenameStart: renameStartById,
+          _onDraftLabelChange: setDraftLabel,
+          _onRenameCommit: commitRename,
+          _onRenameCancel: cancelRename,
+          _onConnectFrom: connectFromById,
+        },
+      })),
+      edges: flow.edges.map((edge): CanvasFlowEdge => ({
+        ...edge,
+        selected: selectedEdges.includes(edge.id),
+        className: `edge-path${edge.data?.dashed ? " dashed" : ""}`,
+        markerEnd: { type: MarkerType.ArrowClosed, color: "var(--function)" },
+        labelStyle: { fill: "var(--text-muted)", fontSize: 9.5 },
+        // No inline stroke: App.css owns edge colour
+        // (.react-flow__edge-path, .react-flow__edge.selected .react-flow__edge-path)
+        // and an inline constant would override the selected-edge rule.
+        // The adapter's edge.style carries only strokeDasharray (dashed).
+        style: {
+          ...edge.style,
+          strokeWidth: selectedEdges.includes(edge.id) ? 2.5 : 1.5,
+        } as CSSProperties,
+      })),
     };
-  }, [graph.nodes]);
+  }, [graph, selectedIds, selectedEdges, nodeState, style, editingId, draftLabel, renameStartById, commitRename, cancelRename, connectFromById]);
 
-  const viewRect = (() => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return null;
-    return {
-      x: -view.x / view.zoom,
-      y: -view.y / view.zoom,
-      width: rect.width / view.zoom,
-      height: rect.height / view.zoom,
-    };
-  })();
+  // --- React Flow change handling. Position changes update graph state only;
+  // the single persisted write happens in persistDragStop below (C2), except
+  // keyboard moves (no drag stop ever fires) which persist debounced.
+  // Selection changesets must be applied here: in controlled mode RF
+  // forwards marquee/click selection as `select` changes and does not update
+  // its internal lookup unless we feed `selected` back through props, so
+  // discarding them (the old behaviour) left onSelectionChange reading a
+  // lookup that never changed. Select changes never persist the graph.
+  function handleNodesChange(changes: NodeChangeset<ToposFlowNode>) {
+    const selectChanges = changes.getByType("select");
+    if (selectChanges.length) {
+      const nextIds = applySelectionChanges(selectedIdsRef.current, selectChanges);
+      if (nextIds.join("\u0000") !== selectedIdsRef.current.join("\u0000")) {
+        // Optimistic ref update (commit pattern) so a second changeset
+        // arriving before the re-render still applies on the latest ids;
+        // the join-compare guards the onSelectionChange sync below against
+        // loops, exactly as handleSelectionChange does.
+        selectedIdsRef.current = nextIds;
+        setSelectedIds(nextIds);
+      }
+    }
+    // v13 changeset API: applyTo() is the successor of the removed
+    // applyNodeChanges helper. Only position deltas are read from the result;
+    // dimension changes are ignored here.
+    const positionChanges = changes.getByType("position");
+    const terminalNonDragging = positionChanges.some((change) => change.dragging === false)
+      && !positionChanges.some((change) => change.dragging === true);
+    const nextNodes = changes.applyTo(nodes);
+    const currentPositions = new Map(nodes.map((node) => [node.id, node.position]));
+    const positions = new Map<string, { x: number; y: number }>();
+    for (const node of nextNodes) {
+      const previous = currentPositions.get(node.id);
+      if (previous && (previous.x !== node.position.x || previous.y !== node.position.y)) {
+        positions.set(node.id, node.position);
+      }
+    }
+    if (!positions.size) {
+      // Final/abort changeset for a mouse drag carries positions already
+      // applied by the intermediates, so the diff is empty. Normally the
+      // drag-stop callback right after it writes; schedule only the
+      // cancellable fallback so an aborted drag (no stop callback) still
+      // persists and clears the latch instead of sticking it forever.
+      if (terminalNonDragging && mouseDraggingRef.current) scheduleDebouncedPersist();
+      return;
+    }
+    if (shouldPersistKeyboardMove(positionChanges, mouseDraggingRef.current)) {
+      // Keyboard arrow move: apply, clear both latches (no drag-stop will
+      // ever clear them), and persist debounced so key repeat coalesces.
+      draggingRef.current = false;
+      mouseDraggingRef.current = false;
+      const next = dragStopGraph(graphRef.current, positions);
+      graphRef.current = next;
+      setGraph(next);
+      scheduleDebouncedPersist();
+      return;
+    }
+    draggingRef.current = true;
+    setGraph((current) => dragStopGraph(current, positions));
+    if (terminalNonDragging && mouseDraggingRef.current) scheduleDebouncedPersist();
+  }
 
-  function onMinimapPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
-    e.stopPropagation();
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const wx = bounds.minX + ((e.clientX - rect.left) / rect.width) * bounds.width;
-    const wy = bounds.minY + ((e.clientY - rect.top) / rect.height) * bounds.height;
-    const canvas = canvasRef.current?.getBoundingClientRect();
-    if (!canvas) return;
-    setView((current) => ({
-      ...current,
-      x: canvas.width / 2 - wx * current.zoom,
-      y: canvas.height / 2 - wy * current.zoom,
-    }));
+  // Edge selection arrives as `select` changesets here (marquee selects
+  // edges touching selected nodes); apply them like node selection above.
+  // There is no other edge change this surface reacts to (deletion is owned
+  // by our Delete-key handler, and deleteKeyCode is null). Never persists.
+  const handleEdgesChange: OnEdgesChange<CanvasFlowEdge> = useCallback((changes) => {
+    const selectChanges = changes.getByType("select");
+    if (!selectChanges.length) return;
+    const nextIds = applySelectionChanges(selectedEdgesRef.current, selectChanges);
+    if (nextIds.join("\u0000") !== selectedEdgesRef.current.join("\u0000")) {
+      selectedEdgesRef.current = nextIds;
+      setSelectedEdges(nextIds);
+    }
+  }, []);
+
+  function persistDragStop(dragged: readonly ToposFlowNode[]) {
+    if (!draggingRef.current) return;
+    cancelScheduledPersist();
+    draggingRef.current = false;
+    mouseDraggingRef.current = false;
+    const positions = new Map(dragged.map((node) => [node.id, node.position]));
+    const next = dragStopGraph(graphRef.current, positions);
+    graphRef.current = next;
+    setGraph(next);
+    persist(next);
+  }
+
+  const handleNodeDragStart: OnNodeDrag<ToposFlowNode> = useCallback(() => {
+    draggingRef.current = true;
+    mouseDraggingRef.current = true;
+    // A pending keyboard/abort persist is superseded by this drag: the
+    // drag-stop write (or the abort fallback) will include those positions.
+    cancelScheduledPersist();
+    setAddMenuOpen(false);
+  }, [cancelScheduledPersist]);
+
+  const handleNodeDragStop: OnNodeDrag<ToposFlowNode> = useCallback((_event, node, dragged) => {
+    persistDragStop(dragged.length ? dragged : [node]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [persist]);
+
+  const handleSelectionDragStop: SelectionDragHandler<ToposFlowNode> = useCallback((_event, dragged) => {
+    persistDragStop(dragged);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [persist]);
+
+  function handleSelectionChange({ nodes: selNodes, edges: selEdges }: OnSelectionChangeParams<ToposFlowNode, CanvasFlowEdge>) {
+    const ids = selNodes.map((node) => node.id);
+    const edgeIds = selEdges.map((edge) => edge.id);
+    if (ids.join("\u0000") !== selectedIdsRef.current.join("\u0000")) setSelectedIds(ids);
+    if (edgeIds.join("\u0000") !== selectedEdgesRef.current.join("\u0000")) setSelectedEdges(edgeIds);
+  }
+
+  function handleNodeClick(event: ReactMouseEvent, node: ToposFlowNode) {
+    if (connectFrom && connectFrom !== node.id) {
+      connect(node.id);
+      return;
+    }
+    // Shift-click is React Flow multi-selection (synced via onSelectionChange).
+    if (event.shiftKey) return;
+    const graphNode = graphRef.current.nodes.find((n) => n.id === node.id);
+    if (graphNode && !selectedIdsRef.current.includes(node.id)) selectNode(graphNode);
+  }
+
+  function handleNodeDoubleClick(event: ReactMouseEvent, node: ToposFlowNode) {
+    event.preventDefault();
+    event.stopPropagation();
+    const graphNode = graphRef.current.nodes.find((n) => n.id === node.id);
+    if (!graphNode) return;
+    selectNode(graphNode);
+    setInspectorOpen(true);
+    startRename(graphNode);
+  }
+
+  function handleConnect(connection: Connection) {
+    if (connection.source && connection.target) connectTwo(connection.source, connection.target);
+    setConnectFrom(null);
+  }
+
+  function isValidConnection(connection: Connection | CanvasFlowEdge): boolean {
+    const { source, target } = connection;
+    if (!source || !target || source === target) return false;
+    const current = graphRef.current;
+    return current.nodes.some((n) => n.id === source)
+      && current.nodes.some((n) => n.id === target)
+      && !current.edges.some((edge) => edge.from === source && edge.to === target);
   }
 
   function cycleControls() {
@@ -629,6 +916,11 @@ export default function Canvas() {
 
   function setControls(controls: ControlsState) {
     setStyle((current) => ({ ...current, controls }));
+  }
+
+  function clearRunlog() {
+    setEvents([]);
+    setNodeState({});
   }
 
   return (
@@ -649,130 +941,86 @@ export default function Canvas() {
         {/* .work-fill anchors the item-3 fill chain: the canvas pane is the
             flex fill child of .canvas-body (change.polish.w2.one.work.surface.1). */}
         <div
-          className={"canvas work-fill" + (panning ? " panning" : "")}
+          className="canvas work-fill"
           ref={canvasRef}
           tabIndex={0}
-          onPointerMove={onPointerMove}
-          onPointerUp={endPointer}
-          onPointerDown={startPan}
-          onContextMenu={(e) => openMenuAt(e, null)}
           onDragOver={(e) => { if (e.dataTransfer.types.includes("application/topos-node")) e.preventDefault(); }}
           onDrop={(e) => {
             const kind = e.dataTransfer.getData("application/topos-node") as NodeKind;
             if (!NODE_KINDS.includes(kind)) return;
             e.preventDefault();
-            const at = screenToWorld(e.clientX, e.clientY);
+            const at = flowPositionFromClient(e.clientX, e.clientY);
             addNode(kind, { x: Math.round(at.x - NODE_WIDTH / 2), y: Math.round(at.y - NODE_H / 2) });
           }}
-          style={{
-            backgroundImage: "radial-gradient(circle, var(--border-color) 1px, transparent 1px)",
-            backgroundSize: `${gridSize}px ${gridSize}px`,
-            backgroundPosition: `${view.x}px ${view.y}px`,
+          onDoubleClick={(e) => {
+            // Double-click on empty pane adds a note there; double-click on a
+            // node keeps the rename behaviour (handled by the node itself).
+            const target = e.target as HTMLElement;
+            if (target.closest(".react-flow__node, .react-flow__edge, .canvas-controls, .canvas-controls-tab, .react-flow__minimap, .canvas-hud, .canvas-left-tab, button, input, textarea, select")) return;
+            const at = flowPositionFromClient(e.clientX, e.clientY);
+            addNode("note", { x: Math.round(at.x - NODE_WIDTH / 2), y: Math.round(at.y - NODE_H / 2) });
           }}
         >
-          <svg className="edges" aria-hidden="true">
-            <defs>
-              <marker id="canvas-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="var(--function)" />
-              </marker>
-            </defs>
-            {graph.edges.map((edge) => {
-              const a = byId.get(edge.from);
-              const b = byId.get(edge.to);
-              if (!a || !b) return null;
-              const p1 = anchor(a, b.x + NODE_WIDTH / 2, b.y + NODE_H / 2);
-              const p2 = anchor(b, a.x + NODE_WIDTH / 2, a.y + NODE_H / 2);
-              const screen1 = { x: sx(p1.x), y: sy(p1.y) };
-              const screen2 = { x: sx(p2.x), y: sy(p2.y) };
-              const mid = { x: (screen1.x + screen2.x) / 2, y: (screen1.y + screen2.y) / 2 };
-              return (
-                <g key={edge.id}>
-                  <path
-                    d={smoothPath(screen1, screen2)}
-                    className={"edge-path" + (selectedEdges.includes(edge.id) ? " selected" : "") + (edge.dashed ? " dashed" : "")}
-                    markerEnd="url(#canvas-arrow)"
-                    style={{ pointerEvents: "stroke" }}
-                    onClick={(event) => { event.stopPropagation(); selectEdge(edge.id); }}
-                  />
-                  {edge.label && <text x={mid.x} y={mid.y} textAnchor="middle" className="edge-label">{edge.label}</text>}
-                </g>
-              );
-            })}
-          </svg>
-          <div className="canvas-world"
-            style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}>
-            {graph.nodes.map((n) => {
-              const def = NODE_DEFS[n.kind] || NODE_DEFS.note;
-              const status = nodeState[n.id];
-              const accent = style.accent || KIND_ACCENT[n.kind];
-              return (
-                <div
-                  key={n.id}
-                  data-node-id={n.id}
-                  className={`node rf-node kind-${n.kind}${selectedIds.includes(n.id) ? " selected" : ""}${status ? " " + status : ""}`}
-                  style={{
-                    left: n.x,
-                    top: n.y,
-                    width: NODE_WIDTH,
-                    height: NODE_H,
-                    borderRadius: style.radius,
-                    background: nodeBackground,
-                  }}
-                  onPointerDown={(e) => startNodeDrag(e, n)}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!e.shiftKey && !selectedIds.includes(n.id)) selectNode(n);
-                  }}
-                  onDoubleClick={(e) => { e.stopPropagation(); selectNode(n); setInspectorOpen(true); startRename(n); }}
-                  onContextMenu={(e) => openMenuAt(e, n)}
-                >
-                  <span className="node-accent" style={{ background: accent }} />
-                  <div className="node-body">
-                    {editingId === n.id ? (
-                      <input
-                        className="node-input"
-                        aria-label={"Rename " + n.label}
-                        autoFocus
-                        value={draftLabel}
-                        onChange={(e) => setDraftLabel(e.target.value)}
-                        onPointerDown={(e) => e.stopPropagation()}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") { e.preventDefault(); commitRename(); }
-                          if (e.key === "Escape") { e.preventDefault(); setEditingId(null); }
-                        }}
-                        onBlur={commitRename}
-                      />
-                    ) : (
-                      <div className="node-title-row">
-                        <span className="node-title" onDoubleClick={(e) => { e.stopPropagation(); startRename(n); }}>{n.label}</span>
-                        <button type="button" className="node-edit-btn" aria-label={"Rename " + n.label}
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onClick={(e) => { e.stopPropagation(); startRename(n); }}><Icon name="pencil" /></button>
-                      </div>
-                    )}
-                    <div className="node-desc">{nodePreview(n)}</div>
-                    <span className="node-badge">
-                      {def.label}
-                      {status ? <i className={"node-status " + status}>{status === "ok" ? "done" : status === "error" ? "error" : "running"}</i> : null}
-                    </span>
-                  </div>
-                  <button className="port port-in" title="input" aria-label={"Connect into " + n.label}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    onClick={(e) => { e.stopPropagation(); connect(n.id); }} />
-                  <button className="port port-out" title="connect from" aria-label={"Connect from " + n.label}
-                    onPointerDown={(e) => { e.stopPropagation(); setConnectFrom(n.id); }}>●</button>
-                </div>
-              );
-            })}
-            {marquee && (
-              <div className="canvas-marquee" style={{
-                left: Math.min(marquee.x1, marquee.x2),
-                top: Math.min(marquee.y1, marquee.y2),
-                width: Math.abs(marquee.x2 - marquee.x1),
-                height: Math.abs(marquee.y2 - marquee.y1),
-              }} />
-            )}
-          </div>
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={NODE_TYPES_FOR_RF}
+            onNodesChange={handleNodesChange}
+            onEdgesChange={handleEdgesChange}
+            onNodeDragStart={handleNodeDragStart}
+            onNodeDragStop={handleNodeDragStop}
+            onSelectionDragStop={handleSelectionDragStop}
+            onSelectionChange={handleSelectionChange}
+            onNodeClick={handleNodeClick}
+            onNodeDoubleClick={handleNodeDoubleClick}
+            onNodeContextMenu={(event, node) => openMenuAt(event, graphRef.current.nodes.find((n) => n.id === node.id) ?? null)}
+            onEdgeClick={(_event, edge) => selectEdge(edge.id)}
+            onPaneClick={() => {
+              setSelectedIds([]);
+              setSelectedEdges([]);
+              setConnectFrom(null);
+              setAddMenuOpen(false);
+            }}
+            onPaneContextMenu={(event) => openMenuAt(event, null)}
+            onConnect={handleConnect}
+            isValidConnection={isValidConnection}
+            onInit={(instance) => { void instance.fitView(FIT_VIEW_OPTIONS); }}
+            onMove={(_event, nextViewport) => {
+              viewportRef.current = nextViewport;
+              setViewportState(nextViewport);
+            }}
+            snapToGrid
+            snapGrid={[GRID, GRID]}
+            minZoom={MIN_ZOOM}
+            maxZoom={MAX_ZOOM}
+            deleteKeyCode={null}
+            zoomOnDoubleClick={false}
+            selectionKeyCode="Shift"
+            multiSelectionKeyCode="Shift"
+            defaultViewport={DEFAULT_VIEWPORT}
+          >
+            <Background
+              className="canvas-background"
+              variant={BackgroundVariant.Dots}
+              gap={GRID}
+              size={1}
+              color="var(--border-color)"
+            />
+            <MiniMap
+              className="minimap"
+              position="bottom-right"
+              pannable
+              zoomable
+              ariaLabel="Canvas minimap"
+              bgColor="transparent"
+              nodeColor={(node) => {
+                const kind = (node.data as ToposFlowNodeData).kind;
+                return selectedIds.includes(node.id) ? "var(--function)" : KIND_ACCENT[kind] || "var(--border-color)";
+              }}
+              nodeStrokeColor="var(--border-color)"
+              nodeBorderRadius={Math.min(style.radius, 12)}
+            />
+          </ReactFlow>
           <button className={"canvas-left-tab" + (paletteOpen ? " open" : "")}
             aria-label="Toggle node palette" aria-expanded={paletteOpen} title="Node palette"
             onPointerDown={(e) => e.stopPropagation()}
@@ -799,7 +1047,7 @@ export default function Canvas() {
                     <button className="rf-toolbar-btn rf-toolbar-btn-primary" onClick={run} disabled={running}>{running ? "Running..." : "Run"}</button>
                     <button className="rf-toolbar-btn" onClick={undo} disabled={!undoStack.current.length} title="Undo (Ctrl+Z)">Undo</button>
                     <button className="rf-toolbar-btn" onClick={redo} disabled={!redoStack.current.length} title="Redo (Ctrl+Shift+Z)">Redo</button>
-                    <button className="rf-toolbar-btn" onClick={() => commit(autoLayout(graph))} title="Auto layout"><Icon name="layout" />Layout</button>
+                    <button className="rf-toolbar-btn" onClick={() => commit(autoLayout(graphRef.current))} title="Auto layout"><Icon name="layout" />Layout</button>
                   </div>
                 </div>
 
@@ -833,7 +1081,7 @@ export default function Canvas() {
                   </div>
                   <div className="canvas-controls-row">
                     <label>Scale</label>
-                    <input type="range" min="15" max="250" value={Math.round(view.zoom * 100)} aria-label="Canvas scale"
+                    <input type="range" min="15" max="250" value={Math.round(viewport.zoom * 100)} aria-label="Canvas scale"
                       onChange={(e) => setZoomPercent(Number(e.target.value))} />
                   </div>
                   <div className="canvas-controls-swatches">
@@ -850,7 +1098,7 @@ export default function Canvas() {
                 <div className="canvas-controls-section">
                   <div className="canvas-controls-btns">
                     <button className="rf-toolbar-btn" onClick={() => zoomCenter(1 / 1.15)} aria-label="Zoom out">−</button>
-                    <span className="zoom">{Math.round(view.zoom * 100)}%</span>
+                    <span className="zoom">{Math.round(viewport.zoom * 100)}%</span>
                     <button className="rf-toolbar-btn" onClick={() => zoomCenter(1.15)} aria-label="Zoom in">+</button>
                     <button className="rf-toolbar-btn" onClick={fitView}>Fit</button>
                     <button className="rf-toolbar-btn" onClick={resetView}>100%</button>
@@ -859,29 +1107,14 @@ export default function Canvas() {
                     <button className="rf-toolbar-btn" aria-pressed={inspectorOpen} onClick={() => setInspectorOpen((v) => !v)}>Inspector</button>
                     <button className="rf-toolbar-btn" aria-pressed={showJson} onClick={() => { setShowJson((v) => !v); setInspectorOpen(true); }}>JSON</button>
                   </div>
-                  <span className="hint">drag to pan · wheel to zoom · shift-drag to select · drag from ● to connect</span>
+                  <span className="hint">drag to pan · wheel to zoom · shift-drag to select · drag port to connect</span>
                 </div>
               </>}
             </div>
           )}
-          <div className="minimap" aria-label="Canvas minimap" onPointerDown={onMinimapPointerDown}>
-            <svg viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`} preserveAspectRatio="xMidYMid meet">
-              {graph.edges.map((edge) => {
-                const a = byId.get(edge.from), b = byId.get(edge.to);
-                if (!a || !b) return null;
-                return <line key={edge.id} x1={a.x + NODE_WIDTH / 2} y1={a.y + NODE_H / 2} x2={b.x + NODE_WIDTH / 2} y2={b.y + NODE_H / 2} stroke="var(--border-color)" strokeWidth={5} />;
-              })}
-              {graph.nodes.map((n) => (
-                <rect key={n.id} x={n.x} y={n.y} width={NODE_WIDTH} height={NODE_H} rx={Math.min(style.radius, 12)}
-                  fill={selectedIds.includes(n.id) ? "var(--function)" : KIND_ACCENT[n.kind]}
-                  stroke={selectedIds.includes(n.id) ? "var(--function)" : "var(--border-color)"} strokeWidth={3} />
-              ))}
-              {viewRect && <rect className="minimap-view" x={viewRect.x} y={viewRect.y} width={viewRect.width} height={viewRect.height} />}
-            </svg>
-          </div>
           <div className="canvas-hud" aria-hidden="true">
-            <span>{Math.round(view.x)}, {Math.round(view.y)}</span>
-            <span>{Math.round(view.zoom * 100)}%</span>
+            <span>{Math.round(viewport.x)}, {Math.round(viewport.y)}</span>
+            <span>{Math.round(viewport.zoom * 100)}%</span>
             <span>{graph.nodes.length} nodes</span>
             <span>{graph.edges.length} edges</span>
           </div>
@@ -951,16 +1184,7 @@ export default function Canvas() {
           </div>
         )}
       </div>
-      <div className="runlog">
-        {events.map((e, i) => (
-          <div key={i} className={`log ${e.status}`}>
-            <span>{e.status === "ok" ? "✓" : e.status === "error" ? "✗" : "…"}</span>
-            <b>{e.label}</b>
-            {e.ms !== undefined && <em>{e.ms}ms</em>}
-            {e.output && <pre>{e.output.slice(0, 600)}</pre>}
-          </div>
-        ))}
-      </div>
+      <CanvasRunPanel events={events} onClear={clearRunlog} />
       {menu && (
         <ContextMenu x={menu.x} y={menu.y} items={menu.items} title="Canvas"
           onSelect={dispatchMenu} onClose={() => setMenu(null)} />
