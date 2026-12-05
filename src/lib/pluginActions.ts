@@ -10,6 +10,7 @@ export interface PluginActionDeps {
   copy: (text: string) => void | Promise<void>;
   note: (text: string) => void;
   script?: (source: string) => string;
+  confirmScript?: (source: string) => boolean | Promise<boolean>;
   selection?: string;
   url?: string | null;
 }
@@ -49,9 +50,15 @@ export async function executePluginAction(action: PluginAction, deps: PluginActi
     case "note":
       deps.note(value || deps.selection || "");
       return "Plugin created a note";
-    case "script":
+    case "script": {
       if (!deps.script) throw new Error("plugin scripts are not available in this context");
+      if (!deps.confirmScript) {
+        throw new Error("plugin script denied: explicit confirmation required (no confirmScript provided)");
+      }
+      const confirmed = await deps.confirmScript(value);
+      if (!confirmed) throw new Error("plugin script denied: explicit confirmation was not given");
       return deps.script(value);
+    }
     default:
       throw new Error(`unsupported plugin action ${(action as PluginAction).type}`);
   }
@@ -67,4 +74,14 @@ export function describePluginAction(action: PluginAction): string {
     case "script": return "run a script";
     default: return `run command ${action.value}`;
   }
+}
+
+/**
+ * Describe an action for a confirmation UI that must show exactly what will
+ * run. Script actions return their full source text verbatim (no truncation);
+ * every other action type matches {@link describePluginAction}.
+ */
+export function describePluginActionDetailed(action: PluginAction): string {
+  if (action.type === "script") return String(action.value || "");
+  return describePluginAction(action);
 }

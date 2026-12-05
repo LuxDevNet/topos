@@ -5,6 +5,7 @@ import { loadDesign, saveDesign, applyDesign, DEFAULT_DESIGN, type DesignSetting
 import { getCurrentWindow, currentMonitor } from "@tauri-apps/api/window";
 import { PhysicalPosition, PhysicalSize } from "@tauri-apps/api/dpi";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { ask } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 import DesignView from "./DesignView";
 import ProfileMenu from "./ProfileMenu";
@@ -27,7 +28,7 @@ import { webSearch } from "./lib/tools";
 import WidgetBoard from "./WidgetBoard";
 import { PANEL_LIMITS, dragPanelWidth, loadPanelWidth, savePanelWidth, stepPanelWidth, type PanelSide } from "./lib/panels";
 import { themeTokens } from "./lib/designCustom";
-import { searchProvider, setSearchProvider, type SearchProvider } from "./lib/tools";
+import { isScheduleDue, loadSchedules, saveSchedules, searchProvider, setSearchProvider, type SearchProvider } from "./lib/tools";
 import { SEARCH_LAYOUTS, loadSearchLayout, saveSearchLayout, type SearchLayout } from "./lib/searchLayout";
 import {
   currentBookmarkEntry, hasBookmark, loadBookmarks, removeBookmark, bookmarkFromRegistry,
@@ -50,7 +51,7 @@ import {
 import { type AiSummary } from "./lib/summary";
 import { recordDownload } from "./lib/downloads";
 import { clearFindHighlights, highlightFindMatches, scrollToFindHit } from "./lib/findInPage";
-import { describePluginAction, executePluginAction } from "./lib/pluginActions";
+import { describePluginActionDetailed, executePluginAction } from "./lib/pluginActions";
 import { isTauriRuntime, webviewLabel } from "./lib/webview";
 import { phoneLayoutQuery, readPhoneShell } from "./lib/phoneLayout";
 import { appendNode, appendTextNode, NODE_DEFS, NODE_KINDS } from "./lib/graph";
@@ -167,7 +168,7 @@ export default function App() {
 
   const [counts, setCounts] = useState<Record<string, number>>(() => kvGet("menu.counts", {}));
   const [recording, setRecording] = useState<string[] | null>(null);
-  const [approval, setApproval] = useState<{ title: string; before: string; after: string; apply: () => void } | null>(null);
+  const [approval, setApproval] = useState<{ title: string; before: string; after: string; apply: () => void; scriptSource?: string } | null>(null);
 
   const pageViewportRef = useRef<HTMLDivElement>(null);
   const pageContentRef = useRef<HTMLDivElement>(null);
@@ -176,8 +177,64 @@ export default function App() {
   const paletteInputRef = useRef<HTMLInputElement>(null);
   const tabStripRef = useRef<HTMLElement>(null);
   const lastContextRef = useRef<MenuContext | null>(null);
+  const schedulesRunningRef = useRef(false);
 
   function announce(msg: string) { setLive(msg); }
+
+  // Scheduled-search tick lives in the app shell, not Agent (which unmounts
+  // on navigate-away): runs once on mount (catch-up for occurrences missed
+  // while closed), then every 60s. Overlap-guarded; per-schedule failures
+  // are stored in lastResult and never kill the interval. App holds no
+  // schedules state — persistence is the stored list (loadSchedules/
+  // saveSchedules), merged back below; Agent re-reads it on mount.
+  useEffect(() => {
+    async function runDueSchedules() {
+      if (schedulesRunningRef.current) return;
+      schedulesRunningRef.current = true;
+      try {
+        const now = new Date();
+        const current = loadSchedules();
+        if (!current.some((s) => isScheduleDue(s, now))) return;
+        const updated = [...current];
+        const ran: string[] = [];
+        for (const s of current) {
+          if (!isScheduleDue(s, now)) continue;
+          const idx = updated.findIndex((x) => x.id === s.id);
+          if (idx < 0) continue;
+          try {
+            const results = await webSearch(s.query);
+            const body = results.length > 0
+              ? results.map((r, i) => `${i + 1}. ${r.title}\n${r.url}\n${r.content}`).join("\n\n")
+              : "No results.";
+            saveNote({
+              id: crypto.randomUUID(),
+              title: `Scheduled search: ${s.query}`.slice(0, 80),
+              body,
+              tags: ["scheduled-search"],
+            });
+            ran.push(s.query);
+            updated[idx] = { ...updated[idx], lastRun: now.getTime(), lastResult: body };
+          } catch (e) {
+            const message = `Error: ${e instanceof Error ? e.message : String(e)}`;
+            updated[idx] = { ...updated[idx], lastRun: now.getTime(), lastResult: message };
+          }
+        }
+        // Merge into the latest stored list so schedules added/removed
+        // while searches ran are not clobbered or resurrected.
+        const byId = new Map(updated.map((s) => [s.id, s]));
+        const merged = loadSchedules().map((s) => byId.get(s.id) ?? s);
+        saveSchedules(merged);
+        if (ran.length > 0) announce(`Scheduled search complete: ${ran.join(", ")}`);
+      } catch {
+        // Swallow tick-level failures; the interval itself keeps running.
+      } finally {
+        schedulesRunningRef.current = false;
+      }
+    }
+    void runDueSchedules();
+    const id = window.setInterval(() => { void runDueSchedules(); }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const currentBookmark = currentBookmarkEntry(activeTab, externalUrl);
 
@@ -1018,7 +1075,37 @@ export default function App() {
             tags: ["plugin"],
           });
         },
+        confirmScript: async (source) => {
+          if (!source) return false;
+          try {
+            // C1 P2-6: native Tauri dialog via plugin-dialog ask(), NOT
+            // window.confirm — page JS (e.g. canvas code nodes run earlier
+            // in the main window) can monkey-patch window.confirm, but it
+            // cannot intercept ask(), which goes over IPC to the OS dialog.
+            // Honesty: ask() (plugin-dialog v2.8.4 types) documents no
+            // message-length limit, but OS dialogs may clip very long
+            // text, so we never claim the native dialog showed it all —
+            // show at most the first 2000 chars plus the total length.
+            // The Ethos approval card's <pre> full-source display
+            // (approval.scriptSource, rendered below) remains the complete
+            // record in approval flows; for sources <= 2000 chars the
+            // exact source is shown here.
+            const LIMIT = 2000;
+            const shown = source.length > LIMIT ? source.slice(0, LIMIT) : source;
+            const note = source.length > LIMIT
+              ? `\n\n… (truncated: first ${LIMIT} chars shown; full source length ${source.length} chars)`
+              : "";
+            return await ask(`Run this plugin script?\n\n${shown}${note}`, {
+              title: "Run this plugin script?",
+              kind: "warning",
+            });
+          } catch {
+            return false; // fail closed: dialog unavailable or rejected
+          }
+        },
         script: (source) => {
+          // See the 'unsafe-eval' CSP note at the canvas `new Function`
+          // sink in lib/engine.ts: this plugin runner is the other sink it covers.
           const fn = new Function("topos", `"use strict";\n${source}`);
           fn({
             copy: copyText,
@@ -1037,10 +1124,12 @@ export default function App() {
       });
     };
     if (permission === "approval") {
+      const detailed = describePluginActionDetailed(action);
       setApproval({
         title: "Plugin action: " + item.label,
         before: "no change",
-        after: describePluginAction(action),
+        after: detailed,
+        ...(action.type === "script" ? { scriptSource: detailed } : {}),
         apply: run,
       });
       return;
@@ -1427,6 +1516,13 @@ export default function App() {
     switch (id) {
       case "theme.toggle": cycleTheme(); break;
       case "tab.new": newTab(); break;
+      case "tab.close": {
+        // Palette/runCommand carries no payload (unlike the context-menu
+        // dispatch, which passes the clicked tab id): close the active tab.
+        if (!tabs.length || !activeTabId) { announce("No tab to close"); break; }
+        closeTab(activeTabId);
+        break;
+      }
       case "omnibox.focus": case "search.focus": focusOmni(); break;
       case "find.in.page": toggleFind(true); break;
       case "nav.back": goBack(); break;
@@ -2256,7 +2352,11 @@ export default function App() {
             <p>Ethos requires approval before a self-edit changes the design registry. The previous state is kept for one-step revert.</p>
             <div className="approve-diff">
               <span className="before">before: {approval.before}</span>{"\n"}
-              <span className="after">after:  {approval.after}</span>
+              {approval.scriptSource !== undefined ? (
+                <pre className="after" style={{ maxHeight: "40vh", overflow: "auto", whiteSpace: "pre-wrap" }}>after:  {approval.scriptSource}</pre>
+              ) : (
+                <span className="after">after:  {approval.after}</span>
+              )}
             </div>
             <div className="approve-actions">
               <button onClick={() => setApproval(null)}>Cancel</button>

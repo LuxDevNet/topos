@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use scraper::{ElementRef, Html, Selector};
 use std::fs;
 use std::future::Future;
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 use std::time::Duration;
 
 #[cfg(desktop)]
@@ -75,6 +75,350 @@ fn validate_path_arg(path: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Loopback host class for `validateEgressBase`: `localhost` (any case, with
+/// or without a trailing dot, including `.localhost` subdomains), any
+/// 127.0.0.0/8 IPv4 address, and `::1`. `Url::parse` for http/https already
+/// normalizes spellings like `127.1`, `0x7f000001`, or the long-form IPv6
+/// `0:0:0:0:0:0:0:1` to canonical form in `host_str()`, so parsing the host
+/// string as an IP covers those variants without string matching.
+fn egress_host_is_loopback(host: &str) -> bool {
+    use std::net::{Ipv4Addr, Ipv6Addr};
+    // `Url::host_str()` keeps the brackets on IPv6 hosts (`[::1]`).
+    let bare = host
+        .strip_prefix('[')
+        .and_then(|h| h.strip_suffix(']'))
+        .unwrap_or(host);
+    if let Ok(ip) = bare.parse::<Ipv4Addr>() {
+        return ip.is_loopback();
+    }
+    if let Ok(ip) = bare.parse::<Ipv6Addr>() {
+        return ip.is_loopback();
+    }
+    let domain = host.trim_end_matches('.').to_ascii_lowercase();
+    domain == "localhost" || domain.ends_with(".localhost")
+}
+
+/// Validate a caller-supplied egress base URL (`llm_chat` base, `web_search`
+/// SearXNG instance) before any request is constructed with it. Without
+/// this, any main-window script could point `llm_chat` at a cleartext or
+/// LAN host and exfiltrate the Authorization bearer key there, bypassing
+/// the CSP `connect-src` that only governs webview fetches.
+///
+/// Rules: the URL must parse as absolute and have a host; `https` is always
+/// allowed; `http` is allowed only for loopback hosts (see
+/// `egress_host_is_loopback`) so local dev servers (Ollama/LM Studio on
+/// localhost) keep working; embedded credentials and fragments are
+/// rejected. Error strings name `what`, the violated rule, and the
+/// offending scheme/host class only — never the full URL, so a path or
+/// query cannot leak into logs via an error. The (normalized) parsed URL
+/// is returned so callers keep their existing trailing-slash handling on
+/// a validated value.
+#[allow(non_snake_case)]
+fn validateEgressBase(url: &str, what: &str) -> Result<reqwest::Url, String> {
+    let parsed = reqwest::Url::parse(url).map_err(|_| {
+        format!(
+            "{what} URL is invalid: expected an absolute https URL (or http to a loopback host) with a host"
+        )
+    })?;
+    if parsed.fragment().is_some() {
+        return Err(format!(
+            "{what} URL must not contain a fragment ({}://{})",
+            parsed.scheme(),
+            parsed.host_str().unwrap_or("")
+        ));
+    }
+    if !parsed.username().is_empty() || parsed.password().is_some() {
+        return Err(format!(
+            "{what} URL must not contain embedded credentials ({}://{})",
+            parsed.scheme(),
+            parsed.host_str().unwrap_or("")
+        ));
+    }
+    let Some(host) = parsed.host_str().filter(|h| !h.is_empty()) else {
+        return Err(format!(
+            "{what} URL must have a host (scheme '{}')",
+            parsed.scheme()
+        ));
+    };
+    match parsed.scheme() {
+        "https" => Ok(parsed),
+        "http" if egress_host_is_loopback(host) => Ok(parsed),
+        "http" => Err(format!(
+            "{what} URL uses cleartext http to a non-loopback host (http://{host}): http is only allowed for loopback hosts; use https"
+        )),
+        other => Err(format!(
+            "{what} URL scheme '{other}' is not allowed ({other}://{host}): use https (or http to a loopback host)"
+        )),
+    }
+}
+
+// ---- Filesystem scope for read_file / write_file (ISS: arbitrary-path P0) ----
+// Root policy: only paths under `dirs::data_dir()/topos` (notes_dir below),
+// `dirs::download_dir()`, or `dirs::home_dir()` may be read/written through
+// the `read_file`/`write_file` commands. Evidence for these roots:
+//   * notes_dir() uses data_dir()/topos/notes (this file, notes_dir fn);
+//   * the webview download handler writes into download_dir() (this file,
+//     DownloadEvent::Requested handler);
+//   * Code.tsx open/save dialogs (open at Code.tsx:123 -> read_file at :109,
+//     save at Code.tsx:156 -> write_file at :166) and Notes.tsx import/export
+//     dialogs (Notes.tsx:53 -> read_file at :55, Notes.tsx:61 -> write_file
+//     at :63) return user-picked paths, which in practice live under the
+//     user's home profile; the LLM tools file_read/file_write
+//     (src/lib/tools.ts:143,151) pass agent-supplied absolute paths and are
+//     exactly what must be confined. A user-picked file outside the allowed
+//     roots is rejected with a clear error (documented limitation): pick or
+//     move it under home/data/downloads. Relative paths are rejected: every
+//     legitimate caller supplies an absolute path (dialog results are
+//     absolute; tools.ts documents "absolute path"). Fail closed: if no root
+//     can be resolved/canonicalized, read/write is denied.
+
+/// Roots this app legitimately uses, before canonicalization.
+fn allowed_roots() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    if let Some(base) = dirs::data_dir() {
+        roots.push(base.join("topos"));
+    }
+    if let Some(dir) = dirs::download_dir() {
+        roots.push(dir);
+    }
+    if let Some(home) = dirs::home_dir() {
+        roots.push(home);
+    }
+    roots
+}
+
+/// Collapse `.`/`..` lexically (no filesystem access, no symlink resolution).
+/// This is only a pre-check/normalization step; callers additionally
+/// canonicalize against the real filesystem so symlinked ancestors or a
+/// symlinked target cannot redirect access outside the roots.
+fn lexical_normalize(path: &Path) -> PathBuf {
+    // Windows `fs::canonicalize` returns extended-length (`\\?\C:\...`)
+    // paths while dialog/argument paths are plain (`C:\...`); strip the
+    // verbatim prefix so the two spellings compare equal component-wise.
+    // Without this, a plain absolute path would spuriously fail the
+    // pre-check against canonical roots on Windows.
+    #[cfg(windows)]
+    let stripped_storage = {
+        let text = path.to_string_lossy();
+        if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+            PathBuf::from(format!(r"\\{}", rest))
+        } else if let Some(rest) = text.strip_prefix(r"\\?\") {
+            PathBuf::from(rest)
+        } else {
+            path.to_path_buf()
+        }
+    };
+    #[cfg(not(windows))]
+    let stripped_storage = path.to_path_buf();
+    let stripped: &Path = &stripped_storage;
+    let mut out = PathBuf::new();
+    for comp in stripped.components() {
+        match comp {
+            Component::Prefix(prefix) => out.push(prefix.as_os_str()),
+            Component::RootDir => out.push(Component::RootDir.as_os_str()),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                out.pop();
+            }
+            Component::Normal(name) => out.push(name),
+        }
+    }
+    out
+}
+
+/// Pure allowlist check used by both the IO resolvers and the unit tests
+/// (tests inject temp-style roots so they stay deterministic and touch no
+/// filesystem). `candidate` is lexically normalized first, so `..` traversal
+/// that escapes a root is rejected while traversal staying inside is
+/// resolved inside. Comparison is component-wise (`Path::starts_with`), so
+/// a sibling like `C:\allowed-secret` does not pass for root `C:\allowed`.
+fn ensure_within_allowed_roots(candidate: &Path, roots: &[PathBuf]) -> Result<PathBuf, String> {
+    if !candidate.is_absolute() {
+        return Err(format!("path must be absolute: {}", candidate.display()));
+    }
+    let normalized = lexical_normalize(candidate);
+    if roots.is_empty() {
+        return Err(format!(
+            "path is outside allowed roots: {} (allowed roots: <none resolved>)",
+            normalized.display()
+        ));
+    }
+    let normalized_roots: Vec<PathBuf> = roots.iter().map(|r| lexical_normalize(r)).collect();
+    if normalized_roots.iter().any(|root| normalized.starts_with(root)) {
+        Ok(normalized)
+    } else {
+        let listed = normalized_roots
+            .iter()
+            .map(|r| r.display().to_string())
+            .collect::<Vec<_>>()
+            .join(", ");
+        Err(format!(
+            "path is outside allowed roots: {} (allowed roots: {})",
+            normalized.display(),
+            listed
+        ))
+    }
+}
+
+/// Canonicalize `path` if it exists; otherwise canonicalize its nearest
+/// existing ancestor and re-join the remainder. Lets allowed roots that
+/// do not exist yet (e.g. a fresh data dir) still compare correctly
+/// against canonicalized targets, while failing closed when no ancestor
+/// exists.
+///
+/// The nearest existing ancestor is found by walking raw component
+/// prefixes and canonicalizing the longest prefix the filesystem reports
+/// as existing — *without* lexically collapsing `..` first. Lexically
+/// collapsing `link\..\newdir` to `<root>\newdir` would hide that the OS
+/// resolves `link\..` relative to the symlink target (possibly outside
+/// the roots); canonicalizing the raw prefix lets the OS apply symlinks
+/// and `..` in filesystem order. Only the non-existing remainder (whose
+/// components cannot be symlinks, because they do not exist) is then
+/// applied component-wise (`..` pops) onto the canonical ancestor.
+fn canonicalize_existing_ancestor(path: &Path) -> Result<PathBuf, String> {
+    let comps: Vec<Component<'_>> = path.components().collect();
+    if comps.is_empty() {
+        return Err(format!("path has no existing ancestor: {}", path.display()));
+    }
+    // Raw prefixes, one per component (`a`, `a/link`, `a/link/..`, ...).
+    let mut prefixes: Vec<PathBuf> = Vec::with_capacity(comps.len());
+    let mut cur = PathBuf::new();
+    for comp in &comps {
+        cur.push(comp.as_os_str());
+        prefixes.push(cur.clone());
+    }
+    let mut existing_idx = None;
+    for (idx, prefix) in prefixes.iter().enumerate() {
+        if fs::symlink_metadata(prefix).is_ok() {
+            existing_idx = Some(idx);
+        }
+    }
+    let idx = existing_idx
+        .ok_or_else(|| format!("path has no existing ancestor: {}", path.display()))?;
+    // Canonicalizing the longest existing prefix also resolves a dangling
+    // symlink there (it exists per symlink_metadata but cannot
+    // canonicalize) to an error: fail closed instead of treating its
+    // name as a plain component.
+    let canon = fs::canonicalize(&prefixes[idx])
+        .map_err(|e| format!("path has no existing ancestor: {} ({e})", path.display()))?;
+    let mut out = lexical_normalize(&canon);
+    for comp in &comps[idx + 1..] {
+        match comp {
+            Component::Normal(name) => out.push(name),
+            Component::ParentDir => {
+                out.pop();
+            }
+            // Prefix/root can only lead a path, so they never appear in
+            // the remainder; `.` is a no-op here.
+            Component::CurDir | Component::Prefix(_) | Component::RootDir => {}
+        }
+    }
+    Ok(lexical_normalize(&out))
+}
+
+/// Canonicalized allowed roots (deduplicated). Roots that cannot be
+/// resolved at all are dropped, closing access rather than opening it.
+fn canonical_allowed_roots() -> Vec<PathBuf> {
+    let mut out: Vec<PathBuf> = Vec::new();
+    for root in allowed_roots() {
+        if let Ok(canon) = canonicalize_existing_ancestor(&root) {
+            if !out.contains(&canon) {
+                out.push(canon);
+            }
+        }
+    }
+    out
+}
+
+/// Resolve a read target: require absolute, canonicalize the full target
+/// (resolving symlinks and `..`), then require it inside an allowed root.
+fn scoped_read_path(path: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
+    validate_path_arg(path)?;
+    let raw = PathBuf::from(path);
+    if !raw.is_absolute() {
+        return Err(format!("path must be absolute: {}", path));
+    }
+    let canonical = fs::canonicalize(&raw).map_err(|e| e.to_string())?;
+    ensure_within_allowed_roots(&canonical, roots)
+}
+
+/// Resolve a write target: lexically pre-check before creating anything
+/// (so `..` escapes create no directories outside the roots), then
+/// canonicalize the nearest EXISTING ancestor of the parent and verify
+/// the resolved parent+file-name is still inside the roots — all before
+/// `create_dir_all`. Only after that check passes is the parent created,
+/// after which the canonical parent+file-name is re-checked — and, when
+/// the target already exists (including as a symlink), its fully resolved
+/// location too, so a symlinked file cannot redirect the write outside.
+///
+/// Ordering matters: creating the parent first would follow a symlinked
+/// (or `link\..\`-traversed) parent outside the roots and create
+/// directories there before the post-create check rejected the write.
+/// Content was denied either way, but directory creation was not.
+fn scoped_write_path(path: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
+    scoped_write_path_with_fs(
+        path,
+        roots,
+        canonicalize_existing_ancestor,
+        |parent| fs::create_dir_all(parent).map_err(|e| e.to_string()),
+        |candidate| fs::canonicalize(candidate).map_err(|e| e.to_string()),
+    )
+}
+
+/// Body of `scoped_write_path` with its filesystem steps injected, so the
+/// check-before-create ordering above is unit-testable purely: tests pass
+/// a fake ancestor resolver (e.g. one whose nearest existing ancestor
+/// resolves outside the roots, as a symlinked parent would), a recording
+/// fake creator, and a fake canonicalizer over injected temp-style roots,
+/// and assert the creator is never invoked on escape. Production passes
+/// the real `canonicalize_existing_ancestor` / `fs::create_dir_all` /
+/// `fs::canonicalize`.
+fn scoped_write_path_with_fs<F, G, H>(
+    path: &str,
+    roots: &[PathBuf],
+    resolve_existing_ancestor: F,
+    create_parent: G,
+    canonicalize: H,
+) -> Result<PathBuf, String>
+where
+    F: Fn(&Path) -> Result<PathBuf, String>,
+    G: FnOnce(&Path) -> Result<(), String>,
+    H: Fn(&Path) -> Result<PathBuf, String>,
+{
+    validate_path_arg(path)?;
+    let raw = PathBuf::from(path);
+    if !raw.is_absolute() {
+        return Err(format!("path must be absolute: {}", path));
+    }
+    // Cheap lexical reject first, before any filesystem access/creation.
+    ensure_within_allowed_roots(&raw, roots)?;
+    let parent = raw
+        .parent()
+        .ok_or_else(|| format!("path must name a file inside a directory: {}", path))?;
+    let file_name = raw
+        .file_name()
+        .ok_or_else(|| format!("path must name a file inside a directory: {}", path))?;
+    // Check before create: resolve the nearest existing ancestor of the
+    // parent (resolving symlinks/junctions and `link\..` in the existing
+    // prefix) and require resolved parent + file name inside the roots.
+    // A symlinked parent escaping the roots fails here, before any
+    // directory is created outside them.
+    let resolved_parent = resolve_existing_ancestor(parent)?;
+    let pre_create_candidate = resolved_parent.join(file_name);
+    ensure_within_allowed_roots(&pre_create_candidate, roots)?;
+    create_parent(parent)?;
+    let canonical_parent = canonicalize(parent)?;
+    let candidate = canonical_parent.join(file_name);
+    ensure_within_allowed_roots(&candidate, roots)?;
+    if fs::symlink_metadata(&candidate).is_ok() {
+        let resolved = canonicalize(&candidate)?;
+        ensure_within_allowed_roots(&resolved, roots)?;
+        Ok(resolved)
+    } else {
+        Ok(candidate)
+    }
+}
+
 fn notes_dir() -> PathBuf {
     let base = dirs::data_dir().unwrap_or_else(|| PathBuf::from("."));
     let d = base.join("topos").join("notes");
@@ -104,6 +448,13 @@ struct SearxJsonResult {
 /// field on each result identifies which provider actually answered.
 #[tauri::command]
 async fn web_search(query: String, instance: String, provider: Option<String>, limit: Option<usize>) -> Result<Vec<SearchResult>, String> {
+    // Validate the caller-supplied SearXNG instance before building any
+    // client/request: cleartext http to a non-loopback host, non-http(s)
+    // schemes, embedded credentials, and fragments are rejected here.
+    let validated_instance = validateEgressBase(&instance, "instance")?
+        .to_string()
+        .trim_end_matches('/')
+        .to_string();
     let limit = limit.unwrap_or(30).min(50);
     let provider = provider.unwrap_or_else(|| "google".into()).trim().to_lowercase();
     let client = reqwest::Client::builder()
@@ -131,7 +482,7 @@ async fn web_search(query: String, instance: String, provider: Option<String>, l
             "google" => search_google(&client, &query, limit).await,
             "ddg" => search_ddg(&client, &query, limit).await,
             "bing" => search_bing(&client, &query, limit).await,
-            "searxng" => search_searx(&client, &query, &instance, limit).await,
+            "searxng" => search_searx(&client, &query, &validated_instance, limit).await,
             _ => None,
         };
         if let Some(out) = out {
@@ -483,7 +834,12 @@ fn urlencode(s: &str) -> String {
 
 #[tauri::command]
 async fn llm_chat(base: String, key: String, body: serde_json::Value) -> Result<String, String> {
-    let url = format!("{}/chat/completions", base.trim_end_matches('/'));
+    // Validate the caller-supplied base before any request construction:
+    // the Authorization bearer key must never be sent over cleartext http
+    // to a non-loopback host (or to a non-http(s)/credentialed/fragmented
+    // URL). Loopback http stays allowed for local dev servers.
+    let validated_base = validateEgressBase(&base, "base")?;
+    let url = format!("{}/chat/completions", validated_base.to_string().trim_end_matches('/'));
     let client = reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(120))
         .build()
@@ -506,17 +862,14 @@ async fn llm_chat(base: String, key: String, body: serde_json::Value) -> Result<
 
 #[tauri::command]
 fn read_file(path: String) -> Result<String, String> {
-    validate_path_arg(&path)?;
-    fs::read_to_string(&path).map_err(|e| e.to_string())
+    let scoped = scoped_read_path(&path, &canonical_allowed_roots())?;
+    fs::read_to_string(&scoped).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn write_file(path: String, content: String) -> Result<(), String> {
-    validate_path_arg(&path)?;
-    if let Some(parent) = PathBuf::from(&path).parent() {
-        let _ = fs::create_dir_all(parent);
-    }
-    fs::write(&path, content).map_err(|e| e.to_string())
+    let scoped = scoped_write_path(&path, &canonical_allowed_roots())?;
+    fs::write(&scoped, content).map_err(|e| e.to_string())
 }
 
 // ---- Notes file persistence (fallback / import-export) ----
@@ -1124,6 +1477,379 @@ mod tests {
         assert!(err.contains("path"), "error must name the argument: {err}");
         let err = validate_path_arg("  ").unwrap_err();
         assert!(err.contains("path"), "error must name the argument: {err}");
+    }
+
+    #[test]
+    fn egress_base_allows_https_to_any_host() {
+        let openai = validateEgressBase("https://api.openai.com/v1", "base").unwrap();
+        assert_eq!(openai.scheme(), "https");
+        assert_eq!(openai.host_str(), Some("api.openai.com"));
+        assert_eq!(openai.path(), "/v1");
+        assert!(validateEgressBase("https://searx.be", "instance").is_ok());
+        assert!(validateEgressBase("https://example.com:8443/v1/", "base").is_ok());
+        // https to a LAN address is still encrypted, so it stays allowed.
+        assert!(validateEgressBase("https://192.168.1.10:8080/v1", "base").is_ok());
+        assert!(validateEgressBase("HTTPS://API.EXAMPLE.COM/v1", "base").is_ok());
+    }
+
+    #[test]
+    fn egress_base_allows_http_only_to_loopback_variants() {
+        // localhost spellings: bare, upper-case, trailing dot, subdomain,
+        // with port and path (the Ollama/LM Studio local-dev shape).
+        for url in [
+            "http://localhost:11434/v1",
+            "http://LOCALHOST:1234",
+            "http://localhost.:11434",
+            "http://foo.localhost:8080",
+            "http://127.0.0.1:11434/v1",
+            "http://127.0.0.2:80",
+            "http://127.1:11434",
+            "http://[::1]:11434/v1",
+            "http://[0:0:0:0:0:0:0:1]:11434",
+        ] {
+            assert!(
+                validateEgressBase(url, "base").is_ok(),
+                "loopback http must be allowed: {url}"
+            );
+        }
+    }
+
+    #[test]
+    fn egress_base_rejects_cleartext_http_to_non_loopback() {
+        for url in [
+            "http://api.openai.com/v1",
+            "http://192.168.1.10:11434/v1",
+            "http://10.0.0.5:11434",
+            "http://172.16.0.5",
+            "http://8.8.8.8",
+            "http://0.0.0.0:11434",
+            "http://localhost.evil.com:11434",
+            "http://notlocalhost.com",
+            "http://[::2]:11434",
+        ] {
+            let err = validateEgressBase(url, "base").unwrap_err();
+            assert!(err.contains("base"), "error must name the argument: {err}");
+            assert!(err.contains("non-loopback"), "error must name the rule: {err}");
+            assert!(err.contains("http"), "error must name the scheme: {err}");
+        }
+        // The error names scheme+host class only: path/query secrets from
+        // the rejected URL must not be echoed back.
+        let err = validateEgressBase("http://192.168.1.10/v1?key=s3cr3tquery", "base").unwrap_err();
+        assert!(!err.contains("s3cr3tquery"), "query must not be echoed: {err}");
+        assert!(!err.contains("/v1"), "path must not be echoed: {err}");
+    }
+
+    #[test]
+    fn egress_base_rejects_other_schemes_and_garbage() {
+        let err = validateEgressBase("ftp://example.com/v1", "base").unwrap_err();
+        assert!(err.contains("ftp"), "error must name the offending scheme: {err}");
+        assert!(err.contains("base"), "error must name the argument: {err}");
+        // Even a loopback host does not rescue a non-http(s) scheme.
+        assert!(validateEgressBase("ws://localhost:11434", "base").is_err());
+        assert!(validateEgressBase("file:///etc/passwd", "base").is_err());
+        assert!(validateEgressBase("javascript:alert(1)", "base").is_err());
+        for url in ["", "not a url", "://missing-scheme", "//example.com/v1", "https://exa mple.com"] {
+            let err = validateEgressBase(url, "instance").unwrap_err();
+            assert!(err.contains("instance"), "error must name the argument: {err}");
+        }
+    }
+
+    #[test]
+    fn egress_base_rejects_credentials_and_fragments() {
+        for url in [
+            "https://user:s3cr3tpass@api.example.com/v1",
+            "https://user@api.example.com/v1",
+            "https://:s3cr3tpass@api.example.com/v1",
+            "http://user:pass@localhost:11434/v1",
+        ] {
+            let err = validateEgressBase(url, "base").unwrap_err();
+            assert!(err.contains("credential"), "error must name the rule: {err}");
+            assert!(!err.contains("s3cr3tpass"), "password must not be echoed: {err}");
+        }
+        for url in [
+            "https://api.example.com/v1#s3cr3tfrag",
+            "http://localhost:11434/v1#frag",
+            "https://searx.be/#frag",
+        ] {
+            let err = validateEgressBase(url, "instance").unwrap_err();
+            assert!(err.contains("fragment"), "error must name the rule: {err}");
+            assert!(err.contains("instance"), "error must name the argument: {err}");
+            assert!(!err.contains("s3cr3tfrag"), "fragment must not be echoed: {err}");
+        }
+    }
+
+    fn scoped_test_roots() -> Vec<PathBuf> {
+        // Temp-style roots injected into the pure check: no filesystem, clock,
+        // env, or network involvement, so these tests are deterministic on
+        // any machine and never create the fake directories they mention.
+        if cfg!(windows) {
+            vec![PathBuf::from(r"C:\allowed")]
+        } else {
+            vec![PathBuf::from("/allowed")]
+        }
+    }
+
+    #[test]
+    fn allows_paths_inside_allowed_root() {
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let candidate = root.join("notes").join("a.md");
+        assert_eq!(ensure_within_allowed_roots(&candidate, &roots), Ok(candidate.clone()));
+        assert!(ensure_within_allowed_roots(&root.join("sub").join("deep").join("f.txt"), &roots).is_ok());
+        // The root itself is inside the allowlist (file commands separately
+        // require a file name, so this does not make a directory readable).
+        assert!(ensure_within_allowed_roots(root, &roots).is_ok());
+    }
+
+    #[test]
+    fn rejects_traversal_escaping_allowed_root() {
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let escaping = root.join("notes").join("..").join("..").join("secret.txt");
+        let err = ensure_within_allowed_roots(&escaping, &roots).unwrap_err();
+        assert!(err.contains("path"), "error must name the argument: {err}");
+        assert!(err.contains("outside allowed roots"), "error must be clear: {err}");
+        let escaping_deep = root.join("a").join("b").join("..").join("..").join("..").join("secret.txt");
+        assert!(ensure_within_allowed_roots(&escaping_deep, &roots).is_err());
+    }
+
+    #[test]
+    fn traversal_staying_inside_root_is_allowed_and_normalized() {
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let candidate = root.join("sub").join("..").join("file.txt");
+        assert_eq!(
+            ensure_within_allowed_roots(&candidate, &roots),
+            Ok(root.join("file.txt"))
+        );
+        let dotted = root.join(".").join("notes").join("a.md");
+        assert_eq!(
+            ensure_within_allowed_roots(&dotted, &roots),
+            Ok(root.join("notes").join("a.md"))
+        );
+    }
+
+    #[test]
+    fn rejects_absolute_paths_outside_allowed_roots() {
+        let roots = scoped_test_roots();
+        let outside = if cfg!(windows) {
+            PathBuf::from(r"C:\secret.txt")
+        } else {
+            PathBuf::from("/secret.txt")
+        };
+        let err = ensure_within_allowed_roots(&outside, &roots).unwrap_err();
+        assert!(err.contains("outside allowed roots"), "error must be clear: {err}");
+        // Sibling whose name merely shares a string prefix with the root
+        // ("allowed-secret" vs "allowed") must not pass: the comparison is
+        // component-wise, not a string prefix check.
+        let sibling = if cfg!(windows) {
+            PathBuf::from(r"C:\allowed-secret\file.txt")
+        } else {
+            PathBuf::from("/allowed-secret/file.txt")
+        };
+        assert!(ensure_within_allowed_roots(&sibling, &roots).is_err());
+        let other_drive_or_root = if cfg!(windows) {
+            PathBuf::from(r"D:\allowed\file.txt")
+        } else {
+            PathBuf::from("/other/allowed/file.txt")
+        };
+        assert!(ensure_within_allowed_roots(&other_drive_or_root, &roots).is_err());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn verbatim_prefix_spelling_matches_plain_root() {
+        // fs::canonicalize on Windows yields \\?\C:\... while callers pass
+        // C:\...; both spellings must be recognized as the same root.
+        let roots = vec![PathBuf::from(r"\\?\C:\allowed")];
+        assert!(ensure_within_allowed_roots(Path::new(r"C:\allowed\file.txt"), &roots).is_ok());
+        assert!(ensure_within_allowed_roots(Path::new(r"\\?\C:\allowed\file.txt"), &roots).is_ok());
+        let plain_roots = vec![PathBuf::from(r"C:\allowed")];
+        assert!(ensure_within_allowed_roots(Path::new(r"\\?\C:\allowed\file.txt"), &plain_roots).is_ok());
+        assert!(ensure_within_allowed_roots(Path::new(r"\\?\C:\secret.txt"), &plain_roots).is_err());
+    }
+
+    #[test]
+    fn rejects_relative_and_unrooted_paths() {
+        let roots = scoped_test_roots();
+        let err = ensure_within_allowed_roots(Path::new("notes/a.md"), &roots).unwrap_err();
+        assert!(err.contains("path"), "error must name the argument: {err}");
+        assert!(err.contains("absolute"), "error must be clear: {err}");
+        assert!(ensure_within_allowed_roots(Path::new("."), &roots).is_err());
+        assert!(ensure_within_allowed_roots(Path::new(".."), &roots).is_err());
+    }
+
+    #[test]
+    fn empty_allowlist_fails_closed() {
+        let roots = scoped_test_roots();
+        let err = ensure_within_allowed_roots(&roots[0].join("a.md"), &[]).unwrap_err();
+        assert!(err.contains("outside allowed roots"), "error must be clear: {err}");
+    }
+
+    #[test]
+    fn scoped_resolvers_reject_bad_arguments_before_touching_disk() {
+        // scoped_read_path/scoped_write_path validate the argument shape
+        // before any canonicalize/create_dir_all, so these rejections are
+        // deterministic and side-effect free even for fake roots.
+        let roots = scoped_test_roots();
+        assert!(scoped_read_path("", &roots).unwrap_err().contains("path"));
+        assert!(scoped_write_path("relative/file.txt", &roots).unwrap_err().contains("absolute"));
+        assert!(scoped_read_path("relative/file.txt", &roots).unwrap_err().contains("absolute"));
+        let outside = if cfg!(windows) { r"C:\secret.txt" } else { "/secret.txt" };
+        // Write pre-check is lexical and happens before create_dir_all.
+        assert!(scoped_write_path(outside, &roots).unwrap_err().contains("outside allowed roots"));
+    }
+
+    #[test]
+    fn symlinked_parent_resolving_outside_creates_nothing() {
+        // Pure check-before-create proof with an injected ancestor
+        // resolver, mirroring existing temp-style-root pattern so no real
+        // symlink or fake directory is involved: the lexical path
+        // `<root>/link/newdir/evil.txt` is inside the roots, but its
+        // nearest existing ancestor (`link` -> outside) resolves the
+        // parent to `<outside>/newdir`. The write must be rejected
+        // WITHOUT invoking the creator at all.
+        use std::cell::Cell;
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let outside_parent = if cfg!(windows) {
+            PathBuf::from(r"C:\outside\newdir")
+        } else {
+            PathBuf::from("/outside/newdir")
+        };
+        let target = root.join("link").join("newdir").join("evil.txt");
+        let target = target.to_string_lossy().into_owned();
+        let created = Cell::new(false);
+        let err = scoped_write_path_with_fs(
+            &target,
+            &roots,
+            |parent| {
+                assert_eq!(parent, root.join("link").join("newdir").as_path());
+                Ok(outside_parent.clone())
+            },
+            |_| {
+                created.set(true);
+                Ok(())
+            },
+            |_| panic!("canonicalize must not be reached when the pre-create check rejects"),
+        )
+        .unwrap_err();
+        assert!(err.contains("outside allowed roots"), "error must be clear: {err}");
+        assert!(!created.get(), "no directory may be created outside the roots");
+    }
+
+    #[test]
+    fn dotdot_after_symlink_resolving_outside_creates_nothing() {
+        // Lexically `<root>/link/../newdir/evil.txt` normalizes to
+        // `<root>/newdir/evil.txt` (inside), so the lexical pre-check
+        // passes; the OS instead resolves `link\..` against the symlink
+        // target. The injected resolver returns that OS resolution
+        // (`<outside>/newdir`) and, again, the creator must not run.
+        use std::cell::Cell;
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let outside_parent = if cfg!(windows) {
+            PathBuf::from(r"C:\outside\newdir")
+        } else {
+            PathBuf::from("/outside/newdir")
+        };
+        let target = root
+            .join("link")
+            .join("..")
+            .join("newdir")
+            .join("evil.txt");
+        let target = target.to_string_lossy().into_owned();
+        let created = Cell::new(false);
+        let err = scoped_write_path_with_fs(
+            &target,
+            &roots,
+            |_| Ok(outside_parent.clone()),
+            |_| {
+                created.set(true);
+                Ok(())
+            },
+            |_| panic!("canonicalize must not be reached when the pre-create check rejects"),
+        )
+        .unwrap_err();
+        assert!(err.contains("outside allowed roots"), "error must be clear: {err}");
+        assert!(!created.get(), "no directory may be created outside the roots");
+    }
+
+    #[test]
+    fn inside_resolution_creates_parent_after_check_passes() {
+        // Legitimate counterpart: the existing ancestor resolves inside
+        // the roots, so (and only then) the creator runs with the raw
+        // parent, and nested new directories are still created.
+        use std::cell::RefCell;
+        let roots = scoped_test_roots();
+        let root = &roots[0];
+        let resolved_parent = root.join("new").join("a").join("b");
+        let target = resolved_parent.join("file.txt");
+        let target_str = target.to_string_lossy().into_owned();
+        let created_parent: RefCell<Option<PathBuf>> = RefCell::new(None);
+        let out = scoped_write_path_with_fs(
+            &target_str,
+            &roots,
+            |_| Ok(resolved_parent.clone()),
+            |parent| {
+                *created_parent.borrow_mut() = Some(parent.to_path_buf());
+                Ok(())
+            },
+            |candidate| Ok(candidate.to_path_buf()),
+        )
+        .unwrap();
+        assert_eq!(*created_parent.borrow(), Some(resolved_parent.clone()));
+        assert_eq!(out, target);
+    }
+
+    #[test]
+    fn existing_ancestor_resolves_dotdot_and_legit_nested_write_creates_dirs() {
+        // Real-filesystem counterpart for the rewritten ancestor helper
+        // and for preserved legitimate behaviour: a fresh nested parent
+        // under the (canonical) allowed root is still created, and
+        // `sub\..\newdir` resolves through the existing `sub` prefix.
+        // Unique-by-pid temp root, removed before use and after the test;
+        // no symlinks, network, or clock involved.
+        let root = std::env::temp_dir().join(format!(
+            "topos-scoped-write-test-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("sub")).unwrap();
+        let canon_root = lexical_normalize(&std::fs::canonicalize(&root).unwrap());
+
+        let resolved = canonicalize_existing_ancestor(
+            &root
+                .join("sub")
+                .join("..")
+                .join("newdir")
+                .join("file.txt"),
+        )
+        .unwrap();
+        assert_eq!(resolved, canon_root.join("newdir").join("file.txt"));
+
+        let resolved_missing = canonicalize_existing_ancestor(
+            &root
+                .join("missing1")
+                .join("missing2")
+                .join("file.txt"),
+        )
+        .unwrap();
+        assert_eq!(
+            resolved_missing,
+            canon_root.join("missing1").join("missing2").join("file.txt")
+        );
+
+        let roots = vec![root.clone(), canon_root.clone()];
+        let target = root.join("fresh").join("nested").join("note.txt");
+        let target_str = target.to_string_lossy().into_owned();
+        let scoped = scoped_write_path(&target_str, &roots).unwrap();
+        assert!(scoped.ends_with("note.txt"), "scoped: {}", scoped.display());
+        assert!(
+            root.join("fresh").join("nested").is_dir(),
+            "legitimate nested directories must still be created"
+        );
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     /// Live end-to-end verification. Run with: cargo test live_search -- --ignored --nocapture

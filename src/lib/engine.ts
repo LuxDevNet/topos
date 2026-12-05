@@ -160,6 +160,10 @@ export async function runGraph(
         case "code": {
           const logs: string[] = [];
           const log = (...args: any[]) => logs.push(args.map((a) => typeof a === "string" ? a : JSON.stringify(a)).join(" "));
+          // CSP `script-src` requires 'unsafe-eval' because of this sink
+          // and the plugin script runner (App.tsx); execution is
+          // unsandboxed main-window code — sandboxing (worker/iframe
+          // without IPC) is the tracked hardening path.
           const fn = new Function("input", "log", `"use strict";\n${node.value}`);
           const result = fn(incoming, log);
           out = logs.join("\n") + (result !== undefined ? (logs.length ? "\n" : "") + String(result) : "");

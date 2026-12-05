@@ -15,6 +15,7 @@ import {
   type ContextPrefs, type MemoryFact,
 } from "../lib/brain";
 import { DEFAULT_PERPLEXITY_SYSTEM, runAgent, type AgentResult, type AgentSettings } from "../lib/agent";
+import { ask } from "@tauri-apps/plugin-dialog";
 
 interface Turn { id: string; q: string; result: AgentResult | null; error?: string }
 
@@ -56,6 +57,51 @@ export default function Agent() {
     graph: () => loadGraph(),
     runGraph: async () => await runGraph(loadGraph()),
     addSchedule: (s) => { const all = [...loadSchedules(), s]; saveSchedules(all); setSchedules(all); },
+    approveFileAccess: async (tool, args) => {
+      try {
+        const path = String(args?.path ?? "");
+        if (tool === "file_write") {
+          const content = typeof args?.content === "string" ? args.content : String(args?.content ?? "");
+          const bytes = new TextEncoder().encode(content).length;
+          const preview = content.slice(0, 600);
+          const truncated = content.length > 600;
+          const normalizedPath = path.toLowerCase().replace(/\//g, "\\");
+          const isSensitivePath = normalizedPath.includes(".ssh")
+            || normalizedPath.includes("authorized_keys")
+            || normalizedPath.includes("startup")
+            || normalizedPath.includes(".gitconfig")
+            || normalizedPath.includes(".env")
+            || normalizedPath.includes("package.json")
+            || normalizedPath.endsWith(".ps1")
+            || normalizedPath.endsWith(".bat")
+            || normalizedPath.endsWith(".sh")
+            || normalizedPath.includes("appdata\\roaming\\microsoft\\windows\\start menu");
+          const warning = isSensitivePath
+            ? "\n⚠ Warning: sensitive path — review the content carefully before allowing."
+            : "";
+          // C1 P2-6: native Tauri dialog via plugin-dialog ask(), NOT
+          // window.confirm — page JS cannot monkey-patch ask() (IPC to
+          // the OS dialog). Honesty: this dialog shows only the preview
+          // below (first 600 chars); truncatedNote states the byte
+          // total, and OS dialogs may clip long text — full content is
+          // NOT claimed to be shown here. Fail closed on any error
+          // (outer catch returns false).
+          const truncatedNote = truncated
+            ? `\n… (truncated, ${bytes} bytes total; full content length ${content.length} chars)`
+            : "";
+          return await ask(
+            `Allow ${tool} to ${path} (${bytes} bytes)?${warning}\n\nContent preview:\n${preview}${truncatedNote}`,
+            { title: "Allow file access?", kind: "warning" },
+          );
+        }
+        return await ask(`Allow ${tool} to ${path}?`, {
+          title: "Allow file access?",
+          kind: "warning",
+        });
+      } catch {
+        return false;
+      }
+    },
   }), []);
 
   const workspace = useMemo(() => ({
@@ -149,6 +195,11 @@ export default function Agent() {
     return () => window.removeEventListener("topos:agent-prompt", onPrompt);
   }, []);
 
+  // Scheduled searches are ticked from the App shell (App.tsx), which stays
+  // mounted across navigation; this surface only lists/removes schedules.
+  // Removing loads the stored list fresh so a shell-tick update to
+  // lastRun/lastResult is not clobbered by this surface's local state.
+
   const counts: Record<keyof ContextPrefs, number> = {
     notes: workspace.notes.length,
     canvas: workspace.graph.nodes.length,
@@ -191,7 +242,7 @@ export default function Agent() {
                   {schedules.length === 0 && <span className="hint">None yet — ask the agent to schedule a search.</span>}
                   {schedules.map((s) => (
                     <div key={s.id}><b>{s.query}</b><em>{s.cron}</em>
-                      <button aria-label={"Remove schedule " + s.query} onClick={() => { const all = schedules.filter((x) => x.id !== s.id); saveSchedules(all); setSchedules(all); }}>×</button>
+                      <button aria-label={"Remove schedule " + s.query} onClick={() => { const all = loadSchedules().filter((x) => x.id !== s.id); saveSchedules(all); setSchedules(all); }}>×</button>
                     </div>
                   ))}
                 </div>
