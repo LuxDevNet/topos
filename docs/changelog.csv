@@ -76,3 +76,32 @@ OUJIJI-EMIT,derived-artifacts Added spine/ludvig/docs emitters with check/write 
 2026-12-04,Reworked the release smoke script to drive the merged UI and recaptured its evidence from a preview proven to serve the build
 2026-12-04,Recorded evidence that kumo record --live --video writes an H.264 MP4 from captured page frames
 2026-12-04,Regenerated the Oujiji inventory after the repair merges
+2026-12-05,Swarm canvas-security-kg A1 added four change contracts under runbook/changes/swarm-*.json (canvas-rf knowledge-graph node-registry and security)
+2026-12-05,Swarm A2 added the pure CanvasGraph to React Flow adapter in src/lib/canvasAdapter.ts with 7 Vitest cases and B5 pinned @xyflow/react 13.0.3 in package.json
+2026-12-05,Swarm B5 removed the codemirror meta-package from dependencies and moved prettier to devDependencies
+2026-12-05,Swarm A3 confined Rust read_file and write_file to allowed roots in src-tauri/src/lib.rs (324 insertions and 8 added unit tests)
+2026-12-05,Swarm A4 replaced the null CSP with a real csp and devCsp in src-tauri/tauri.conf.json and trimmed capabilities/default.json while adding the missing window set-size and set-position permissions
+2026-12-05,Swarm A5 made agent file_read and file_write default-deny behind approveFileAccess in src/lib/tools.ts with the window.confirm wiring in src/modules/Agent.tsx
+2026-12-05,Swarm B3 made the scheduler runner real with cronMatches and isScheduleDue in src/lib/tools.ts and a 60s polling runner in src/modules/Agent.tsx that writes due search results as notes
+2026-12-05,Swarm A6 made plugin script execution fail closed without confirmScript and added describePluginActionDetailed returning full script source in src/lib/pluginActions.ts
+2026-12-05,Swarm B2 wired confirmScript via window.confirm in src/App.tsx and fixed the palette tab.close case to close the active tab
+2026-12-05,Swarm A7 added the seeded deterministic brainLayout module in src/lib/brainLayout.ts with 11 Vitest cases
+2026-12-05,Swarm A8 updated ContextGraph with ref-based spin reduced-motion handling keyboard-focusable nodes and a legend plus 6 Vitest cases
+2026-12-05,Swarm A9 and B5 deleted the superseded ARM64 release installers and SHA256SUMS.txt from releases/ (10142020 bytes) and the unreferenced src/assets/react.svg
+2026-12-05,Swarm A10 darkened --text-faint in design/theme.ludvig.json (wash) design/theme.roses.ludvig.json design/theme.sand.ludvig.json and design/theme.sky.ludvig.json (plus sand --function) with emit to src/assets/design not yet landed at documentation time
+2026-12-05,Swarm B6 widened Oujiji validation coverage in engine/oujiji/config.json and engine/oujiji/src/validate.ts to 13 surfaces and 23 commands and regenerated engine/oujiji/out/* (validation.json records 65 pass 1 warn 0 fail)
+2026-12-05,Swarm B7 added the Mermaid import module in src/lib/mermaidImport.ts with 11 Vitest cases
+2026-12-05,Swarm B8 added the CanvasRunPanel component in src/modules/CanvasRunPanel.tsx with 7 Vitest cases
+2026-12-05,Swarm B10 documented the landed and in-flight state of this branch in docs/notes/20261205_swarm-progress.md and appended these changelog rows
+2026-12-05,Swarm B1 integrated React Flow into src/modules/Canvas.tsx via canvasAdapter with explicit persist on commit and drag stop and added a ResizeObserver stub in vitest.setup.ts for jsdom
+2026-12-05,Swarm F2 added React Flow token CSS in src/App.css for root sizing and z-order and the dot pattern and minimap and edge labels and port handles and disabled cards
+2026-12-05,Swarm B4 CSS landed in src/App.css with 28px hit targets and CanvasRunPanel runlog styles and brain-node focus and legend styles
+2026-12-05,Swarm B9 integrated brainLayout into src/ContextGraph.tsx via layoutBrainGraph with the stable brain-layout seed and D1 fixed spin to advance a rotation ref and write DOM transforms directly committing state only on stop with a reduced-motion guard and data-link-index lookups
+2026-12-05,Swarm E1 made the file_write approval in src/modules/Agent.tsx show a 600 character content preview with byte count and truncation note and a sensitive-path warning before window.confirm
+2026-12-05,Swarm E2 reordered Rust write path resolution in src-tauri/src/lib.rs to verify the resolved parent inside allowed roots before create_dir_all so symlinked parents create nothing on escape
+2026-12-05,Swarm E3 made plugin script source visible verbatim in the Ethos approval dialog in src/App.tsx via describePluginActionDetailed and scriptSource with a scrollable pre block
+2026-12-05,Swarm E4 purged the legacy API key in src/lib/tools.ts by migrating a legacy-only key into settings and removing topos.agent.key and never resurrecting a cleared saved key
+2026-12-05,Swarm B4b synced the runtime ludvig blobs in src/assets/design/theme.wash.json and theme.roses.json and theme.sand.json and theme.sky.json by manual sync to the authoring themes and not via oujiji:emit which cannot write runtime blobs
+2026-12-05,Swarm B6 and C3 validator regeneration in engine/oujiji/out/validation.json now records 67 pass and 109 warn and 0 fail superseding the B10 snapshot counts of 65 pass and 1 warn and 0 fail
+2026-12-05,Swarm C1 and C2 and C3 recorded read-only verifier outcomes for the canvas integration and the knowledge-graph integration and the security fixes with no owned-file changes in git status
+2026-12-05,Swarm G3 topped up docs/notes/20261205_swarm-progress.md statuses for B1 and B4 CSS and B9 and emit and appended these changelog rows

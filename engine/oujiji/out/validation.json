@@ -16,9 +16,45 @@
       "evidence": []
     },
     {
-      "id": "command.design.open",
+      "id": "command.canvas.run",
       "status": "pass",
-      "message": "Command design.open is declared and dispatched",
+      "message": "Command canvas.run is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.contrast.toggle",
+      "status": "pass",
+      "message": "Command contrast.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.find.in.page",
+      "status": "pass",
+      "message": "Command find.in.page is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.motion.toggle",
+      "status": "pass",
+      "message": "Command motion.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.nav.back",
+      "status": "pass",
+      "message": "Command nav.back is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.nav.forward",
+      "status": "pass",
+      "message": "Command nav.forward is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.nav.home",
+      "status": "pass",
+      "message": "Command nav.home is declared and dispatched",
       "evidence": []
     },
     {
@@ -28,9 +64,81 @@
       "evidence": []
     },
     {
+      "id": "command.note.new",
+      "status": "pass",
+      "message": "Command note.new is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.omnibox.focus",
+      "status": "pass",
+      "message": "Command omnibox.focus is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.overlay.close",
+      "status": "pass",
+      "message": "Command overlay.close is declared and dispatched",
+      "evidence": []
+    },
+    {
       "id": "command.palette.open",
       "status": "pass",
       "message": "Command palette.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.search.focus",
+      "status": "pass",
+      "message": "Command search.focus is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.settings.open",
+      "status": "pass",
+      "message": "Command settings.open is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.shell.bookmarksbar.toggle",
+      "status": "pass",
+      "message": "Command shell.bookmarksbar.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.shell.bottombar.toggle",
+      "status": "pass",
+      "message": "Command shell.bottombar.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.shell.sidebar.toggle",
+      "status": "pass",
+      "message": "Command shell.sidebar.toggle is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.surface.next",
+      "status": "pass",
+      "message": "Command surface.next is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.surface.previous",
+      "status": "pass",
+      "message": "Command surface.previous is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.tab.close",
+      "status": "pass",
+      "message": "Command tab.close is declared and dispatched",
+      "evidence": []
+    },
+    {
+      "id": "command.tab.new",
+      "status": "pass",
+      "message": "Command tab.new is declared and dispatched",
       "evidence": []
     },
     {
@@ -38,6 +146,22 @@
       "status": "pass",
       "message": "Command theme.toggle is declared and dispatched",
       "evidence": []
+    },
+    {
+      "id": "config.registry.commands",
+      "status": "pass",
+      "message": "23 commands id(s) in config match design/registry.ludvig.json",
+      "evidence": [
+        "design/registry.ludvig.json"
+      ]
+    },
+    {
+      "id": "config.registry.surfaces",
+      "status": "pass",
+      "message": "13 surfaces id(s) in config match design/registry.ludvig.json",
+      "evidence": [
+        "design/registry.ludvig.json"
+      ]
     },
     {
       "id": "doc.ok.README.md",
@@ -58,7 +182,7 @@
     {
       "id": "doc.ok.docs/changelog.csv",
       "status": "pass",
-      "message": "docs/changelog.csv: 79 lines, 0 headings",
+      "message": "docs/changelog.csv: 108 lines, 0 headings",
       "evidence": [
         "docs/changelog.csv"
       ]
@@ -234,10 +358,902 @@
       ]
     },
     {
+      "id": "runbook.changes.files.runbook/changes/change.contracts.polishregister.1.json",
+      "status": "warn",
+      "message": "Change contract change.contracts.polishregister.1 (runbook/changes/change.contracts.polishregister.1.json): 8 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "runbook/contracts/change.polish.w1.quiet.the.lies.md",
+        "runbook/contracts/change.polish.w2.one.work.surface.md",
+        "runbook/contracts/change.polish.w3.one.search.md",
+        "runbook/contracts/change.polish.w4.chrome.gets.out.md",
+        "runbook/contracts/change.polish.w5.type.ramp.md",
+        "runbook/contracts/change.polish.w6.paint.md",
+        "runbook/contracts/change.polish.w7.motion.once.md",
+        "runbook/contracts/change.polish.w8.focus.and.keys.md"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.docs.root.1.json",
+      "status": "warn",
+      "message": "Change contract change.docs.root.1 (runbook/changes/change.docs.root.1.json): 16 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "DESIGN.md",
+        "Q1_self-editing_sandbox.md",
+        "Q2_plugin_contract.md",
+        "Q3_chromium_bridge.md",
+        "Q4_memory_own.md",
+        "Q5_resource_limits_reasonable.md",
+        "Q6_model_council_aligned.md",
+        "Q7_threat_model_industry.md",
+        "Q8_first_audience_me.md",
+        "branch-summary-no5.md",
+        "changelog.csv",
+        "kumo-issues.md",
+        "next-things.md",
+        "objective.md",
+        "questions.md",
+        "todo.md"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.release.v0.2.0.json",
+      "status": "warn",
+      "message": "Change contract change.release.v0.2.0 (runbook/changes/change.release.v0.2.0.json): 1 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.release.v0.2.1.json",
+      "status": "warn",
+      "message": "Change contract change.release.v0.2.1 (runbook/changes/change.release.v0.2.1.json): 1 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.release.v0.3.0.json",
+      "status": "warn",
+      "message": "Change contract change.release.v0.3.0 (runbook/changes/change.release.v0.3.0.json): 3 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "DESIGN.md",
+        "changelog.csv",
+        "todo.md"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.research.browser.gaps.1.json",
+      "status": "warn",
+      "message": "Change contract change.research.browser.gaps.1 (runbook/changes/change.research.browser.gaps.1.json): 2 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv",
+        "todo.md"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.shell.bookmarksbar.default.1.json",
+      "status": "warn",
+      "message": "Change contract change.shell.bookmarksbar.default.1 (runbook/changes/change.shell.bookmarksbar.default.1.json): 1 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "DESIGN.md"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.shell.flattened.workspace.1.json",
+      "status": "warn",
+      "message": "Change contract change.shell.flattened.workspace.1 (runbook/changes/change.shell.flattened.workspace.1.json): 2 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "DESIGN.md",
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/change.shell.workspace.overhaul.1.json",
+      "status": "warn",
+      "message": "Change contract change.shell.workspace.overhaul.1 (runbook/changes/change.shell.workspace.overhaul.1.json): 2 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "DESIGN.md",
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/docs.release.v0.2.0.json",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.0 (runbook/changes/docs.release.v0.2.0.json): 1 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/docs.release.v0.2.1.json",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.1 (runbook/changes/docs.release.v0.2.1.json): 1 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv"
+      ]
+    },
+    {
+      "id": "runbook.changes.files.runbook/changes/docs.research.browser.gaps.json",
+      "status": "warn",
+      "message": "Change contract docs.research.browser.gaps (runbook/changes/docs.research.browser.gaps.json): 2 path(s) in \"files\" are not in the readable tree",
+      "evidence": [
+        "changelog.csv",
+        "todo.md"
+      ]
+    },
+    {
       "id": "runbook.changes.parse",
       "status": "pass",
-      "message": "67 change contract(s) parse",
+      "message": "71 change contract(s) parse",
       "evidence": []
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.release.v0.2.0.json.contracts",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.0 (runbook/changes/docs.release.v0.2.0.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/docs.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.release.v0.2.0.json.id",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.0 (runbook/changes/docs.release.v0.2.0.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/docs.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.release.v0.2.1.json.contracts",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.1 (runbook/changes/docs.release.v0.2.1.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/docs.release.v0.2.1.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.release.v0.2.1.json.id",
+      "status": "warn",
+      "message": "Change contract docs.release.v0.2.1 (runbook/changes/docs.release.v0.2.1.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/docs.release.v0.2.1.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.research.browser.gaps.json.contracts",
+      "status": "warn",
+      "message": "Change contract docs.research.browser.gaps (runbook/changes/docs.research.browser.gaps.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/docs.research.browser.gaps.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/docs.research.browser.gaps.json.id",
+      "status": "warn",
+      "message": "Change contract docs.research.browser.gaps (runbook/changes/docs.research.browser.gaps.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/docs.research.browser.gaps.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.host.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.android.host (runbook/changes/feature.android.host.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.host.json.files",
+      "status": "warn",
+      "message": "Change contract feature.android.host (runbook/changes/feature.android.host.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.host.json.id",
+      "status": "warn",
+      "message": "Change contract feature.android.host (runbook/changes/feature.android.host.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.phone.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.android.phone (runbook/changes/feature.android.phone.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.phone.json.files",
+      "status": "warn",
+      "message": "Change contract feature.android.phone (runbook/changes/feature.android.phone.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.android.phone.json.id",
+      "status": "warn",
+      "message": "Change contract feature.android.phone (runbook/changes/feature.android.phone.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.research.browser.gaps.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.research.browser.gaps (runbook/changes/feature.research.browser.gaps.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.research.browser.gaps.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.research.browser.gaps.json.files",
+      "status": "warn",
+      "message": "Change contract feature.research.browser.gaps (runbook/changes/feature.research.browser.gaps.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.research.browser.gaps.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.research.browser.gaps.json.id",
+      "status": "warn",
+      "message": "Change contract feature.research.browser.gaps (runbook/changes/feature.research.browser.gaps.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.research.browser.gaps.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.bookmarksbar.default.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.shell.bookmarksbar.default (runbook/changes/feature.shell.bookmarksbar.default.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.bookmarksbar.default.json.files",
+      "status": "warn",
+      "message": "Change contract feature.shell.bookmarksbar.default (runbook/changes/feature.shell.bookmarksbar.default.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.bookmarksbar.default.json.id",
+      "status": "warn",
+      "message": "Change contract feature.shell.bookmarksbar.default (runbook/changes/feature.shell.bookmarksbar.default.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.flattened.workspace.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.shell.flattened.workspace (runbook/changes/feature.shell.flattened.workspace.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.shell.flattened.workspace.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.flattened.workspace.json.files",
+      "status": "warn",
+      "message": "Change contract feature.shell.flattened.workspace (runbook/changes/feature.shell.flattened.workspace.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.shell.flattened.workspace.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.flattened.workspace.json.id",
+      "status": "warn",
+      "message": "Change contract feature.shell.flattened.workspace (runbook/changes/feature.shell.flattened.workspace.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.shell.flattened.workspace.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.window.management.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.shell.window.management (runbook/changes/feature.shell.window.management.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.window.management.json.files",
+      "status": "warn",
+      "message": "Change contract feature.shell.window.management (runbook/changes/feature.shell.window.management.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.window.management.json.id",
+      "status": "warn",
+      "message": "Change contract feature.shell.window.management (runbook/changes/feature.shell.window.management.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.workspace.overhaul.json.contracts",
+      "status": "warn",
+      "message": "Change contract feature.shell.workspace.overhaul (runbook/changes/feature.shell.workspace.overhaul.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/feature.shell.workspace.overhaul.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.workspace.overhaul.json.files",
+      "status": "warn",
+      "message": "Change contract feature.shell.workspace.overhaul (runbook/changes/feature.shell.workspace.overhaul.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/feature.shell.workspace.overhaul.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/feature.shell.workspace.overhaul.json.id",
+      "status": "warn",
+      "message": "Change contract feature.shell.workspace.overhaul (runbook/changes/feature.shell.workspace.overhaul.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/feature.shell.workspace.overhaul.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.host.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.android.host (runbook/changes/success.android.host.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.host.json.files",
+      "status": "warn",
+      "message": "Change contract success.android.host (runbook/changes/success.android.host.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.host.json.id",
+      "status": "warn",
+      "message": "Change contract success.android.host (runbook/changes/success.android.host.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.android.host.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.phone.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.android.phone (runbook/changes/success.android.phone.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.phone.json.files",
+      "status": "warn",
+      "message": "Change contract success.android.phone (runbook/changes/success.android.phone.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.android.phone.json.id",
+      "status": "warn",
+      "message": "Change contract success.android.phone (runbook/changes/success.android.phone.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.0.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.0 (runbook/changes/success.release.v0.2.0.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.0.json.files",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.0 (runbook/changes/success.release.v0.2.0.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.0.json.id",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.0 (runbook/changes/success.release.v0.2.0.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.1.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.1 (runbook/changes/success.release.v0.2.1.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.1.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.1.json.files",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.1 (runbook/changes/success.release.v0.2.1.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.1.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.release.v0.2.1.json.id",
+      "status": "warn",
+      "message": "Change contract success.release.v0.2.1 (runbook/changes/success.release.v0.2.1.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.release.v0.2.1.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.bookmarksbar.default.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.shell.bookmarksbar.default (runbook/changes/success.shell.bookmarksbar.default.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.bookmarksbar.default.json.files",
+      "status": "warn",
+      "message": "Change contract success.shell.bookmarksbar.default (runbook/changes/success.shell.bookmarksbar.default.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.bookmarksbar.default.json.id",
+      "status": "warn",
+      "message": "Change contract success.shell.bookmarksbar.default (runbook/changes/success.shell.bookmarksbar.default.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.shell.bookmarksbar.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.2.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management.2 (runbook/changes/success.shell.window.management.2.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.2.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.2.json.files",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management.2 (runbook/changes/success.shell.window.management.2.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.2.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.2.json.id",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management.2 (runbook/changes/success.shell.window.management.2.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.2.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.json.contracts",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management (runbook/changes/success.shell.window.management.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.json.files",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management (runbook/changes/success.shell.window.management.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/success.shell.window.management.json.id",
+      "status": "warn",
+      "message": "Change contract success.shell.window.management (runbook/changes/success.shell.window.management.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/success.shell.window.management.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.childwebview.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.android.childwebview (runbook/changes/test.android.childwebview.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.android.childwebview.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.childwebview.json.files",
+      "status": "warn",
+      "message": "Change contract test.android.childwebview (runbook/changes/test.android.childwebview.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.android.childwebview.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.childwebview.json.id",
+      "status": "warn",
+      "message": "Change contract test.android.childwebview (runbook/changes/test.android.childwebview.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.android.childwebview.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.phone.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.android.phone (runbook/changes/test.android.phone.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.phone.json.files",
+      "status": "warn",
+      "message": "Change contract test.android.phone (runbook/changes/test.android.phone.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.android.phone.json.id",
+      "status": "warn",
+      "message": "Change contract test.android.phone (runbook/changes/test.android.phone.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.android.phone.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.hidden.default.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.hidden.default (runbook/changes/test.bookmarksbar.hidden.default.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.hidden.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.hidden.default.json.files",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.hidden.default (runbook/changes/test.bookmarksbar.hidden.default.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.hidden.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.hidden.default.json.id",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.hidden.default (runbook/changes/test.bookmarksbar.hidden.default.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.hidden.default.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.toggle.persists.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.toggle.persists (runbook/changes/test.bookmarksbar.toggle.persists.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.toggle.persists.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.toggle.persists.json.files",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.toggle.persists (runbook/changes/test.bookmarksbar.toggle.persists.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.toggle.persists.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.bookmarksbar.toggle.persists.json.id",
+      "status": "warn",
+      "message": "Change contract test.bookmarksbar.toggle.persists (runbook/changes/test.bookmarksbar.toggle.persists.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.bookmarksbar.toggle.persists.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.ci.workflows.triggers.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.ci.workflows.triggers (runbook/changes/test.ci.workflows.triggers.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.ci.workflows.triggers.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.ci.workflows.triggers.json.files",
+      "status": "warn",
+      "message": "Change contract test.ci.workflows.triggers (runbook/changes/test.ci.workflows.triggers.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.ci.workflows.triggers.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.ci.workflows.triggers.json.id",
+      "status": "warn",
+      "message": "Change contract test.ci.workflows.triggers (runbook/changes/test.ci.workflows.triggers.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.ci.workflows.triggers.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.engine.readcss.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.engine.readcss (runbook/changes/test.engine.readcss.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.engine.readcss.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.engine.readcss.json.files",
+      "status": "warn",
+      "message": "Change contract test.engine.readcss (runbook/changes/test.engine.readcss.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.engine.readcss.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.engine.readcss.json.id",
+      "status": "warn",
+      "message": "Change contract test.engine.readcss (runbook/changes/test.engine.readcss.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.engine.readcss.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.release.v0.2.0.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.release.v0.2.0 (runbook/changes/test.release.v0.2.0.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.release.v0.2.0.json.files",
+      "status": "warn",
+      "message": "Change contract test.release.v0.2.0 (runbook/changes/test.release.v0.2.0.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.release.v0.2.0.json.id",
+      "status": "warn",
+      "message": "Change contract test.release.v0.2.0 (runbook/changes/test.release.v0.2.0.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.release.v0.2.0.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.widgetboard.pointer.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.widgetboard.pointer (runbook/changes/test.widgetboard.pointer.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.widgetboard.pointer.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.widgetboard.pointer.json.files",
+      "status": "warn",
+      "message": "Change contract test.widgetboard.pointer (runbook/changes/test.widgetboard.pointer.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.widgetboard.pointer.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.widgetboard.pointer.json.id",
+      "status": "warn",
+      "message": "Change contract test.widgetboard.pointer (runbook/changes/test.widgetboard.pointer.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.widgetboard.pointer.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.controls.invoke.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.controls.invoke (runbook/changes/test.window.controls.invoke.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.controls.invoke.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.controls.invoke.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.controls.invoke (runbook/changes/test.window.controls.invoke.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.controls.invoke.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.controls.invoke.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.controls.invoke (runbook/changes/test.window.controls.invoke.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.controls.invoke.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.interactive.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.drag.interactive (runbook/changes/test.window.drag.interactive.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.interactive.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.interactive.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.drag.interactive (runbook/changes/test.window.drag.interactive.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.interactive.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.interactive.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.drag.interactive (runbook/changes/test.window.drag.interactive.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.drag.interactive.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.maximize.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.drag.maximize (runbook/changes/test.window.drag.maximize.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.maximize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.maximize.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.drag.maximize (runbook/changes/test.window.drag.maximize.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.maximize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.maximize.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.drag.maximize (runbook/changes/test.window.drag.maximize.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.drag.maximize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.region.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.drag.region (runbook/changes/test.window.drag.region.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.region.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.region.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.drag.region (runbook/changes/test.window.drag.region.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.region.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.region.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.drag.region (runbook/changes/test.window.drag.region.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.drag.region.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.start.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.drag.start (runbook/changes/test.window.drag.start.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.start.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.start.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.drag.start (runbook/changes/test.window.drag.start.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.drag.start.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.drag.start.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.drag.start (runbook/changes/test.window.drag.start.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.drag.start.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.pointerevents.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.edges.pointerevents (runbook/changes/test.window.edges.pointerevents.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.edges.pointerevents.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.pointerevents.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.edges.pointerevents (runbook/changes/test.window.edges.pointerevents.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.edges.pointerevents.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.pointerevents.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.edges.pointerevents (runbook/changes/test.window.edges.pointerevents.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.edges.pointerevents.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.resize.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.edges.resize (runbook/changes/test.window.edges.resize.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.edges.resize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.resize.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.edges.resize (runbook/changes/test.window.edges.resize.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.edges.resize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.edges.resize.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.edges.resize (runbook/changes/test.window.edges.resize.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.edges.resize.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.scale.adapts.json.contracts",
+      "status": "warn",
+      "message": "Change contract test.window.scale.adapts (runbook/changes/test.window.scale.adapts.json): missing required field \"contracts\"",
+      "evidence": [
+        "runbook/changes/test.window.scale.adapts.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.scale.adapts.json.files",
+      "status": "warn",
+      "message": "Change contract test.window.scale.adapts (runbook/changes/test.window.scale.adapts.json): missing required field \"files\"",
+      "evidence": [
+        "runbook/changes/test.window.scale.adapts.json"
+      ]
+    },
+    {
+      "id": "runbook.changes.shape.runbook/changes/test.window.scale.adapts.json.id",
+      "status": "warn",
+      "message": "Change contract test.window.scale.adapts (runbook/changes/test.window.scale.adapts.json): field \"id\" does not match ^change\\.[a-z0-9]+(\\.[a-z0-9]+)+$",
+      "evidence": [
+        "runbook/changes/test.window.scale.adapts.json"
+      ]
     },
     {
       "id": "spine.file.design/registry.ludvig.json",
@@ -297,9 +1313,39 @@
       ]
     },
     {
+      "id": "spine.surface.browser.bookmarks",
+      "status": "pass",
+      "message": "Surface browser.bookmarks is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.browser.downloads",
+      "status": "pass",
+      "message": "Surface browser.downloads is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.browser.history",
+      "status": "pass",
+      "message": "Surface browser.history is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.browser.search",
+      "status": "pass",
+      "message": "Surface browser.search is represented in spine",
+      "evidence": []
+    },
+    {
       "id": "spine.surface.browser.viewport",
       "status": "pass",
       "message": "Surface browser.viewport is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.registry.tools",
+      "status": "pass",
+      "message": "Surface registry.tools is represented in spine",
       "evidence": []
     },
     {
@@ -315,9 +1361,27 @@
       "evidence": []
     },
     {
+      "id": "spine.surface.service.memory",
+      "status": "pass",
+      "message": "Surface service.memory is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.service.policy",
+      "status": "pass",
+      "message": "Surface service.policy is represented in spine",
+      "evidence": []
+    },
+    {
       "id": "spine.surface.workspace.canvas",
       "status": "pass",
       "message": "Surface workspace.canvas is represented in spine",
+      "evidence": []
+    },
+    {
+      "id": "spine.surface.workspace.code",
+      "status": "pass",
+      "message": "Surface workspace.code is represented in spine",
       "evidence": []
     },
     {
@@ -329,7 +1393,7 @@
     {
       "id": "tests.count",
       "status": "pass",
-      "message": "384 deterministic tests discovered",
+      "message": "493 deterministic tests discovered",
       "evidence": []
     },
     {
@@ -340,8 +1404,8 @@
     }
   ],
   "counts": {
-    "pass": 39,
-    "warn": 1,
+    "pass": 67,
+    "warn": 109,
     "fail": 0
   }
 }

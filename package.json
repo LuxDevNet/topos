@@ -1,7 +1,7 @@
 {
   "name": "topos",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -35,8 +35,7 @@
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-dialog": "2",
     "@tauri-apps/plugin-opener": "^2",
-    "codemirror": "^6.0.2",
-    "prettier": "^3.10.1",
+    "@xyflow/react": "13.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -47,6 +46,7 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.0.2",
     "jsdom": "25",
+    "prettier": "^3.10.1",
     "typescript": "~6.0.3",
     "vite": "^8.0.16",
     "vitest": "^4.1.12"

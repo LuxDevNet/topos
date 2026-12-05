@@ -1,0 +1,48 @@
+{
+  "id": "change.swarm.knowledge.graph.2",
+  "title": "Knowledge graph v2: seeded layout, render performance and keyboard accessibility (K1-K10)",
+  "source": "feature.swarm.knowledge.graph",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "src/ContextGraph.tsx",
+    "src/ContextGraph.test.tsx",
+    "src/lib/brain.ts",
+    "src/lib/brain.test.ts",
+    "src/lib/knowledgeLayout.ts",
+    "src/lib/knowledgeLayout.test.ts",
+    "runbook/changes/swarm-knowledge-graph.json"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation", "performance-budget"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": [
+    "test.knowledge.seeded.layout",
+    "test.knowledge.orbit.no.rerender",
+    "test.knowledge.keyboard.navigation",
+    "test.knowledge.cluster.collapse",
+    "test.knowledge.perf.budget"
+  ],
+  "success": {
+    "assertions": [
+      "K1: layout is a deterministic seeded force layout over the existing keyword links (not pure per-kind rings); the same seed and inputs always produce identical positions, positions persist, and recompute happens only when inputs change",
+      "K2: orbit rotation is kept in a ref and applied via direct transform/canvas updates with no React state update and no full SVG reconcile per animation frame; spin pauses when offscreen, hidden, or under prefers-reduced-motion",
+      "K3: rendering switches to a canvas/WebGL renderer above the declared node threshold (small graphs keep SVG) with a single hit-test pass instead of per-node handlers",
+      "K4: nodes are keyboard-focusable in projected order, arrow keys move focus spatially, Enter selects and opens the source (note, canvas or bookmark), focus is visibly ringed, and role img is replaced by a labelled application/listbox hybrid",
+      "K5: semantic zoom replaces the magic label thresholds with named constants, links get depth fog, and a legend covers node kinds and link kinds",
+      "K6: nodes collapse into expandable clusters by kind, host or tag with a count badge and a '+N more' affordance instead of the per-kind caps silently dropping items",
+      "K7: a 2D/3D toggle projects the same layout flat (reusing the canvas viewport math) and a plain accessible list view of nodes and links is available",
+      "K8: keyword bridges become weighted edges (score drives opacity/thickness), same-host, same-tag and canvas-edge-derived links are added, and selecting a link opens a link inspector panel instead of only a footer label",
+      "K9: camera state (rotation, zoom, pan, expanded clusters) persists per view and frame-selection animates the existing double-click centring",
+      "K10: a perf-budget test on a fixed max-size fixture asserts projection/layout completes within the budget constant declared in the test, and prefers-reduced-motion disables orbit spin by default",
+      "All new tests are deterministic: fixed seeds and fixtures only, no network, wall-clock timing dependence, random value, or order dependence in the default suite"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "Source: C:\\Users\\gabri\\canvas-research\\IMPROVEMENT-PROPOSALS.md section B, items K1-K10, and section D sequence step 5; the performance-budget skill named in K10 is runbook/skills/performance-budget.md in this repo.",
+    "Baseline facts re-verified against section B of the proposals document: src/ContextGraph.tsx renders SVG with role img and click-only group nodes, and src/lib/brain.ts uses per-kind ring radii, per-kind caps, keyword bridging scores and perspective projection 1/(1+z/900).",
+    "src/lib/knowledgeLayout.ts and src/lib/knowledgeLayout.test.ts are newly created by this change; every other path in files already exists at baseline, except this contract file itself.",
+    "K7 depends on the viewport math from change.swarm.canvas.reactflow.1 (swarm-canvas-rf.json); if that change has not landed, K7 must reuse equivalent local math without widening files silently.",
+    "Thresholds (renderer switch point, perf budget constant, zoom label constants) must be named constants asserted by the tests above, not magic numbers; setting them requires no contract change only while the assertions still hold."
+  ]
+}

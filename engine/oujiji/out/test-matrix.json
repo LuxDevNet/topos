@@ -400,6 +400,7 @@
     "kind": "command",
     "source": "src/lib/format.ts",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "context menu helpers > builds a css selector and matches theme tokens",
       "repository reader > readRepo returns a .css file with its content",
@@ -453,16 +454,16 @@
     "kind": "command",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "design.open",
     "kind": "command",
     "source": "src/App.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "design.pick",
@@ -653,6 +654,7 @@
     "kind": "command",
     "source": "src/lib/format.ts",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
       "browser-storage notes > escapes HTML before inserting highlight markup",
       "polish wave 6 paint > test.polish.w6.font.no.request.before.paint: index.html requests no webfont before paint"
     ],
@@ -684,10 +686,18 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "canvas engine > skips disabled nodes and passes their input through",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
       "canvas prompt templates > renders input, variables and node references",
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > returns an empty array for empty input",
+      "mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "mermaidImport > throws on empty input",
       "oujiji validation > returns identical reports for identical input",
       "spine emitter > throws with the input path when the registry is missing or unparseable",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
@@ -700,10 +710,18 @@
     "kind": "command",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "canvas engine > skips disabled nodes and passes their input through",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
       "canvas prompt templates > renders input, variables and node references",
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > returns an empty array for empty input",
+      "mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "mermaidImport > throws on empty input",
       "oujiji validation > returns identical reports for identical input",
       "spine emitter > throws with the input path when the registry is missing or unparseable",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
@@ -1017,6 +1035,7 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
       "Topos surfaces > creates notes, previews markdown and searches them",
       "browser-storage notes > escapes HTML before inserting highlight markup",
       "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
@@ -1039,6 +1058,7 @@
     "kind": "command",
     "source": "src/lib/pluginActions.ts",
     "tests": [
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
       "Topos surfaces > creates notes, previews markdown and searches them",
       "browser-storage notes > escapes HTML before inserting highlight markup",
       "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
@@ -1061,6 +1081,7 @@
     "kind": "command",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
       "Topos surfaces > creates notes, previews markdown and searches them",
       "browser-storage notes > escapes HTML before inserting highlight markup",
       "browser-storage notes > honors an explicit updated timestamp and sorts newest first",
@@ -1155,9 +1176,13 @@
     "kind": "command",
     "source": "src/lib/engine.ts",
     "tests": [
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "canvas engine > runs a chained workflow and returns the final output",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
@@ -1268,6 +1293,11 @@
     "kind": "command",
     "source": "src/lib/pluginActions.ts",
     "tests": [
+      "plugin action execution > denies a script when confirmScript returns false",
+      "plugin action execution > denies a script without confirmScript and never runs it",
+      "plugin action execution > leaves non-script actions unaffected by the script confirmation gate",
+      "plugin action execution > runs a script only after confirmScript approves the exact source that will run",
+      "plugin action execution > shows the full script source only in the detailed description",
       "prettier formatting > formats TypeScript, JSON and Markdown by default"
     ],
     "covered": true,
@@ -1291,6 +1321,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -1301,9 +1332,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -1343,6 +1379,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -1353,9 +1390,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -1395,6 +1437,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -1405,9 +1448,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -1626,6 +1674,15 @@
     "kind": "command",
     "source": "src/lib/pluginActions.ts",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -2561,6 +2618,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -2571,9 +2629,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -2613,6 +2676,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -2623,9 +2687,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -2822,6 +2891,7 @@
     "tests": [
       "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "mermaidImport > uses longest-path layering for branches",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2834,6 +2904,7 @@
     "tests": [
       "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
       "ci workflow triggers > test.ci.workflows.triggers: android-apk push branches include main and not the deleted branch",
+      "mermaidImport > uses longest-path layering for branches",
       "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
     ],
     "covered": true,
@@ -2844,6 +2915,7 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
       "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
     ],
     "covered": true,
@@ -2854,6 +2926,7 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
       "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance"
     ],
     "covered": true,
@@ -2880,10 +2953,18 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "canvas engine > skips disabled nodes and passes their input through",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
       "canvas prompt templates > renders input, variables and node references",
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > returns an empty array for empty input",
+      "mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "mermaidImport > throws on empty input",
       "oujiji validation > returns identical reports for identical input",
       "spine emitter > throws with the input path when the registry is missing or unparseable",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
@@ -2896,10 +2977,18 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "canvas engine > skips disabled nodes and passes their input through",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
       "canvas prompt templates > renders input, variables and node references",
       "demo helpers > alpha returns input",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > returns an empty array for empty input",
+      "mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "mermaidImport > throws on empty input",
       "oujiji validation > returns identical reports for identical input",
       "spine emitter > throws with the input path when the registry is missing or unparseable",
       "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input"
@@ -2917,6 +3006,7 @@
       "brain memory and context > adds, pins, removes and persists memory facts",
       "brain memory and context > builds a bounded context digest from enabled sources",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "brain memory and context > drops disabled context groups",
       "brain memory and context > persists a brain profile and counts memory kinds",
       "brain memory and context > persists clamped graph appearance settings",
@@ -2936,6 +3026,7 @@
       "brain memory and context > adds, pins, removes and persists memory facts",
       "brain memory and context > builds a bounded context digest from enabled sources",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "brain memory and context > drops disabled context groups",
       "brain memory and context > persists a brain profile and counts memory kinds",
       "brain memory and context > persists clamped graph appearance settings",
@@ -3060,9 +3151,13 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "canvas engine > runs a chained workflow and returns the final output",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
@@ -3077,9 +3172,13 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "canvas engine > runs a chained workflow and returns the final output",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
       "ludvig emitter > produces byte-identical output for two generate calls",
       "oujiji emit framework > throws with emitter id and path when an emitter escapes its declared outputs",
@@ -3094,7 +3193,11 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
-      "context menu helpers > promotes picked design actions and respects approval grants"
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true"
     ],
     "covered": true,
     "status": "covered"
@@ -3104,7 +3207,11 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
-      "context menu helpers > promotes picked design actions and respects approval grants"
+      "context menu helpers > promotes picked design actions and respects approval grants",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true"
     ],
     "covered": true,
     "status": "covered"
@@ -3141,6 +3248,7 @@
     "source": "design/registry.ludvig.json",
     "tests": [
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron"
     ],
     "covered": true,
@@ -3152,6 +3260,7 @@
     "source": "src/assets/design/registry.json",
     "tests": [
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron"
     ],
     "covered": true,
@@ -3175,6 +3284,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -3185,9 +3295,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -3227,6 +3342,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -3237,9 +3353,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -3348,17 +3469,31 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "3D context graph > layout: applies layoutBrainGraph to the props before projection",
       "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "brain memory and context > builds a bounded context digest from enabled sources",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "brain memory and context > drops disabled context groups",
       "brain memory and context > persists a brain profile and counts memory kinds",
       "brain memory and context > persists clamped graph appearance settings",
       "brain memory and context > persists context toggles with defaults",
-      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > handles a single brain node",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
+      "layoutBrainGraph > ignores dangling and self links without producing NaN",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "layoutBrainGraph > pins the brain center node at the origin",
+      "layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "layoutBrainGraph > pulls far-apart linked nodes together",
+      "layoutBrainGraph > returns an empty array for empty input"
     ],
     "covered": true,
     "status": "covered"
@@ -3368,17 +3503,31 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "3D context graph > layout: applies layoutBrainGraph to the props before projection",
       "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
       "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "brain memory and context > builds a bounded context digest from enabled sources",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "brain memory and context > drops disabled context groups",
       "brain memory and context > persists a brain profile and counts memory kinds",
       "brain memory and context > persists clamped graph appearance settings",
       "brain memory and context > persists context toggles with defaults",
-      "brain memory and context > projects nodes in 3D and responds to rotation and zoom"
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > handles a single brain node",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
+      "layoutBrainGraph > ignores dangling and self links without producing NaN",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "layoutBrainGraph > pins the brain center node at the origin",
+      "layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "layoutBrainGraph > pulls far-apart linked nodes together",
+      "layoutBrainGraph > returns an empty array for empty input"
     ],
     "covered": true,
     "status": "covered"
@@ -3393,11 +3542,18 @@
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "brain memory and context > persists clamped graph appearance settings",
+      "default tools > does not resurrect a legacy key when saved settings have an empty key",
+      "default tools > migrates a legacy-only key into settings and purges the legacy key",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message"
     ],
     "covered": true,
@@ -3413,11 +3569,18 @@
       "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
       "brain memory and context > persists clamped graph appearance settings",
+      "default tools > does not resurrect a legacy key when saved settings have an empty key",
+      "default tools > migrates a legacy-only key into settings and purges the legacy key",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message"
     ],
     "covered": true,
@@ -3444,6 +3607,22 @@
     "kind": "feature",
     "source": "design/registry.ludvig.json",
     "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -3473,9 +3652,21 @@
       "canvas engine > skips disabled nodes and passes their input through",
       "canvas engine > uses injected search and llm deps",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas graph storage > defaults label/value to \\",
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
       "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
+      "canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening",
+      "canvas graph storage > never throws on hostile shapes",
       "canvas graph storage > round-trips a saved graph",
+      "canvas graph storage > strips unknown fields from nodes and edges",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
@@ -3490,6 +3681,22 @@
     "kind": "feature",
     "source": "src/assets/design/registry.json",
     "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -3519,9 +3726,21 @@
       "canvas engine > skips disabled nodes and passes their input through",
       "canvas engine > uses injected search and llm deps",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas graph storage > defaults label/value to \\",
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
       "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
+      "canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening",
+      "canvas graph storage > never throws on hostile shapes",
       "canvas graph storage > round-trips a saved graph",
+      "canvas graph storage > strips unknown fields from nodes and edges",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
@@ -3612,8 +3831,8 @@
     "kind": "function",
     "source": "engine/oujiji/src/cli.ts",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "engine/oujiji/src/emit-docs.ts#changelogDelimiter",
@@ -3680,9 +3899,11 @@
       "canvas engine > resolves note nodes through the injected note source",
       "ludvig emitter > resolves theme.json default from registry.theme with a deterministic fallback",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
+      "oujiji validation > warns on change-contract shape problems, unresolved refs and missing files",
       "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
       "polish wave 6 paint > test.polish.w6.font.system.preset.first: first paint resolves the system preset",
-      "registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry"
+      "registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry",
+      "search provider settings and IPC > passes through when the approval callback resolves true"
     ],
     "covered": true,
     "status": "covered"
@@ -3832,7 +4053,12 @@
     "kind": "function",
     "source": "engine/oujiji/src/emit-ludvig.ts",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -3864,7 +4090,8 @@
       "download records > records files opened through the desktop bridge",
       "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
       "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
-      "search provider settings and IPC > reads and writes files through the native bridge"
+      "oujiji validation > warns on change-contract shape problems, unresolved refs and missing files",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved"
     ],
     "covered": true,
     "status": "covered"
@@ -4092,13 +4319,24 @@
     "kind": "function",
     "source": "engine/oujiji/src/scan.ts",
     "tests": [
+      "3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "3D context graph > layout: applies layoutBrainGraph to the props before projection",
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > legend: lists present kinds in RADIUS order with a colour dot each",
+      "3D context graph > orbit spin: dangling links do not shift later link endpoints",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
       "3D context graph > renders nodes and links and reports selection",
       "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
       "Topos surfaces > navigates context menu submenus and closes on Escape",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "brain memory and context > builds a bounded context digest from enabled sources",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
       "brain memory and context > drops disabled context groups",
       "brain memory and context > persists a brain profile and counts memory kinds",
       "brain memory and context > persists clamped graph appearance settings",
@@ -4282,13 +4520,38 @@
     "kind": "function",
     "source": "engine/oujiji/src/validate.ts",
     "tests": [
-      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once"
+      "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
+      "oujiji validation > does not cascade shape checks from an unparseable change contract"
     ],
     "covered": true,
     "status": "covered"
   },
   {
+    "id": "engine/oujiji/src/validate.ts#diffIdLists",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#isCollectablePath",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "engine/oujiji/src/validate.ts#isNonShippable",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#isPlainObject",
     "kind": "function",
     "source": "engine/oujiji/src/validate.ts",
     "tests": [],
@@ -4310,6 +4573,30 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#notesTextOf",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#registryIdsFromText",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "engine/oujiji/src/validate.ts#runbookRegistryIdsFromText",
+    "kind": "function",
+    "source": "engine/oujiji/src/validate.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "engine/oujiji/src/validate.ts#validate",
@@ -4339,7 +4626,39 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#allowed_roots",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#allows_paths_inside_allowed_root",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#build_native_menus",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#canonical_allowed_roots",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#canonicalize_existing_ancestor",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4419,7 +4738,79 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#dotdot_after_symlink_resolving_outside_creates_nothing",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_base_allows_http_only_to_loopback_variants",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_base_allows_https_to_any_host",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_base_rejects_cleartext_http_to_non_loopback",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_base_rejects_credentials_and_fragments",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_base_rejects_other_schemes_and_garbage",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#egress_host_is_loopback",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src-tauri/src/lib.rs#emit_menu_id",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#empty_allowlist_fails_closed",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#ensure_within_allowed_roots",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4433,6 +4824,14 @@
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#existing_ancestor_resolves_dotdot_and_legit_nested_write_creates_dirs",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src-tauri/src/lib.rs#find_script",
@@ -4475,7 +4874,23 @@
     "status": "untested"
   },
   {
+    "id": "src-tauri/src/lib.rs#inside_resolution_creates_parent_after_check_passes",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#label_errors_name_the_argument",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#lexical_normalize",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4675,6 +5090,14 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#rejects_absolute_paths_outside_allowed_roots",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#rejects_non_finite_coordinates",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4691,10 +5114,34 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#rejects_relative_and_unrooted_paths",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#rejects_traversal_escaping_allowed_root",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#run",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > groups, filters and re-runs saved history",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
@@ -4702,12 +5149,18 @@
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
+      "cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "oujiji validation > warns once when runbook registry ids cannot be derived",
+      "plugin action execution > denies a script without confirmScript and never runs it",
+      "plugin action execution > runs a script only after confirmScript approves the exact source that will run",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "test validator > passes a probe whose expected value matches its real run result",
       "workspace persistence > pushes and truncates a single tab's stack without touching another tab"
     ],
@@ -4732,6 +5185,38 @@
   },
   {
     "id": "src-tauri/src/lib.rs#save_note",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#scoped_read_path",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#scoped_resolvers_reject_bad_arguments_before_touching_disk",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#scoped_test_roots",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#scoped_write_path",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4779,6 +5264,14 @@
     "status": "untested"
   },
   {
+    "id": "src-tauri/src/lib.rs#symlinked_parent_resolving_outside_creates_nothing",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#tidy_text",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
@@ -4795,12 +5288,28 @@
     "status": "covered"
   },
   {
+    "id": "src-tauri/src/lib.rs#traversal_staying_inside_root_is_allowed_and_normalized",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src-tauri/src/lib.rs#urlencode",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
     "covered": false,
     "status": "untested"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#validateEgressBase",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src-tauri/src/lib.rs#validate_path_arg",
@@ -4828,6 +5337,14 @@
   },
   {
     "id": "src-tauri/src/lib.rs#validates_webview_labels",
+    "kind": "function",
+    "source": "src-tauri/src/lib.rs",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src-tauri/src/lib.rs#verbatim_prefix_spelling_matches_plain_root",
     "kind": "function",
     "source": "src-tauri/src/lib.rs",
     "tests": [],
@@ -4983,6 +5500,7 @@
     "kind": "function",
     "source": "src/App.tsx",
     "tests": [
+      "3D context graph > layout: applies layoutBrainGraph to the props before projection",
       "Shell flattened chrome > test.downloads.desktop-bridge: files opened through the bridge appear in the downloads panel",
       "Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
       "Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper",
@@ -4993,12 +5511,20 @@
       "docs emitter > keeps the changelog header and rows and appends its key once",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > appends newest first, persists, and clears",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "ludvig design customization > applies design knobs idempotently from the baseline theme",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
       "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
+      "plugin action execution > runs a script only after confirmScript approves the exact source that will run",
       "registry spine helpers > applies every theme token and clears background images",
-      "registry spine helpers > applies optional per-surface token overrides"
+      "registry spine helpers > applies optional per-surface token overrides",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved"
     ],
     "covered": true,
     "status": "covered"
@@ -5121,7 +5647,9 @@
       "Wave 8 keys > test.w8.keys.ctrl-w.close-active-tab: Ctrl+W closes the active tab through closeTab",
       "WidgetBoard > close removes the widget",
       "context menu helpers > closes missing plugin capabilities by default",
+      "default tools > treats a saved record with no key field as no key (fail closed)",
       "docs emitter > replaces a stale ISS-010 row with the closed canonical row",
+      "layoutBrainGraph > places linked nodes closer than unlinked nodes",
       "profile menu > stays closed until opened",
       "workspace persistence > closes a tab and picks a valid neighbour"
     ],
@@ -5534,11 +6062,13 @@
     "tests": [
       "Shell flattened chrome > test.downloads.webview: finished native downloads are recorded",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > treats a saved record with no key field as no key (fail closed)",
       "download records > dedupes the same path and action, keeps the newest first and ignores empty paths",
       "download records > formats a stable timestamp",
       "download records > records files opened through the desktop bridge",
       "download records > records webview downloads with their url and success state",
       "download records > removes, clears and tolerates malformed storage",
+      "mermaidImport > records subgraph membership",
       "oujiji scanners > does not throw on malformed blobs and records the parse error"
     ],
     "covered": true,
@@ -5639,6 +6169,14 @@
     "tests": [],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/App.tsx#runDueSchedules",
+    "kind": "function",
+    "source": "src/App.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/App.tsx#runMacro",
@@ -5817,7 +6355,23 @@
     "status": "covered"
   },
   {
+    "id": "src/ContextGraph.tsx#applySpinProjection",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/ContextGraph.tsx#centerOn",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#commitRotation",
     "kind": "function",
     "source": "src/ContextGraph.tsx",
     "tests": [],
@@ -5849,6 +6403,14 @@
     "status": "untested"
   },
   {
+    "id": "src/ContextGraph.tsx#linkVisibleFor",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/ContextGraph.tsx#moveDrag",
     "kind": "function",
     "source": "src/ContextGraph.tsx",
@@ -5865,7 +6427,23 @@
     "status": "covered"
   },
   {
+    "id": "src/ContextGraph.tsx#onNodeKeyDown",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/ContextGraph.tsx#onWheel",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/ContextGraph.tsx#prefersReducedMotion",
     "kind": "function",
     "source": "src/ContextGraph.tsx",
     "tests": [],
@@ -5889,6 +6467,14 @@
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/ContextGraph.tsx#toggleSpin",
+    "kind": "function",
+    "source": "src/ContextGraph.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/ContextGraph.tsx#update",
@@ -5932,7 +6518,9 @@
     "kind": "function",
     "source": "src/ContextMenu.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
       "Shell flattened chrome > test.ribbon.home-removed: the left toolbar omits home, history and bookmarks",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
       "Wave 8 focus > test.w8.focus.one-ring-no-extra-halos: one focus ring remains, extra halos removed",
@@ -5940,6 +6528,8 @@
       "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "download records > removes, clears and tolerates malformed storage",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "page tools portal > moves the toolbar into the shell sub-menu when the host exists",
       "polish wave 6 paint > test.polish.w6.high.contrast.removes.blur.bars.opaque: body.hc removes the blur, bars go opaque",
       "saved bookmark store > adds, removes and toggles a starred page without duplicates",
@@ -6036,7 +6626,12 @@
     "kind": "function",
     "source": "src/PageTools.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -6071,8 +6666,10 @@
     "kind": "function",
     "source": "src/PageViews.test.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
       "AI summary builder > extracts query-relevant sentences deterministically",
       "AI summary builder > returns null without results and falls back to a short snippet",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
       "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
@@ -6080,12 +6677,17 @@
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
       "history store and grouping > clusters query words locally inside a time window",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -6096,10 +6698,16 @@
       "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > derives sorted id diffs and registry ids deterministically",
       "oujiji validation > merges config with defaults deterministically",
       "page tools portal > falls back inline when the shell host is absent",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
       "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
       "workspace panel widths > clamps, rounds and falls back to the default",
       "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
@@ -6112,7 +6720,12 @@
     "kind": "function",
     "source": "src/PageViews.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -6211,7 +6824,12 @@
     "kind": "function",
     "source": "src/PageViews.w2.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -6238,6 +6856,7 @@
     "kind": "function",
     "source": "src/PageViews.w2.test.tsx",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -6249,6 +6868,15 @@
     "kind": "function",
     "source": "src/ProfileMenu.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
@@ -6258,9 +6886,12 @@
       "WidgetBoard > pointer events on the empty board change nothing",
       "WidgetBoard > resize grip changes the size within the minimums",
       "canvas auto layout > returns an empty graph unchanged",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
       "docs emitter > keeps the changelog header and rows and appends its key once",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "motion (change.polish.w7.motion.once) > test.motion.w7.appliesTo.matches.transitions: policy.motion.springPadding.appliesTo equals the selectors that transition the spring pad tokens",
       "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
@@ -6269,7 +6900,10 @@
       "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
       "oujiji emit framework > computes create/update/unchanged, sorted by path, with emitters invoked by id",
+      "oujiji validation > does not cascade shape checks from an unparseable change contract",
+      "oujiji validation > fails duplicate change ids and accepts a complete change contract",
       "oujiji validation > fails when a change contract is not valid JSON",
+      "oujiji validation > warns on change-contract shape problems, unresolved refs and missing files",
       "profile menu > reports theme, opacity, provider, layout and design changes",
       "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
       "test.polish.w5.typeRamp > chromeBaseUnchanged"
@@ -6282,7 +6916,12 @@
     "kind": "function",
     "source": "src/ProfileMenu.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -6329,8 +6968,10 @@
     "kind": "function",
     "source": "src/WidgetBoard.test.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
       "AI summary builder > extracts query-relevant sentences deterministically",
       "AI summary builder > returns null without results and falls back to a short snippet",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
       "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
@@ -6338,12 +6979,17 @@
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
       "history store and grouping > clusters query words locally inside a time window",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -6354,10 +7000,16 @@
       "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > derives sorted id diffs and registry ids deterministically",
       "oujiji validation > merges config with defaults deterministically",
       "page tools portal > falls back inline when the shell host is absent",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
       "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
       "workspace panel widths > clamps, rounds and falls back to the default",
       "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
@@ -6385,6 +7037,7 @@
     "kind": "function",
     "source": "src/WidgetBoard.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -6401,6 +7054,9 @@
     "kind": "function",
     "source": "src/WidgetBoard.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
       "Shell window management > test.window.controls.invoke: maximize and close dispatch without dragging",
       "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
@@ -6410,6 +7066,7 @@
       "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
       "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
       "WidgetBoard > pointer drag on the title bar moves the widget by the pointer delta",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
       "workspace panel widths > computes drag widths from the pointer delta"
     ],
@@ -6451,7 +7108,12 @@
     "kind": "function",
     "source": "src/WidgetBoard.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -6557,6 +7219,7 @@
     "kind": "function",
     "source": "src/chrome-work.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -6590,6 +7253,7 @@
     "source": "src/chrome-work.test.tsx",
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -6659,6 +7323,7 @@
     "kind": "function",
     "source": "src/focus.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -6684,6 +7349,7 @@
     "source": "src/focus.test.tsx",
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -6703,6 +7369,7 @@
     "kind": "function",
     "source": "src/focus.test.tsx",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -6740,6 +7407,7 @@
     "kind": "function",
     "source": "src/keys.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -6765,6 +7433,7 @@
     "source": "src/keys.test.tsx",
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -6792,7 +7461,9 @@
     "kind": "function",
     "source": "src/keys.test.tsx",
     "tests": [
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
       "prettier formatting > formats TypeScript, JSON and Markdown by default",
@@ -6949,8 +7620,8 @@
     "kind": "function",
     "source": "src/lib/brain.ts",
     "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/lib/brain.ts#loadContext",
@@ -7086,6 +7757,237 @@
     ],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/lib/brainLayout.test.ts#byId",
+    "kind": "function",
+    "source": "src/lib/brainLayout.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brainLayout.test.ts#distance",
+    "kind": "function",
+    "source": "src/lib/brainLayout.test.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brainLayout.test.ts#node",
+    "kind": "function",
+    "source": "src/lib/brainLayout.test.ts",
+    "tests": [
+      "3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
+      "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Topos surfaces > adds canvas nodes and runs the default workflow",
+      "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
+      "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
+      "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
+      "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "canvas auto layout > keeps source order for independent nodes and terminates on cycles",
+      "canvas auto layout > places nodes in dependency columns",
+      "canvas engine > captures node errors without throwing",
+      "canvas engine > continues downstream after a node error",
+      "canvas engine > emits events per node and supports log()",
+      "canvas engine > resolves note nodes through the injected note source",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "canvas engine > skips disabled nodes and passes their input through",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "canvas graph storage > strips unknown fields from nodes and edges",
+      "canvas prompt templates > renders input, variables and node references",
+      "default tools > node map search returns the matching node and nothing else",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
+      "layoutBrainGraph > handles a single brain node",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "layoutBrainGraph > pins the brain center node at the origin",
+      "layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "layoutBrainGraph > pulls far-apart linked nodes together",
+      "mermaidImport > preserves decision and round node labels"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#fallbackDirection",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#finiteOrZero",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#hash01",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#layoutBrainGraph",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [
+      "3D context graph > layout: applies layoutBrainGraph to the props before projection",
+      "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "layoutBrainGraph > handles a single brain node",
+      "layoutBrainGraph > handles a single non-center node with finite output",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
+      "layoutBrainGraph > ignores dangling and self links without producing NaN",
+      "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "layoutBrainGraph > pins the brain center node at the origin",
+      "layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "layoutBrainGraph > pulls far-apart linked nodes together",
+      "layoutBrainGraph > returns an empty array for empty input"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#nonNegativeOrUndefined",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#positiveOrDefault",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#resolveIterations",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/brainLayout.ts#seededDirection",
+    "kind": "function",
+    "source": "src/lib/brainLayout.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#dataField",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#edgeToFlow",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#flowEdgeDashed",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#flowEdgeToCanvas",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#flowNodeToCanvas",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#flowToGraph",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#graphToFlow",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
+      "graphToFlow > preserves edge label and dashed (top-level label, data, and dash style)"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#isNodeKind",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#nodeToFlow",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/canvasAdapter.ts#stringVariables",
+    "kind": "function",
+    "source": "src/lib/canvasAdapter.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/lib/canvasLayout.ts#autoLayout",
@@ -7358,10 +8260,13 @@
     "kind": "function",
     "source": "src/lib/engine.ts",
     "tests": [
+      "3D context graph > legend: lists present kinds in RADIUS order with a colour dot each",
       "canvas auto layout > keeps source order for independent nodes and terminates on cycles",
       "canvas engine > joins multiple incoming edges in stable edge order",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
+      "mermaidImport > imports a simple LR chain in layout order",
       "polish wave 6 paint > test.polish.w6.flat.borders.panel.page.notes.code: surfaces stay flat 1px borders",
       "registry spine helpers > exposes the nine ludvig themes in launch order",
       "search result presentation > keeps a short title, host, and snippet in source order",
@@ -7507,7 +8412,39 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/graph.ts#cloneDefaultGraph",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/lib/graph.ts#createNode",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/graph.ts#finiteOrZero",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/graph.ts#isNonEmptyString",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/graph.ts#isRecord",
     "kind": "function",
     "source": "src/lib/graph.ts",
     "tests": [],
@@ -7518,7 +8455,9 @@
     "id": "src/lib/graph.ts#loadGraph",
     "kind": "function",
     "source": "src/lib/graph.ts",
-    "tests": [],
+    "tests": [
+      "canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening"
+    ],
     "covered": true,
     "status": "covered"
   },
@@ -7532,6 +8471,30 @@
   },
   {
     "id": "src/lib/graph.ts#newNodeId",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/graph.ts#sanitizeEdge",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/graph.ts#sanitizeGraph",
+    "kind": "function",
+    "source": "src/lib/graph.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/graph.ts#sanitizeNode",
     "kind": "function",
     "source": "src/lib/graph.ts",
     "tests": [],
@@ -7890,6 +8853,64 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/mermaidImport.ts#cleanLabel",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#computeLayoutPositions",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#importMermaidFlowchart",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#layoutGraphPositions",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [
+      "mermaidImport > layoutGraphPositions repositions without mutating its input"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#parseEdgeOperator",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#parseNodeSpec",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/mermaidImport.ts#skipWhitespace",
+    "kind": "function",
+    "source": "src/lib/mermaidImport.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/lib/motion.test.ts#blocks",
     "kind": "function",
     "source": "src/lib/motion.test.ts",
@@ -7934,6 +8955,7 @@
     "kind": "function",
     "source": "src/lib/motion.test.ts",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -8055,6 +9077,14 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/pluginActions.ts#describePluginActionDetailed",
+    "kind": "function",
+    "source": "src/lib/pluginActions.ts",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/pluginActions.ts#executePluginAction",
     "kind": "function",
     "source": "src/lib/pluginActions.ts",
@@ -8139,6 +9169,8 @@
     "kind": "function",
     "source": "src/lib/searchView.test.ts",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
       "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
@@ -8151,6 +9183,7 @@
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
       "browser-storage notes > survives corrupt note storage",
       "canvas engine > captures node errors without throwing",
+      "canvas graph storage > never throws on hostile shapes",
       "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
       "default tools > returns synchronous tool throw messages rather than rejecting",
       "docs emitter > appends the ISS-010 row and the todo checkbox exactly once",
@@ -8160,6 +9193,7 @@
       "docs emitter > throws an error naming the file when a marker is missing",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
       "ludvig emitter > throws an Error naming the missing registry, authority or mapped theme blob path",
+      "mermaidImport > throws on empty input",
       "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
       "motion (change.polish.w7.motion.once) > test.motion.w7.row.transform.shared: search hit rows, note rows and palette rows share exactly one transform entrance",
       "oujiji emit framework > throws when either marker is absent and matches the name verbatim",
@@ -8278,13 +9312,15 @@
       "Shell flattened chrome > test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only",
       "browser-storage notes > saves, reads, updates and deletes notes",
       "context menu helpers > reads selection text and nearest link",
+      "cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > uses the full canonical row when the changelog already has three columns",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
       "repository reader > a token referenced nowhere is still reported",
       "repository reader > a token referenced only from a stylesheet is not an unreferenced-token gap",
       "repository reader > keeps the separate Kumo repository out of the Topos inventory",
       "repository reader > readRepo returns a .css file with its content",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "test validator > env read",
       "widget harness > reads a direct display request and ignores ordinary navigation",
       "widget harness > reads the xAI market sentence as a widget topic"
@@ -8313,7 +9349,9 @@
     "kind": "function",
     "source": "src/lib/storage.ts",
     "tests": [
-      "search provider settings and IPC > reads and writes files through the native bridge"
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved"
     ],
     "covered": true,
     "status": "covered"
@@ -8497,6 +9535,94 @@
     "status": "covered"
   },
   {
+    "id": "src/lib/tools.ts#cronFieldMatches",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/tools.ts#cronIsValid",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [
+      "cronIsValid and lastCronOccurrence > cronIsValid accepts well-formed expressions",
+      "cronIsValid and lastCronOccurrence > cronIsValid rejects malformed or out-of-range expressions",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence finds the most recent weekly occurrence",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence finds today's occurrence at or before now",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence returns null for invalid cron and beyond the 8-day bound"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#cronMatches",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [
+      "cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: catch-up fires once for a missed occurrence, then not again",
+      "cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
+      "cronMatches and isScheduleDue > isScheduleDue: non-matching cron now still catches up its most recent occurrence",
+      "cronMatches and isScheduleDue > isScheduleDue: ran in an earlier minute and cron matches now is due",
+      "cronMatches and isScheduleDue > matches */n steps",
+      "cronMatches and isScheduleDue > matches comma lists",
+      "cronMatches and isScheduleDue > matches day of week (0=Sunday)",
+      "cronMatches and isScheduleDue > matches ranges, including range steps",
+      "cronMatches and isScheduleDue > matches wildcard and exact fields",
+      "cronMatches and isScheduleDue > rejects invalid cron expressions"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#floorToMinute",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/lib/tools.ts#isScheduleDue",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [
+      "cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: catch-up fires once for a missed occurrence, then not again",
+      "cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
+      "cronMatches and isScheduleDue > isScheduleDue: non-matching cron now still catches up its most recent occurrence",
+      "cronMatches and isScheduleDue > isScheduleDue: ran in an earlier minute and cron matches now is due",
+      "cronMatches and isScheduleDue > matches */n steps",
+      "cronMatches and isScheduleDue > matches comma lists",
+      "cronMatches and isScheduleDue > matches day of week (0=Sunday)",
+      "cronMatches and isScheduleDue > matches ranges, including range steps",
+      "cronMatches and isScheduleDue > matches wildcard and exact fields",
+      "cronMatches and isScheduleDue > rejects invalid cron expressions"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#lastCronOccurrence",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [
+      "cronIsValid and lastCronOccurrence > cronIsValid accepts well-formed expressions",
+      "cronIsValid and lastCronOccurrence > cronIsValid rejects malformed or out-of-range expressions",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence finds the most recent weekly occurrence",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence finds today's occurrence at or before now",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence returns null for invalid cron and beyond the 8-day bound"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/lib/tools.ts#llmConfig",
     "kind": "function",
     "source": "src/lib/tools.ts",
@@ -8511,6 +9637,14 @@
     "tests": [],
     "covered": true,
     "status": "covered"
+  },
+  {
+    "id": "src/lib/tools.ts#parseCronField",
+    "kind": "function",
+    "source": "src/lib/tools.ts",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
   },
   {
     "id": "src/lib/tools.ts#runTool",
@@ -8669,6 +9803,7 @@
     "kind": "function",
     "source": "src/lib/widgets.ts",
     "tests": [
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "Shell flattened chrome > test.window.snap: commands snap the frameless window to the monitor halves"
     ],
     "covered": true,
@@ -8976,6 +10111,8 @@
     "source": "src/lib/workspace.ts",
     "tests": [
       "context menu helpers > caps macro steps, supplies a label and ignores malformed storage",
+      "cronMatches and isScheduleDue > matches */n steps",
+      "cronMatches and isScheduleDue > matches ranges, including range steps",
       "research agent loop > clamps step limits and tolerates malformed tool arguments",
       "test.panels.resize.keyboard: arrow keys step the width and Home restores the default",
       "workspace panel widths > steps with arrow keys in the direction the separator moves"
@@ -9103,6 +10240,11 @@
     "kind": "function",
     "source": "src/modules/Agent.tsx",
     "tests": [
+      "3D context graph > orbit spin: dangling links do not shift later link endpoints",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
       "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "history store and grouping > appends newest first, persists, and clears",
@@ -9115,6 +10257,7 @@
       "history store and grouping > persists projects, active project and topic names",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "history store and grouping > tokenizes queries without stopwords or numbers",
+      "layoutBrainGraph > pins the brain center node at the origin",
       "registry spine helpers > applies every theme token and clears background images",
       "registry spine helpers > applies optional per-surface token overrides",
       "registry spine helpers > exposes the nine ludvig themes in launch order",
@@ -9173,6 +10316,8 @@
     "kind": "function",
     "source": "src/modules/Brain.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell flattened chrome > test.omnibox.full-url: the address bar shows the full app URL of the active page",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -9218,6 +10363,11 @@
     "kind": "function",
     "source": "src/modules/Brain.tsx",
     "tests": [
+      "3D context graph > orbit spin: dangling links do not shift later link endpoints",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
       "Shell flattened chrome > test.omnibox.suggestions: typing suggests prior queries and known hosts",
       "brain memory and context > adds, pins, removes and persists memory facts",
       "history store and grouping > appends newest first, persists, and clears",
@@ -9230,6 +10380,7 @@
       "history store and grouping > persists projects, active project and topic names",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
       "history store and grouping > tokenizes queries without stopwords or numbers",
+      "layoutBrainGraph > pins the brain center node at the origin",
       "registry spine helpers > applies every theme token and clears background images",
       "registry spine helpers > applies optional per-surface token overrides",
       "registry spine helpers > exposes the nine ludvig themes in launch order",
@@ -9286,6 +10437,7 @@
     "kind": "function",
     "source": "src/modules/Browser.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
       "Wave 1 quiet-the-lies guards > test.polish.w1.newtab.cardGone: the new tab keeps search and shortcuts, no poster card",
       "Wave 4: chrome gets out of the work > test.w4.pagehead.component.removed: PageHead is gone and .page-head CSS is orphaned no more",
@@ -9321,11 +10473,49 @@
     "status": "untested"
   },
   {
+    "id": "src/modules/Canvas.test.tsx#click",
+    "kind": "function",
+    "source": "src/modules/Canvas.test.tsx",
+    "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Canvas.test.tsx#controlButton",
+    "kind": "function",
+    "source": "src/modules/Canvas.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Canvas.test.tsx#persistedGraph",
+    "kind": "function",
+    "source": "src/modules/Canvas.test.tsx",
+    "tests": [],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Canvas.test.tsx#render",
     "kind": "function",
     "source": "src/modules/Canvas.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -9348,10 +10538,47 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Canvas.test.tsx#type",
+    "kind": "function",
+    "source": "src/modules/Canvas.test.tsx",
+    "tests": [
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
+      "plugin action execution > executes each declared action type",
+      "plugin action execution > parses declared actions and infers obvious types",
+      "prettier formatting > formats TypeScript, JSON and Markdown by default",
+      "test.polish.w5.typeRamp > bodyRole15",
+      "test.polish.w5.typeRamp > chromeBaseUnchanged",
+      "test.polish.w5.typeRamp > codeGuttersMatchEditor",
+      "test.polish.w5.typeRamp > metaRole13",
+      "test.polish.w5.typeRamp > rampOnlySizes",
+      "test.polish.w5.typeRamp > searchTitleStays18"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
     "id": "src/modules/Canvas.tsx#Canvas",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
@@ -9381,9 +10608,21 @@
       "canvas engine > skips disabled nodes and passes their input through",
       "canvas engine > uses injected search and llm deps",
       "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas graph storage > defaults label/value to \\",
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
       "canvas graph storage > exposes a usable default workflow",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
+      "canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening",
+      "canvas graph storage > never throws on hostile shapes",
       "canvas graph storage > round-trips a saved graph",
+      "canvas graph storage > strips unknown fields from nodes and edges",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
       "canvas prompt templates > parses variables and round-trips them",
       "canvas prompt templates > renders input, variables and node references",
@@ -9394,7 +10633,23 @@
     "status": "covered"
   },
   {
+    "id": "src/modules/Canvas.tsx#CanvasInner",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
     "id": "src/modules/Canvas.tsx#NodeFields",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#ToposFlowNodeCard",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9410,15 +10665,17 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#anchor",
+    "id": "src/modules/Canvas.tsx#applySelectionChanges",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
-    "tests": [],
+    "tests": [
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates"
+    ],
     "covered": true,
     "status": "covered"
   },
   {
-    "id": "src/modules/Canvas.tsx#canvasPoint",
+    "id": "src/modules/Canvas.tsx#clearRunlog",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9434,47 +10691,17 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#commit",
+    "id": "src/modules/Canvas.tsx#connect",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
-    "tests": [],
+    "tests": [
+      "layoutBrainGraph > keeps disconnected nodes finite and separated"
+    ],
     "covered": true,
     "status": "covered"
   },
   {
-    "id": "src/modules/Canvas.tsx#commitRename",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#connect",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
     "id": "src/modules/Canvas.tsx#cycleControls",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#deleteNode",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#deleteSelected",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9490,7 +10717,17 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#duplicateNode",
+    "id": "src/modules/Canvas.tsx#dragStopGraph",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched"
+    ],
+    "covered": true,
+    "status": "covered"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#flowPositionFromClient",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9498,7 +10735,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#endPointer",
+    "id": "src/modules/Canvas.tsx#handleConnect",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9506,7 +10743,39 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#fitView",
+    "id": "src/modules/Canvas.tsx#handleNodeClick",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#handleNodeDoubleClick",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#handleNodesChange",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#handleSelectionChange",
+    "kind": "function",
+    "source": "src/modules/Canvas.tsx",
+    "tests": [],
+    "covered": false,
+    "status": "untested"
+  },
+  {
+    "id": "src/modules/Canvas.tsx#isValidConnection",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9562,36 +10831,12 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#onMinimapPointerDown",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
     "id": "src/modules/Canvas.tsx#onNode",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#onPointerMove",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#onWheel",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#openMenuAt",
@@ -9602,25 +10847,7 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#redo",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [
-      "Shell flattened chrome > test.polish.w1.statusbar.measuredOnly: the status strip shows the ready state and measured counts only"
-    ],
-    "covered": true,
-    "status": "covered"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#resetGraph",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#resetView",
+    "id": "src/modules/Canvas.tsx#persistDragStop",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [],
@@ -9632,6 +10859,14 @@
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
     "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Topos surfaces > adds canvas nodes and runs the default workflow",
       "Topos surfaces > groups, filters and re-runs saved history",
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
@@ -9639,25 +10874,23 @@
       "canvas engine > runs a chained workflow and returns the final output",
       "canvas engine > runs cyclic nodes once and still emits events for them",
       "ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat",
+      "cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
       "default tools > canvas_run delegates to the injected runner",
       "ethos grants > maps grant modes to runtime permissions",
       "ludvig emitter > derives sorted themeBlobs/runtimeBlobs from out-of-order variants with the specific-blob fallback",
       "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "oujiji validation > warns once when runbook registry ids cannot be derived",
+      "plugin action execution > denies a script without confirmScript and never runs it",
+      "plugin action execution > runs a script only after confirmScript approves the exact source that will run",
       "registry spine helpers > test.design.registry-sync: keeps the design registry and runtime mirror byte-equivalent",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "test validator > passes a probe whose expected value matches its real run result",
       "workspace persistence > pushes and truncates a single tab's stack without touching another tab"
     ],
     "covered": true,
     "status": "covered"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#screenToWorld",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
   },
   {
     "id": "src/modules/Canvas.tsx#selectEdge",
@@ -9684,20 +10917,14 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#setZoomPercent",
+    "id": "src/modules/Canvas.tsx#shouldPersistKeyboardMove",
     "kind": "function",
     "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#smoothPath",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "tests": [
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Canvas.tsx#spawnPoint",
@@ -9708,68 +10935,124 @@
     "status": "untested"
   },
   {
-    "id": "src/modules/Canvas.tsx#startNodeDrag",
+    "id": "src/modules/CanvasRunPanel.test.tsx#click",
     "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#startPan",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#startRename",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#undo",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
+    "source": "src/modules/CanvasRunPanel.test.tsx",
+    "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
+      "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
+      "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
+      "Shell flattened chrome > test.tabs.multiselect.group: Ctrl-click selects tabs and creates a named group",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.maximize: double-click on the titlebar toggles maximize",
+      "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline"
+    ],
     "covered": true,
     "status": "covered"
   },
   {
-    "id": "src/modules/Canvas.tsx#updateEdge",
+    "id": "src/modules/CanvasRunPanel.test.tsx#ev",
     "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "source": "src/modules/CanvasRunPanel.test.tsx",
+    "tests": [
+      "3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "AI summary builder > extracts query-relevant sentences deterministically",
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "Shell flattened chrome > test.bottombar.hover-no-reflow: hover never changes the bar height",
+      "Shell flattened chrome > test.window.edges.pointerevents: the edge container never captures clicks",
+      "Shell window management > test.window.drag.interactive: buttons and tabs never start dragging",
+      "Topos surfaces > creates notes, previews markdown and searches them",
+      "Topos surfaces > element picker previews a hovered element and picks or cancels",
+      "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
+      "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: no bookmarks bar on work surfaces even when visibility is on",
+      "Wave 4: chrome gets out of the work > test.w4.bookmarksbar.hidden.work-surfaces: the toggle preference alone never reveals the bar on work",
+      "Wave 4: chrome gets out of the work > test.w4.chrome.remains.work-surfaces: rail, tab strip and omnibox stay on every work surface",
+      "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
+      "Wave 8 focus > test.w8.focus.tool-control-focused-viewport-not-focused: every opened tool takes focus, never the viewport wrapper",
+      "Wave 8 keys > test.w8.keys.registry.matches-handler: every registry command key resolves to a handler branch",
+      "WidgetBoard > pointer events on the empty board change nothing",
+      "brain memory and context > caps every node kind at its production limit regardless of input size",
+      "canvas engine > emits events per node and supports log()",
+      "canvas engine > runs cyclic nodes once and still emits events for them",
+      "canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "canvas graph storage > never throws on hostile shapes",
+      "child webview host > test.android.childwebview.browser: a plain browser never hosts child webviews",
+      "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
+      "docs emitter > never copies narrative rows into an empty marked region",
+      "docs emitter > never emits a wall-clock timestamp",
+      "docs emitter > preserves every unmarked byte in issues.md and todo.md",
+      "find in page > replaces previous highlights and handles empty or missing roots",
+      "graphToFlow > preserves edge label and dashed (top-level label, data, and dash style)",
+      "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.breathe.newtab.not-infinite: the New Tab dot keeps a static ring and never runs breathe",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
+      "motion (change.polish.w7.motion.once) > test.motion.w7.row.stagger.four: the static stagger covers at most the first four rows and every delay is a fixed literal",
+      "oujiji emit framework > emits a deterministic marker header for every supported format",
+      "plugin action execution > denies a script without confirmScript and never runs it",
+      "registry spine helpers > applies every theme token and clears background images",
+      "registry spine helpers > test.spine.ids.resolve: resolves every spine id in the design registry",
+      "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "test validator > fails on an invalid test even when every probe passes",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows",
+      "workspace persistence > keeps the forward branch when a page-load event echoes the current location"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
-    "id": "src/modules/Canvas.tsx#updateNode",
+    "id": "src/modules/CanvasRunPanel.test.tsx#render",
     "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "source": "src/modules/CanvasRunPanel.test.tsx",
+    "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
+      "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
+      "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
+      "Topos surfaces > renders icons for known and unknown names",
+      "Topos surfaces > renders results without a second search chrome",
+      "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.history.noFakeStatus: real entries render without a visited status; empty when empty",
+      "Wave 1 quiet-the-lies guards > test.polish.w1.settings.realControlsOnly: settings renders real controls, no poster rows",
+      "Wave 4: chrome gets out of the work > test.w4.pagehead.gone.work-views: work views render the tool only, no .page-head",
+      "WidgetBoard > renders given widgets",
+      "WidgetBoard > renders the empty board",
+      "canvas engine > renders optional LLM prompt, system, soul, variables and model",
+      "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
+      "canvas prompt templates > renders input, variables and node references",
+      "oujiji emit framework > renders a byte-identical, path-sorted summary that reports missing files",
+      "test.w3 search page > test.w3.search.no-query-form: the results page renders no form or input",
+      "test.w3 search page > test.w3.search.rows-presentResults: every layout renders presentResults rows"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
-    "id": "src/modules/Canvas.tsx#zoomBy",
+    "id": "src/modules/CanvasRunPanel.tsx#CanvasRunPanel",
     "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
-  },
-  {
-    "id": "src/modules/Canvas.tsx#zoomCenter",
-    "kind": "function",
-    "source": "src/modules/Canvas.tsx",
-    "tests": [],
-    "covered": false,
-    "status": "untested"
+    "source": "src/modules/CanvasRunPanel.tsx",
+    "tests": [
+      "CanvasRunPanel > cap: default limit is 100 events",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present"
+    ],
+    "covered": true,
+    "status": "covered"
   },
   {
     "id": "src/modules/Code.test.tsx#cmView",
@@ -9808,7 +11091,12 @@
     "kind": "function",
     "source": "src/modules/Code.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -9835,6 +11123,7 @@
     "kind": "function",
     "source": "src/modules/Code.test.tsx",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -9877,6 +11166,7 @@
       "Code IDE CodeMirror editor > test.code.codemirror-dirty: editing the view marks the tab dirty and moves the readout",
       "Code IDE CodeMirror editor > test.code.codemirror-language: the language extension follows the file extension",
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Topos surfaces > edits ludvig tokens from the design surface",
       "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "test.polish.w2.codeFill.dom: the editor area is the flex fill child of .ide-main and holds textarea.ide-mirror",
@@ -10079,6 +11369,9 @@
     "kind": "function",
     "source": "src/modules/Notes.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: Ctrl+Alt+M toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: the command palette toggles the bar",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
@@ -10093,9 +11386,12 @@
       "ethos grants > persists grants and ignores malformed storage",
       "history store and grouping > appends newest first, persists, and clears",
       "history store and grouping > persists projects, active project and topic names",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "ludvig design customization > migrates v1 saturation and clamps every persisted knob",
       "ludvig design customization > returns a clean default and persists a round trip",
       "saved bookmark store > seeds the fixed registry list once and persists it",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
       "test.panels.resize.persist: dragging the left separator changes and stores the sidebar width",
       "test.panels.resize.persist: the right separator resizes the side panel",
@@ -10146,8 +11442,10 @@
     "kind": "function",
     "source": "src/modules/Search.test.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
       "AI summary builder > extracts query-relevant sentences deterministically",
       "AI summary builder > returns null without results and falls back to a short snippet",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
       "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
@@ -10155,12 +11453,17 @@
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
       "history store and grouping > clusters query words locally inside a time window",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -10171,10 +11474,16 @@
       "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > derives sorted id diffs and registry ids deterministically",
       "oujiji validation > merges config with defaults deterministically",
       "page tools portal > falls back inline when the shell host is absent",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
       "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
       "workspace panel widths > clamps, rounds and falls back to the default",
       "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
@@ -10203,7 +11512,12 @@
     "kind": "function",
     "source": "src/modules/Search.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -10243,6 +11557,7 @@
       "default tools > node map search returns the matching node and nothing else",
       "default tools > notes highlight search returns the snippet and skips misses",
       "default tools > scheduled search records a schedule with a default cron",
+      "default tools > scheduled search rejects an invalid cron without storing it",
       "default tools > scheduled search stores the query and cron",
       "external and surface tabs > parses full in-app addresses, aliases and search state",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
@@ -10253,9 +11568,14 @@
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
       "research agent loop > sends an OpenAI-compatible request through the Rust proxy",
       "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
       "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
+      "search provider settings and IPC > persists schedule lastRun and lastResult",
       "search provider settings and IPC > persists schedules",
-      "search provider settings and IPC > reads and writes files through the native bridge",
+      "search provider settings and IPC > reads and writes files through the native bridge when approved",
       "search provider settings and IPC > wraps Rust failures with a stable message",
       "search result cache > keys by provider, instance and normalized query",
       "search result cache > round-trips results and clears",
@@ -10354,6 +11674,7 @@
     "kind": "function",
     "source": "src/searchOmnibox.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -10379,6 +11700,7 @@
     "source": "src/searchOmnibox.test.tsx",
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -10390,7 +11712,9 @@
     "kind": "function",
     "source": "src/searchOmnibox.test.tsx",
     "tests": [
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
       "prettier formatting > formats TypeScript, JSON and Markdown by default",
@@ -10443,6 +11767,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -10484,6 +11809,7 @@
     "source": "src/shell.test.tsx",
     "tests": [
       "Code IDE CodeMirror editor > test.code.codemirror: mounts CodeMirror with line numbers for an opened file",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
       "Shell bookmarks bar > test.bookmarksbar.toggle.persists: visibility changes and survives a remount",
       "Shell window management > test.window.controls.invoke: resize listener is unsubscribed on unmount"
     ],
@@ -10503,6 +11829,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -10514,6 +11841,7 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
       "motion (change.polish.w7.motion.once) > test.motion.w7.pageIn.no-opacity-from-zero: pageIn never starts invisible and no rule animates .page",
       "test.polish.w2.pageSizing.css: .page is min-height:100% in the scroller; .page-web is untouched; fill rules exist"
     ],
@@ -10549,7 +11877,9 @@
     "kind": "function",
     "source": "src/shell.test.tsx",
     "tests": [
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
       "prettier formatting > formats TypeScript, JSON and Markdown by default",
@@ -10610,8 +11940,10 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
       "AI summary builder > extracts query-relevant sentences deterministically",
       "AI summary builder > returns null without results and falls back to a short snippet",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
       "Shell window management > test.window.controls.invoke: corner buttons call the matching window API",
       "Shell window management > test.window.drag.start: mousedown on the titlebar calls startDragging once",
       "Shell window management > test.window.edges.resize: edge strips call startResizeDragging with the matching direction",
@@ -10619,12 +11951,17 @@
       "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
       "Wave 1 quiet-the-lies guards > test.polish.w1.downloads.emptyState: an empty download store shows the empty state and no installer rows",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
       "canvas graph storage > falls back to defaults for missing or malformed graphs",
+      "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
       "canvas prompt templates > falls back to the incoming value when the prompt is empty",
+      "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
       "docs emitter > declares exactly the three outputs and all authoring/metadata inputs",
       "docs emitter > never emits a wall-clock timestamp",
+      "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
       "history store and grouping > clusters query words locally inside a time window",
+      "layoutBrainGraph > honours the seed and iteration options deterministically",
       "ludvig design customization > applies saturation and whole-app opacity deterministically",
       "ludvig design customization > falls back on corrupt storage",
       "ludvig emitter > adds generatedBy and notice to all three outputs",
@@ -10635,10 +11972,16 @@
       "motion (change.polish.w7.motion.once) > test.motion.w7.reduced-motion.cut.kept: reduced motion still cuts transitions and disables animations globally",
       "oujiji engine emitter > falls back to the full fixed spec for an empty FileMap",
       "oujiji engine emitter > is byte-identical across repeated generate calls",
+      "oujiji validation > derives sorted id diffs and registry ids deterministically",
       "oujiji validation > merges config with defaults deterministically",
       "page tools portal > falls back inline when the shell host is absent",
       "research agent loop > returns an empty follow-up list when the suggestion call fails",
       "research agent loop > runs tool calls, extracts sources and synthesizes an answer",
+      "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "search provider settings and IPC > denies file access by default without an approval callback",
+      "search provider settings and IPC > denies file access when the approval callback rejects",
+      "search provider settings and IPC > denies file access when the approval callback returns false",
+      "search provider settings and IPC > passes through when the approval callback resolves true",
       "spine emitter > derives exactly the sorted ids and sorted JSON keys from a small registry",
       "workspace panel widths > clamps, rounds and falls back to the default",
       "workspace persistence > falls back to defaults for malformed storage and keeps the active tab valid"
@@ -10659,6 +12002,7 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
       "Shell flattened chrome > test.bottombar.explicit-open: the peek row opens and closes the bar on click",
       "Shell flattened chrome > test.search.result.currenttab: a result opens in the current tab; Ctrl-click opens a new tab",
       "Shell flattened chrome > test.tabs.context-menu: right-clicking a tab exposes close and group controls",
@@ -10675,6 +12019,8 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
       "Shell flattened chrome > test.android.phone.desktop: a desktop window keeps window controls and keyboard hints",
       "Wave 4: chrome gets out of the work > test.w4.hidden-surfaces.reachable-via-existing-keys: every hidden surface keeps a registry key",
       "Wave 8 keys > test.w8.find.scroll-first-match-count-stays: count stays and the first match scrolls into view",
@@ -10685,10 +12031,16 @@
       "Wave 8 keys > test.w8.star.chip-on-visible-bookmark-bar: the star drives a chip on the visible bookmark bar",
       "brain memory and context > builds a deterministic 3D graph with memory and keyword links",
       "browser-storage notes > stores generic key/values and falls back on corrupt data",
+      "default tools > does not resurrect a legacy key when saved settings have an empty key",
+      "default tools > migrates a legacy-only key into settings and purges the legacy key",
+      "default tools > prefers the saved key over a legacy key",
       "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
+      "default tools > treats a saved record with no key field as no key (fail closed)",
       "docs emitter > keeps the changelog header and rows and appends its key once",
       "history store and grouping > formats date keys and clock times",
       "history store and grouping > test.history.topic.stable: keeps a renamed topic stable when a related search changes its keywords",
+      "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
       "ludvig emitter > derives layout slots from registry.shell with sorted object keys and preserved array order",
       "oujiji engine emitter > merges config keys into domains",
       "search result cache > keys by provider, instance and normalized query",
@@ -10704,7 +12056,12 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "3D context graph > layout: empty and single-node inputs render without breaking",
+      "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
       "3D context graph > renders nodes and links and reports selection",
+      "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
       "Shell bookmarks bar > test.bookmarksbar.hidden.default: first launch renders no bookmarks bar",
       "Shell flattened chrome > test.page-tools.submenu: page-specific tools render under the address bar",
       "Shell flattened chrome > test.polish.w1.widget.hintGone: the widget page renders without the drag hint",
@@ -10731,7 +12088,9 @@
     "kind": "function",
     "source": "src/ui.test.tsx",
     "tests": [
+      "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
       "context menu helpers > matches colors only and builds selectors with nth-of-type",
+      "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
       "plugin action execution > executes each declared action type",
       "plugin action execution > parses declared actions and infers obvious types",
       "prettier formatting > formats TypeScript, JSON and Markdown by default",

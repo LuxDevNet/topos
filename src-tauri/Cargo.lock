@@ -508,10 +508,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
 dependencies = [
  "iana-time-zone",
- "js-sys",
  "num-traits",
  "serde",
- "wasm-bindgen",
  "windows-link",
 ]
 
@@ -4799,10 +4797,9 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "topos"
-version = "0.4.0"
+version = "0.4.2"
 dependencies = [
  "base64 0.22.1",
- "chrono",
  "dirs 5.0.1",
  "reqwest 0.12.28",
  "scraper",
@@ -4813,7 +4810,6 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-opener",
  "tokio",
- "uuid",
 ]
 
 [[package]]

@@ -227,6 +227,13 @@
       "line": 83
     },
     {
+      "id": "docs/changelog.csv:103",
+      "source": "doc",
+      "statement": "never resurrecting a cleared saved key",
+      "file": "docs/changelog.csv",
+      "line": 103
+    },
+    {
       "id": "docs/changelog.csv:64",
       "source": "doc",
       "statement": "never-rendered PageHead component and its orphaned CSS and took the bookmarks bar off work surfaces",
@@ -246,6 +253,48 @@
       "statement": "Do not record an issue as closed without an evidence command in [objective.md](objective.md).",
       "file": "docs/issues.md",
       "line": 32
+    },
+    {
+      "id": "docs/notes/20261205_swarm-canvas-kg-plan.md:31",
+      "source": "doc",
+      "statement": "do not hand-edit `src/assets/design/`) |",
+      "file": "docs/notes/20261205_swarm-canvas-kg-plan.md",
+      "line": 31
+    },
+    {
+      "id": "docs/notes/20261205_swarm-canvas-kg-plan.md:48",
+      "source": "doc",
+      "statement": "Never hand-edit emitted files. Do not commit. Do not run `bun install`.",
+      "file": "docs/notes/20261205_swarm-canvas-kg-plan.md",
+      "line": 48
+    },
+    {
+      "id": "docs/notes/20261205_swarm-canvas-kg-plan.md:8",
+      "source": "doc",
+      "statement": "never copied code.",
+      "file": "docs/notes/20261205_swarm-canvas-kg-plan.md",
+      "line": 8
+    },
+    {
+      "id": "docs/notes/20261205_swarm-progress.md:50",
+      "source": "doc",
+      "statement": "never DOM position), state committed once on spin stop or drag takeover, reduced-motion guard in the rAF loop and toggle, keyboard/center/fit read the live ref angle mid-spin; test file 10 cases at G3; not re-run by G3 | landed |",
+      "file": "docs/notes/20261205_swarm-progress.md",
+      "line": 50
+    },
+    {
+      "id": "docs/notes/20261205_swarm-progress.md:52",
+      "source": "doc",
+      "statement": "never invoked on escape; lib.rs numstat grew from 324/8 at B10 to 546/8; cargo not re-run by G3 | landed |",
+      "file": "docs/notes/20261205_swarm-progress.md",
+      "line": 52
+    },
+    {
+      "id": "docs/notes/20261205_swarm-progress.md:54",
+      "source": "doc",
+      "statement": "never resurrects the legacy key; tools.test.ts grew from 31 cases at B10 to 35 at G3 with migration, no-resurrect and saved-key-precedence cases; not re-run by G3 | landed |",
+      "file": "docs/notes/20261205_swarm-progress.md",
+      "line": 54
     },
     {
       "id": "docs/notes/kumo-issues.md:22",
@@ -316,6 +365,20 @@
       "statement": "Do not describe the prototype as browser-grade until the first three are verified.",
       "file": "docs/questions.md",
       "line": 28
+    },
+    {
+      "id": "docs/release/RELEASE-0.4.2.md:68",
+      "source": "doc",
+      "statement": "do not exist yet on the write side.",
+      "file": "docs/release/RELEASE-0.4.2.md",
+      "line": 68
+    },
+    {
+      "id": "docs/release/RELEASE-0.4.2.md:89",
+      "source": "doc",
+      "statement": "never kill the interval). Results are",
+      "file": "docs/release/RELEASE-0.4.2.md",
+      "line": 89
     },
     {
       "id": "docs/release/RELEASE-MAP-0.4.0.md:145",
@@ -1340,81 +1403,186 @@
       "line": 95
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:23",
+      "id": "test:engine/oujiji/src/validate.test.ts:101",
+      "source": "test",
+      "statement": "oujiji validation > derives sorted id diffs and registry ids deterministically",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 101
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:111",
+      "source": "test",
+      "statement": "oujiji validation > passes config/registry completeness and fails naming drifted ids",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 111
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:130",
+      "source": "test",
+      "statement": "oujiji validation > warns on change-contract shape problems, unresolved refs and missing files",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 130
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:163",
+      "source": "test",
+      "statement": "oujiji validation > fails duplicate change ids and accepts a complete change contract",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 163
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:193",
+      "source": "test",
+      "statement": "oujiji validation > does not cascade shape checks from an unparseable change contract",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 193
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:203",
+      "source": "test",
+      "statement": "oujiji validation > warns once when runbook registry ids cannot be derived",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 203
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:26",
       "source": "test",
       "statement": "m${i} > works",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 23
+      "line": 26
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:28",
+      "id": "test:engine/oujiji/src/validate.test.ts:31",
       "source": "test",
       "statement": "oujiji validation > merges config with defaults deterministically",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 28
+      "line": 31
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:34",
+      "id": "test:engine/oujiji/src/validate.test.ts:37",
       "source": "test",
       "statement": "oujiji validation > passes a complete, accurate tree",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 34
+      "line": 37
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:43",
+      "id": "test:engine/oujiji/src/validate.test.ts:46",
       "source": "test",
       "statement": "oujiji validation > fails on missing docs, missing blobs, broken JSON and too few tests",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 43
+      "line": 46
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:60",
+      "id": "test:engine/oujiji/src/validate.test.ts:63",
       "source": "test",
       "statement": "oujiji validation > warns on unresolved relative doc links and unreferenced tokens",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 60
-    },
-    {
-      "id": "test:engine/oujiji/src/validate.test.ts:68",
-      "source": "test",
-      "statement": "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
-      "file": "engine/oujiji/src/validate.test.ts",
-      "line": 68
+      "line": 63
     },
     {
       "id": "test:engine/oujiji/src/validate.test.ts:71",
       "source": "test",
-      "statement": "oujiji validation > works",
+      "statement": "oujiji validation > resolves parent-relative links and ignores config/CLI files for coverage",
       "file": "engine/oujiji/src/validate.test.ts",
       "line": 71
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:84",
+      "id": "test:engine/oujiji/src/validate.test.ts:74",
+      "source": "test",
+      "statement": "oujiji validation > works",
+      "file": "engine/oujiji/src/validate.test.ts",
+      "line": 74
+    },
+    {
+      "id": "test:engine/oujiji/src/validate.test.ts:87",
       "source": "test",
       "statement": "oujiji validation > fails when a change contract is not valid JSON",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 84
+      "line": 87
     },
     {
-      "id": "test:engine/oujiji/src/validate.test.ts:94",
+      "id": "test:engine/oujiji/src/validate.test.ts:97",
       "source": "test",
       "statement": "oujiji validation > returns identical reports for identical input",
       "file": "engine/oujiji/src/validate.test.ts",
-      "line": 94
+      "line": 97
     },
     {
-      "id": "test:src/ContextGraph.test.tsx:28",
+      "id": "test:src/ContextGraph.test.tsx:135",
+      "source": "test",
+      "statement": "3D context graph > legend: lists present kinds in RADIUS order with a colour dot each",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 135
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:159",
+      "source": "test",
+      "statement": "3D context graph > layout: applies layoutBrainGraph to the props before projection",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 159
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:206",
+      "source": "test",
+      "statement": "3D context graph > layout: empty and single-node inputs render without breaking",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 206
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:220",
+      "source": "test",
+      "statement": "3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 220
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:252",
+      "source": "test",
+      "statement": "3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 252
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:305",
+      "source": "test",
+      "statement": "3D context graph > orbit spin: dangling links do not shift later link endpoints",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 305
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:368",
+      "source": "test",
+      "statement": "3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 368
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:40",
       "source": "test",
       "statement": "3D context graph > renders nodes and links and reports selection",
       "file": "src/ContextGraph.test.tsx",
-      "line": 28
+      "line": 40
     },
     {
-      "id": "test:src/ContextGraph.test.tsx:37",
+      "id": "test:src/ContextGraph.test.tsx:49",
+      "source": "test",
+      "statement": "3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 49
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:73",
       "source": "test",
       "statement": "3D context graph > test.brain.graph: offers orbit, full-screen, zoom and graph settings controls",
       "file": "src/ContextGraph.test.tsx",
-      "line": 37
+      "line": 73
+    },
+    {
+      "id": "test:src/ContextGraph.test.tsx:96",
+      "source": "test",
+      "statement": "3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "file": "src/ContextGraph.test.tsx",
+      "line": 96
     },
     {
       "id": "test:src/PageTools.test.tsx:26",
@@ -1725,11 +1893,18 @@
       "line": 30
     },
     {
-      "id": "test:src/lib/brain.test.ts:108",
+      "id": "test:src/lib/brain.test.ts:135",
+      "source": "test",
+      "statement": "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "file": "src/lib/brain.test.ts",
+      "line": 135
+    },
+    {
+      "id": "test:src/lib/brain.test.ts:145",
       "source": "test",
       "statement": "brain memory and context > builds a bounded context digest from enabled sources",
       "file": "src/lib/brain.test.ts",
-      "line": 108
+      "line": 145
     },
     {
       "id": "test:src/lib/brain.test.ts:35",
@@ -1776,9 +1951,135 @@
     {
       "id": "test:src/lib/brain.test.ts:98",
       "source": "test",
-      "statement": "brain memory and context > projects nodes in 3D and responds to rotation and zoom",
+      "statement": "brain memory and context > caps every node kind at its production limit regardless of input size",
       "file": "src/lib/brain.test.ts",
       "line": 98
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:100",
+      "source": "test",
+      "statement": "layoutBrainGraph > pins the brain center node at the origin",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 100
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:116",
+      "source": "test",
+      "statement": "layoutBrainGraph > handles a single brain node",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 116
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:122",
+      "source": "test",
+      "statement": "layoutBrainGraph > handles a single non-center node with finite output",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 122
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:131",
+      "source": "test",
+      "statement": "layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 131
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:144",
+      "source": "test",
+      "statement": "layoutBrainGraph > ignores dangling and self links without producing NaN",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 144
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:159",
+      "source": "test",
+      "statement": "layoutBrainGraph > honours the seed and iteration options deterministically",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 159
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:32",
+      "source": "test",
+      "statement": "layoutBrainGraph > returns an empty array for empty input",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 32
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:37",
+      "source": "test",
+      "statement": "layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 37
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:44",
+      "source": "test",
+      "statement": "layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 44
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:72",
+      "source": "test",
+      "statement": "layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 72
+    },
+    {
+      "id": "test:src/lib/brainLayout.test.ts:85",
+      "source": "test",
+      "statement": "layoutBrainGraph > pulls far-apart linked nodes together",
+      "file": "src/lib/brainLayout.test.ts",
+      "line": 85
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:116",
+      "source": "test",
+      "statement": "flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 116
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:169",
+      "source": "test",
+      "statement": "round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 169
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:177",
+      "source": "test",
+      "statement": "round-trip > is lossless for the default graph from graph.ts",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 177
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:182",
+      "source": "test",
+      "statement": "round-trip > round-trips the empty graph",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 182
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:187",
+      "source": "test",
+      "statement": "round-trip > does not alias variables or positions between graph and flow shapes",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 187
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:59",
+      "source": "test",
+      "statement": "graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 59
+    },
+    {
+      "id": "test:src/lib/canvasAdapter.test.ts:94",
+      "source": "test",
+      "statement": "graphToFlow > preserves edge label and dashed (top-level label, data, and dash style)",
+      "file": "src/lib/canvasAdapter.test.ts",
+      "line": 94
     },
     {
       "id": "test:src/lib/canvasLayout.test.ts:15",
@@ -2096,11 +2397,53 @@
       "line": 5
     },
     {
+      "id": "test:src/lib/graph.test.ts:105",
+      "source": "test",
+      "statement": "canvas graph storage > defaults label/value to \\",
+      "file": "src/lib/graph.test.ts",
+      "line": 105
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:128",
+      "source": "test",
+      "statement": "canvas graph storage > strips unknown fields from nodes and edges",
+      "file": "src/lib/graph.test.ts",
+      "line": 128
+    },
+    {
       "id": "test:src/lib/graph.test.ts:13",
       "source": "test",
       "statement": "canvas graph storage > falls back to defaults for missing or malformed graphs",
       "file": "src/lib/graph.test.ts",
       "line": 13
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:137",
+      "source": "test",
+      "statement": "canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "file": "src/lib/graph.test.ts",
+      "line": 137
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:161",
+      "source": "test",
+      "statement": "canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "file": "src/lib/graph.test.ts",
+      "line": 161
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:181",
+      "source": "test",
+      "statement": "canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
+      "file": "src/lib/graph.test.ts",
+      "line": 181
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:207",
+      "source": "test",
+      "statement": "canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "file": "src/lib/graph.test.ts",
+      "line": 207
     },
     {
       "id": "test:src/lib/graph.test.ts:21",
@@ -2110,6 +2453,20 @@
       "line": 21
     },
     {
+      "id": "test:src/lib/graph.test.ts:219",
+      "source": "test",
+      "statement": "canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening",
+      "file": "src/lib/graph.test.ts",
+      "line": 219
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:243",
+      "source": "test",
+      "statement": "canvas graph storage > never throws on hostile shapes",
+      "file": "src/lib/graph.test.ts",
+      "line": 243
+    },
+    {
       "id": "test:src/lib/graph.test.ts:27",
       "source": "test",
       "statement": "canvas graph storage > appends new nodes to the persisted graph before a surface renders",
@@ -2117,11 +2474,39 @@
       "line": 27
     },
     {
+      "id": "test:src/lib/graph.test.ts:41",
+      "source": "test",
+      "statement": "canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
+      "file": "src/lib/graph.test.ts",
+      "line": 41
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:51",
+      "source": "test",
+      "statement": "canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "file": "src/lib/graph.test.ts",
+      "line": 51
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:62",
+      "source": "test",
+      "statement": "canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
+      "file": "src/lib/graph.test.ts",
+      "line": 62
+    },
+    {
       "id": "test:src/lib/graph.test.ts:8",
       "source": "test",
       "statement": "canvas graph storage > exposes a usable default workflow",
       "file": "src/lib/graph.test.ts",
       "line": 8
+    },
+    {
+      "id": "test:src/lib/graph.test.ts:83",
+      "source": "test",
+      "statement": "canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "file": "src/lib/graph.test.ts",
+      "line": 83
     },
     {
       "id": "test:src/lib/history.test.ts:101",
@@ -2292,6 +2677,83 @@
       "line": 94
     },
     {
+      "id": "test:src/lib/mermaidImport.test.ts:100",
+      "source": "test",
+      "statement": "mermaidImport > supports dotted labelled, thick and open edges, plus semicolons",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 100
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:11",
+      "source": "test",
+      "statement": "mermaidImport > imports a simple LR chain in layout order",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 11
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:112",
+      "source": "test",
+      "statement": "mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 112
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:30",
+      "source": "test",
+      "statement": "mermaidImport > lays a TD chain top-to-bottom",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 30
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:42",
+      "source": "test",
+      "statement": "mermaidImport > uses longest-path layering for branches",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 42
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:53",
+      "source": "test",
+      "statement": "mermaidImport > preserves a labelled edge",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 53
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:59",
+      "source": "test",
+      "statement": "mermaidImport > preserves decision and round node labels",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 59
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:67",
+      "source": "test",
+      "statement": "mermaidImport > records subgraph membership",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 67
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:76",
+      "source": "test",
+      "statement": "mermaidImport > ignores comment lines and trailing comments",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 76
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:85",
+      "source": "test",
+      "statement": "mermaidImport > throws on empty input",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 85
+    },
+    {
+      "id": "test:src/lib/mermaidImport.test.ts:90",
+      "source": "test",
+      "statement": "mermaidImport > warns on an unsupported line but still produces the graph",
+      "file": "src/lib/mermaidImport.test.ts",
+      "line": 90
+    },
+    {
       "id": "test:src/lib/motion.test.ts:153",
       "source": "test",
       "statement": "motion (change.polish.w7.motion.once) > test.motion.w7.spring-padding.once: the view-open motion is one spring padding transition, content visible on the first frame",
@@ -2397,25 +2859,60 @@
       "line": 8
     },
     {
-      "id": "test:src/lib/pluginActions.test.ts:21",
+      "id": "test:src/lib/pluginActions.test.ts:22",
       "source": "test",
       "statement": "plugin action execution > parses declared actions and infers obvious types",
       "file": "src/lib/pluginActions.test.ts",
-      "line": 21
+      "line": 22
     },
     {
-      "id": "test:src/lib/pluginActions.test.ts:29",
+      "id": "test:src/lib/pluginActions.test.ts:30",
       "source": "test",
       "statement": "plugin action execution > executes each declared action type",
       "file": "src/lib/pluginActions.test.ts",
-      "line": 29
+      "line": 30
     },
     {
-      "id": "test:src/lib/pluginActions.test.ts:47",
+      "id": "test:src/lib/pluginActions.test.ts:48",
       "source": "test",
       "statement": "plugin action execution > reports invalid actions instead of silently doing nothing",
       "file": "src/lib/pluginActions.test.ts",
-      "line": 47
+      "line": 48
+    },
+    {
+      "id": "test:src/lib/pluginActions.test.ts:55",
+      "source": "test",
+      "statement": "plugin action execution > denies a script without confirmScript and never runs it",
+      "file": "src/lib/pluginActions.test.ts",
+      "line": 55
+    },
+    {
+      "id": "test:src/lib/pluginActions.test.ts:61",
+      "source": "test",
+      "statement": "plugin action execution > denies a script when confirmScript returns false",
+      "file": "src/lib/pluginActions.test.ts",
+      "line": 61
+    },
+    {
+      "id": "test:src/lib/pluginActions.test.ts:74",
+      "source": "test",
+      "statement": "plugin action execution > runs a script only after confirmScript approves the exact source that will run",
+      "file": "src/lib/pluginActions.test.ts",
+      "line": 74
+    },
+    {
+      "id": "test:src/lib/pluginActions.test.ts:90",
+      "source": "test",
+      "statement": "plugin action execution > shows the full script source only in the detailed description",
+      "file": "src/lib/pluginActions.test.ts",
+      "line": 90
+    },
+    {
+      "id": "test:src/lib/pluginActions.test.ts:97",
+      "source": "test",
+      "statement": "plugin action execution > leaves non-script actions unaffected by the script confirmation gate",
+      "file": "src/lib/pluginActions.test.ts",
+      "line": 97
     },
     {
       "id": "test:src/lib/searchCache.test.ts:18",
@@ -2616,105 +3113,308 @@
     {
       "id": "test:src/lib/tools.test.ts:108",
       "source": "test",
-      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "statement": "default tools > scheduled search stores the query and cron",
       "file": "src/lib/tools.test.ts",
       "line": 108
     },
     {
-      "id": "test:src/lib/tools.test.ts:117",
-      "source": "test",
-      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
-      "file": "src/lib/tools.test.ts",
-      "line": 117
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:125",
-      "source": "test",
-      "statement": "search provider settings and IPC > wraps Rust failures with a stable message",
-      "file": "src/lib/tools.test.ts",
-      "line": 125
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:130",
-      "source": "test",
-      "statement": "search provider settings and IPC > reads and writes files through the native bridge",
-      "file": "src/lib/tools.test.ts",
-      "line": 130
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:139",
-      "source": "test",
-      "statement": "search provider settings and IPC > persists schedules",
-      "file": "src/lib/tools.test.ts",
-      "line": 139
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:31",
-      "source": "test",
-      "statement": "default tools > exposes the tool set and hides a disabled tool",
-      "file": "src/lib/tools.test.ts",
-      "line": 31
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:41",
-      "source": "test",
-      "statement": "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
-      "file": "src/lib/tools.test.ts",
-      "line": 41
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:51",
-      "source": "test",
-      "statement": "default tools > node map search returns the matching node and nothing else",
-      "file": "src/lib/tools.test.ts",
-      "line": 51
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:58",
-      "source": "test",
-      "statement": "default tools > notes highlight search returns the snippet and skips misses",
-      "file": "src/lib/tools.test.ts",
-      "line": 58
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:67",
-      "source": "test",
-      "statement": "default tools > scheduled search stores the query and cron",
-      "file": "src/lib/tools.test.ts",
-      "line": 67
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:75",
+      "id": "test:src/lib/tools.test.ts:116",
       "source": "test",
       "statement": "default tools > scheduled search records a schedule with a default cron",
       "file": "src/lib/tools.test.ts",
-      "line": 75
+      "line": 116
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:124",
+      "source": "test",
+      "statement": "default tools > scheduled search rejects an invalid cron without storing it",
+      "file": "src/lib/tools.test.ts",
+      "line": 124
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:137",
+      "source": "test",
+      "statement": "default tools > canvas_run delegates to the injected runner",
+      "file": "src/lib/tools.test.ts",
+      "line": 137
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:141",
+      "source": "test",
+      "statement": "default tools > rejects an unknown tool and a widget with no query",
+      "file": "src/lib/tools.test.ts",
+      "line": 141
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:147",
+      "source": "test",
+      "statement": "default tools > does not expose disabled tools and reports disabled invocations",
+      "file": "src/lib/tools.test.ts",
+      "line": 147
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:153",
+      "source": "test",
+      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
+      "file": "src/lib/tools.test.ts",
+      "line": 153
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:158",
+      "source": "test",
+      "statement": "default tools > returns async tool rejection messages rather than rejecting",
+      "file": "src/lib/tools.test.ts",
+      "line": 158
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:167",
+      "source": "test",
+      "statement": "search provider settings and IPC > defaults to Google and remembers a valid provider",
+      "file": "src/lib/tools.test.ts",
+      "line": 167
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:176",
+      "source": "test",
+      "statement": "search provider settings and IPC > passes query, provider, instance and limit to the Rust command",
+      "file": "src/lib/tools.test.ts",
+      "line": 176
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:184",
+      "source": "test",
+      "statement": "search provider settings and IPC > wraps Rust failures with a stable message",
+      "file": "src/lib/tools.test.ts",
+      "line": 184
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:189",
+      "source": "test",
+      "statement": "search provider settings and IPC > reads and writes files through the native bridge when approved",
+      "file": "src/lib/tools.test.ts",
+      "line": 189
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:198",
+      "source": "test",
+      "statement": "search provider settings and IPC > passes through when the approval callback resolves true",
+      "file": "src/lib/tools.test.ts",
+      "line": 198
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:207",
+      "source": "test",
+      "statement": "search provider settings and IPC > denies file access by default without an approval callback",
+      "file": "src/lib/tools.test.ts",
+      "line": 207
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:214",
+      "source": "test",
+      "statement": "search provider settings and IPC > denies file access when the approval callback returns false",
+      "file": "src/lib/tools.test.ts",
+      "line": 214
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:224",
+      "source": "test",
+      "statement": "search provider settings and IPC > denies file access when the approval callback rejects",
+      "file": "src/lib/tools.test.ts",
+      "line": 224
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:230",
+      "source": "test",
+      "statement": "search provider settings and IPC > persists schedules",
+      "file": "src/lib/tools.test.ts",
+      "line": 230
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:237",
+      "source": "test",
+      "statement": "search provider settings and IPC > persists schedule lastRun and lastResult",
+      "file": "src/lib/tools.test.ts",
+      "line": 237
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:249",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > matches wildcard and exact fields",
+      "file": "src/lib/tools.test.ts",
+      "line": 249
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:259",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > matches */n steps",
+      "file": "src/lib/tools.test.ts",
+      "line": 259
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:267",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > matches ranges, including range steps",
+      "file": "src/lib/tools.test.ts",
+      "line": 267
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:276",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > matches comma lists",
+      "file": "src/lib/tools.test.ts",
+      "line": 276
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:284",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > matches day of week (0=Sunday)",
+      "file": "src/lib/tools.test.ts",
+      "line": 284
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:291",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > rejects invalid cron expressions",
+      "file": "src/lib/tools.test.ts",
+      "line": 291
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:32",
+      "source": "test",
+      "statement": "default tools > exposes the tool set and hides a disabled tool",
+      "file": "src/lib/tools.test.ts",
+      "line": 32
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:323",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
+      "file": "src/lib/tools.test.ts",
+      "line": 323
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:327",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due",
+      "file": "src/lib/tools.test.ts",
+      "line": 327
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:332",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: ran in an earlier minute and cron matches now is due",
+      "file": "src/lib/tools.test.ts",
+      "line": 332
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:336",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: non-matching cron now still catches up its most recent occurrence",
+      "file": "src/lib/tools.test.ts",
+      "line": 336
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:345",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: catch-up fires once for a missed occurrence, then not again",
+      "file": "src/lib/tools.test.ts",
+      "line": 345
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:354",
+      "source": "test",
+      "statement": "cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "file": "src/lib/tools.test.ts",
+      "line": 354
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:365",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > cronIsValid accepts well-formed expressions",
+      "file": "src/lib/tools.test.ts",
+      "line": 365
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:382",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > cronIsValid rejects malformed or out-of-range expressions",
+      "file": "src/lib/tools.test.ts",
+      "line": 382
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:410",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > lastCronOccurrence finds today's occurrence at or before now",
+      "file": "src/lib/tools.test.ts",
+      "line": 410
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:415",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
+      "file": "src/lib/tools.test.ts",
+      "line": 415
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:419",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > lastCronOccurrence finds the most recent weekly occurrence",
+      "file": "src/lib/tools.test.ts",
+      "line": 419
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:42",
+      "source": "test",
+      "statement": "default tools > reads LLM settings from the Agent surface with legacy key fallbacks",
+      "file": "src/lib/tools.test.ts",
+      "line": 42
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:424",
+      "source": "test",
+      "statement": "cronIsValid and lastCronOccurrence > lastCronOccurrence returns null for invalid cron and beyond the 8-day bound",
+      "file": "src/lib/tools.test.ts",
+      "line": 424
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:52",
+      "source": "test",
+      "statement": "default tools > migrates a legacy-only key into settings and purges the legacy key",
+      "file": "src/lib/tools.test.ts",
+      "line": 52
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:65",
+      "source": "test",
+      "statement": "default tools > does not resurrect a legacy key when saved settings have an empty key",
+      "file": "src/lib/tools.test.ts",
+      "line": 65
+    },
+    {
+      "id": "test:src/lib/tools.test.ts:74",
+      "source": "test",
+      "statement": "default tools > prefers the saved key over a legacy key",
+      "file": "src/lib/tools.test.ts",
+      "line": 74
     },
     {
       "id": "test:src/lib/tools.test.ts:83",
       "source": "test",
-      "statement": "default tools > canvas_run delegates to the injected runner",
+      "statement": "default tools > treats a saved record with no key field as no key (fail closed)",
       "file": "src/lib/tools.test.ts",
       "line": 83
     },
     {
-      "id": "test:src/lib/tools.test.ts:87",
+      "id": "test:src/lib/tools.test.ts:92",
       "source": "test",
-      "statement": "default tools > rejects an unknown tool and a widget with no query",
+      "statement": "default tools > node map search returns the matching node and nothing else",
       "file": "src/lib/tools.test.ts",
-      "line": 87
-    },
-    {
-      "id": "test:src/lib/tools.test.ts:93",
-      "source": "test",
-      "statement": "default tools > does not expose disabled tools and reports disabled invocations",
-      "file": "src/lib/tools.test.ts",
-      "line": 93
+      "line": 92
     },
     {
       "id": "test:src/lib/tools.test.ts:99",
       "source": "test",
-      "statement": "default tools > returns synchronous tool throw messages rather than rejecting",
+      "statement": "default tools > notes highlight search returns the snippet and skips misses",
       "file": "src/lib/tools.test.ts",
       "line": 99
     },
@@ -2838,18 +3538,144 @@
       "line": 97
     },
     {
-      "id": "test:src/modules/Canvas.test.tsx:30",
+      "id": "test:src/modules/Canvas.test.tsx:130",
       "source": "test",
       "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.canvasFill.dom: the canvas work root and its pane carry the fill classes",
       "file": "src/modules/Canvas.test.tsx",
-      "line": 30
+      "line": 130
     },
     {
-      "id": "test:src/modules/Canvas.test.tsx:44",
+      "id": "test:src/modules/Canvas.test.tsx:144",
       "source": "test",
       "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.polish.w2.noNewFeatures.dom: Code toolbar and Canvas control labels match the main @ d4b4988 set",
       "file": "src/modules/Canvas.test.tsx",
-      "line": 44
+      "line": 144
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:172",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 172
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:194",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 194
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:213",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 213
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:236",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 236
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:254",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 254
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:300",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 300
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:316",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 316
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:366",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 366
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:420",
+      "source": "test",
+      "statement": "Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 420
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:431",
+      "source": "test",
+      "statement": "keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 431
+    },
+    {
+      "id": "test:src/modules/Canvas.test.tsx:450",
+      "source": "test",
+      "statement": "keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "file": "src/modules/Canvas.test.tsx",
+      "line": 450
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:103",
+      "source": "test",
+      "statement": "CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 103
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:122",
+      "source": "test",
+      "statement": "CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 122
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:40",
+      "source": "test",
+      "statement": "CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 40
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:47",
+      "source": "test",
+      "statement": "CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 47
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:61",
+      "source": "test",
+      "statement": "CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 61
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:82",
+      "source": "test",
+      "statement": "CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 82
+    },
+    {
+      "id": "test:src/modules/CanvasRunPanel.test.tsx:94",
+      "source": "test",
+      "statement": "CanvasRunPanel > cap: default limit is 100 events",
+      "file": "src/modules/CanvasRunPanel.test.tsx",
+      "line": 94
     },
     {
       "id": "test:src/modules/Code.test.tsx:104",
@@ -3356,197 +4182,197 @@
       "line": 192
     },
     {
-      "id": "test:src/ui.test.tsx:109",
+      "id": "test:src/ui.test.tsx:175",
+      "source": "test",
+      "statement": "Topos surfaces > renders icons for known and unknown names",
+      "file": "src/ui.test.tsx",
+      "line": 175
+    },
+    {
+      "id": "test:src/ui.test.tsx:180",
+      "source": "test",
+      "statement": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
+      "file": "src/ui.test.tsx",
+      "line": 180
+    },
+    {
+      "id": "test:src/ui.test.tsx:190",
       "source": "test",
       "statement": "Topos surfaces > renders results without a second search chrome",
       "file": "src/ui.test.tsx",
-      "line": 109
+      "line": 190
     },
     {
-      "id": "test:src/ui.test.tsx:150",
+      "id": "test:src/ui.test.tsx:231",
       "source": "test",
       "statement": "Topos surfaces > shows a search empty state without its own chrome",
       "file": "src/ui.test.tsx",
-      "line": 150
+      "line": 231
     },
     {
-      "id": "test:src/ui.test.tsx:160",
+      "id": "test:src/ui.test.tsx:241",
       "source": "test",
       "statement": "Topos surfaces > creates notes, previews markdown and searches them",
       "file": "src/ui.test.tsx",
-      "line": 160
+      "line": 241
     },
     {
-      "id": "test:src/ui.test.tsx:173",
+      "id": "test:src/ui.test.tsx:254",
       "source": "test",
       "statement": "Topos surfaces > test.code.ide: opens, edits and saves code files through the native bridge",
       "file": "src/ui.test.tsx",
-      "line": 173
+      "line": 254
     },
     {
-      "id": "test:src/ui.test.tsx:195",
+      "id": "test:src/ui.test.tsx:276",
       "source": "test",
       "statement": "Topos surfaces > adds canvas nodes and runs the default workflow",
       "file": "src/ui.test.tsx",
-      "line": 195
-    },
-    {
-      "id": "test:src/ui.test.tsx:207",
-      "source": "test",
-      "statement": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
-      "file": "src/ui.test.tsx",
-      "line": 207
-    },
-    {
-      "id": "test:src/ui.test.tsx:235",
-      "source": "test",
-      "statement": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
-      "file": "src/ui.test.tsx",
-      "line": 235
-    },
-    {
-      "id": "test:src/ui.test.tsx:244",
-      "source": "test",
-      "statement": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
-      "file": "src/ui.test.tsx",
-      "line": 244
-    },
-    {
-      "id": "test:src/ui.test.tsx:257",
-      "source": "test",
-      "statement": "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
-      "file": "src/ui.test.tsx",
-      "line": 257
-    },
-    {
-      "id": "test:src/ui.test.tsx:272",
-      "source": "test",
-      "statement": "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
-      "file": "src/ui.test.tsx",
-      "line": 272
+      "line": 276
     },
     {
       "id": "test:src/ui.test.tsx:288",
       "source": "test",
-      "statement": "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
+      "statement": "Topos surfaces > test.canvas.infinite.pan: pans, zooms and spawns nodes in an unbounded canvas",
       "file": "src/ui.test.tsx",
       "line": 288
     },
     {
-      "id": "test:src/ui.test.tsx:297",
+      "id": "test:src/ui.test.tsx:345",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.inspector: collapses the inspector and shows graph JSON",
+      "file": "src/ui.test.tsx",
+      "line": 345
+    },
+    {
+      "id": "test:src/ui.test.tsx:354",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.json-modes: a selected node does not replace graph JSON",
+      "file": "src/ui.test.tsx",
+      "line": 354
+    },
+    {
+      "id": "test:src/ui.test.tsx:367",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.llm.fields: LLM nodes expose prompt, system, soul and variables and external nodes land",
+      "file": "src/ui.test.tsx",
+      "line": 367
+    },
+    {
+      "id": "test:src/ui.test.tsx:382",
+      "source": "test",
+      "statement": "Topos surfaces > test.canvas.llm.run: an LLM node calls the configured model and shows its output",
+      "file": "src/ui.test.tsx",
+      "line": 382
+    },
+    {
+      "id": "test:src/ui.test.tsx:398",
+      "source": "test",
+      "statement": "Topos surfaces > test.ide.new-page: the IDE creates a page and exposes Prettier formatting",
+      "file": "src/ui.test.tsx",
+      "line": 398
+    },
+    {
+      "id": "test:src/ui.test.tsx:407",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.rename: double-click and pencil rename a node inline",
       "file": "src/ui.test.tsx",
-      "line": 297
+      "line": 407
     },
     {
-      "id": "test:src/ui.test.tsx:307",
+      "id": "test:src/ui.test.tsx:417",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.toolbar: add, delete selected and reset work from the floating toolbar",
       "file": "src/ui.test.tsx",
-      "line": 307
+      "line": 417
     },
     {
-      "id": "test:src/ui.test.tsx:320",
+      "id": "test:src/ui.test.tsx:430",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.marquee: shift-drag selects every intersecting node",
       "file": "src/ui.test.tsx",
-      "line": 320
+      "line": 430
     },
     {
-      "id": "test:src/ui.test.tsx:334",
+      "id": "test:src/ui.test.tsx:485",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.edges: an edge can be selected, labelled and dashed",
       "file": "src/ui.test.tsx",
-      "line": 334
+      "line": 485
     },
     {
-      "id": "test:src/ui.test.tsx:346",
+      "id": "test:src/ui.test.tsx:509",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.template.controls: style controls change opacity, accent and collapse",
       "file": "src/ui.test.tsx",
-      "line": 346
+      "line": 509
     },
     {
-      "id": "test:src/ui.test.tsx:364",
+      "id": "test:src/ui.test.tsx:527",
       "source": "test",
       "statement": "Topos surfaces > test.canvas.unique-ids: rapid creation never reuses a node id",
       "file": "src/ui.test.tsx",
-      "line": 364
+      "line": 527
     },
     {
-      "id": "test:src/ui.test.tsx:379",
+      "id": "test:src/ui.test.tsx:542",
       "source": "test",
       "statement": "Topos surfaces > test.agent.brain: renders the research workspace and manages brain memory",
       "file": "src/ui.test.tsx",
-      "line": 379
+      "line": 542
     },
     {
-      "id": "test:src/ui.test.tsx:392",
+      "id": "test:src/ui.test.tsx:555",
       "source": "test",
       "statement": "Topos surfaces > edits ludvig tokens from the design surface",
       "file": "src/ui.test.tsx",
-      "line": 392
+      "line": 555
     },
     {
-      "id": "test:src/ui.test.tsx:410",
+      "id": "test:src/ui.test.tsx:573",
       "source": "test",
       "statement": "Topos surfaces > element picker previews a hovered element and picks or cancels",
       "file": "src/ui.test.tsx",
-      "line": 410
+      "line": 573
     },
     {
-      "id": "test:src/ui.test.tsx:437",
+      "id": "test:src/ui.test.tsx:600",
       "source": "test",
       "statement": "Topos surfaces > navigates context menu submenus and closes on Escape",
       "file": "src/ui.test.tsx",
-      "line": 437
+      "line": 600
     },
     {
-      "id": "test:src/ui.test.tsx:456",
+      "id": "test:src/ui.test.tsx:619",
       "source": "test",
       "statement": "Topos surfaces > navigates from new tab and changes ethos mode in settings",
       "file": "src/ui.test.tsx",
-      "line": 456
+      "line": 619
     },
     {
-      "id": "test:src/ui.test.tsx:483",
+      "id": "test:src/ui.test.tsx:646",
       "source": "test",
       "statement": "Topos surfaces > test.extensions.views: filters, groups and switches table/card views",
       "file": "src/ui.test.tsx",
-      "line": 483
+      "line": 646
     },
     {
-      "id": "test:src/ui.test.tsx:503",
+      "id": "test:src/ui.test.tsx:666",
       "source": "test",
       "statement": "Topos surfaces > groups, filters and re-runs saved history",
       "file": "src/ui.test.tsx",
-      "line": 503
+      "line": 666
     },
     {
-      "id": "test:src/ui.test.tsx:525",
+      "id": "test:src/ui.test.tsx:688",
       "source": "test",
       "statement": "Topos surfaces > test.brain.page: shows real or empty chrome instead of fixed samples",
       "file": "src/ui.test.tsx",
-      "line": 525
-    },
-    {
-      "id": "test:src/ui.test.tsx:94",
-      "source": "test",
-      "statement": "Topos surfaces > renders icons for known and unknown names",
-      "file": "src/ui.test.tsx",
-      "line": 94
-    },
-    {
-      "id": "test:src/ui.test.tsx:99",
-      "source": "test",
-      "statement": "Topos surfaces > normalizes browser urls and falls back to the system browser for pop-outs",
-      "file": "src/ui.test.tsx",
-      "line": 99
+      "line": 688
     }
   ],
   "counts": {
-    "docs": 122,
-    "tests": 384
+    "docs": 131,
+    "tests": 493
   }
 }

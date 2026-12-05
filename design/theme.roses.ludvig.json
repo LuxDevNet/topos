@@ -30,7 +30,7 @@
       "--text-normal": "#4a3840",
       "--muted": "#6f5b64",
       "--text-muted": "#6f5b64",
-      "--text-faint": "#8a7880",
+      "--text-faint": "#6f6067",
       "--function": "#7c5465",
       "--accent-sage": "#7c5465",
       "--highlights": "#82596a",

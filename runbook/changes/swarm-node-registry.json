@@ -1,0 +1,50 @@
+{
+  "id": "change.swarm.node.registry.1",
+  "title": "Typed node registry: per-kind schema for the 13 declared kinds, output panel and agent node creation (C7-C10)",
+  "source": "feature.swarm.node.registry",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "src/lib/types.ts",
+    "src/lib/graph.ts",
+    "src/lib/graph.test.ts",
+    "src/lib/engine.ts",
+    "src/lib/engine.test.ts",
+    "src/lib/tools.ts",
+    "src/lib/tools.test.ts",
+    "src/modules/Canvas.tsx",
+    "src/modules/Canvas.test.tsx",
+    "src/lib/nodeRegistry.ts",
+    "src/lib/nodeRegistry.test.ts",
+    "runbook/changes/swarm-node-registry.json"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation", "coverage-matrix"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": [
+    "test.node.registry.schema.per.kind",
+    "test.node.registry.thirteen.kinds",
+    "test.node.registry.unknown.variable.errors",
+    "test.canvas.output.panel.history",
+    "test.agent.canvas.node.create.validation"
+  ],
+  "success": {
+    "assertions": [
+      "C7: a typed node registry declares, per kind, a parameter schema (type, default, options, validation, agent builder hint) that replaces switch(kind) execution in engine.ts and the text-only value field for the fields it covers; UI editors are generated from the same schema",
+      "C7: all 13 kinds declared in design/registry.ludvig.json are implemented and exported by the registry, adding the seven declared-but-missing kinds named in the proposals (http, browser.page, branch, transform, council, memory.read, policy.approval mappings) to the six kinds currently in src/lib/types.ts (input, search, code, note, output, llm)",
+      "C7: referencing an unknown template variable is an explicit named error instead of a silent empty string, covered by a deterministic engine test",
+      "C8: connection validation enforces cycle, duplicate and per-kind type rules, edges can be reconnected by dragging handles, and edge style (bezier/step/straight) is chosen per edge and persisted",
+      "C9: each node has an output panel with input/output tabs, a JSON tree, copy/pin, per-run history and timings; the runlog events list is capped and a Clear control empties it",
+      "C10: the agent tool canvas_node_create emits nodes conforming to the C7 schema and they are validated by the same guard as UI-created nodes; invalid agent payloads are rejected with the schema error named, and the agent can recolour, regroup (per C3) and run a created node",
+      "No kind executes through a kind-specific branch that bypasses its schema validation, and unknown kinds are rejected by the graph schema guard instead of rendering or running",
+      "All new tests are deterministic: fixed fixtures only, no network, live LLM, clock, random value, or order dependence; agent nodes are created through the tool function with a fake graph sink"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "Source: C:\\Users\\gabri\\canvas-research\\IMPROVEMENT-PROPOSALS.md section A, items C7-C10, and section D sequence step 4 (C7+C8+C9+C10).",
+    "Licence guardrail from the proposals document: the n8n node-definition counts cited for C7 are taxonomy and schema-shape evidence only; n8n code must not be copied.",
+    "src/lib/nodeRegistry.ts and src/lib/nodeRegistry.test.ts are newly created by this change; every other path in files already exists at baseline, except this contract file itself.",
+    "Depends on change.swarm.canvas.reactflow.1 (swarm-canvas-rf.json) for the C1 adapter and the C6 topos.graph.v2 schema guard; the exact registry kind ids and their mapping to the seven additions must be reconciled against design/registry.ludvig.json at implementation time and fixed in the registry test.",
+    "design/registry.ludvig.json is read as the declaration source only and is not in files; if implementation must change declared kinds there, that is a separate spine-guardian change-contract."
+  ]
+}

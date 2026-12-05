@@ -1,0 +1,48 @@
+{
+  "id": "change.swarm.security.containment.1",
+  "title": "Security containment: CSP, Rust path scoping, plugin script consent, agent file-tool gating and API-key storage (O1)",
+  "source": "feature.swarm.security.containment",
+  "status": "approved",
+  "owner": "tauri-bridge",
+  "files": [
+    "src-tauri/tauri.conf.json",
+    "src-tauri/src/lib.rs",
+    "src/App.tsx",
+    "src/lib/pluginActions.ts",
+    "src/lib/ethos.ts",
+    "src/lib/ethos.test.ts",
+    "src/lib/tools.ts",
+    "src/lib/tools.test.ts",
+    "src/lib/agent.ts",
+    "runbook/changes/swarm-security.json"
+  ],
+  "skills": ["repo-survey", "tauri-command-audit", "deterministic-tests", "contract-first-feature"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": [
+    "test.security.csp.present",
+    "test.security.rust.path.scoping",
+    "test.security.plugin.script.consent",
+    "test.security.agent.file.tools.gated",
+    "test.security.api.key.storage"
+  ],
+  "success": {
+    "assertions": [
+      "O1 CSP: src-tauri/tauri.conf.json sets app.security.csp to a non-null restrictive policy instead of the baseline null; the policy allows no wildcard or remote-script source for application content",
+      "O1 Rust path scoping: read_file and write_file reject empty, NUL-bearing, traversing and absolute paths outside the allowed roots after canonicalisation, with an error naming the path argument; an in-root fixture path passes the pure validation function",
+      "O1 plugin script consent: a plugin script action shows its exact source to the user before Grant and executes only after an Ethos grant; the App.tsx new Function sink is unreachable when consent or grant is absent, and the deny path is covered by a deterministic test",
+      "O1 agent file-tool gating: agent file_read and file_write are opt-in and disabled by default, and their run functions reject paths outside the configured allowlist or without approval before any read_file/write_file invoke",
+      "O1 API key: the LLM API key is no longer persisted in plaintext localStorage (including the legacy topos.agent and topos.agent.key keys); migration clears the plaintext entries and a test with a fixed fixture asserts the key is absent from localStorage after migration",
+      "Existing Ethos behaviour is preserved: registry/manifest declarations alone still confer no authority, and plugin commands, URLs, search, surfaces, copy and note actions keep their current tested behaviour",
+      "All new tests are deterministic: no network, clock, random value, real filesystem outside fixed fixtures, or order dependence",
+      "cargo test --lib passes for the Rust validators (or an explicit platform blockage is reported verbatim, never faked)"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check", "cd src-tauri && cargo test --lib"]
+  },
+  "notes": [
+    "Source: C:\\Users\\gabri\\canvas-research\\IMPROVEMENT-PROPOSALS.md section C item O1 (P0) and section D sequence step 2; section C instructs re-verifying each item before acting.",
+    "Baseline facts re-verified in this repo before writing this contract: src-tauri/tauri.conf.json has csp null, src/App.tsx contains the plugin new Function sink, src/lib/tools.ts defines file_read/file_write and reads legacy topos.agent.* localStorage keys, and src/lib/pluginActions.ts routes script actions to a caller-supplied script dependency after the caller checks Ethos.",
+    "Every path in files already exists at baseline, except this contract file itself; no new source file is declared by this change.",
+    "The exact CSP string and the exact non-localStorage key store are implementation choices constrained by the assertions above; changing the allowed-roots model requires a contract change, not a silent test edit.",
+    "This file is the specify-phase contract only; verification is by release-critic with verbatim evidence, including cargo output."
+  ]
+}

@@ -4,6 +4,1116 @@
   "changes": [
     {
       "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#diffIdLists",
+      "detail": "functions engine/oujiji/src/validate.ts#diffIdLists is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#isCollectablePath",
+      "detail": "functions engine/oujiji/src/validate.ts#isCollectablePath is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#isPlainObject",
+      "detail": "functions engine/oujiji/src/validate.ts#isPlainObject is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#notesTextOf",
+      "detail": "functions engine/oujiji/src/validate.ts#notesTextOf is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#registryIdsFromText",
+      "detail": "functions engine/oujiji/src/validate.ts#registryIdsFromText is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "engine/oujiji/src/validate.ts#runbookRegistryIdsFromText",
+      "detail": "functions engine/oujiji/src/validate.ts#runbookRegistryIdsFromText is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#allowed_roots",
+      "detail": "functions src-tauri/src/lib.rs#allowed_roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#allows_paths_inside_allowed_root",
+      "detail": "functions src-tauri/src/lib.rs#allows_paths_inside_allowed_root is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#canonical_allowed_roots",
+      "detail": "functions src-tauri/src/lib.rs#canonical_allowed_roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#canonicalize_existing_ancestor",
+      "detail": "functions src-tauri/src/lib.rs#canonicalize_existing_ancestor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#dotdot_after_symlink_resolving_outside_creates_nothing",
+      "detail": "functions src-tauri/src/lib.rs#dotdot_after_symlink_resolving_outside_creates_nothing is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_base_allows_http_only_to_loopback_variants",
+      "detail": "functions src-tauri/src/lib.rs#egress_base_allows_http_only_to_loopback_variants is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_base_allows_https_to_any_host",
+      "detail": "functions src-tauri/src/lib.rs#egress_base_allows_https_to_any_host is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_base_rejects_cleartext_http_to_non_loopback",
+      "detail": "functions src-tauri/src/lib.rs#egress_base_rejects_cleartext_http_to_non_loopback is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_base_rejects_credentials_and_fragments",
+      "detail": "functions src-tauri/src/lib.rs#egress_base_rejects_credentials_and_fragments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_base_rejects_other_schemes_and_garbage",
+      "detail": "functions src-tauri/src/lib.rs#egress_base_rejects_other_schemes_and_garbage is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#egress_host_is_loopback",
+      "detail": "functions src-tauri/src/lib.rs#egress_host_is_loopback is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#empty_allowlist_fails_closed",
+      "detail": "functions src-tauri/src/lib.rs#empty_allowlist_fails_closed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#ensure_within_allowed_roots",
+      "detail": "functions src-tauri/src/lib.rs#ensure_within_allowed_roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#existing_ancestor_resolves_dotdot_and_legit_nested_write_creates_dirs",
+      "detail": "functions src-tauri/src/lib.rs#existing_ancestor_resolves_dotdot_and_legit_nested_write_creates_dirs is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#inside_resolution_creates_parent_after_check_passes",
+      "detail": "functions src-tauri/src/lib.rs#inside_resolution_creates_parent_after_check_passes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#lexical_normalize",
+      "detail": "functions src-tauri/src/lib.rs#lexical_normalize is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_absolute_paths_outside_allowed_roots",
+      "detail": "functions src-tauri/src/lib.rs#rejects_absolute_paths_outside_allowed_roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_relative_and_unrooted_paths",
+      "detail": "functions src-tauri/src/lib.rs#rejects_relative_and_unrooted_paths is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#rejects_traversal_escaping_allowed_root",
+      "detail": "functions src-tauri/src/lib.rs#rejects_traversal_escaping_allowed_root is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#scoped_read_path",
+      "detail": "functions src-tauri/src/lib.rs#scoped_read_path is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#scoped_resolvers_reject_bad_arguments_before_touching_disk",
+      "detail": "functions src-tauri/src/lib.rs#scoped_resolvers_reject_bad_arguments_before_touching_disk is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#scoped_test_roots",
+      "detail": "functions src-tauri/src/lib.rs#scoped_test_roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#scoped_write_path",
+      "detail": "functions src-tauri/src/lib.rs#scoped_write_path is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#symlinked_parent_resolving_outside_creates_nothing",
+      "detail": "functions src-tauri/src/lib.rs#symlinked_parent_resolving_outside_creates_nothing is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#traversal_staying_inside_root_is_allowed_and_normalized",
+      "detail": "functions src-tauri/src/lib.rs#traversal_staying_inside_root_is_allowed_and_normalized is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#validateEgressBase",
+      "detail": "functions src-tauri/src/lib.rs#validateEgressBase is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src-tauri/src/lib.rs#verbatim_prefix_spelling_matches_plain_root",
+      "detail": "functions src-tauri/src/lib.rs#verbatim_prefix_spelling_matches_plain_root is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/App.tsx#runDueSchedules",
+      "detail": "functions src/App.tsx#runDueSchedules is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#applySpinProjection",
+      "detail": "functions src/ContextGraph.tsx#applySpinProjection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#commitRotation",
+      "detail": "functions src/ContextGraph.tsx#commitRotation is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#linkVisibleFor",
+      "detail": "functions src/ContextGraph.tsx#linkVisibleFor is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#onNodeKeyDown",
+      "detail": "functions src/ContextGraph.tsx#onNodeKeyDown is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#prefersReducedMotion",
+      "detail": "functions src/ContextGraph.tsx#prefersReducedMotion is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/ContextGraph.tsx#toggleSpin",
+      "detail": "functions src/ContextGraph.tsx#toggleSpin is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.test.ts#byId",
+      "detail": "functions src/lib/brainLayout.test.ts#byId is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.test.ts#distance",
+      "detail": "functions src/lib/brainLayout.test.ts#distance is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.test.ts#node",
+      "detail": "functions src/lib/brainLayout.test.ts#node is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#fallbackDirection",
+      "detail": "functions src/lib/brainLayout.ts#fallbackDirection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#finiteOrZero",
+      "detail": "functions src/lib/brainLayout.ts#finiteOrZero is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#hash01",
+      "detail": "functions src/lib/brainLayout.ts#hash01 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#layoutBrainGraph",
+      "detail": "functions src/lib/brainLayout.ts#layoutBrainGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#nonNegativeOrUndefined",
+      "detail": "functions src/lib/brainLayout.ts#nonNegativeOrUndefined is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#positiveOrDefault",
+      "detail": "functions src/lib/brainLayout.ts#positiveOrDefault is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#resolveIterations",
+      "detail": "functions src/lib/brainLayout.ts#resolveIterations is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/brainLayout.ts#seededDirection",
+      "detail": "functions src/lib/brainLayout.ts#seededDirection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#dataField",
+      "detail": "functions src/lib/canvasAdapter.ts#dataField is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#edgeToFlow",
+      "detail": "functions src/lib/canvasAdapter.ts#edgeToFlow is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#flowEdgeDashed",
+      "detail": "functions src/lib/canvasAdapter.ts#flowEdgeDashed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#flowEdgeToCanvas",
+      "detail": "functions src/lib/canvasAdapter.ts#flowEdgeToCanvas is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#flowNodeToCanvas",
+      "detail": "functions src/lib/canvasAdapter.ts#flowNodeToCanvas is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#flowToGraph",
+      "detail": "functions src/lib/canvasAdapter.ts#flowToGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#graphToFlow",
+      "detail": "functions src/lib/canvasAdapter.ts#graphToFlow is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#isNodeKind",
+      "detail": "functions src/lib/canvasAdapter.ts#isNodeKind is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#nodeToFlow",
+      "detail": "functions src/lib/canvasAdapter.ts#nodeToFlow is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/canvasAdapter.ts#stringVariables",
+      "detail": "functions src/lib/canvasAdapter.ts#stringVariables is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#cloneDefaultGraph",
+      "detail": "functions src/lib/graph.ts#cloneDefaultGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#finiteOrZero",
+      "detail": "functions src/lib/graph.ts#finiteOrZero is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#isNonEmptyString",
+      "detail": "functions src/lib/graph.ts#isNonEmptyString is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#isRecord",
+      "detail": "functions src/lib/graph.ts#isRecord is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#sanitizeEdge",
+      "detail": "functions src/lib/graph.ts#sanitizeEdge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#sanitizeGraph",
+      "detail": "functions src/lib/graph.ts#sanitizeGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/graph.ts#sanitizeNode",
+      "detail": "functions src/lib/graph.ts#sanitizeNode is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#cleanLabel",
+      "detail": "functions src/lib/mermaidImport.ts#cleanLabel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#computeLayoutPositions",
+      "detail": "functions src/lib/mermaidImport.ts#computeLayoutPositions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#importMermaidFlowchart",
+      "detail": "functions src/lib/mermaidImport.ts#importMermaidFlowchart is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#layoutGraphPositions",
+      "detail": "functions src/lib/mermaidImport.ts#layoutGraphPositions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#parseEdgeOperator",
+      "detail": "functions src/lib/mermaidImport.ts#parseEdgeOperator is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#parseNodeSpec",
+      "detail": "functions src/lib/mermaidImport.ts#parseNodeSpec is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/mermaidImport.ts#skipWhitespace",
+      "detail": "functions src/lib/mermaidImport.ts#skipWhitespace is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/pluginActions.ts#describePluginActionDetailed",
+      "detail": "functions src/lib/pluginActions.ts#describePluginActionDetailed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#cronFieldMatches",
+      "detail": "functions src/lib/tools.ts#cronFieldMatches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#cronIsValid",
+      "detail": "functions src/lib/tools.ts#cronIsValid is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#cronMatches",
+      "detail": "functions src/lib/tools.ts#cronMatches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#floorToMinute",
+      "detail": "functions src/lib/tools.ts#floorToMinute is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#isScheduleDue",
+      "detail": "functions src/lib/tools.ts#isScheduleDue is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#lastCronOccurrence",
+      "detail": "functions src/lib/tools.ts#lastCronOccurrence is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/lib/tools.ts#parseCronField",
+      "detail": "functions src/lib/tools.ts#parseCronField is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.test.tsx#click",
+      "detail": "functions src/modules/Canvas.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.test.tsx#controlButton",
+      "detail": "functions src/modules/Canvas.test.tsx#controlButton is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.test.tsx#persistedGraph",
+      "detail": "functions src/modules/Canvas.test.tsx#persistedGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.test.tsx#type",
+      "detail": "functions src/modules/Canvas.test.tsx#type is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#CanvasInner",
+      "detail": "functions src/modules/Canvas.tsx#CanvasInner is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#ToposFlowNodeCard",
+      "detail": "functions src/modules/Canvas.tsx#ToposFlowNodeCard is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#applySelectionChanges",
+      "detail": "functions src/modules/Canvas.tsx#applySelectionChanges is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#clearRunlog",
+      "detail": "functions src/modules/Canvas.tsx#clearRunlog is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#dragStopGraph",
+      "detail": "functions src/modules/Canvas.tsx#dragStopGraph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#flowPositionFromClient",
+      "detail": "functions src/modules/Canvas.tsx#flowPositionFromClient is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#handleConnect",
+      "detail": "functions src/modules/Canvas.tsx#handleConnect is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#handleNodeClick",
+      "detail": "functions src/modules/Canvas.tsx#handleNodeClick is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#handleNodeDoubleClick",
+      "detail": "functions src/modules/Canvas.tsx#handleNodeDoubleClick is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#handleNodesChange",
+      "detail": "functions src/modules/Canvas.tsx#handleNodesChange is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#handleSelectionChange",
+      "detail": "functions src/modules/Canvas.tsx#handleSelectionChange is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#isValidConnection",
+      "detail": "functions src/modules/Canvas.tsx#isValidConnection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#persistDragStop",
+      "detail": "functions src/modules/Canvas.tsx#persistDragStop is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#shouldPersistKeyboardMove",
+      "detail": "functions src/modules/Canvas.tsx#shouldPersistKeyboardMove is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/CanvasRunPanel.test.tsx#click",
+      "detail": "functions src/modules/CanvasRunPanel.test.tsx#click is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/CanvasRunPanel.test.tsx#ev",
+      "detail": "functions src/modules/CanvasRunPanel.test.tsx#ev is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/CanvasRunPanel.test.tsx#render",
+      "detail": "functions src/modules/CanvasRunPanel.test.tsx#render is new"
+    },
+    {
+      "kind": "added",
+      "domain": "functions",
+      "id": "src/modules/CanvasRunPanel.tsx#CanvasRunPanel",
+      "detail": "functions src/modules/CanvasRunPanel.tsx#CanvasRunPanel is new"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#anchor",
+      "detail": "functions src/modules/Canvas.tsx#anchor disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#canvasPoint",
+      "detail": "functions src/modules/Canvas.tsx#canvasPoint disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#commit",
+      "detail": "functions src/modules/Canvas.tsx#commit disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#commitRename",
+      "detail": "functions src/modules/Canvas.tsx#commitRename disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#deleteNode",
+      "detail": "functions src/modules/Canvas.tsx#deleteNode disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#deleteSelected",
+      "detail": "functions src/modules/Canvas.tsx#deleteSelected disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#duplicateNode",
+      "detail": "functions src/modules/Canvas.tsx#duplicateNode disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#endPointer",
+      "detail": "functions src/modules/Canvas.tsx#endPointer disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#fitView",
+      "detail": "functions src/modules/Canvas.tsx#fitView disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onMinimapPointerDown",
+      "detail": "functions src/modules/Canvas.tsx#onMinimapPointerDown disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onPointerMove",
+      "detail": "functions src/modules/Canvas.tsx#onPointerMove disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#onWheel",
+      "detail": "functions src/modules/Canvas.tsx#onWheel disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#redo",
+      "detail": "functions src/modules/Canvas.tsx#redo disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#resetGraph",
+      "detail": "functions src/modules/Canvas.tsx#resetGraph disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#resetView",
+      "detail": "functions src/modules/Canvas.tsx#resetView disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#screenToWorld",
+      "detail": "functions src/modules/Canvas.tsx#screenToWorld disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#setZoomPercent",
+      "detail": "functions src/modules/Canvas.tsx#setZoomPercent disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#smoothPath",
+      "detail": "functions src/modules/Canvas.tsx#smoothPath disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startNodeDrag",
+      "detail": "functions src/modules/Canvas.tsx#startNodeDrag disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startPan",
+      "detail": "functions src/modules/Canvas.tsx#startPan disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#startRename",
+      "detail": "functions src/modules/Canvas.tsx#startRename disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#undo",
+      "detail": "functions src/modules/Canvas.tsx#undo disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#updateEdge",
+      "detail": "functions src/modules/Canvas.tsx#updateEdge disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#updateNode",
+      "detail": "functions src/modules/Canvas.tsx#updateNode disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#zoomBy",
+      "detail": "functions src/modules/Canvas.tsx#zoomBy disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "functions",
+      "id": "src/modules/Canvas.tsx#zoomCenter",
+      "detail": "functions src/modules/Canvas.tsx#zoomCenter disappeared"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.ludvig.json:--text-faint=#506360",
+      "detail": "tokens design/theme.ludvig.json:--text-faint=#506360 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.roses.ludvig.json:--text-faint=#6f6067",
+      "detail": "tokens design/theme.roses.ludvig.json:--text-faint=#6f6067 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--function=#7a5e33",
+      "detail": "tokens design/theme.sand.ludvig.json:--function=#7a5e33 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--muted=#6f604c",
+      "detail": "tokens design/theme.sand.ludvig.json:--muted=#6f604c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-faint=#6f614e",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-faint=#6f614e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-muted=#6f604c",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-muted=#6f604c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--muted=#4d6875",
+      "detail": "tokens design/theme.sky.ludvig.json:--muted=#4d6875 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-faint=#536873",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-faint=#536873 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-muted=#4d6875",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-muted=#4d6875 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.roses.json:--text-faint=#6f6067",
+      "detail": "tokens src/assets/design/theme.roses.json:--text-faint=#6f6067 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--function=#7a5e33",
+      "detail": "tokens src/assets/design/theme.sand.json:--function=#7a5e33 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--muted=#6f604c",
+      "detail": "tokens src/assets/design/theme.sand.json:--muted=#6f604c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-faint=#6f614e",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-faint=#6f614e is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-muted=#6f604c",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-muted=#6f604c is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--muted=#4d6875",
+      "detail": "tokens src/assets/design/theme.sky.json:--muted=#4d6875 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-faint=#536873",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-faint=#536873 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-muted=#4d6875",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-muted=#4d6875 is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.wash.json:--text-faint=#506360",
+      "detail": "tokens src/assets/design/theme.wash.json:--text-faint=#506360 is new"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.ludvig.json:--text-faint=#6b8580",
+      "detail": "tokens design/theme.ludvig.json:--text-faint=#6b8580 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.roses.ludvig.json:--text-faint=#8a7880",
+      "detail": "tokens design/theme.roses.ludvig.json:--text-faint=#8a7880 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--function=#8a6a3a",
+      "detail": "tokens design/theme.sand.ludvig.json:--function=#8a6a3a disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--muted=#7a6a54",
+      "detail": "tokens design/theme.sand.ludvig.json:--muted=#7a6a54 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-faint=#99876d",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-faint=#99876d disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sand.ludvig.json:--text-muted=#7a6a54",
+      "detail": "tokens design/theme.sand.ludvig.json:--text-muted=#7a6a54 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--muted=#4f6b78",
+      "detail": "tokens design/theme.sky.ludvig.json:--muted=#4f6b78 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-faint=#6d8895",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-faint=#6d8895 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "design/theme.sky.ludvig.json:--text-muted=#4f6b78",
+      "detail": "tokens design/theme.sky.ludvig.json:--text-muted=#4f6b78 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.roses.json:--text-faint=#8a7880",
+      "detail": "tokens src/assets/design/theme.roses.json:--text-faint=#8a7880 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--function=#8a6a3a",
+      "detail": "tokens src/assets/design/theme.sand.json:--function=#8a6a3a disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--muted=#7a6a54",
+      "detail": "tokens src/assets/design/theme.sand.json:--muted=#7a6a54 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-faint=#99876d",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-faint=#99876d disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sand.json:--text-muted=#7a6a54",
+      "detail": "tokens src/assets/design/theme.sand.json:--text-muted=#7a6a54 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--muted=#4f6b78",
+      "detail": "tokens src/assets/design/theme.sky.json:--muted=#4f6b78 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-faint=#6d8895",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-faint=#6d8895 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.sky.json:--text-muted=#4f6b78",
+      "detail": "tokens src/assets/design/theme.sky.json:--text-muted=#4f6b78 disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tokens",
+      "id": "src/assets/design/theme.wash.json:--text-faint=#6b8580",
+      "detail": "tokens src/assets/design/theme.wash.json:--text-faint=#6b8580 disappeared"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/20261205_swarm-canvas-kg-plan.md",
+      "detail": "docs docs/notes/20261205_swarm-canvas-kg-plan.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/notes/20261205_swarm-progress.md",
+      "detail": "docs docs/notes/20261205_swarm-progress.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "docs",
+      "id": "docs/release/RELEASE-0.4.2.md",
+      "detail": "docs docs/release/RELEASE-0.4.2.md is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > derives sorted id diffs and registry ids deterministically",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > derives sorted id diffs and registry ids deterministically is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > does not cascade shape checks from an unparseable change contract",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > does not cascade shape checks from an unparseable change contract is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > fails duplicate change ids and accepts a complete change contract",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > fails duplicate change ids and accepts a complete change contract is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > passes config/registry completeness and fails naming drifted ids",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > passes config/registry completeness and fails naming drifted ids is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > warns on change-contract shape problems, unresolved refs and missing files",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > warns on change-contract shape problems, unresolved refs and missing files is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "engine/oujiji/src/validate.test.ts:oujiji validation > warns once when runbook registry ids cannot be derived",
+      "detail": "tests engine/oujiji/src/validate.test.ts:oujiji validation > warns once when runbook registry ids cannot be derived is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > a11y hit area: each g.brain-node contains circle.hit with r>=12 before the visible circle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > keyboard: nodes are focusable, Enter/Space select, arrows move focus spatially is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > layout: applies layoutBrainGraph to the props before projection",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > layout: applies layoutBrainGraph to the props before projection is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > layout: empty and single-node inputs render without breaking",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > layout: empty and single-node inputs render without breaking is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > legend: lists present kinds in RADIUS order with a colour dot each",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > legend: lists present kinds in RADIUS order with a colour dot each is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > orbit spin: dangling links do not shift later link endpoints",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > orbit spin: dangling links do not shift later link endpoints is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > orbit spin: mid-spin zoom re-render does not snap back to the pre-spin angle is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > orbit spin: never starts when prefers-reduced-motion is set",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > orbit spin: never starts when prefers-reduced-motion is set is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/ContextGraph.test.tsx:3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop",
+      "detail": "tests src/ContextGraph.test.tsx:3D context graph > orbit spin: rAF advances transforms directly on the same DOM nodes, commit on stop is new"
+    },
+    {
+      "kind": "added",
       "domain": "tests",
       "id": "src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list",
       "detail": "tests src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: matrix.platform is still defined in the include list is new"
@@ -15,10 +1125,586 @@
       "detail": "tests src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: release build job runs on boat is new"
     },
     {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brain.test.ts:brain memory and context > caps every node kind at its production limit regardless of input size",
+      "detail": "tests src/lib/brain.test.ts:brain memory and context > caps every node kind at its production limit regardless of input size is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > does not mutate its input and preserves identity fields",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > does not mutate its input and preserves identity fields is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > handles a single brain node",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > handles a single brain node is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > handles a single non-center node with finite output",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > handles a single non-center node with finite output is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > honours the seed and iteration options deterministically",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > honours the seed and iteration options deterministically is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > ignores dangling and self links without producing NaN",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > ignores dangling and self links without producing NaN is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > is deterministic: identical input yields deep-equal output",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > is deterministic: identical input yields deep-equal output is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > keeps disconnected nodes finite and separated",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > keeps disconnected nodes finite and separated is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > pins the brain center node at the origin",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > pins the brain center node at the origin is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > places linked nodes closer than unlinked nodes",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > places linked nodes closer than unlinked nodes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > pulls far-apart linked nodes together",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > pulls far-apart linked nodes together is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/brainLayout.test.ts:layoutBrainGraph > returns an empty array for empty input",
+      "detail": "tests src/lib/brainLayout.test.ts:layoutBrainGraph > returns an empty array for empty input is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed",
+      "detail": "tests src/lib/canvasAdapter.test.ts:flowToGraph > reads hand-built flow nodes/edges, with data/style fallbacks for edge label/dashed is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data",
+      "detail": "tests src/lib/canvasAdapter.test.ts:graphToFlow > maps id/kind to id/type and x/y to position, carrying the payload in data is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:graphToFlow > preserves edge label and dashed (top-level label, data, and dash style)",
+      "detail": "tests src/lib/canvasAdapter.test.ts:graphToFlow > preserves edge label and dashed (top-level label, data, and dash style) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:round-trip > does not alias variables or positions between graph and flow shapes",
+      "detail": "tests src/lib/canvasAdapter.test.ts:round-trip > does not alias variables or positions between graph and flow shapes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:round-trip > is lossless for a fixture graph covering all six kinds and every optional field",
+      "detail": "tests src/lib/canvasAdapter.test.ts:round-trip > is lossless for a fixture graph covering all six kinds and every optional field is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:round-trip > is lossless for the default graph from graph.ts",
+      "detail": "tests src/lib/canvasAdapter.test.ts:round-trip > is lossless for the default graph from graph.ts is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/canvasAdapter.test.ts:round-trip > round-trips the empty graph",
+      "detail": "tests src/lib/canvasAdapter.test.ts:round-trip > round-trips the empty graph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > defaults label/value to \\",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > defaults label/value to \\ is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > drops dangling and malformed edges; mistyped label/dashed are omitted is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > drops nodes with missing/unknown kind, bad id, or non-object entries is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > falls back to a DEFAULT_GRAPH clone for non-object roots is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > falls back to defaults when nodes/edges are not both arrays",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > falls back to defaults when nodes/edges are not both arrays is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > first kept occurrence wins for duplicate node and edge ids",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > first kept occurrence wins for duplicate node and edge ids is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > isolates DEFAULT_GRAPH: mutating a sanitized clone never affects later results is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion)",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > keeps a valid id+kind node with bad coords as 0,0 (forgiving rule; no string coercion) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > leaves a valid graph unchanged (deep-equal) without mutating or aliasing the input is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > loadGraph sanitizes a corrupt stored shape instead of white-screening is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > never throws on hostile shapes",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > never throws on hostile shapes is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/graph.test.ts:canvas graph storage > strips unknown fields from nodes and edges",
+      "detail": "tests src/lib/graph.test.ts:canvas graph storage > strips unknown fields from nodes and edges is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > ignores comment lines and trailing comments",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > ignores comment lines and trailing comments is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > imports a simple LR chain in layout order",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > imports a simple LR chain in layout order is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > layoutGraphPositions repositions without mutating its input",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > layoutGraphPositions repositions without mutating its input is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > lays a TD chain top-to-bottom",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > lays a TD chain top-to-bottom is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > preserves a labelled edge",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > preserves a labelled edge is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > preserves decision and round node labels",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > preserves decision and round node labels is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > records subgraph membership",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > records subgraph membership is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > supports dotted labelled, thick and open edges, plus semicolons",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > supports dotted labelled, thick and open edges, plus semicolons is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > throws on empty input",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > throws on empty input is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > uses longest-path layering for branches",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > uses longest-path layering for branches is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/mermaidImport.test.ts:mermaidImport > warns on an unsupported line but still produces the graph",
+      "detail": "tests src/lib/mermaidImport.test.ts:mermaidImport > warns on an unsupported line but still produces the graph is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > denies a script when confirmScript returns false",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > denies a script when confirmScript returns false is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > denies a script without confirmScript and never runs it",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > denies a script without confirmScript and never runs it is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > leaves non-script actions unaffected by the script confirmation gate",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > leaves non-script actions unaffected by the script confirmation gate is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > runs a script only after confirmScript approves the exact source that will run",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > runs a script only after confirmScript approves the exact source that will run is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/pluginActions.test.ts:plugin action execution > shows the full script source only in the detailed description",
+      "detail": "tests src/lib/pluginActions.test.ts:plugin action execution > shows the full script source only in the detailed description is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > cronIsValid accepts well-formed expressions",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > cronIsValid accepts well-formed expressions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > cronIsValid rejects malformed or out-of-range expressions",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > cronIsValid rejects malformed or out-of-range expressions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence falls back to yesterday's occurrence is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence finds the most recent weekly occurrence",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence finds the most recent weekly occurrence is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence finds today's occurrence at or before now",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence finds today's occurrence at or before now is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence returns null for invalid cron and beyond the 8-day bound",
+      "detail": "tests src/lib/tools.test.ts:cronIsValid and lastCronOccurrence > lastCronOccurrence returns null for invalid cron and beyond the 8-day bound is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: already ran this minute is not due is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: catch-up fires once for a missed occurrence, then not again",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: catch-up fires once for a missed occurrence, then not again is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: lastRun after the most recent occurrence is not due is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: never-run matching schedule is due is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: non-matching cron now still catches up its most recent occurrence",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: non-matching cron now still catches up its most recent occurrence is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: ran in an earlier minute and cron matches now is due",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > isScheduleDue: ran in an earlier minute and cron matches now is due is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > matches */n steps",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > matches */n steps is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > matches comma lists",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > matches comma lists is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > matches day of week (0=Sunday)",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > matches day of week (0=Sunday) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > matches ranges, including range steps",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > matches ranges, including range steps is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > matches wildcard and exact fields",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > matches wildcard and exact fields is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:cronMatches and isScheduleDue > rejects invalid cron expressions",
+      "detail": "tests src/lib/tools.test.ts:cronMatches and isScheduleDue > rejects invalid cron expressions is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > does not resurrect a legacy key when saved settings have an empty key",
+      "detail": "tests src/lib/tools.test.ts:default tools > does not resurrect a legacy key when saved settings have an empty key is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > migrates a legacy-only key into settings and purges the legacy key",
+      "detail": "tests src/lib/tools.test.ts:default tools > migrates a legacy-only key into settings and purges the legacy key is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > prefers the saved key over a legacy key",
+      "detail": "tests src/lib/tools.test.ts:default tools > prefers the saved key over a legacy key is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > returns async tool rejection messages rather than rejecting",
+      "detail": "tests src/lib/tools.test.ts:default tools > returns async tool rejection messages rather than rejecting is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > scheduled search rejects an invalid cron without storing it",
+      "detail": "tests src/lib/tools.test.ts:default tools > scheduled search rejects an invalid cron without storing it is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:default tools > treats a saved record with no key field as no key (fail closed)",
+      "detail": "tests src/lib/tools.test.ts:default tools > treats a saved record with no key field as no key (fail closed) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > denies file access by default without an approval callback",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > denies file access by default without an approval callback is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > denies file access when the approval callback rejects",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > denies file access when the approval callback rejects is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > denies file access when the approval callback returns false",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > denies file access when the approval callback returns false is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > passes through when the approval callback resolves true",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > passes through when the approval callback resolves true is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > persists schedule lastRun and lastResult",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > persists schedule lastRun and lastResult is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > reads and writes files through the native bridge when approved",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > reads and writes files through the native bridge when approved is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dom: renders through React Flow with adapter nodes/edges, RF background + minimap, and the run panel is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.dragStopGraph: drag-stop positions round and leave every other field untouched is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.drop: palette HTML5 drop adds a node of the dropped kind is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs)",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.edge.stroke.css: edge path carries stroke-width inline but no stroke colour (CSS governs) is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.commit: mount writes nothing; add-node and undo persist immediately is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.drag.end: intermediate drag positions never write; drag stop writes exactly once is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.save.on.keyboard.move: arrow-key moves persist debounced exactly once is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.edit.delete: node click drives the inspector; edits and Delete persist is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state",
+      "detail": "tests src/modules/Canvas.test.tsx:Polish Wave 2 — one work surface (change.polish.w2.one.work.surface.1) > test.canvas.reactflow.selection.marquee: shift-drag feeds select changesets back into Canvas state is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates",
+      "detail": "tests src/modules/Canvas.test.tsx:keyboard-move persist decision + selection changeset application (pure) > applySelectionChanges: applies select changesets in order without duplicates is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/Canvas.test.tsx:keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist",
+      "detail": "tests src/modules/Canvas.test.tsx:keyboard-move persist decision + selection changeset application (pure) > shouldPersistKeyboardMove: only explicit non-dragging changes with no mouse drag persist is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > cap: default limit is 100 events",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > cap: default limit is 100 events is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > cap: renders only the newest maxShown events with a 'showing X of Y' note is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > clear button: rendered only with onClear, labelled 'Clear run output', and calls it is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > empty state: shows 'No runs yet' when there are no events",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > empty state: shows 'No runs yet' when there are no events is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre>",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > expand: collapsed shows first 200 chars, expanded shows the full output in <pre> is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > grouping: events are grouped by node label, newest group and run first",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > grouping: events are grouped by node label, newest group and run first is new"
+    },
+    {
+      "kind": "added",
+      "domain": "tests",
+      "id": "src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present",
+      "detail": "tests src/modules/CanvasRunPanel.test.tsx:CanvasRunPanel > status text: each status carries a text label (not colour-only) and ms when present is new"
+    },
+    {
       "kind": "removed",
       "domain": "tests",
       "id": "src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }}",
       "detail": "tests src/ciWorkflows.test.ts:ci workflow triggers > test.ci.workflows.triggers: release build job runs on ${{ matrix.platform }} disappeared"
+    },
+    {
+      "kind": "removed",
+      "domain": "tests",
+      "id": "src/lib/tools.test.ts:search provider settings and IPC > reads and writes files through the native bridge",
+      "detail": "tests src/lib/tools.test.ts:search provider settings and IPC > reads and writes files through the native bridge disappeared"
     }
   ]
 }

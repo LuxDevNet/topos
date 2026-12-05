@@ -1,0 +1,49 @@
+{
+  "id": "change.swarm.canvas.reactflow.1",
+  "title": "Adopt @xyflow/react 13.0.3 behind a CanvasGraph adapter with save-on-drag-end and grouping/colour (C1-C6)",
+  "source": "feature.swarm.canvas.reactflow",
+  "status": "approved",
+  "owner": "orchestrator",
+  "files": [
+    "package.json",
+    "bun.lock",
+    "src/modules/Canvas.tsx",
+    "src/modules/Canvas.test.tsx",
+    "src/lib/types.ts",
+    "src/lib/graph.ts",
+    "src/lib/graph.test.ts",
+    "src/lib/canvasFlow.ts",
+    "src/lib/canvasFlow.test.ts",
+    "runbook/changes/swarm-canvas-rf.json"
+  ],
+  "skills": ["repo-survey", "contract-first-feature", "deterministic-tests", "test-generation", "performance-budget"],
+  "contracts": ["change-contract", "feature-contract", "test-contract", "definition-of-success-contract"],
+  "tests": [
+    "test.canvas.reactflow.adapter.roundtrip",
+    "test.canvas.reactflow.save.on.drag.end",
+    "test.canvas.reactflow.group.parenting",
+    "test.canvas.reactflow.per.node.colour",
+    "test.canvas.graph.v2.migration"
+  ],
+  "success": {
+    "assertions": [
+      "C1: @xyflow/react is pinned to 13.0.3 and Canvas renders through React Flow (useNodesState/useEdgesState/applyNodeChanges, screenToFlowPosition, fitView) behind a single CanvasGraph to Node[]/Edge[] adapter; src/lib/graph.ts remains the persistence contract and @xyflow/react types are not imported outside the adapter module",
+      "Adapter round-trip is lossless and deterministic: CanvasGraph to flow nodes/edges and back preserves ids, kinds, positions, labels and edges for a fixed fixture graph",
+      "C2: persistence (saveGraph/localStorage write) happens on drag end only (onNodeDragStop, debounced/rAF-coalesced) and never on pointermove; a fixed sequence of intermediate drag positions produces exactly one persisted write",
+      "C3: real grouping uses parentId plus extent 'parent' group frames with titles and collapse; a node has at most one parent, a trigger node is never inside a group, children move with their parent, and edges crossing a group boundary are flagged by the validation rule",
+      "C4: per-node colour/style replace the global style.accent override; the style panel applies to the selected node and to the next-created node, and the canvas-local background uses its own saturation token instead of a global theme rewrite",
+      "C5: the fixed NODE_H height is removed; nodes are resizable with per-kind minimum sizes, and a sticky/annotation kind (markdown body, colour) exists and is excluded from execution order",
+      "C6: the persisted document is the versioned topos.graph.v2 shape {nodes, edges, viewport, groups} guarded by a schema check with migration from v1; the editable JSON import/export panel replaces the read-only pre element and PNG/SVG export is provided",
+      "All new tests are deterministic: no network, clock, random value, measurement timing, or order dependence; React Flow behaviour is exercised through the adapter with fixed fixtures",
+      "bun run build passes with @xyflow/react 13.0.3 added and no other dependency version changed"
+    ],
+    "evidence": ["bun run test", "bun run validate", "bun run oujiji", "bun run emit:check"]
+  },
+  "notes": [
+    "Source: C:\\Users\\gabri\\canvas-research\\IMPROVEMENT-PROPOSALS.md section A, items C1-C6, and section D sequence steps 1 and 3 (C1+C2+C4 first, then C6+C3+C5).",
+    "Licence guardrail from the proposals document: @xyflow/react 13.0.3 is MIT so its code may be copied; tldraw and n8n material cited for C3-C6 is pattern/shape only and must not be copied.",
+    "src/lib/canvasFlow.ts and src/lib/canvasFlow.test.ts are newly created by this change; every other path in files already exists at baseline, except this contract file itself.",
+    "The exact @xyflow/react CSS/import surface (including NodeResizer availability) must be re-verified against the installed 13.0.3 package before implementation; widening files requires a contract change.",
+    "This file is the specify-phase contract only; it authorises no implementation by itself and verification is by release-critic with verbatim evidence."
+  ]
+}

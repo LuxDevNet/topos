@@ -21,17 +21,43 @@
   "themes": ["deep", "wash", "roses", "forest", "ink", "plum", "sand", "sky", "ember"],
   "surfaces": [
     "browser.viewport",
+    "browser.search",
+    "browser.history",
+    "browser.bookmarks",
+    "browser.downloads",
     "workspace.notes",
     "workspace.canvas",
+    "workspace.code",
     "service.agent_host",
-    "service.design"
+    "service.memory",
+    "service.policy",
+    "service.design",
+    "registry.tools"
   ],
   "commands": [
     "palette.open",
+    "omnibox.focus",
+    "search.focus",
+    "find.in.page",
+    "nav.back",
+    "nav.forward",
     "nav.reload",
+    "nav.home",
+    "bookmark.toggle",
+    "shell.bookmarksbar.toggle",
+    "shell.bottombar.toggle",
+    "shell.sidebar.toggle",
+    "surface.previous",
+    "surface.next",
+    "tab.new",
+    "tab.close",
+    "note.new",
+    "canvas.run",
     "theme.toggle",
-    "design.open",
-    "bookmark.toggle"
+    "contrast.toggle",
+    "motion.toggle",
+    "settings.open",
+    "overlay.close"
   ],
   "minTests": 40
 }
