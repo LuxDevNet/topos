@@ -259,9 +259,7 @@ export function buildBrainGraph(input: BrainInput): BrainGraph {
   }
 
   // Local keyword bridging gives the graph Obsidian-style clusters without a model.
-  const byId = new Map(nodes.map((n) => [n.id, n]));
   const wordsById = new Map(nodes.map((n) => [n.id, words(`${n.label} ${n.meta || ""}`)]));
-  let bridged = 0;
   for (const memory of nodes.filter((n) => n.kind === "memory")) {
     const mw = wordsById.get(memory.id) || new Set<string>();
     const candidates = nodes
@@ -270,7 +268,7 @@ export function buildBrainGraph(input: BrainInput): BrainGraph {
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 2);
-    for (const c of candidates) { link(memory.id, c.n.id, "memory"); bridged++; }
+    for (const c of candidates) link(memory.id, c.n.id, "memory");
   }
   for (const note of nodes.filter((n) => n.kind === "note")) {
     const nw = wordsById.get(note.id) || new Set<string>();
@@ -280,11 +278,15 @@ export function buildBrainGraph(input: BrainInput): BrainGraph {
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 1);
-    for (const c of candidates) { link(note.id, c.n.id, "keyword"); bridged++; }
+    for (const c of candidates) link(note.id, c.n.id, "keyword");
   }
 
-  // Cap decorative links; the center links are always kept.
-  return { nodes: nodes.filter((n) => byId.has(n.id)), links: links.slice(0, 200 + bridged) };
+  // Honest bound: production links max out at 166, derived from the node caps
+  // above (95 nodes = brain 1 + memory 24 + notes 24 + canvas 18 + hosts 12 +
+  // bookmarks 16): 94 centre links + at most 72 bridged (24 memory x 2 + 24
+  // notes x 1). The 200 slice is a defensive ceiling for direct callers; it
+  // does not bind for inputs routed through these caps.
+  return { nodes, links: links.slice(0, 200) };
 }
 
 export interface ProjectedNode {

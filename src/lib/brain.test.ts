@@ -95,6 +95,43 @@ describe("brain memory and context", () => {
     expect(g.nodes.map((n) => n.kind)).toEqual(["brain"]);
   });
 
+  it("caps every node kind at its production limit regardless of input size", () => {
+    const capped: BrainInput = {
+      prefs: { ...DEFAULT_CONTEXT },
+      memory: Array.from({ length: 30 }, (_, i) => makeMemory(`shared topic fact ${i}`, `mem${i}`, i)!),
+      notes: Array.from({ length: 30 }, (_, i): Note => ({
+        id: `n${i}`, title: `shared topic note ${i}`, body: "", updated: i, tags: [],
+      })),
+      graph: {
+        nodes: Array.from({ length: 25 }, (_, i) => ({
+          id: `c${i}`, kind: "search" as const, label: `shared topic canvas ${i}`, x: 0, y: 0, value: "",
+        })),
+        edges: [],
+      },
+      history: Array.from({ length: 20 }, (_, i): HistoryEntry => ({
+        id: `h${i}`, kind: "search", query: `shared topic ${i}`, host: `host${i}.example.com`, provider: "google", time: i,
+      })),
+      bookmarks: Array.from({ length: 20 }, (_, i): Bookmark => ({
+        id: `b${i}`, label: `shared topic bookmark ${i}`, url: `https://host${i}.example.com/`, icon: "globe", createdAt: i, source: "user",
+      })),
+    };
+    const g = buildBrainGraph(capped);
+    const count = (kind: string) => g.nodes.filter((n) => n.kind === kind).length;
+    expect(count("brain")).toBe(1);
+    expect(count("memory")).toBe(24);
+    expect(count("note")).toBe(24);
+    expect(count("canvas")).toBe(18);
+    expect(count("site")).toBe(12);
+    expect(count("bookmark")).toBe(16);
+    expect(g.nodes).toHaveLength(95);
+    // 94 centre links (95 capped nodes minus brain) + <=72 bridged
+    // (24 memory x 2 + 24 notes x 1) = <=166, inside the 200 ceiling.
+    expect(g.links.length).toBeLessThanOrEqual(200);
+    expect(g.links.length).toBeLessThanOrEqual(166);
+    const ids = new Set(g.nodes.map((n) => n.id));
+    expect(g.links.every((l) => ids.has(l.source) && ids.has(l.target))).toBe(true);
+  });
+
   it("projects nodes in 3D and responds to rotation and zoom", () => {
     const node = { id: "x", label: "x", kind: "note" as const, x: 100, y: 40, z: 20 };
     const a = projectBrainNode(node, { x: 0, y: 0 }, 1, 400, 300);

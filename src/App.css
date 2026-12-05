@@ -49,7 +49,7 @@ label{color:var(--text-muted);font-size:11px;display:flex;flex-direction:column;
 @keyframes tabPop{0%{transform:translateY(-1px) scale(1)}45%{transform:translateY(-3px) scale(1.045)}100%{transform:translateY(-1px) scale(1)}}
 .ws-tab svg{width:var(--icon-s);height:var(--icon-s);flex:0 0 var(--icon-s);stroke:currentColor;stroke-width:var(--icon-stroke);fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--function)}
 .ws-tab .tab-count{font:10px var(--code-font);color:var(--text-faint)}
-.ws-tab .tab-close{width:18px;min-height:18px;height:18px;flex:0 0 18px;padding:0;margin-left:auto;border:0;background:transparent;color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--control-radius)}
+.ws-tab .tab-close{width:28px;min-width:28px;min-height:28px;height:28px;flex:0 0 28px;padding:0;margin-left:auto;border:0;background:transparent;color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--control-radius)}
 .ws-tab .tab-close svg{width:12px;height:12px;flex:0 0 12px;stroke-width:var(--icon-stroke)}
 .ws-tab .tab-close:hover{border-color:transparent;background:transparent;color:var(--danger)}
 .titlebar-window-controls{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0}
@@ -140,7 +140,7 @@ body.resizing-panel .sidebar-card,body.resizing-panel .sidepanel{transition:none
 .omnibox .mini.on svg{fill:currentColor}
 .bookmarks-bar{display:flex;align-items:center;gap:var(--space-1);min-height:30px;padding:var(--space-1) var(--space-5);border-bottom:1px solid var(--border-subtle);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
 .bookmarks-bar::-webkit-scrollbar{display:none}
-.bm-chip{display:inline-flex;align-items:center;gap:var(--space-1);height:22px;min-height:22px;padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--pill-radius);background:transparent;color:var(--text-muted);font-size:11px;white-space:nowrap;transition:transform var(--spring-duration) var(--spring-ease),padding var(--spring-duration) var(--spring-ease),background var(--duration),color var(--duration),border-color var(--duration)}
+.bm-chip{display:inline-flex;align-items:center;gap:var(--space-1);height:28px;min-height:28px;padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--pill-radius);background:transparent;color:var(--text-muted);font-size:11px;white-space:nowrap;transition:transform var(--spring-duration) var(--spring-ease),padding var(--spring-duration) var(--spring-ease),background var(--duration),color var(--duration),border-color var(--duration)}
 .bm-chip:hover{transform:translateY(-1px);padding-inline:var(--space-4);background:var(--sidebar-hover-bg);color:var(--text-normal);border-color:var(--border-color)}
 .bm-chip svg{width:13px;height:13px;flex:0 0 13px;stroke:currentColor;stroke-width:var(--icon-stroke);fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--function)}
 .bm-chip:hover svg{color:var(--highlights)}
@@ -263,7 +263,7 @@ body.hc .titlebar,body.hc .bookmarks-bar,body.hc .bottombar{background:var(--men
 .bb-status{display:flex;align-items:center;gap:var(--space-3);margin-left:auto;white-space:nowrap;font:10px var(--code-font);color:var(--text-muted)}
 .bb-status b{color:var(--body);font-weight:400}
 .bb-layouts{display:flex;align-items:center;gap:2px;margin-left:var(--space-2)}
-.bb-layout{height:20px;min-height:20px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-faint);font-size:9.5px}
+.bb-layout{height:28px;min-height:28px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-faint);font-size:9.5px}
 .bb-layout:hover{border-color:var(--border-color);color:var(--text-normal)}
 .bb-layout[aria-pressed="true"]{border-color:var(--function);color:var(--function);background:var(--sidebar-active-bg)}
 .bb-expand{height:calc(var(--bb-open-h) - 28px);display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) var(--space-5);border-top:1px solid var(--border-subtle)}
@@ -471,6 +471,16 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .log.ok span{color:var(--function)}.log.error span{color:var(--danger)}.log.running span{color:var(--highlights)}
 .log em{color:var(--text-faint);font-style:normal;margin-left:auto}
 .log pre{width:100%;white-space:pre-wrap;color:var(--text-muted);margin:2px 0 0;font-family:var(--code-font)}
+/* CanvasRunPanel (B8): grouped run output inside the existing .runlog shell. */
+.runlog .log{flex-wrap:wrap}
+.run-panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding-bottom:var(--space-1);border-bottom:1px solid var(--border-subtle)}
+.run-count{font:10px var(--code-font);color:var(--text-faint)}
+.run-group{display:flex;flex-direction:column;gap:3px;min-width:0}
+.run-group-label{font:700 10px var(--code-font);letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);padding-top:var(--space-1)}
+.run-status{font:10px var(--code-font);color:var(--text-muted)}
+.run-toggle{min-height:28px;padding:2px var(--space-3);font-size:10.5px}
+.run-output{flex:1 1 100%;min-width:0;max-height:160px;overflow:auto}
+.run-preview{flex:1 1 100%;min-width:0}
 
 /* Notes */
 .notes{flex-direction:row;background:var(--card-bg)}
@@ -736,7 +746,7 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .brain-graph.full .brain-graph-controls{top:12px;right:12px}
 .brain-graph.full .brain-graph-foot{bottom:12px;left:14px;right:14px}
 .brain-graph-settings{position:absolute;right:6px;top:30px;z-index:6;width:220px;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--menu);border:1px solid var(--border-color);border-radius:var(--control-radius);box-shadow:0 14px 36px rgba(0,0,0,.28)}
-.brain-graph-settings label{display:flex;flex-direction:column;gap:2px;font-size:9px;color:var(--text-muted)}
+.brain-graph-settings label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--text-muted)}
 .brain-graph-settings label.check{flex-direction:row;align-items:center;gap:5px}
 .brain-graph-settings input[type=range]{width:100%;accent-color:var(--function)}
 .brain-graph-settings input[type=checkbox]{accent-color:var(--function)}
@@ -744,27 +754,49 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .brain-link{stroke:var(--border-color);stroke-width:.8}
 .brain-link.l-memory{stroke:var(--highlights);stroke-width:1}
 .brain-link.l-keyword{stroke:var(--function);stroke-width:.9}
-.brain-node circle{fill:var(--card-bg-elevated);stroke:var(--border-color);stroke-width:1}
-.brain-node.k-brain circle{fill:var(--function);stroke:var(--headers)}
-.brain-node.k-memory circle{fill:var(--highlights);stroke:var(--highlights)}
-.brain-node.k-note circle{fill:var(--function);stroke:var(--function)}
-.brain-node.k-canvas circle{fill:var(--accent-sage);stroke:var(--function)}
-.brain-node.k-bookmark circle{fill:var(--highlights);stroke:var(--border-color)}
-.brain-node.k-site circle{fill:var(--text-faint);stroke:var(--border-color)}
-.brain-node.on circle{stroke:var(--headers);stroke-width:2;filter:drop-shadow(0 0 4px var(--function))}
-.brain-node text{font:8px var(--code-font);fill:var(--text-muted);pointer-events:none}
+/* Invisible hit area per node (r = max(visible radius, 12) in
+   ContextGraph.tsx, rendered before the visible circle inside the <g>):
+   transparent, no stroke, but pointer-events:all so taps on it select.
+   All visible-circle rules below scope to circle:not(.hit) so the hit
+   circle never takes a fill, kind stroke, .on or focus ring. */
+.brain-node circle.hit{fill:transparent;stroke:none;pointer-events:all}
+.brain-node circle:not(.hit){fill:var(--card-bg-elevated);stroke:var(--border-color);stroke-width:1}
+.brain-node.k-brain circle:not(.hit){fill:var(--function);stroke:var(--headers)}
+.brain-node.k-memory circle:not(.hit){fill:var(--highlights);stroke:var(--highlights)}
+.brain-node.k-note circle:not(.hit){fill:var(--function);stroke:var(--function)}
+.brain-node.k-canvas circle:not(.hit){fill:var(--accent-sage);stroke:var(--function)}
+.brain-node.k-history circle:not(.hit){fill:var(--card-bg-elevated);stroke:var(--border-color)}
+.brain-node.k-bookmark circle:not(.hit){fill:var(--highlights);stroke:var(--border-color)}
+.brain-node.k-site circle:not(.hit){fill:var(--text-faint);stroke:var(--border-color)}
+.brain-node.on circle:not(.hit){stroke:var(--headers);stroke-width:2;filter:drop-shadow(0 0 4px var(--function))}
+/* Keyboard focus paints the visible circle like .on; drop the <g> box outline. */
+.brain-node:focus,.brain-node:focus-visible{outline:none}
+.brain-node.focused circle:not(.hit),.brain-node:focus-visible circle:not(.hit){stroke:var(--headers);stroke-width:2;filter:drop-shadow(0 0 4px var(--function))}
+.brain-node text{font:11px var(--code-font);fill:var(--text-muted);pointer-events:none}
 .brain-node.k-brain text{fill:var(--headers);font-weight:700}
-.brain-graph-controls{position:absolute;right:6px;top:6px;z-index:3;display:flex;gap:3px}
-.brain-graph-controls button{height:19px;min-height:19px;padding:0 6px;border:1px solid var(--border-color);border-radius:999px;background:color-mix(in srgb,var(--menu) 78%,transparent);color:var(--text-muted);font-size:8.5px}
+/* Controls stay top-right (legend is top-left) and may wrap on narrow widths. */
+.brain-graph-controls{position:absolute;right:6px;top:6px;z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px}
+.brain-graph-controls button{height:28px;min-height:28px;min-width:28px;padding:0 var(--space-3);border:1px solid var(--border-color);border-radius:999px;background:color-mix(in srgb,var(--menu) 78%,transparent);color:var(--text-muted);font-size:11px}
 .brain-graph-controls button[aria-pressed="true"]{border-color:var(--function);color:var(--function)}
-.brain-graph-foot{position:absolute;left:8px;right:8px;bottom:5px;display:flex;justify-content:space-between;gap:8px;font:8.5px var(--code-font);color:var(--text-faint);pointer-events:none;white-space:nowrap;overflow:hidden}
+.brain-graph-foot{position:absolute;left:8px;right:8px;bottom:5px;display:flex;justify-content:space-between;gap:8px;font:11px var(--code-font);color:var(--text-faint);pointer-events:none;white-space:nowrap;overflow:hidden}
 .brain-graph-foot span{overflow:hidden;text-overflow:ellipsis}
 .brain-rail .brain-graph-foot span:last-child{display:none}
-.brain-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:9px;color:var(--text-faint)}
+.brain-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--text-faint)}
 .brain-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;background:var(--function)}
 .brain-legend i.memory{background:var(--highlights)}
 .brain-legend i.canvas{background:var(--accent-sage)}
 .brain-legend i.site{background:var(--text-faint)}
+/* Legend dot fills live here; the legend <i> in ContextGraph.tsx carries
+   its kind as its class (no inline fill map in the TSX). The data-kind
+   form covers its as-rendered legend spans, the i.<kind> form other legends. */
+.brain-legend i.brain,.brain-graph-legend-item[data-kind="brain"] i{background:var(--function)}
+.brain-legend i.note,.brain-graph-legend-item[data-kind="note"] i{background:var(--function)}
+.brain-legend i.history,.brain-graph-legend-item[data-kind="history"] i{background:var(--card-bg-elevated)}
+.brain-legend i.bookmark,.brain-graph-legend-item[data-kind="bookmark"] i{background:var(--highlights)}
+/* Legend positioning lives here (top-left); ContextGraph.tsx renders the
+   legend with no inline styles. Controls stay top-right, so no overlap. */
+.brain-graph-legend{position:absolute;left:8px;top:6px;display:flex;gap:var(--space-3);flex-wrap:wrap;max-width:60%;pointer-events:none}
+.brain-graph-legend-item{display:inline-flex;align-items:center}
 
 /* Agent + Brain */
 .page-agent{padding:0;height:100%;display:flex;flex-direction:column}
@@ -806,7 +838,7 @@ body.reduce *,body.reduce *::before,body.reduce *::after{transition-duration:.01
 .agent-answer{padding:10px 0}
 .agent-answer-head{display:flex;align-items:center;gap:10px;padding-bottom:8px}
 .agent-answer-head>span:last-of-type{font:9.5px var(--code-font);color:var(--text-faint)}
-.agent-answer-head button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:1px 8px;border:1px solid var(--border-color);border-radius:999px;background:transparent;color:var(--text-muted);font-size:9.5px}
+.agent-answer-head button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:1px 8px;border:1px solid var(--border-color);border-radius:999px;background:transparent;color:var(--text-muted);font-size:9.5px}
 .agent-answer-head button:hover{border-color:var(--function);color:var(--function)}
 .agent-answer-head button svg{width:11px;height:11px;stroke:currentColor;stroke-width:var(--icon-stroke);fill:none}
 .agent-answer-text{font-size:15px;line-height:1.8;color:var(--body);white-space:pre-wrap;max-width:80ch}
@@ -1249,6 +1281,34 @@ mark.find-hit{background:#ffd76a;color:#111;border-radius:var(--control-radius);
 .edge-list .edge-select:hover{color:var(--function)}
 .edge-list>div.selected .edge-select{color:var(--function)}
 .canvas-toolbar .canvas-add-kinds{max-height:190px;overflow:auto}
+/* React Flow (@xyflow/react, B1 pending integration): minimal token overrides
+   only — the custom .node.rf-node styling above is untouched. Canvas.tsx has
+   no ReactFlow element yet, so these are inert until it lands. */
+.react-flow__pane{background:transparent}
+.react-flow__node{font-family:var(--body-font);color:var(--text-normal)}
+.react-flow__edge-path{stroke:var(--border-color)}
+.react-flow__edge.selected .react-flow__edge-path{stroke:var(--function)}
+.react-flow__handle{background:var(--function);border-color:var(--frame-bg)}
+.react-flow__attribution{background:transparent;color:var(--text-faint);font-family:var(--code-font)}
+/* React Flow follow-up (B1/F2): root sizing/z-order, dot pattern, minimap,
+   edge labels, handle reconciliation and disabled cards — tokens only. */
+.canvas .react-flow{width:100%;height:100%}
+.canvas .canvas-controls,.canvas .canvas-controls-tab,.canvas .canvas-left-tab,.canvas .canvas-hud{z-index:9}
+.canvas .canvas-background circle{fill:var(--border-color)}
+.canvas .react-flow__minimap{right:12px;bottom:12px;width:150px;height:98px;margin:0;background:transparent;pointer-events:auto;cursor:crosshair}
+.canvas .react-flow__minimap-mask{fill:color-mix(in srgb,var(--function) 8%,transparent);stroke:var(--function)}
+.canvas .react-flow__minimap-node{stroke:var(--border-color)}
+.canvas .react-flow__attribution{right:166px;bottom:12px;padding:2px 6px;font-size:9.5px}
+.canvas .react-flow__edge-path{stroke:var(--border-color)}
+.canvas .react-flow__edge.selected .react-flow__edge-path{stroke:var(--function)}
+.canvas .react-flow__edge.dashed .react-flow__edge-path{stroke-dasharray:5 4}
+.canvas .react-flow__edge-text{font:9.5px var(--code-font);fill:var(--text-muted);paint-order:stroke;stroke:var(--frame-bg);stroke-width:3px;stroke-linejoin:round}
+.canvas .node .react-flow__handle.port{width:7px;height:7px;min-width:7px;min-height:7px;border:1.5px solid var(--frame-bg);background:var(--text-muted);cursor:crosshair}
+.canvas .node .react-flow__handle-left.port-in{left:0;top:50%;transform:translate(-50%,-50%)}
+.canvas .node .react-flow__handle-right.port-out{right:0;top:50%;transform:translate(50%,-50%)}
+.canvas .node .react-flow__handle-left.port-in:hover{background:var(--function);transform:translate(-50%,-50%) scale(1.35)}
+.canvas .node .react-flow__handle-right.port-out:hover{background:var(--function);transform:translate(50%,-50%) scale(1.35)}
+.canvas .node.disabled{opacity:.55;border-style:dashed;border-color:var(--border-subtle)}
 
 /* Canvas: single right-side collapsible panel + left pull-tab palette (template-aligned) */
 .canvas-left-tab{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:9;width:22px;height:46px;min-height:46px;padding:0;border:1px solid var(--border-color);border-left:0;border-radius:0 var(--tile-radius) var(--tile-radius) 0;background:var(--menu);color:var(--text-muted);display:grid;place-items:center;cursor:pointer;transition:background var(--duration),color var(--duration)}
